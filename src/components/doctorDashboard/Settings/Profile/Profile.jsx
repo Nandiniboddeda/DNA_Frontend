@@ -6,14 +6,23 @@ import './Profile.css';
 
 import { AuthContext } from '../../../../context/AuthContext';
 
+// Profile page section navigation items
+const profileSections = [
+  { id: 'personal-info', label: 'Personal Information', icon: User },
+  { id: 'professional-info', label: 'Professional Information', icon: Briefcase },
+  { id: 'work-experience', label: 'Work Experience', icon: Briefcase },
+  { id: 'education', label: 'Education Details', icon: GraduationCap },
+  { id: 'achievements', label: 'Achievements & Awards', icon: Award },
+  { id: 'media-upload', label: 'Media Upload', icon: Video }
+];
+
 
 
 const Profile = ({ onMenuClick }) => {
 
-
   const { updateProfile, authUser } = useContext(AuthContext);
-
-
+  const [activeSection, setActiveSection] = useState('personal-info');
+  const sidebarRef = useRef(null);
 
   const [profileData, setProfileData] = useState({
 
@@ -44,8 +53,7 @@ const Profile = ({ onMenuClick }) => {
 
     videos: [],
 
-    mediaImages: [],        // existing images from backend (URLs)
-    newMediaImages: [],     // newly selected Files
+    mediaImages: [],
 
 
   });
@@ -95,13 +103,6 @@ const Profile = ({ onMenuClick }) => {
 
       setProfileData(prev => ({
         ...prev,
-        mediaImages: images,
-        newMediaImages: []
-      }));
-
-
-      setProfileData(prev => ({
-        ...prev,
         profileImage: authUser.profilepic || '',
         fullName: authUser.fullName || '',
         email: authUser.email || '',
@@ -131,6 +132,7 @@ const Profile = ({ onMenuClick }) => {
           organization: authUser.profile.achievements.issuingOrganization || ''
         }] : [],
         // interests: authUser.profile?.Interests || [],
+        
         videos,
         mediaImages: images
       }));
@@ -344,10 +346,9 @@ const Profile = ({ onMenuClick }) => {
 
     setProfileData(prev => ({
       ...prev,
-      newMediaImages: [...prev.newMediaImages, ...files] // ONLY files here
+      mediaImages: [...prev.mediaImages, ...files]
     }));
   };
-
 
 
 
@@ -507,11 +508,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-    if (!profileData.hospitalName.trim()) {
-
-      newErrors.hospitalName = 'Hospital name is required';
-
-    }
+   
 
 
 
@@ -530,6 +527,14 @@ const Profile = ({ onMenuClick }) => {
   };
 
 
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setActiveSection(sectionId);
+    }
+  };
 
   const handleSubmit = async (e) => {
 
@@ -599,10 +604,9 @@ const Profile = ({ onMenuClick }) => {
     });
 
     // gallery images
-    profileData.newMediaImages.forEach(file => {
+    profileData.mediaImages.forEach(file => {
       formData.append("mediaUploadImages", file);
     });
-
 
 
 
@@ -623,7 +627,42 @@ const Profile = ({ onMenuClick }) => {
 
   return (
 
-    <div className="profile-container">
+    <div className="profile-page-wrapper">
+      {/* Profile Page Sidebar */}
+      <aside className="profile-page-sidebar" ref={sidebarRef}>
+        <nav className="profile-page-nav">
+          <h3 className="profile-page-nav-title">Profile Sections</h3>
+          {profileSections.map((section) => {
+            const Icon = section.icon;
+            return (
+              <button
+                key={section.id}
+                className={`profile-page-nav-item ${activeSection === section.id ? 'active' : ''}`}
+                onClick={() => scrollToSection(section.id)}
+              >
+                <Icon size={18} />
+                <span>{section.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="profile-main-area">
+        {/* Top Right View Profile Button */}
+        <div className="profile-page-top-right">
+          <button 
+            className="profile-page-view-btn"
+            onClick={() => onMenuClick('Settings > View Profile')}
+          >
+            <Eye size={16} />
+            View Profile
+          </button>
+        </div>
+
+        {/* Original Profile Content */}
+        <div className="profile-container">
 
       <div className="profile-header">
 
@@ -637,17 +676,17 @@ const Profile = ({ onMenuClick }) => {
 
       <div className="card profile-header-section">
 
-        <div className="profile-image-container">
+        <div className="profile-edit-image-container">
 
-          <div className="profile-image-wrapper">
+          <div className="profile-edit-image-wrapper">
 
             {profileData.profileImage ? (
 
-              <img src={profileData.profileImage} alt="Profile" className="profile-image" />
+              <img src={profileData.profileImage} alt="Profile" className="profile-edit-image" />
 
             ) : (
 
-              <div className="profile-image-placeholder">
+              <div className="profile-edit-image-placeholder">
 
                 <User size={48} />
 
@@ -657,7 +696,7 @@ const Profile = ({ onMenuClick }) => {
 
             <button
 
-              className="profile-image-upload-btn"
+              className="profile-edit-image-upload-btn"
 
               onClick={() => fileInputRef.current?.click()}
 
@@ -697,7 +736,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-      <div className="card">
+      <div id="personal-info" className="card">
 
         <h3 className="section-title">
 
@@ -787,7 +826,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-      <div className="card">
+      <div id="professional-info" className="card">
 
         <h3 className="section-title">
 
@@ -921,7 +960,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-      <div className="card">
+      <div id="work-experience" className="card">
 
         <h3 className="section-title">
 
@@ -939,7 +978,7 @@ const Profile = ({ onMenuClick }) => {
 
               <div className="experience-header">
 
-                <h4>Experience Entry</h4>
+                
 
                 <button
 
@@ -1035,7 +1074,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-      <div className="card">
+      <div id="education" className="card">
 
         <h3 className="section-title">
 
@@ -1053,7 +1092,7 @@ const Profile = ({ onMenuClick }) => {
 
               <div className="education-header">
 
-                <h4>Education Entry</h4>
+                
 
                 <button
 
@@ -1149,7 +1188,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-      <div className="card">
+      <div id="achievements" className="card">
 
         <h3 className="section-title">
 
@@ -1167,7 +1206,7 @@ const Profile = ({ onMenuClick }) => {
 
               <div className="achievement-header">
 
-                <h4>Award Entry</h4>
+                
 
                 <button
 
@@ -1244,7 +1283,7 @@ const Profile = ({ onMenuClick }) => {
 
 
 
-      <div className="card">
+      <div id="media-upload" className="card">
 
         <h3 className="section-title">
 
@@ -1339,21 +1378,24 @@ const Profile = ({ onMenuClick }) => {
           />
 
           <div className="image-gallery">
-            {/* Existing images from backend */}
-            {profileData.mediaImages.map((img) => (
-              <div key={img.id} className="image-item">
-                <img src={img.url} alt="Gallery" />
-              </div>
-            ))}
 
-            {/* Newly uploaded images preview */}
-            {profileData.newMediaImages.map((file, index) => (
+            {profileData.mediaImages.map((file, index) => (
               <div key={index} className="image-item">
-                <img src={URL.createObjectURL(file)} alt="New Upload" />
+                <img
+                  src={ file.url ? file.url : URL.createObjectURL(file)}
+                  alt={`Gallery ${index + 1}`}
+                />
+                <button
+                  className="image-remove-btn"
+                  onClick={() => removeAwardImage(index)}
+                >
+                  <X size={16} />
+                </button>
               </div>
             ))}
-          </div>
 
+
+          </div>
 
         </div>
 
@@ -1391,22 +1433,10 @@ const Profile = ({ onMenuClick }) => {
 
         </button>
 
-        <button
+        </div>
 
-          className="view-profile-btn"
-
-          onClick={() => onMenuClick('Settings > Profile')}
-
-        >
-
-          <Eye size={16} />
-
-          View Profile
-
-        </button>
-
+        </div>
       </div>
-
     </div>
 
   );
@@ -1416,4 +1446,3 @@ const Profile = ({ onMenuClick }) => {
 
 
 export default Profile;
-
