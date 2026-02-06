@@ -65,7 +65,7 @@ export const AuthProvider = ({ children }) => {
   const login = async (credentials) => {
     console.log('Login function called with:', credentials);
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', {
+      const response = await axios.post('${backendUrl}/api/auth/login', {
         email: credentials.email,
         password: credentials.password
       });
@@ -135,7 +135,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (userData) => {
     console.log('Register function called with:', userData);
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/signup', {
+      const response = await axios.post(`${backendUrl}/api/auth/signup`, {
         fullName: userData.fullName,
         email: userData.email,
         password: userData.password,
@@ -216,7 +216,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       const response = await axios.put(
-        'http://localhost:5000/api/auth/update-profile',
+        `${backendUrl}/api/auth/update-profile`,
         transformedData,
         {
           headers: {
