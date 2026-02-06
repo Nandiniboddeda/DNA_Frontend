@@ -4,10 +4,9 @@ import { useAuth } from '../../../context/AuthContext';
 import './ProfileIcon.css';
 
 const ProfileIcon = ({ onMenuClick }) => {
-  
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
-  const { authUser, logout } = useAuth();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -43,9 +42,9 @@ const ProfileIcon = ({ onMenuClick }) => {
         onClick={() => setIsOpen(!isOpen)}
         className="profile-button"
       >
-        {authUser?.profileImage ? (
+        {user?.profileImage ? (
           <img
-            src={authUser.profileImage}
+            src={user.profileImage}
             alt="Profile"
             className="profile-avatar"
           />
@@ -55,7 +54,7 @@ const ProfileIcon = ({ onMenuClick }) => {
           </div>
         )}
         <span className="profile-name">
-          {authUser?.fullName || authUser?.email || 'User'}
+          {user?.fullName || user?.email || 'User'}
         </span>
         <svg
           className={`profile-dropdown-arrow ${isOpen ? 'open' : ''}`}
@@ -75,8 +74,8 @@ const ProfileIcon = ({ onMenuClick }) => {
       {isOpen && (
         <div className="profile-dropdown">
           <div className="profile-dropdown-header">
-            <p className="profile-dropdown-name">{authUser?.fullName || 'User'}</p>
-            <p className="profile-dropdown-email">{authUser?.email || 'user@example.com'}</p>
+            <p className="profile-dropdown-name">{user?.fullName || 'User'}</p>
+            <p className="profile-dropdown-email">{user?.email || 'user@example.com'}</p>
           </div>
           
           <button
@@ -84,7 +83,7 @@ const ProfileIcon = ({ onMenuClick }) => {
             className="profile-dropdown-item"
           >
             <Edit className="profile-dropdown-item-icon" />
-            <span>Edit Profile</span>
+            <span>View Profile</span>
           </button>
           
                  

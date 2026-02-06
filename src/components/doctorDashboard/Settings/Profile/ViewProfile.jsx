@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
-import { User, Briefcase, GraduationCap, Award, Video, Image, Heart, Home, Mail, Phone, MapPin, Calendar, Download, Play, FileText, X, ChevronRight, ArrowLeft, Clock, Star, ThumbsUp, MessageCircle, Share2, Linkedin, Twitter, Globe, CheckCircle, Users, TrendingUp, BookOpen, Target, Award as Trophy, Edit } from 'lucide-react';
+import { User, Briefcase, GraduationCap, Award, Video, Image, Home, Mail, Phone, MapPin, Calendar, Download, Play, FileText, X, ChevronRight, ArrowLeft, Clock, ThumbsUp, MessageCircle, Share2, Linkedin, Twitter, Globe, CheckCircle, Users, TrendingUp, BookOpen, Target, Award as Trophy, Edit } from 'lucide-react';
 import './ViewProfile.css';
 import { AuthContext } from '../../../../context/AuthContext';
 
@@ -12,7 +12,9 @@ const ViewProfile = ({ onMenuClick }) => {
   const [shareCount, setShareCount] = useState(89);
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [activeTab, setActiveTab] = useState('about');
+  const [isManualScroll, setIsManualScroll] = useState(false);
   const sidebarRef = useRef(null);
+  const [ profileImage, setProfileImage] = useState('');
 
   // Real profile data from authUser
   const profileData = {
@@ -63,8 +65,6 @@ const ViewProfile = ({ onMenuClick }) => {
           caption: "Gallery Image"
         }))
       : [],
-
-    interests: authUser?.profile?.Interests || [],
     // Enhanced profile data with defaults
     stats: {
       patientsTreated: 0,
@@ -102,12 +102,20 @@ const ViewProfile = ({ onMenuClick }) => {
     { id: 'education', label: 'Education', icon: GraduationCap },
     { id: 'achievements', label: 'Achievements', icon: Award },
     { id: 'videos', label: 'Videos', icon: Video },
-    { id: 'gallery', label: 'Gallery', icon: Image },
-    { id: 'interests', label: 'Interests', icon: Heart }
+    { id: 'gallery', label: 'Gallery', icon: Image }
   ];
 
   useEffect(() => {
+  if (authUser?.profilepic) {
+    // cache-busting so browser loads new image
+    setProfileImage(`${authUser.profilepic}?t=${Date.now()}`);
+  }
+}, [authUser?.profilepic]);
+
+  useEffect(() => {
     const handleScroll = () => {
+      if (isManualScroll) return; // Don't interfere with manual scrolling
+
       const sections = navigationItems.map(item => item.id);
       const scrollPosition = window.scrollY + 100;
 
@@ -125,13 +133,19 @@ const ViewProfile = ({ onMenuClick }) => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isManualScroll]);
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
+      setIsManualScroll(true); // Prevent scroll handler from interfering
       element.scrollIntoView({ behavior: 'smooth' });
       setActiveSection(sectionId);
+
+      // Re-enable scroll handler after a delay
+      setTimeout(() => {
+        setIsManualScroll(false);
+      }, 1000); // Give enough time for smooth scroll to complete
     }
   };
 
@@ -239,8 +253,9 @@ const ViewProfile = ({ onMenuClick }) => {
             <div className="profile-header-row">
               <div className="sidebar-header">
                 <div className="profile-image-container">
-                  {profileData.profileImage ? (
-                    <img src={profileData.profileImage} alt="Profile" className="profile-image" />
+                  {profileImage ? (
+                    <img src={profileImage} 
+                    alt="Profile" className="profile-image" />
                   ) : (
                     <div className="profile-image-placeholder">
                       <User size={64} />
@@ -248,8 +263,8 @@ const ViewProfile = ({ onMenuClick }) => {
                   )}
                 </div>
                 <div className="profile-text-info">
-                  <h2 className="doctor-name">{profileData.fullName}</h2>
-                  <p className="doctor-designation">{profileData.designation}</p>
+                  <h2 className="doctor-view-name">{profileData.fullName}</h2>
+                  <p className="doctor-view-designation">{profileData.designation}</p>
                 </div>
               </div>
 
@@ -329,6 +344,8 @@ const ViewProfile = ({ onMenuClick }) => {
             <User size={32} />
             <h2 className="section-title">About</h2>
           </div>
+
+
           <div className="tab-content">
             {activeTab === 'about' && (
               <div className="about-content">
@@ -374,10 +391,9 @@ const ViewProfile = ({ onMenuClick }) => {
             <Briefcase size={32} />
             <h2 className="section-title">Experience</h2>
           </div>
-          <div className="timeline">
+          <div className="">
             {profileData.workExperience.map((exp, index) => (
               <div key={exp.id} className="timeline-item">
-                <div className="timeline-marker"></div>
                 <div className="timeline-content">
                   <div className="timeline-header">
                     <h3>{exp.role}</h3>
@@ -447,7 +463,7 @@ const ViewProfile = ({ onMenuClick }) => {
 
               return (
                 <div key={video.id} className="video-card">
-                  <div className="video-player">
+                  <div className="video-player-container">
                     {youtubeId ? (
                       <iframe
                         src={`https://www.youtube.com/embed/${youtubeId}`}
@@ -455,10 +471,10 @@ const ViewProfile = ({ onMenuClick }) => {
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
-                        className="video-iframe"
+                        className="video-iframe-container"
                       />
                     ) : (
-                      <video controls className="video-element">
+                      <video controls className="video-element-container">
                         <source src={video.url} type="video/mp4" />
                         Your browser does not support the video tag.
                       </video>
@@ -468,9 +484,6 @@ const ViewProfile = ({ onMenuClick }) => {
               );
             })}
           </div>
-
-
-
         </section>
 
         {/* Gallery Section */}
@@ -487,26 +500,9 @@ const ViewProfile = ({ onMenuClick }) => {
                   alt={item.caption}
                   className="gallery-image"
                 />
-
                 <div className="gallery-overlay">
                   <p>{item.caption}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Interests Section */}
-        <section id="interests" className="content-section">
-          <div className="section-header">
-            <Heart size={32} />
-            <h2 className="section-title">Interests</h2>
-          </div>
-          <div className="interests-container">
-            {profileData.interests.map((interest, index) => (
-              <div key={index} className="interest-chip">
-                <Heart size={14} />
-                <span>{interest}</span>
               </div>
             ))}
           </div>

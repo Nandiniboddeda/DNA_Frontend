@@ -48,14 +48,14 @@
 }
 
 .navigation-main-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #FFFFFF;
+  background-color: rgba(133, 0, 0, 0.962);
+  color: #ffffff;
 }
 
 .navigation-main-item.active {
-  background-color: rgba(255, 0, 0, 0.2);
-  color: #FFFFFF;
-  border-left: 4px solid #FF0000;
+    background-color: rgb(255 0 0);
+    color: #FFFFFF;
+    border-left: 4px solid #FF0000;
 }
 
 .navigation-item-content {
@@ -71,11 +71,11 @@
 }
 
 .navigation-main-item.active .navigation-item-icon {
-  color: #FFFFFF;
+  color: #f2f2f2;
 }
 
 .navigation-main-item:not(.active) .navigation-item-icon {
-  color: #FFFFFF;
+  color: #5c0000;
 }
 
 .navigation-item-text {
@@ -117,7 +117,7 @@
 }
 
 .navigation-submenu {
-  margin-top: 4px;
+  margin-top: 10px;
   margin-left: 16px;
   display: flex;
   flex-direction: column;
@@ -151,13 +151,13 @@
 }
 
 .navigation-submenu-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #FFFFFF;
+  background-color: rgba(133, 0, 0, 0.962);
+  color: #ffffff;
 }
 
 .navigation-submenu-item.active {
   background-color: rgba(255, 0, 0, 0.2);
-  color: #FFFFFF;
+  color: #8c1414;
   border-left: 2px solid #FF0000;
 }
 
