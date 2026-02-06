@@ -65,10 +65,10 @@ export const AuthProvider = ({ children }) => {
   const login = async (credentials) => {
     console.log('Login function called with:', credentials);
     try {
-      const response = await axios.post('${backendUrl}/api/auth/login', {
+      const response = await axios.post(`${backendUrl}/api/auth/login`, {
         email: credentials.email,
         password: credentials.password
-      });
+      }); 
 
       console.log('Login response:', response.data);
 
