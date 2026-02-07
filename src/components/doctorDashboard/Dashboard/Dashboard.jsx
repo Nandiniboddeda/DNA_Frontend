@@ -87,17 +87,17 @@ const Dashboard = () => {
             <div className="dashboard-section">
               {/* Stats Grid */}
               <div className="stats-grid">
-                <CompactProfileWidget />
+                <CompactProfileWidget onMenuClick={handleMenuClick} />
                 
                 <div className="stats-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
-                      <div className="stats-card-title">Total Patients</div>
+                      <div className="stats-card-title">Total Doctors</div>
                       <div className="stats-card-value">1,284</div>
-                      <div className="stats-card-change">
+                      {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>
                         <span className="stats-card-change-label">from last month</span>
-                      </div>
+                      </div>*/}
                     </div>
                     <div className="stats-card-icon red">
                       <Users size={24} />
@@ -110,10 +110,10 @@ const Dashboard = () => {
                     <div className="stats-card-info">
                       <div className="stats-card-title">Appointments Today</div>
                       <div className="stats-card-value">24</div>
-                      <div className="stats-card-change">
+                     {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+8%</span>
                         <span className="stats-card-change-label">from yesterday</span>
-                      </div>
+                      </div>*/}
                     </div>
                     <div className="stats-card-icon black">
                       <Calendar size={24} />
@@ -126,10 +126,10 @@ const Dashboard = () => {
                     <div className="stats-card-info">
                       <div className="stats-card-title">Pending Requests</div>
                       <div className="stats-card-value">7</div>
-                      <div className="stats-card-change">
+                      {/*<div className="stats-card-change">
                         <span className="stats-card-change-text negative">-2</span>
                         <span className="stats-card-change-label">from last week</span>
-                      </div>
+                      </div>*/}
                     </div>
                     <div className="stats-card-icon white">
                       <FileText size={24} />

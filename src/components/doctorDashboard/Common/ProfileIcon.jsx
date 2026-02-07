@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { User, LogOut, Edit, Settings } from 'lucide-react';
+import { User, LogOut, Eye, Settings } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import './ProfileIcon.css';
 
@@ -82,7 +82,7 @@ const ProfileIcon = ({ onMenuClick }) => {
             onClick={handleEditProfile}
             className="profile-dropdown-item"
           >
-            <Edit className="profile-dropdown-item-icon" />
+            <Eye className="profile-dropdown-item-icon" />
             <span>View Profile</span>
           </button>
           
