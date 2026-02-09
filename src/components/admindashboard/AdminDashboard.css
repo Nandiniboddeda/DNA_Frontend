@@ -47,7 +47,19 @@
     font-weight: 500;
 }
 
-.dna-logout-btn {
+.dna-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dna-profile-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dna-logout-btn-hover {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.3);
     color: white;
@@ -57,6 +69,34 @@
     font-weight: 500;
     transition: all 0.3s ease;
     margin-left: 0.5rem;
+    animation: slideIn 0.3s ease;
+}
+
+.dna-logout-btn-hover:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.dna-logout-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
 
 .dna-logout-btn:hover {
@@ -86,22 +126,27 @@
 .dna-dashboard-content {
     display: flex;
     min-height: calc(100vh - 80px);
+    position: relative;
 }
 
 /* Sidebar */
 .dna-sidebar {
     width: 250px;
-    background: white;
-    border-right: 1px solid #e9ecef;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 80px;
+    background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    top: 70px;
+    left: 0;
     height: calc(100vh - 80px);
     overflow-y: auto;
+    z-index: 999;
+    margin-top: 0;
 }
 
 .dna-sidebar-nav {
     padding: 1rem 0;
+    margin-left: 0;
 }
 
 .dna-nav-item {
@@ -109,39 +154,76 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.75rem 1rem;
+    padding: 1rem 1.7rem;
     background: none;
     border: none;
     text-align: left;
     cursor: pointer;
     transition: all 0.3s ease;
-    border-left: 3px solid transparent;
+    border-left: 2px solid transparent;
+    box-sizing: border-box;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    justify-content: flex-start;
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.dna-nav-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
 }
 
 .dna-nav-item:hover {
-    background: #f8f9fa;
+    background: rgba(255, 255, 255, 0.15);
     border-left-color: #b11226;
+    color: white;
+    transform: translateX(2px);
+    box-shadow: 0 1px 6px rgba(177, 18, 38, 0.3);
+    width: 100%;
+}
+
+.dna-nav-item:hover::before {
+    left: 100%;
 }
 
 .dna-nav-item.active {
-    background: linear-gradient(90deg, rgba(177, 18, 38, 0.1) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(177, 18, 38, 0.4) 0%, transparent 100%);
     border-left-color: #b11226;
-    color: #b11226;
+    color: white;
     font-weight: 600;
+    width: 98%;
+    box-shadow: inset 0 0 15px rgba(177, 18, 38, 0.2);
+    transform: translateX(1px);
 }
 
 .dna-nav-icon {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
 .dna-nav-label {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 500;
+    letter-spacing: 0.5px;
+    text-align: left;
+    white-space: nowrap;
 }
 
 /* Main Content */
 .dna-main-content {
     flex: 1;
+    margin-left: 250px;
     padding: 2rem;
     overflow-y: auto;
 }
@@ -417,10 +499,15 @@
     
     .dna-sidebar {
         width: 100%;
+        position: relative;
+        top: 0;
+        left: 0;
+        height: auto;
         order: 2;
     }
     
     .dna-main-content {
+        margin-left: 0;
         order: 1;
     }
     
