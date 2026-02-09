@@ -65,10 +65,10 @@ export const AuthProvider = ({ children }) => {
   const login = async (credentials) => {
     console.log('Login function called with:', credentials);
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', {
+      const response = await axios.post(`${backendUrl}/api/auth/login`, {
         email: credentials.email,
         password: credentials.password
-      });
+      }); 
 
       console.log('Login response:', response.data);
 
@@ -135,7 +135,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (userData) => {
     console.log('Register function called with:', userData);
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/signup', {
+      const response = await axios.post(`${backendUrl}/api/auth/signup`, {
         fullName: userData.fullName,
         email: userData.email,
         password: userData.password,
@@ -158,6 +158,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  //logout 
   const logout = () => {
     setUser(null);
     setAuthUser(null);
@@ -168,6 +169,57 @@ export const AuthProvider = ({ children }) => {
     toast.success("Logged out successfully.");
   };
 
+  //forgetpassword
+  const forgotPassword = async (data)=>{
+    try {
+      const response = await axios.post(`${backendUrl}/api/auth/forget-password`,{
+        email: data.email
+      });
+      console.log("forgot response", response.data);
+      toast.success('Reset link sent! Please check your email.');
+      return { success: true, message: 'Reset link sent successfully' };
+    } catch (error) {
+      console.log("forgot error", error);
+      toast.error(error.response?.data?.message || 'Failed to send reset password link. Please try again.');
+      throw new Error(error.response?.data?.message || 'Failed to send reset password link. Please try again.');
+    }
+  }
+
+  //verify OTP
+  const verifyOTP = async (data) => {
+    try {
+      const response = await axios.post(`${backendUrl}/api/auth/verify-otp`, {
+        email: data.email,
+        otp: data.otp
+      });
+      console.log("verify OTP response", response.data);
+      toast.success('OTP verified successfully!');
+      return { success: true, message: 'OTP verified successfully' };
+    } catch (error) {
+      console.log("verify OTP error", error);
+      toast.error(error.response?.data?.message || 'Invalid OTP. Please try again.');
+      throw new Error(error.response?.data?.message || 'Invalid OTP. Please try again.');
+    }
+  }
+
+  //reset password
+  const resetPassword = async (data) => {
+    try {
+      const response = await axios.post(`${backendUrl}/api/auth/reset-password`, {
+        email: data.email,
+        newPassword: data.newPassword
+      });
+      console.log("reset password response", response.data);
+      toast.success('Password reset successfully!');
+      return { success: true, message: 'Password reset successfully' };
+    } catch (error) {
+      console.log("reset password error", error);
+      toast.error(error.response?.data?.message || 'Failed to reset password. Please try again.');
+      throw new Error(error.response?.data?.message || 'Failed to reset password. Please try again.');
+    }
+  }
+
+  //update user profile
   const updateUserProfile = async (profileData) => {
     console.log('Updating profile with data:', profileData);
     try {
@@ -216,7 +268,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       const response = await axios.put(
-        'http://localhost:5000/api/auth/update-profile',
+        `${backendUrl}/api/auth/update-profile`,
         transformedData,
         {
           headers: {
@@ -350,6 +402,9 @@ export const AuthProvider = ({ children }) => {
     login,
     register,
     logout,
+    forgotPassword,
+    verifyOTP,
+    resetPassword,
     updateUserProfile,
     updateProfile,
     isLoading
