@@ -33,20 +33,22 @@ const SettingsManagement = ({ onBack }) => {
 
     return (
         <div className="dna-settings-content">
-            <div className="dna-page-header">
-                {onBack && (
-                    <button className="dna-back-btn" onClick={onBack}>
-                        ← Back
-                    </button>
-                )}
-                <h2>System Settings</h2>
+            <div className="dna-settings-page-header">
+                <div className="dna-settings-header-left">
+                    {onBack && (
+                        <button className="dna-settings-back-btn" onClick={onBack}>
+                            ← Back
+                        </button>
+                    )}
+                    <h2>System Settings</h2>
+                </div>
             </div>
             
             <div className="dna-settings-grid">
                 {/* General Settings */}
-                <div className="dna-setting-card">
+                <div className="dna-settings-setting-card">
                     <h3>General Settings</h3>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>System Name</label>
                         <input
                             type="text"
@@ -54,7 +56,7 @@ const SettingsManagement = ({ onBack }) => {
                             onChange={(e) => setGeneralSettings({...generalSettings, systemName: e.target.value})}
                         />
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Admin Email</label>
                         <input
                             type="email"
@@ -62,7 +64,7 @@ const SettingsManagement = ({ onBack }) => {
                             onChange={(e) => setGeneralSettings({...generalSettings, adminEmail: e.target.value})}
                         />
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Time Zone</label>
                         <select
                             value={generalSettings.timezone}
@@ -75,7 +77,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option>UTC+1:00 CET</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Max Users</label>
                         <input
                             type="number"
@@ -83,7 +85,7 @@ const SettingsManagement = ({ onBack }) => {
                             onChange={(e) => setGeneralSettings({...generalSettings, maxUsers: e.target.value})}
                         />
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Session Timeout</label>
                         <select
                             value={generalSettings.sessionTimeout}
@@ -98,9 +100,9 @@ const SettingsManagement = ({ onBack }) => {
                 </div>
 
                 {/* Security Settings */}
-                <div className="dna-setting-card">
+                <div className="dna-settings-setting-card">
                     <h3>Security Settings</h3>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Password Policy</label>
                         <select
                             value={securitySettings.passwordPolicy}
@@ -111,7 +113,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option>Very Strong (12+ chars)</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Two-Factor Authentication</label>
                         <select
                             value={securitySettings.twoFactorAuth}
@@ -121,7 +123,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option value="false">Disabled</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Max Login Attempts</label>
                         <input
                             type="number"
@@ -129,7 +131,7 @@ const SettingsManagement = ({ onBack }) => {
                             onChange={(e) => setSecuritySettings({...securitySettings, loginAttempts: e.target.value})}
                         />
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Lockout Duration</label>
                         <select
                             value={securitySettings.lockoutDuration}
@@ -141,7 +143,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option>1 hour</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Session Encryption</label>
                         <select
                             value={securitySettings.sessionEncryption}
@@ -154,9 +156,9 @@ const SettingsManagement = ({ onBack }) => {
                 </div>
 
                 {/* Notification Settings */}
-                <div className="dna-setting-card">
+                <div className="dna-settings-setting-card">
                     <h3>Notification Settings</h3>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Email Notifications</label>
                         <select
                             value={notificationSettings.emailNotifications}
@@ -166,7 +168,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option value="false">Disabled</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>SMS Notifications</label>
                         <select
                             value={notificationSettings.smsNotifications}
@@ -176,7 +178,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option value="false">Disabled</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Push Notifications</label>
                         <select
                             value={notificationSettings.pushNotifications}
@@ -186,7 +188,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option value="false">Disabled</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Weekly Reports</label>
                         <select
                             value={notificationSettings.weeklyReports}
@@ -196,7 +198,7 @@ const SettingsManagement = ({ onBack }) => {
                             <option value="false">Disabled</option>
                         </select>
                     </div>
-                    <div className="dna-setting-item">
+                    <div className="dna-settings-setting-item">
                         <label>Emergency Alerts</label>
                         <select
                             value={notificationSettings.emergencyAlerts}
@@ -210,7 +212,7 @@ const SettingsManagement = ({ onBack }) => {
             </div>
 
             <div className="dna-settings-actions">
-                <button className="dna-save-btn" onClick={handleSaveSettings}>
+                <button className="dna-settings-save-btn" onClick={handleSaveSettings}>
                     Save Settings
                 </button>
             </div>
