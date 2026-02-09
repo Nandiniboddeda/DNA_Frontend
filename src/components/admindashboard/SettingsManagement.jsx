@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './SettingsManagement.css';
 
-const SettingsManagement = () => {
+const SettingsManagement = ({ onBack }) => {
     const [generalSettings, setGeneralSettings] = useState({
         systemName: 'DNA Network Admin',
         adminEmail: 'admin@dnanetwork.com',
@@ -33,7 +33,14 @@ const SettingsManagement = () => {
 
     return (
         <div className="dna-settings-content">
-            <h2>System Settings</h2>
+            <div className="dna-page-header">
+                {onBack && (
+                    <button className="dna-back-btn" onClick={onBack}>
+                        ← Back
+                    </button>
+                )}
+                <h2>System Settings</h2>
+            </div>
             
             <div className="dna-settings-grid">
                 {/* General Settings */}

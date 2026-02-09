@@ -597,13 +597,8 @@
     }
     
     .login-popup-content {
-        grid-template-columns: 1fr;
+        padding: 1.5rem;
     }
-    
-    .login-popup-left {
-        display: none;
-    }
-    
     .login-popup-right {
         padding: 20px;
     }

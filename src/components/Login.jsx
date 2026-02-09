@@ -223,6 +223,10 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
         onClose();
     };
 
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    };
+
     if (showForgotPassword) {
         return (
             <div className="forgot-password-overlay">
@@ -429,6 +433,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             
                             <div className="new-user-link">
                                 <p>New to Doctors Alliance Network? <button className="btn-logins" onClick={() => { handleCloseLogin(); onRegister(); }}>Register Here</button></p>
+                                <p>Admin Access? <button className="btn-admin" onClick={() => window.location.href = '/admin'}>Admin Login</button></p>
                             </div>
                         </form>
                     </div>

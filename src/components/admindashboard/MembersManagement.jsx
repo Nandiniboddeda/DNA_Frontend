@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './MembersManagement.css';
 
-const MembersManagement = () => {
+const MembersManagement = ({ onBack }) => {
     const [members] = useState([
         { id: '#M001', name: 'Dr. Sarah Johnson', specialization: 'Cardiology', status: 'Active', patients: 234, joined: '2023-06-15' },
         { id: '#M002', name: 'Dr. Michael Chen', specialization: 'Neurology', status: 'Active', patients: 189, joined: '2023-08-20' },
@@ -20,7 +20,14 @@ const MembersManagement = () => {
 
     return (
         <div className="dna-members-content">
-            <h2>Members Management</h2>
+            <div className="dna-page-header">
+                {onBack && (
+                    <button className="dna-back-btn" onClick={onBack}>
+                        ← Back
+                    </button>
+                )}
+                <h2>Members Management</h2>
+            </div>
             <div className="dna-table-container">
                 <table className="dna-data-table">
                     <thead>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './EventsManagement.css';
 
-const EventsManagement = () => {
+const EventsManagement = ({ onBack }) => {
     const [events] = useState([
         { id: '#E001', title: 'Medical Conference 2024', date: '2024-03-15', time: '09:00 AM', location: 'Main Hall', status: 'Upcoming', attendees: 250 },
         { id: '#E002', title: 'Doctor Training Workshop', date: '2024-03-20', time: '02:00 PM', location: 'Training Room A', status: 'Upcoming', attendees: 45 },
@@ -24,7 +24,14 @@ const EventsManagement = () => {
 
     return (
         <div className="dna-events-content">
-            <h2>Events Management</h2>
+            <div className="dna-page-header">
+                {onBack && (
+                    <button className="dna-back-btn" onClick={onBack}>
+                        ← Back
+                    </button>
+                )}
+                <h2>Events Management</h2>
+            </div>
             <div className="dna-table-container">
                 <table className="dna-data-table">
                     <thead>
