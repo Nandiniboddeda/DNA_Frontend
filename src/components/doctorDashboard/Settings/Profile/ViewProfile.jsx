@@ -500,9 +500,9 @@ const ViewProfile = ({ onMenuClick }) => {
                   alt={item.caption}
                   className="gallery-image"
                 />
-                <div className="gallery-overlay">
+                {/*<div className="gallery-overlay">
                   <p>{item.caption}</p>
-                </div>
+                </div>*/}
               </div>
             ))}
           </div>

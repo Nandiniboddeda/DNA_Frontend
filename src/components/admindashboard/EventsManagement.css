@@ -1,0 +1,98 @@
+/* Events Management Component Styles */
+
+.dna-events-content h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.dna-table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.dna-data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dna-data-table th {
+    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.dna-data-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+.dna-data-table tr:hover td {
+    background: #f8f9fa;
+}
+
+.dna-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.dna-status.upcoming {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.dna-status.ongoing {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.dna-status.completed {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.dna-action-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.dna-action-btn:hover {
+    background: #0056b3;
+}
+
+.dna-action-btn.danger {
+    background: #dc3545;
+}
+
+.dna-action-btn.danger:hover {
+    background: #c82333;
+}
+
+@media (max-width: 768px) {
+    .dna-data-table {
+        font-size: 0.8rem;
+    }
+    
+    .dna-data-table th,
+    .dna-data-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}

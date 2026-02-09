@@ -26,6 +26,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
     const [resetPasswordErrors, setResetPasswordErrors] = useState({});
     const [showForgotPassword, setShowForgotPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     const handleLoginInputChange = (e) => {
         const { name, value } = e.target;
@@ -228,7 +229,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                 <div className="forgot-password-form">
                     <div className="forgot-password-header">
                         <h2>Reset Password</h2>
-                        <button className="close-btn" onClick={handleCloseForgotPassword}>×</button>
+                        <button className="login-close-btn" onClick={handleCloseForgotPassword}>×</button>
                     </div>
                     <div className="forgot-password-content">
                         <div className="forgot-password-icon">
@@ -348,7 +349,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             <p>Transforming Healthcare Collaboration</p>
                         </div>
                     </div>
-                    <button className="close-btn" onClick={handleCloseLogin}>×</button>
+                    <button className="login-close-btn" onClick={handleCloseLogin}>×</button>
                 </div>
                 <div className="login-popup-content">
                     <div className="login-popup-left">
@@ -395,13 +396,20 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                                 <div className="input-wrapper">
                                     <span className="input-icon">🔒</span>
                                     <input
-                                        type="password"
+                                        type={showPassword ? "text" : "password"}
                                         name="password"
                                         value={loginData.password}
                                         onChange={handleLoginInputChange}
                                         className={loginErrors.password ? 'error' : ''}
                                         placeholder="Enter your password"
                                     />
+                                    <button 
+                                        type="button" 
+                                        className="login-password-toggle-btn"
+                                        onClick={togglePasswordVisibility}
+                                    >
+                                        {showPassword ? "👁️" : "👁️‍🗨️"}
+                                    </button>
                                 </div>
                                 {loginErrors.password && <span className="error-message">{loginErrors.password}</span>}
                             </div>
