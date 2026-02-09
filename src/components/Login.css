@@ -180,7 +180,10 @@
     font-weight: 600;
     font-size: 0.95em;
 }
-
+.login-password-toggle-btn{
+    right: 12px;
+    top: 39%;
+}
 .input-wrapper {
     position: relative;
 }
@@ -196,7 +199,7 @@
 }
 
 .login-popup-form-inner input {
-    width: 100%;
+    width: 380px;
     padding: 16px 16px 16px 48px;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
@@ -222,6 +225,27 @@
 .login-popup-form-inner input.error {
     border-color: #dc2626;
     background: #fef2f2;
+}
+
+.login-password-toggle-btn {
+    position: absolute;
+    right: -160px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #9ca3af;
+    padding: 6px;
+    border-radius: 4px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    z-index: 2;
+}
+
+.login-password-toggle-btn:hover {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+    transform: translateY(-50%);
 }
 
 .error-message {
@@ -355,6 +379,29 @@
     font-weight: 500;
 }
 
+.login-close-btn{
+    border-radius: 11px;
+    border: 1px solid #ff0000;
+    padding: 0.5em 1em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: var(--font-family);
+    background-color: #ff0000;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.login-close-btn:hover{
+    background: #ffffff;
+    color: #130000;
+    border-color: #ff0303;
+}
+
 /* Forgot Password Popup Styles */
 .forgot-password-overlay {
     position: fixed;
@@ -453,7 +500,7 @@
 }
 
 .forgot-password-form-inner input {
-    width: 100%;
+    width: 390px;
     padding: 15px 15px 15px 45px;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
@@ -550,13 +597,8 @@
     }
     
     .login-popup-content {
-        grid-template-columns: 1fr;
+        padding: 1.5rem;
     }
-    
-    .login-popup-left {
-        display: none;
-    }
-    
     .login-popup-right {
         padding: 20px;
     }

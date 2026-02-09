@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -6,6 +7,8 @@ import LandingPage from './components/LandingPage';
 import Register from './components/Register';
 import Login from './components/Login';
 import Dashboard from './components/doctorDashboard/Dashboard/Dashboard';
+import AdminAuth from './components/admindashboard/AdminAuth';
+import AdminDashboard from './components/admindashboard/AdminDashboard';
 import DNA_logo_copy from './assets/DNA logo copy.jpg.jpeg';
 import './App.css';
 
@@ -82,30 +85,41 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
         await logout();
     };
 
-    if (user) {
-        return <Dashboard />;
-    }
-
     return (
-        <div>
-            <LandingPage onLogin={onLogin} onRegister={onRegister} />
+        <Routes>
+            <Route path="/" element={
+                user ? <Navigate to="/dashboard" /> : (
+                    <div>
+                        <LandingPage onLogin={onLogin} onRegister={onRegister} />
 
-            {showRegisterForm && (
-                <Register
-                    onClose={onCloseRegister}
-                    onLogin={onLogin}
-                    onLoginSuccess={handleLoginSuccess}
-                />
-            )}
+                        {showRegisterForm && (
+                            <Register
+                                onClose={onCloseRegister}
+                                onLogin={onLogin}
+                                onLoginSuccess={handleLoginSuccess}
+                            />
+                        )}
 
-            {showLoginForm && (
-                <Login
-                    onClose={onCloseLogin}
-                    onRegister={onRegister}
-                    onLoginSuccess={handleLoginSuccess}
-                />
-            )}
-        </div>
+                        {showLoginForm && (
+                            <Login
+                                onClose={onCloseLogin}
+                                onRegister={onRegister}
+                                onLoginSuccess={handleLoginSuccess}
+                            />
+                        )}
+                    </div>
+                )
+            } />
+            
+            <Route path="/admin" element={<AdminAuth />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            
+            <Route path="/dashboard" element={
+                user ? <Dashboard /> : <Navigate to="/" />
+            } />
+            
+            <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
     );
 }
 
