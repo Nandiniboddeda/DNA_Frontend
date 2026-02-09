@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import './AdminDashboard.css';
-import DashboardOverview from './DashboardOverview';
-import UsersManagement from './UsersManagement';
-import MembersManagement from './MembersManagement';
+import DashboardOverview from './Overview/DashboardOverview';
+import UsersManagement from './Users/UsersManagement';
+import MembersManagement from './Members/MembersManagement';
 import EventsManagement from './events/EventsManagement';
-import SettingsManagement from './SettingsManagement';
+import SettingsManagement from './Settings/SettingsManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 
 const AdminDashboard = () => {
