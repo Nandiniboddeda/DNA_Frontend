@@ -1,9 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
+import axiosInstance from '../axiosInstance';
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL;
-axios.defaults.baseURL = backendUrl;
 
 const AuthContext = createContext();
 
@@ -36,7 +34,7 @@ export const AuthProvider = ({ children }) => {
       const token = localStorage.getItem("token");
       if (!token) return;
 
-      const { data } = await axios.get("/api/auth/check", {
+      const { data } = await axiosInstance.get("/api/auth/check", {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -65,7 +63,7 @@ export const AuthProvider = ({ children }) => {
   const login = async (credentials) => {
     console.log('Login function called with:', credentials);
     try {
-      const response = await axios.post(`${backendUrl}/api/auth/login`, {
+      const response = await axiosInstance.post(`/api/auth/login`, {
         email: credentials.email,
         password: credentials.password
       }); 
@@ -76,7 +74,7 @@ export const AuthProvider = ({ children }) => {
         // Set token and authUser for compatibility
         setAuthUser(response.data.userData);
         setToken(response.data.token);
-        axios.defaults.headers.common["Authorization"] = `Bearer ${response.data.token}`;
+        axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${response.data.token}`;
         localStorage.setItem("token", response.data.token);
 
         // Transform backend user data to frontend format
@@ -85,34 +83,34 @@ export const AuthProvider = ({ children }) => {
           ...backendUser,
           token: response.data.token,
           // Map backend fields to frontend expected fields
-          phone: backendUser.phoneNo || '',
-          professionalSummary: backendUser.bio || '',
-          profileImage: backendUser.profilepic || null,
-          professionalTitle: backendUser.profile?.professionalHeadline || '',
-          keySkills: backendUser.profile?.skills || [],
-          workingHospital: backendUser.profile?.experience?.hospital || '',
-          yearsOfExperience: backendUser.profile?.experience?.duration || '',
-          interests: backendUser.profile?.professionalInterests || [],
-          achievements: backendUser.profile?.achievements || [],
+          phone: backendUser?.phoneNo || '',
+          professionalSummary: backendUser?.bio || '',
+          profileImage: backendUser?.profilepic || null,
+          professionalTitle: backendUser?.profile?.professionalHeadline || '',
+          keySkills: backendUser?.profile?.skills || [],
+          workingHospital: backendUser?.profile?.experience?.hospital || '',
+          yearsOfExperience: backendUser?.profile?.experience?.duration || '',
+          interests: backendUser?.profile?.professionalInterests || [],
+          achievements: backendUser?.profile?.achievements || [],
           // Transform nested objects to arrays for frontend
-          education: backendUser.profile?.education ? [{
-            degree: backendUser.profile.education.degree,
-            institution: backendUser.profile.education.university,
-            year: backendUser.profile.education.year,
+          education: backendUser?.profile?.education ? [{
+            degree: backendUser?.profile.education.degree,
+            institution: backendUser?.profile.education.university,
+            year: backendUser?.profile.education.year,
             id: Date.now()
           }] : [],
-          certifications: backendUser.profile?.certifications ? [{
-            name: backendUser.profile.certifications.name,
-            organization: backendUser.profile.certifications.issuingOrganization,
-            validUntil: backendUser.profile.certifications.validUntil,
+          certifications: backendUser?.profile?.certifications ? [{
+            name: backendUser?.profile.certifications.name,
+            organization: backendUser?.profile.certifications.issuingOrganization,
+            validUntil: backendUser?.profile.certifications.validUntil,
             id: Date.now()
           }] : [],
-          experience: backendUser.profile?.experience ? [{
-            hospitalName: backendUser.profile.experience.hospital,
-            duration: backendUser.profile.experience.duration,
-            years: backendUser.profile.experience.duration,
-            description: backendUser.profile.experience.description,
-            jobTitle: backendUser.profile.experience.jobTitle,
+          experience: backendUser?.profile?.experience ? [{
+            hospitalName: backendUser?.profile.experience.hospital,
+            duration: backendUser?.profile.experience.duration,
+            years: backendUser?.profile.experience.duration,
+            description: backendUser?.profile.experience.description,
+            jobTitle: backendUser?.profile.experience.jobTitle,
             id: Date.now()
           }] : []
         };
@@ -135,7 +133,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (userData) => {
     console.log('Register function called with:', userData);
     try {
-      const response = await axios.post(`${backendUrl}/api/auth/signup`, {
+      const response = await axiosInstance.post(`/api/auth/signup`, {
         fullName: userData.fullName,
         email: userData.email,
         password: userData.password,
@@ -165,14 +163,14 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     localStorage.removeItem('user');
     localStorage.removeItem("token");
-    axios.defaults.headers.common["Authorization"] = null;
+    axiosInstance.defaults.headers.common["Authorization"] = null;
     toast.success("Logged out successfully.");
   };
 
   //forgetpassword
   const forgotPassword = async (data)=>{
     try {
-      const response = await axios.post(`${backendUrl}/api/auth/forget-password`,{
+      const response = await axiosInstance.post(`/api/auth/forget-password`,{
         email: data.email
       });
       console.log("forgot response", response.data);
@@ -188,7 +186,7 @@ export const AuthProvider = ({ children }) => {
   //verify OTP
   const verifyOTP = async (data) => {
     try {
-      const response = await axios.post(`${backendUrl}/api/auth/verify-otp`, {
+      const response = await axiosInstance.post(`/api/auth/verify-otp`, {
         email: data.email,
         otp: data.otp
       });
@@ -205,7 +203,7 @@ export const AuthProvider = ({ children }) => {
   //reset password
   const resetPassword = async (data) => {
     try {
-      const response = await axios.post(`${backendUrl}/api/auth/reset-password`, {
+      const response = await axiosInstance.post(`/api/auth/reset-password`, {
         email: data.email,
         newPassword: data.newPassword
       });
@@ -267,8 +265,8 @@ export const AuthProvider = ({ children }) => {
         throw new Error('Authentication token not found');
       }
 
-      const response = await axios.put(
-        `${backendUrl}/api/auth/update-profile`,
+      const response = await axiosInstance.put(
+        `/api/auth/update-profile`,
         transformedData,
         {
           headers: {
@@ -355,8 +353,8 @@ export const AuthProvider = ({ children }) => {
         console.log(`${key}:`, value instanceof File ? `File: ${value.name} (${value.size} bytes)` : value);
       }
 
-      const { data } = await axios.put(
-        `${backendUrl}/api/auth/update-profile`,
+      const { data } = await axiosInstance.put(
+        `/api/auth/update-profile`,
         formData,
         config
       );
