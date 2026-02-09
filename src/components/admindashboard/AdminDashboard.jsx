@@ -5,9 +5,11 @@ import UsersManagement from './UsersManagement';
 import MembersManagement from './MembersManagement';
 import EventsManagement from './EventsManagement';
 import SettingsManagement from './SettingsManagement';
+import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 
 const AdminDashboard = () => {
     const [activeSection, setActiveSection] = useState('dashboard');
+    const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
 
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊' },
@@ -17,18 +19,34 @@ const AdminDashboard = () => {
         { id: 'settings', label: 'Settings', icon: '⚙️' }
     ];
 
+    const handleSectionChange = (sectionId) => {
+        if (sectionId !== activeSection) {
+            setNavigationHistory(prev => [...prev, activeSection]);
+            setActiveSection(sectionId);
+        }
+    };
+
+    const handleBack = () => {
+        if (navigationHistory.length > 1) {
+            const newHistory = [...navigationHistory];
+            const previousSection = newHistory.pop();
+            setNavigationHistory(newHistory);
+            setActiveSection(previousSection);
+        }
+    };
+
     const renderContent = () => {
         switch(activeSection) {
             case 'dashboard':
                 return <DashboardOverview />;
             case 'users':
-                return <UsersManagement />;
+                return <UsersManagement onBack={handleBack} />;
             case 'members':
-                return <MembersManagement />;
+                return <MembersManagement onBack={handleBack} />;
             case 'events':
-                return <EventsManagement />;
+                return <EventsManagement onBack={handleBack} />;
             case 'settings':
-                return <SettingsManagement />;
+                return <SettingsManagement onBack={handleBack} />;
             default:
                 return <DashboardOverview />;
         }
@@ -39,10 +57,16 @@ const AdminDashboard = () => {
             {/* Header */}
             <header className="dna-dashboard-header">
                 <div className="dna-header-left">
-                    <h1 className="dna-logo">🧬 DNA Network</h1>
+                    <img src={dnaLogo} alt="DNA Network Logo" className="dna-logo-img" />
                     <span className="dna-header-subtitle">Admin Dashboard</span>
                 </div>
                 <div className="dna-header-right">
+                    <button className="dna-profile-btn" title="Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
                     <button className="dna-logout-btn" onClick={() => window.location.href = '/admin'}>
                         Logout
                     </button>
@@ -57,7 +81,7 @@ const AdminDashboard = () => {
                             <button
                                 key={item.id}
                                 className={`dna-nav-item ${activeSection === item.id ? 'active' : ''}`}
-                                onClick={() => setActiveSection(item.id)}
+                                onClick={() => handleSectionChange(item.id)}
                             >
                                 <span className="dna-nav-icon">{item.icon}</span>
                                 <span className="dna-nav-label">{item.label}</span>
