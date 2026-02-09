@@ -3,7 +3,7 @@ import { AuthContext } from "../../../../context/AuthContext";
 import { User, TrendingUp } from 'lucide-react';
 import './CompactProfileWidget.css';
 
-const CompactProfileWidget = () => {
+const CompactProfileWidget = ({ onMenuClick }) => {
   const { user } = useContext(AuthContext);
 
   const calculateProfileCompletion = () => {
@@ -45,8 +45,9 @@ const CompactProfileWidget = () => {
 
   return (
     <div className="compact-profile-widget">
+      <h3 className="profile-widget-title">Update profile status</h3>
       <div className="widget-header">
-        <div className="profile-section">
+        <button className="profile-section" onClick={() => onMenuClick('Settings > Edit Profile')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left' }}>
           <div className="profile-avatar">
             {user?.profileImage ? (
               <img src={user.profileImage} alt="Profile" className="avatar-image" />
@@ -68,20 +69,16 @@ const CompactProfileWidget = () => {
               {user?.designation || 'Add your designation'}
             </div>
           </div>
-        </div>
+        </button>
         
+      </div>
+      
+      <div className="progress-section">
         <div className="completion-info">
           <div className="percentage-badge" style={{ backgroundColor: getCompletionColor() }}>
             {percentage}%
           </div>
-          <div className="completion-status">
-            <TrendingUp size={14} />
-            <span>{filledFields}/{totalFields} fields</span>
-          </div>
         </div>
-      </div>
-      
-      <div className="progress-section">
         <div className="progress-bar">
           <div 
             className="progress-fill" 

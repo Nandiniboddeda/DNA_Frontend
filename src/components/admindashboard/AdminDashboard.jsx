@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import './AdminDashboard.css';
-import DashboardOverview from './DashboardOverview';
-import UsersManagement from './UsersManagement';
-import MembersManagement from './MembersManagement';
-import EventsManagement from './EventsManagement';
-import SettingsManagement from './SettingsManagement';
+import DashboardOverview from './Overview/DashboardOverview';
+import UsersManagement from './Users/UsersManagement';
+import MembersManagement from './Members/MembersManagement';
+import EventsManagement from './events/EventsManagement';
+import SettingsManagement from './Settings/SettingsManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 
 const AdminDashboard = () => {
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
+    const [showLogout, setShowLogout] = useState(false);
 
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊' },
@@ -32,6 +33,13 @@ const AdminDashboard = () => {
             const previousSection = newHistory.pop();
             setNavigationHistory(newHistory);
             setActiveSection(previousSection);
+        }
+    };
+
+    const handleLogout = () => {
+        const confirmLogout = window.confirm('Are you sure you want to logout?');
+        if (confirmLogout) {
+            window.location.href = '/admin';
         }
     };
 
@@ -61,15 +69,26 @@ const AdminDashboard = () => {
                     <span className="dna-header-subtitle">Admin Dashboard</span>
                 </div>
                 <div className="dna-header-right">
-                    <button className="dna-profile-btn" title="Profile">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </button>
-                    <button className="dna-logout-btn" onClick={() => window.location.href = '/admin'}>
-                        Logout
-                    </button>
+                    <div 
+                        className="dna-profile-container"
+                        onMouseEnter={() => setShowLogout(true)}
+                        onMouseLeave={() => setShowLogout(false)}
+                    >
+                        <button className="dna-profile-btn" title="Profile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </button>
+                        {showLogout && (
+                            <button 
+                                className="dna-logout-btn-hover"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        )}
+                    </div>
                 </div>
             </header>
 
