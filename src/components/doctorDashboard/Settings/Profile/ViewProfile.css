@@ -2078,7 +2078,7 @@
 
 .gallery-item {
 
-  aspect-ratio: 1;
+  aspect-ratio: 0;
 
   background: rgba(255, 255, 255, 0.05);
 
@@ -2098,13 +2098,13 @@
 
 
 
-.gallery-item:hover {
+/*.gallery-item:hover {
 
   transform: scale(1.05);
 
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 
-}
+}*/
 
 
 
@@ -2128,7 +2128,7 @@
 
 
 
-.gallery-overlay {
+/*.gallery-overlay {
 
   position: absolute;
 
@@ -2146,7 +2146,7 @@
 
   transition: transform 0.3s ease;
 
-}
+}*/
 
 
 

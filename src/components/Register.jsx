@@ -13,6 +13,8 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
     });
     const [formErrors, setFormErrors] = useState({});
     const [isLoading, setIsLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -27,6 +29,14 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                 [name]: ''
             }));
         }
+    };
+
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    };
+
+    const toggleConfirmPasswordVisibility = () => {
+        setShowConfirmPassword(!showConfirmPassword);
     };
 
     const validateForm = () => {
@@ -139,26 +149,44 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                     <div className="form-row">
                         <div className="form-group">
                             <label>Password *</label>
-                            <input
-                                type="password"
-                                name="password"
-                                value={formData.password}
-                                onChange={handleInputChange}
-                                className={formErrors.password ? 'error' : ''}
-                                placeholder="Min. 8 characters"
-                            />
+                            <div className="input-wrapper">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    name="password"
+                                    value={formData.password}
+                                    onChange={handleInputChange}
+                                    className={formErrors.password ? 'error' : ''}
+                                    placeholder="Min. 8 characters"
+                                />
+                                <button 
+                                    type="button" 
+                                    className="password-toggle-btn"
+                                    onClick={togglePasswordVisibility}
+                                >
+                                    {showPassword ? "👁️" : "👁️‍🗨️"}
+                                </button>
+                            </div>
                             {formErrors.password && <span className="error-message">{formErrors.password}</span>}
                         </div>
                         <div className="form-group">
                             <label>Confirm Password *</label>
-                            <input
-                                type="password"
-                                name="confirmPassword"
-                                value={formData.confirmPassword}
-                                onChange={handleInputChange}
-                                className={formErrors.confirmPassword ? 'error' : ''}
-                                placeholder="Re-enter yourpassword"
-                            />
+                            <div className="input-wrapper">
+                                <input
+                                    type={showConfirmPassword ? "text" : "password"}
+                                    name="confirmPassword"
+                                    value={formData.confirmPassword}
+                                    onChange={handleInputChange}
+                                    className={formErrors.confirmPassword ? 'error' : ''}
+                                    placeholder="Re-enter yourpassword"
+                                />
+                                <button 
+                                    type="button" 
+                                    className="password-toggle-btn"
+                                    onClick={toggleConfirmPasswordVisibility}
+                                >
+                                    {showConfirmPassword ? "👁️" : "👁️‍🗨️"}
+                                </button>
+                            </div>
                             {formErrors.confirmPassword && <span className="error-message">{formErrors.confirmPassword}</span>}
                         </div>
                     </div>
