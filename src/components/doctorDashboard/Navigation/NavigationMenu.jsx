@@ -35,7 +35,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         { name: 'Connections', badge: null },
         { name: 'Find Doctors', badge: null },
         { name: 'Groups', badge: null },
-        { name: 'Messages', badge: null }
+      
       ]
     },
     {

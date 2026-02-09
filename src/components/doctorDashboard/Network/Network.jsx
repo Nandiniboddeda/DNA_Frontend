@@ -170,8 +170,6 @@ const Network = () => {
         return renderFindDoctors();
       case 'groups':
         return renderGroups();
-      case 'messages':
-        return renderMessages();
       default:
         return renderConnections();
     }
@@ -222,12 +220,6 @@ const Network = () => {
           onClick={() => setActiveTab('groups')}
         >
           Groups
-        </button>
-        <button
-          className={`network-tab ${activeTab === 'messages' ? 'active' : ''}`}
-          onClick={() => setActiveTab('messages')}
-        >
-          Messages
         </button>
       </div>
 
