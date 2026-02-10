@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './MembersManagement.css';
+import useAdminUsers from '../../../hooks/AdminHook';
 
 const MembersManagement = ({ onBack }) => {
     const [members, setMembers] = useState([
@@ -15,6 +16,9 @@ const MembersManagement = ({ onBack }) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
 
+    const { users, loading } = useAdminUsers();
+
+    console.log("something users", users);
     const handleView = (memberId) => {
         console.log('View member:', memberId);
     };
@@ -29,38 +33,38 @@ const MembersManagement = ({ onBack }) => {
 
     const handleConfirmBlock = () => {
         console.log('Block member:', showBlockConfirm);
-        
+
         // Update member status to 'Blocked'
-        setMembers(prevMembers => 
-            prevMembers.map(member => 
-                member.id === showBlockConfirm 
+        setMembers(prevMembers =>
+            prevMembers.map(member =>
+                member.id === showBlockConfirm
                     ? { ...member, status: 'Blocked' }
                     : member
             )
         );
-        
+
         // Add to blocked members list
         setBlockedMembers(prev => [...prev, showBlockConfirm]);
-        
+
         alert(`Member ${showBlockConfirm} has been blocked temporarily.`);
         setShowBlockConfirm(null);
     };
 
     const handleUnblock = (memberId) => {
         console.log('Unblock member:', memberId);
-        
+
         // Update member status back to 'Active'
-        setMembers(prevMembers => 
-            prevMembers.map(member => 
-                member.id === memberId 
+        setMembers(prevMembers =>
+            prevMembers.map(member =>
+                member.id === memberId
                     ? { ...member, status: 'Active' }
                     : member
             )
         );
-        
+
         // Remove from blocked members list
         setBlockedMembers(prev => prev.filter(id => id !== memberId));
-        
+
         alert(`Member ${memberId} has been unblocked.`);
     };
 
@@ -75,9 +79,9 @@ const MembersManagement = ({ onBack }) => {
     // Filter members based on search and filter
     const filteredMembers = members.filter(member => {
         const searchLower = searchTerm.toLowerCase();
-        
+
         if (filterField === 'all') {
-            return Object.values(member).some(value => 
+            return Object.values(member).some(value =>
                 value.toString().toLowerCase().includes(searchLower)
             );
         } else {
@@ -85,6 +89,16 @@ const MembersManagement = ({ onBack }) => {
         }
     });
 
+    const formatJoinDate = (createdAt) =>{
+        if(!createdAt)return "_";
+        const date = new Date(createdAt);
+
+        return date.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        })
+    }
     return (
         <div className="dna-members-content">
             <div className="dna-members-page-header">
@@ -98,7 +112,7 @@ const MembersManagement = ({ onBack }) => {
                 </div>
                 <div className="dna-members-header-right">
                     <div className="dna-members-search-container">
-                        <select 
+                        <select
                             className="dna-members-filter-select"
                             value={filterField}
                             onChange={(e) => setFilterField(e.target.value)}
@@ -111,7 +125,7 @@ const MembersManagement = ({ onBack }) => {
                             <option value="status">Status</option>
                             <option value="joined">Joined</option>
                         </select>
-                        <input 
+                        <input
                             type="text"
                             className="dna-members-search-input"
                             placeholder="Search members..."
@@ -138,49 +152,79 @@ const MembersManagement = ({ onBack }) => {
                         </tr>
                     </thead>
                     <tbody>
-                        {filteredMembers.map(member => (
-                            <tr key={member.id}>
-                                <td>{member.id}</td>
-                                <td>{member.name}</td>
-                                <td>{member.designation}</td>
-                                <td>{member.phone}</td>
-                                <td>
-                                    <span className={`dna-members-status ${member.status.toLowerCase()}`}>
-                                        {member.status}
-                                    </span>
-                                </td>
-                                <td>{member.joined}</td>
-                                <td>
-                                    <button 
-                                        className="dna-members-action-btn"
-                                        onClick={() => handleView(member.id)}
-                                    >
-                                        View
-                                    </button>
-                                    <button 
-                                        className="dna-members-action-btn"
-                                        onClick={() => handleEdit(member.id)}
-                                    >
-                                        Edit
-                                    </button>
-                                    {blockedMembers.includes(member.id) ? (
-                                        <button 
-                                            className="dna-members-action-btn"
-                                            onClick={() => handleUnblock(member.id)}
-                                        >
-                                            Unblock
-                                        </button>
-                                    ) : (
-                                        <button 
-                                            className="dna-members-action-btn block"
-                                            onClick={() => handleBlock(member.id)}
-                                        >
-                                            Block
-                                        </button>
-                                    )}
+                        {loading && (
+                            <tr>
+                                <td colSpan="7" style={{ textAlign: 'center' }}>
+                                    Loading...
                                 </td>
                             </tr>
-                        ))}
+                        )}
+
+                        {!loading && users.length === 0 && (
+                            <tr>
+                                <td colSpan="7" style={{ textAlign: 'center' }}>
+                                    No members found
+                                </td>
+                            </tr>
+                        )}
+                        {!loading && users.map((member, index) => {
+                            const status = member.status || "Active";
+                            const joined = member.createdAt
+                                ? new Date(member.createdAt).toLocaleDateString()
+                                : "—";
+
+                            return (
+                                <tr key={member._id}>
+                                    {/* Default ID: 1,2,3 */}
+                                    <td>{index + 1}</td>
+
+                                    <td>{member.fullName || "—"}</td>
+                                    <td>{member.designation || "—"}</td>
+                                    <td>{member.phoneNo || "—"}</td>
+
+                                    <td>
+                                        <span className={`dna-members-status ${status.toLowerCase()}`}>
+                                            {status}
+                                        </span>
+                                    </td>
+
+                                    <td>{formatJoinDate(member.createdAt)}</td>
+
+                                    <td>
+                                        <button
+                                            className="dna-members-action-btn"
+                                            onClick={() => handleView(member._id)}
+                                        >
+                                            View
+                                        </button>
+
+                                        <button
+                                            className="dna-members-action-btn"
+                                            onClick={() => handleEdit(member._id)}
+                                        >
+                                            Edit
+                                        </button>
+
+                                        {blockedMembers.includes(member._id) ? (
+                                            <button
+                                                className="dna-members-action-btn"
+                                                onClick={() => handleUnblock(member._id)}
+                                            >
+                                                Unblock
+                                            </button>
+                                        ) : (
+                                            <button
+                                                className="dna-members-action-btn block"
+                                                onClick={() => handleBlock(member._id)}
+                                            >
+                                                Block
+                                            </button>
+                                        )}
+                                    </td>
+                                </tr>
+                            );
+                        })}
+
                     </tbody>
                 </table>
             </div>
@@ -193,13 +237,13 @@ const MembersManagement = ({ onBack }) => {
                             <h3>Block Member</h3>
                             <p>Are you sure you want to block this member?</p>
                             <div className="dna-members-confirm-actions">
-                                <button 
+                                <button
                                     className="dna-members-confirm-btn dna-members-confirm-yes"
                                     onClick={handleConfirmBlock}
                                 >
                                     Yes
                                 </button>
-                                <button 
+                                <button
                                     className="dna-members-confirm-btn dna-members-confirm-no"
                                     onClick={handleCancelBlock}
                                 >

@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import './DashboardOverview.css';
+import useAdminUsers from '../../../hooks/AdminHook';
 
 const DashboardOverview = () => {
+
+    const {users, loading} = useAdminUsers();
+
     const [stats] = useState({
         totalUsers: 1247,
         activeUsers: 892,
@@ -19,7 +23,9 @@ const DashboardOverview = () => {
                     <div className="dna-overview-stat-icon">👥</div>
                     <div className="dna-overview-stat-info">
                         <h3>Total Users</h3>
-                        <span className="dna-overview-stat-number">{stats.totalUsers.toLocaleString()}</span>
+                        <span className="dna-overview-stat-number">
+                            {loading ? "Loading..." : users.length}
+                        </span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">

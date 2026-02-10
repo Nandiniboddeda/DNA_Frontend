@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './AdminAuth.css';
+import useAdminUsers from '../../hooks/AdminHook';
 
 const AdminAuth = () => {
+    const navigate = useNavigate(); 
+    const { adminLogin } = useAdminUsers();
     const [formData, setFormData] = useState({
         email: '',
         password: ''
@@ -46,29 +50,19 @@ const AdminAuth = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const newErrors = validateForm();
         
-        if (Object.keys(newErrors).length > 0) {
-            setErrors(newErrors);
+        const validationErrors = validateForm();
+        if (Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
             return;
         }
         
         setIsLoading(true);
-        
-        try {
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 2000));
-            
-            // Handle admin login logic here
-            console.log('Admin login:', formData);
-            
-            // Navigate to admin dashboard
-            window.location.href = '/admin/dashboard';
-            
-        } catch (error) {
-            console.error('Login failed:', error);
-        } finally {
-            setIsLoading(false);
+        const res = await adminLogin(formData);
+        setIsLoading(false);
+
+        if(res.success){
+            navigate("/admin/dashboard");
         }
     };
 
