@@ -369,6 +369,7 @@ export const AuthProvider = ({ children }) => {
           phone: data.user.phoneNo || '',
           professionalSummary: data.user.bio || '',
           profileImage: data.user.profilepic || null,
+          hospitalName: data.user.hospitalName || '',
           professionalTitle: data.user.profile?.professionalHeadline || '',
           keySkills: data.user.profile?.skills || [],
           workingHospital: data.user.profile?.experience?.hospital || '',

@@ -109,7 +109,7 @@ const Profile = ({ onMenuClick }) => {
         phone: authUser.phoneNo || '',
         bio: authUser.bio || '',
         designation: authUser.designation || '',
-        hospitalName: '',
+        hospitalName: authUser.hospitalName || '',
         totalExperience: authUser.profile?.yearsOfExperience || '',
         introVideo: authUser.profile?.introVideo || '',
         workExperience: authUser.profile?.experience ? authUser.profile.experience.map(exp => ({
@@ -120,17 +120,17 @@ const Profile = ({ onMenuClick }) => {
             to: exp.to || ''
           }
         })) : [],
-        education: authUser.profile?.education ? [{
-          id: Date.now(),
-          degree: authUser.profile.education.degree || '',
-          university: authUser.profile.education.university || '',
-          year: authUser.profile.education.year || ''
-        }] : [],
-        achievements: authUser.profile?.achievements ? [{
-          id: Date.now(),
-          name: authUser.profile.achievements.achievementsName || '',
-          organization: authUser.profile.achievements.issuingOrganization || ''
-        }] : [],
+        education: authUser.profile?.education?.length ? authUser.profile.education.map(edu => ({
+          id: edu._id || Date.now(),
+          degree: edu.degree || '',
+          university: edu.university || '',
+          year: edu.year || ''
+        })) : [],
+        achievements: authUser.profile?.achievements?.length ? authUser.profile.achievements.map(ach => ({
+          id: ach._id || Date.now(),
+          name: ach.achievementsName || '',
+          organization: ach.issuingOrganization || ''
+        })) : [],
         // interests: authUser.profile?.Interests || [],
         
         videos,
