@@ -16,6 +16,7 @@ const ViewProfile = ({ onMenuClick }) => {
   const sidebarRef = useRef(null);
   const [ profileImage, setProfileImage] = useState('');
 
+  console.log("datacoming", authUser);
   // Real profile data from authUser
   const profileData = {
     profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
@@ -25,6 +26,7 @@ const ViewProfile = ({ onMenuClick }) => {
     email: authUser?.email || 'email@example.com',
     phone: authUser?.phoneNo || '+1 (555) 123-4567',
     bio: authUser?.bio || 'Doctor biography will be displayed here.',
+    hospitalName: authUser?.hospitalName || '',
     introVideo: authUser?.profile?.introVideo || 'https://www.youtube.com/watch?v=9XFXPFjNZEc&pp=ygUIaGk5IDIwMjI%3D',
     totalExperience: authUser?.profile?.yearsOfExperience || 0,
     workExperience: authUser?.profile?.experience ? authUser.profile.experience.map(exp => ({
@@ -33,18 +35,25 @@ const ViewProfile = ({ onMenuClick }) => {
       duration: { from: exp.from || '', to: exp.to || '' },
       role: authUser?.designation || 'Doctor'
     })) : [],
-    education: authUser?.profile?.education ? [{
-      id: Date.now(),
-      degree: authUser.profile.education.degree || '',
-      university: authUser.profile.education.university || '',
-      year: authUser.profile.education.year || ''
-    }] : [],
-    achievements: authUser?.profile?.achievements ? [{
-      id: Date.now(),
-      name: authUser.profile.achievements.achievementsName || '',
-      organization: authUser.profile.achievements.issuingOrganization || '',
-      image: authUser.profile.achievements.achievementsImages || ''
-    }] : [],
+    //- Education: map over the array properly
+    education: authUser?.profile?.education?.length
+      ? authUser.profile.education.map((edu, index) => ({
+        id: edu._id || index,
+        degree: edu.degree || '',
+        university: edu.university || '',
+        year: edu.year || ''
+      }))
+      : [],
+
+    // Achievements: map over the array properly
+    achievements: authUser?.profile?.achievements?.length
+      ? authUser.profile.achievements.map((ach, index) => ({
+        id: ach._id || index,
+        name: ach.achievementsName || '',
+        organization: ach.issuingOrganization || '',
+        image: ach.achievementsImages || ''
+      }))
+      : [],
     videos: authUser?.profile?.mediaUpload
       ? authUser.profile.mediaUpload
         .filter(item => item.type === "video")
@@ -106,11 +115,11 @@ const ViewProfile = ({ onMenuClick }) => {
   ];
 
   useEffect(() => {
-  if (authUser?.profilepic) {
-    // cache-busting so browser loads new image
-    setProfileImage(`${authUser.profilepic}?t=${Date.now()}`);
-  }
-}, [authUser?.profilepic]);
+    if (authUser?.profilepic) {
+      // cache-busting so browser loads new image
+      setProfileImage(`${authUser.profilepic}?t=${Date.now()}`);
+    }
+  }, [authUser?.profilepic]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -254,8 +263,8 @@ const ViewProfile = ({ onMenuClick }) => {
               <div className="sidebar-header">
                 <div className="profile-image-container">
                   {profileImage ? (
-                    <img src={profileImage} 
-                    alt="Profile" className="profile-image" />
+                    <img src={profileImage}
+                      alt="Profile" className="profile-image" />
                   ) : (
                     <div className="profile-image-placeholder">
                       <User size={64} />
