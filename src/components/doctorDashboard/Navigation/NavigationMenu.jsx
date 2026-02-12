@@ -23,8 +23,9 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       icon: Calendar,
       badge: null,
       subItems: [
+        { name: 'Past Events', badge: null },
+        { name: 'Current Events', badge: null },
         { name: 'Upcoming', badge: null },
-        { name: 'Past Events', badge: null }
       ]
     },
     {
