@@ -51,16 +51,16 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  useEffect(() => {
-    const initAuth = async () => {
-      const localToken = localStorage.getItem("token");
-      if (localToken) {
-        setToken(localToken);
-        checkAuth();
-      }
-    };
-    initAuth();
-  }, []);
+  // useEffect(() => {
+  //   const initAuth = async () => {
+  //     const localToken = localStorage.getItem("token");
+  //     if (localToken) {
+  //       setToken(localToken);
+  //       checkAuth();
+  //     }
+  //   };
+  //   initAuth();
+  // }, []);
 
   const login = async (credentials) => {
     console.log('Login function called with:', credentials);

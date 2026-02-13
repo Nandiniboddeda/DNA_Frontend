@@ -23,6 +23,7 @@ import VerticalEventCard from '../../eventCard/VerticalEventCard';
 import { LuLoaderCircle } from "react-icons/lu";
 import { LoaderIcon } from '../../icons/Loader';
 import { EventsPage } from '../Events/EventsPage';
+import { welcomeMessages } from '../../../helpers/models';
 
 
 const Dashboard = () => {
@@ -33,6 +34,8 @@ const Dashboard = () => {
 
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [welMsgType,setWelMsgType]=useState(null)
+
 
 
   const{data:allEvents,isLoading:isFetchLoading}=useGetAllEvents()
@@ -47,6 +50,27 @@ const Dashboard = () => {
   };
 
   useEffect(()=>{
+    const now=new Date().toLocaleTimeString("en-In",{
+      
+      hour:"2-digit",
+      // minute:"2-digit",
+      hour12:false
+
+    });
+    console.log("nowwwwwwww",now)
+    if(4<=now&&now<12){
+      setWelMsgType("morning")
+    }
+    else if(12<=now&&now<16){
+      setWelMsgType("afternoon")
+    }
+    else if(16<=now&&now<19){
+      setWelMsgType("evening")
+    }
+    else{
+      setWelMsgType("night")
+    }
+    console.log("now time",now)
     setPastEvents([])
     setCurrentEvents([])
     setUpcomingEvents([])
@@ -107,7 +131,7 @@ const Dashboard = () => {
               <h1 className="dashboard-title text-black">{activeMenuItem}
               </h1>
               <p className="dashboard-subtitle">
-                Welcome back
+                {welcomeMessages[welMsgType]}
               </p>
             </div>
             
