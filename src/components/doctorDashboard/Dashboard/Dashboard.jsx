@@ -14,7 +14,7 @@ import Security from '../Settings/Security/Security';
 import CompactProfileWidget from './CompactProfileWidget/CompactProfileWidget';
 import { FileText, Menu, X, Users, Calendar, User, Settings as SettingsIcon, Loader } from 'lucide-react';
 import './Dashboard.css';
-import { useGetAllEvents } from '../../../api/hooks';
+import { useGetAllEvents, useGetAllUsersInUserDashboard } from '../../../api/hooks';
 import { useContext } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import { getEventStatus } from '../../../helpers/eventHelpers';
@@ -23,7 +23,6 @@ import VerticalEventCard from '../../eventCard/VerticalEventCard';
 import { LuLoaderCircle } from "react-icons/lu";
 import { LoaderIcon } from '../../icons/Loader';
 import { EventsPage } from '../Events/EventsPage';
-import useUserHook from '../../../hooks/UserHook';
 
 
 const Dashboard = () => {
@@ -31,8 +30,8 @@ const Dashboard = () => {
   const { upcomingEvents, setUpcomingEvents, currentEvents,
     setCurrentEvents, pastEvents, setPastEvents } = useAuth()
   
-  const { userCount, loading } = useUserHook();
-
+  const { data: usersCount } = useGetAllUsersInUserDashboard();
+  
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -133,7 +132,7 @@ const Dashboard = () => {
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Doctors</div>
                       <div className="stats-card-value">
-                        {loading ? "Loading..." : userCount}
+                        { (isFetchLoading ? <LoaderIcon /> : usersCount?.usersCount) ?? 0  }
                       </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>

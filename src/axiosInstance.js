@@ -3,7 +3,7 @@ import axios from "axios";
 
 // const backendUrl = import.meta.env.VITE_BACKEND_URL;
 // const backendUrl = "http://localhost:5000";
- const backendUrl = "https://dna-backend-7xn3.onrender.com";
+const backendUrl = "https://dna-backend-7xn3.onrender.com";
 
 
 

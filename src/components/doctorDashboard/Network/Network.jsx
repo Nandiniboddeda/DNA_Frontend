@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase } from 'lucide-react';
 import './Network.css';
-import useUserHook from '../../../hooks/UserHook';
 import { useAuth } from '../../../context/AuthContext';
+import { useGetAllUsersInUserDashboard } from '../../../api/hooks';
 
 const Network = () => {
   const [activeTab, setActiveTab] = useState('connections');
   const [searchTerm, setSearchTerm] = useState('');
-  const { users, loading } = useUserHook();
+  const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
   const { authUser } = useAuth();
 
   // Filter out the logged-in user from connections
-  const connections = users ? users.filter(user => user._id !== authUser?._id) : [];
+  const connections = users ? users?.usersList.filter(user => user._id !== authUser?._id) : [];
 
   const findDoctors = [];
 
@@ -20,7 +20,7 @@ const Network = () => {
   const messages = [];
 
   const renderConnections = () => {
-    if (loading) {
+    if (isFetchLoading) {
       return (
         <div className="network-loading">
           <div className="loading-spinner">Loading connections...</div>
