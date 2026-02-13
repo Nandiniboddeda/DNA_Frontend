@@ -23,19 +23,21 @@ import VerticalEventCard from '../../eventCard/VerticalEventCard';
 import { LuLoaderCircle } from "react-icons/lu";
 import { LoaderIcon } from '../../icons/Loader';
 import { EventsPage } from '../Events/EventsPage';
+import useUserHook from '../../../hooks/UserHook';
 
 
 const Dashboard = () => {
 
-    const{upcomingEvents,setUpcomingEvents,currentEvents,
-      setCurrentEvents,pastEvents,setPastEvents}=useAuth()
-
+  const { upcomingEvents, setUpcomingEvents, currentEvents,
+    setCurrentEvents, pastEvents, setPastEvents } = useAuth()
+  
+  const { userCount, loading } = useUserHook();
 
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
 
-  const{data:allEvents,isLoading:isFetchLoading}=useGetAllEvents()
+  const { data: allEvents, isLoading: isFetchLoading } = useGetAllEvents()
 
   const handleMenuClick = (item) => {
     setActiveMenuItem(item);
@@ -46,32 +48,32 @@ const Dashboard = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     setPastEvents([])
     setCurrentEvents([])
     setUpcomingEvents([])
     allEvents?.data?.forEach(event => {
-        console.log("event in all events",event)
-        switch(getEventStatus(event.startDate)){
-           case "Completed":
-            setPastEvents(prev=>[...prev,event])
-            break;
-          case "Ongoing":
-            setCurrentEvents(prev=>[...prev,event])
-            break;
-          case "Upcoming":
-            setUpcomingEvents(prev=>[...prev,event])
-            break;
-        }
+      console.log("event in all events", event)
+      switch (getEventStatus(event.startDate)) {
+        case "Completed":
+          setPastEvents(prev => [...prev, event])
+          break;
+        case "Ongoing":
+          setCurrentEvents(prev => [...prev, event])
+          break;
+        case "Upcoming":
+          setUpcomingEvents(prev => [...prev, event])
+          break;
+      }
     });
 
-  },[allEvents])
-  console.log("eventsData in dashboard",{pastEvents,upcomingEvents,currentEvents})
+  }, [allEvents])
+  console.log("eventsData in dashboard", { pastEvents, upcomingEvents, currentEvents })
 
   return (
     <div className="dashboard-container">
       {/* Mobile Menu Toggle */}
-      <button 
+      <button
         className="mobile-menu-toggle"
         onClick={toggleMobileMenu}
         aria-label="Toggle menu"
@@ -85,14 +87,14 @@ const Dashboard = () => {
           <div className="dashboard-logo-container">
             <DNALogo size={42} />
             <span className="dashboard-logo-text">Doctors Network Alliance</span>
-           </div>
+          </div>
         </div>
         <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
       </div>
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div 
+        <div
           className="mobile-menu-overlay"
           onClick={toggleMobileMenu}
         />
@@ -110,7 +112,7 @@ const Dashboard = () => {
                 Welcome back
               </p>
             </div>
-            
+
             <div className="dashboard-header-right">
               <NotificationIcon />
               <ProfileIcon onMenuClick={handleMenuClick} />
@@ -125,12 +127,14 @@ const Dashboard = () => {
               {/* Stats Grid */}
               <div className="stats-grid">
                 <CompactProfileWidget onMenuClick={handleMenuClick} />
-                
+
                 <div className="stats-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Doctors</div>
-                      <div className="stats-card-value">1,284</div>
+                      <div className="stats-card-value">
+                        {loading ? "Loading..." : userCount}
+                      </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>
                         <span className="stats-card-change-label">from last month</span>
@@ -141,13 +145,13 @@ const Dashboard = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="stats-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Events</div>
-                      <div className="stats-card-value">{(isFetchLoading?<LoaderIcon />:allEvents?.data?.length)??0}</div>
-                     {/*<div className="stats-card-change">
+                      <div className="stats-card-value">{(isFetchLoading ? <LoaderIcon /> : allEvents?.data?.length) ?? 0}</div>
+                      {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+8%</span>
                         <span className="stats-card-change-label">from yesterday</span>
                       </div>*/}
@@ -157,7 +161,7 @@ const Dashboard = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="stats-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
@@ -183,26 +187,26 @@ const Dashboard = () => {
                     <Calendar className="dashboard-card-icon" />
                   </div>
                   {
-                    currentEvents.map(event=>(
-                      <VerticalEventCard event={event}/>
+                    currentEvents.map(event => (
+                      <VerticalEventCard event={event} />
                     ))
                   }
                 </div>
-                
+
                 <div className="dashboard-card">
                   <div className="dashboard-card-header">
                     <h3 className="dashboard-card-title">Upcoming Events</h3>
                   </div>
-                  <EventCarousel events={upcomingEvents}/>
+                  <EventCarousel events={upcomingEvents} />
                 </div>
               </div>
             </div>
           )}
 
           {activeMenuItem === 'Events' && <Events />}
-          {activeMenuItem === 'Events > Upcoming' && <EventsPage eventType={"Upcoming"} events={upcomingEvents}/>}
-          {activeMenuItem === 'Events > Past Events' && <EventsPage eventType={"Past"} events={pastEvents}/>}
-          {activeMenuItem === 'Events > Current Events' && <EventsPage eventType={"Current"} events={currentEvents}/>}
+          {activeMenuItem === 'Events > Upcoming' && <EventsPage eventType={"Upcoming"} events={upcomingEvents} />}
+          {activeMenuItem === 'Events > Past Events' && <EventsPage eventType={"Past"} events={pastEvents} />}
+          {activeMenuItem === 'Events > Current Events' && <EventsPage eventType={"Current"} events={currentEvents} />}
           {activeMenuItem === 'Network' && <Network />}
           {activeMenuItem === 'Network > Connections' && <Network />}
           {activeMenuItem === 'Network > Find Doctors' && <Network />}
@@ -216,18 +220,18 @@ const Dashboard = () => {
           {activeMenuItem === 'Settings > Notifications' && <Notifications />}
           {activeMenuItem === 'Settings > Security' && <Security />}
 
-          {activeMenuItem !== 'Dashboard' && 
-           !activeMenuItem.startsWith('Events') && 
-           !activeMenuItem.startsWith('Network') && 
-           !activeMenuItem.startsWith('Settings') && (
-            <div className="dashboard-empty-state">
-              <div className="dashboard-empty-icon">
-                <FileText className="dashboard-empty-icon-inner" />
+          {activeMenuItem !== 'Dashboard' &&
+            !activeMenuItem.startsWith('Events') &&
+            !activeMenuItem.startsWith('Network') &&
+            !activeMenuItem.startsWith('Settings') && (
+              <div className="dashboard-empty-state">
+                <div className="dashboard-empty-icon">
+                  <FileText className="dashboard-empty-icon-inner" />
+                </div>
+                <h2 className="dashboard-empty-title">{activeMenuItem}</h2>
+                <p className="dashboard-empty-text">This section is under development. Check back soon!</p>
               </div>
-              <h2 className="dashboard-empty-title">{activeMenuItem}</h2>
-              <p className="dashboard-empty-text">This section is under development. Check back soon!</p>
-            </div>
-          )}
+            )}
         </main>
       </div>
     </div>

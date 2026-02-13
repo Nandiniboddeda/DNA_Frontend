@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
 import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase } from 'lucide-react';
 import './Network.css';
+import useUserHook from '../../../hooks/UserHook';
+import { useAuth } from '../../../context/AuthContext';
 
 const Network = () => {
   const [activeTab, setActiveTab] = useState('connections');
   const [searchTerm, setSearchTerm] = useState('');
+  const { users, loading } = useUserHook();
+  const { authUser } = useAuth();
 
-  const connections = [];
+  // Filter out the logged-in user from connections
+  const connections = users ? users.filter(user => user._id !== authUser?._id) : [];
 
   const findDoctors = [];
 
@@ -14,56 +19,66 @@ const Network = () => {
 
   const messages = [];
 
-  const renderConnections = () => (
-    <div className="network-grid">
-      {connections.map((connection) => (
-        <div key={connection.id} className="network-card">
-          <div className="network-avatar">
-            {connection.avatar ? (
-              <img src={connection.avatar} alt={connection.name} />
-            ) : (
-              <Users className="network-avatar-icon" />
-            )}
-          </div>
-          <div className="network-info">
-            <h3 className="network-name">{connection.name}</h3>
-            <p className="network-specialty">{connection.specialty}</p>
-            <div className="network-meta">
-              <div className="network-meta-item">
-                <MapPin className="network-meta-icon" />
-                <span>{connection.location}</span>
+  const renderConnections = () => {
+    if (loading) {
+      return (
+        <div className="network-loading">
+          <div className="loading-spinner">Loading connections...</div>
+        </div>
+      );
+    }
+
+    if (!connections || connections.length === 0) {
+      return (
+        <div className="network-empty">
+          <Users className="empty-icon" />
+          <h3>No connections found</h3>
+          <p>Start connecting with healthcare professionals</p>
+        </div>
+      );
+    }
+
+    return (
+      <div className="network-grid">
+        {connections.map((connection) => (
+          <div key={connection.id} className="network-card">
+            <div className="network-card-header">
+              <div className="network-avatar">
+                {connection.profilepic ? (
+                  <img src={connection.profilepic} alt={connection.fullName || connection.name} />
+                ) : (
+                  <Users className="network-avatar-icon" />
+                )}
               </div>
-              <div className="network-meta-item">
-                <Briefcase className="network-meta-icon" />
-                <span>{connection.experience}</span>
+              <div className="network-user-info">
+                <h3 className="network-name">{connection.fullName || connection.name}</h3>
+                <p className="network-designation">{connection.designation || connection.specialty}</p>
+              </div>
+              <div className="network-card-actions">
+                <button className="network-btn view-profile">
+                  View Profile
+                </button>
               </div>
             </div>
-            <div className="network-rating">
-              <Star className="network-rating-icon" />
-              <span>{connection.rating}</span>
+            <div className="network-card-body">
+              
+              
             </div>
-          </div>
-          <div className="network-actions">
-            {connection.status === 'connected' ? (
-              <button className="network-btn message">
-                <MessageCircle />
-                Message
-              </button>
-            ) : connection.status === 'pending' ? (
-              <button className="network-btn pending" disabled>
-                Pending
-              </button>
-            ) : (
+            <div className="network-actions">
               <button className="network-btn connect">
                 <UserPlus />
                 Connect
               </button>
-            )}
+              <button className="network-btn message">
+                <MessageCircle />
+                Message
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
-  );
+        ))}
+      </div>
+    );
+  };
 
   const renderFindDoctors = () => (
     <div className="network-grid">

@@ -122,6 +122,72 @@
   min-height: 400px;
 }
 
+/* Loading and Empty States */
+.network-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.loading-spinner {
+  font-size: 16px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-spinner::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.network-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  color: #9ca3af;
+  margin-bottom: 16px;
+}
+
+.network-empty h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.network-empty p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
 /* Network Grid for Connections and Find Doctors */
 .network-grid {
   display: grid;
@@ -135,6 +201,9 @@
   border-radius: 12px;
   padding: 20px;
   transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .network-card:hover {
@@ -146,11 +215,34 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #ff0000 0%, #000000 160%);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.network-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.network-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.network-card-actions {
+  flex-shrink: 0;
+}
+
+.network-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .network-avatar img {
@@ -175,6 +267,18 @@
   font-weight: 600;
   color: #111827;
   margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.network-designation {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .network-specialty {
@@ -247,8 +351,9 @@
 }
 
 .network-btn.connect {
-  background-color: #3b82f6;
-  color: white;
+  background: linear-gradient(135deg, #ff0000 0%, #000000 130%);
+    color: #FFFFFF;
+    border-left: 4px solid #FF0000;
 }
 
 .network-btn.connect:hover {
@@ -269,6 +374,20 @@
   background-color: #fef3c7;
   color: #92400e;
   cursor: not-allowed;
+}
+
+.network-btn.view-profile {
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.network-btn.view-profile:hover {
+  background-color: #e5e7eb;
+  border-color: #9ca3af;
 }
 
 /* Groups List */
@@ -497,6 +616,25 @@
   .network-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+  
+  .network-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .network-user-info {
+    width: 100%;
+  }
+  
+  .network-card-actions {
+    width: 100%;
+  }
+  
+  .network-btn.view-profile {
+    width: 100%;
+    justify-content: center;
   }
   
   .network-header {
