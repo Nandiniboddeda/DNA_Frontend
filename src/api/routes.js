@@ -75,3 +75,14 @@ export async function getAllEvents(){
         console.log("Falied to fetch Events",err.message)
     }
 }
+
+//get all users route in user dashboard
+export async function getAllUsersInUserDashboard(){
+    try {
+        const res = await axiosInstance.get("/api/userscount");
+        return res.data
+    } catch (error) {
+        toast.error("Failed to fetch users data");
+        console.log("Failed to fetch users data", error);
+    }
+}

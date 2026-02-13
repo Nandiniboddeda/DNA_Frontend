@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createEvent, deleteEvent, fetchEvents,getAllEvents,updateEvent } from "./routes";
+import { createEvent, deleteEvent, fetchEvents,getAllEvents,updateEvent, getAllUsersInUserDashboard } from "./routes";
 
 
 
@@ -51,5 +51,14 @@ export function useGetAllEvents(){
         queryKey:[],
         queryFn:()=>getAllEvents(),
         refetchOnWindowFocus:false
+    })
+}
+
+//get all users in user dashboard
+export function useGetAllUsersInUserDashboard(){
+    return useQuery({
+        queryKey:[],
+        queryFn: ()=>getAllUsersInUserDashboard(),
+        refetchOnWindowFocus: false
     })
 }
