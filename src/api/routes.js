@@ -3,8 +3,10 @@ import { toast } from "react-toastify";
 
 
 
-export function createEvent(body){
-    try{axiosInstance.post("/api/createEvent",body,
+export async function createEvent(body){
+    try{
+        
+        const res=await axiosInstance.post("/api/createEvent",body,
         { headers: {
           "Content-Type": "multipart/form-data",
         },})
@@ -33,7 +35,7 @@ export async function fetchEvents(){
 
 export async function deleteEvent(eventId){
     try{
-        axiosInstance.delete(`api/deleteEvent/${eventId}`)
+        const res=await axiosInstance.delete(`api/deleteEvent/${eventId}`)
     
         console.log("Event Deleted Succesfully",res.data)
         toast.success("Event Deleted Successfully")

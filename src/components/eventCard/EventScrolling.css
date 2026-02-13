@@ -91,7 +91,7 @@
 }
 
 .carousel-item {
-  flex: 0 0 350px; /* Fixed width for each card */
+  flex: 0 0 100%; /* Fixed width for each card */
   height: 100%;
   scroll-snap-align: start;
 }

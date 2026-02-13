@@ -10,6 +10,7 @@ const EventsManagement = ({ onBack }) => {
     const [showCreateModal, setShowCreateModal] = useState(false);
     const[eventData,setEventData]=useState(null);
     const[isUpdate,setIsUpdate]=useState(false)
+    const[deleteEventId,setDeleteEventId]=useState(null)
 
 
 
@@ -35,6 +36,7 @@ const EventsManagement = ({ onBack }) => {
 
     const handleEventDelete = (eventId) => {
         const confirmDelete = window.confirm('Are you sure you want to delete this event?');
+        setDeleteEventId(eventId)
         if (confirmDelete) {
             // setEvents(events.filter(event => event.id !== eventId));
             // alert('Event deleted successfully!');
@@ -84,6 +86,8 @@ const EventsManagement = ({ onBack }) => {
                 onEventEdit={handleEventEdit}
                 onEventDelete={handleEventDelete}
                 isEventsLoading={isEventsLoading}
+                isDeleteLoading={isDeleteLoading}
+                deleteEventId={deleteEventId}
             />
         </div>
     );

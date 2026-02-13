@@ -22,7 +22,7 @@ const ViewProfile = ({ onMenuClick }) => {
     profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
     fullName: authUser?.fullName || 'Dr. Name',
     designation: authUser?.designation || 'Doctor',
-    hospitalName: authUser?.profile?.experience?.[0]?.hospital || 'Hospital Name',
+    // hospitalName: authUser?.profile?.experience?.[0]?.hospital || 'Hospital Name',
     email: authUser?.email || 'email@example.com',
     phone: authUser?.phoneNo || '+1 (555) 123-4567',
     bio: authUser?.bio || 'Doctor biography will be displayed here.',
