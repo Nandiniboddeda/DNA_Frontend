@@ -1,0 +1,133 @@
+/* EventCard.css */
+
+.event-card {
+  width: 350px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.event-card-past {
+  opacity: 0.75;
+}
+
+.event-card-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.event-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-card-image {
+  transform: scale(1.05);
+}
+
+.event-card-image-past {
+  filter: grayscale(100%);
+}
+
+.event-card-tag-container {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.event-card-tag {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.tag-new,
+.tag-upcoming {
+  background-color: #b11226;
+}
+
+.tag-past {
+  background-color: #6c757d;
+}
+
+.event-card-content {
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.event-card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.event-card-description {
+  font-size: 14px;
+  color: #555555;
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+.event-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-card-detail {
+  display: flex;
+  align-items: flex-start;
+  color: #333333;
+  font-size: 14px;
+}
+
+.event-card-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #b11226;
+}
+
+.event-card-detail span {
+  line-height: 1.5;
+}
+
+.event-card-guests {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #dee2e6;
+  font-size: 13px;
+  color: #495057;
+}
+
+.event-card-guests strong {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .event-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}

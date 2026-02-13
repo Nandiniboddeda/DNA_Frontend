@@ -18,7 +18,9 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [authUser, setAuthUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-
+  const [upcomingEvents,setUpcomingEvents]=useState([])
+  const [pastEvents,setPastEvents]=useState([])
+  const [currentEvents,setCurrentEvents]=useState([])
   // Check for existing user data in localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
@@ -406,7 +408,13 @@ export const AuthProvider = ({ children }) => {
     resetPassword,
     updateUserProfile,
     updateProfile,
-    isLoading
+    isLoading,
+    upcomingEvents,
+    setUpcomingEvents,
+    currentEvents,
+    setCurrentEvents,
+    pastEvents,
+    setPastEvents
   };
 
   return (

@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import DNALogo from '../Common/DNALogo';
 import ProfileIcon from '../Common/ProfileIcon';
 import NotificationIcon from '../Common/NotificationIcon';
 import NavigationMenu from '../Navigation/NavigationMenu';
 import Events from '../Events/Events';
-import Upcoming from '../Events/Upcoming/Upcoming';
-import Past from '../Events/Past/Past';
 import Network from '../Network/Network';
 import Settings from '../Settings/Settings';
 import Profile from '../Settings/Profile/Profile';
@@ -14,12 +12,30 @@ import Privacy from '../Settings/Privacy/Privacy';
 import Notifications from '../Settings/Notifications/Notifications';
 import Security from '../Settings/Security/Security';
 import CompactProfileWidget from './CompactProfileWidget/CompactProfileWidget';
-import { FileText, Menu, X, Users, Calendar, User, Settings as SettingsIcon } from 'lucide-react';
+import { FileText, Menu, X, Users, Calendar, User, Settings as SettingsIcon, Loader } from 'lucide-react';
 import './Dashboard.css';
+import { useGetAllEvents } from '../../../api/hooks';
+import { useContext } from 'react';
+import { useAuth } from '../../../context/AuthContext';
+import { getEventStatus } from '../../../helpers/eventHelpers';
+import EventCarousel from '../../eventCard/EventScrolling';
+import VerticalEventCard from '../../eventCard/VerticalEventCard';
+import { LuLoaderCircle } from "react-icons/lu";
+import { LoaderIcon } from '../../icons/Loader';
+import { EventsPage } from '../Events/EventsPage';
+
 
 const Dashboard = () => {
+
+    const{upcomingEvents,setUpcomingEvents,currentEvents,
+      setCurrentEvents,pastEvents,setPastEvents}=useAuth()
+
+
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+
+  const{data:allEvents,isLoading:isFetchLoading}=useGetAllEvents()
 
   const handleMenuClick = (item) => {
     setActiveMenuItem(item);
@@ -30,6 +46,27 @@ const Dashboard = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  useEffect(()=>{
+    setPastEvents([])
+    setCurrentEvents([])
+    setUpcomingEvents([])
+    allEvents?.data?.forEach(event => {
+        console.log("event in all events",event)
+        switch(getEventStatus(event.startDate)){
+           case "Completed":
+            setPastEvents(prev=>[...prev,event])
+            break;
+          case "Ongoing":
+            setCurrentEvents(prev=>[...prev,event])
+            break;
+          case "Upcoming":
+            setUpcomingEvents(prev=>[...prev,event])
+            break;
+        }
+    });
+
+  },[allEvents])
+  console.log("eventsData in dashboard",{pastEvents,upcomingEvents,currentEvents})
 
   return (
     <div className="dashboard-container">
@@ -108,8 +145,8 @@ const Dashboard = () => {
                 <div className="stats-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
-                      <div className="stats-card-title">Appointments Today</div>
-                      <div className="stats-card-value">24</div>
+                      <div className="stats-card-title">Total Events</div>
+                      <div className="stats-card-value">{(isFetchLoading?<LoaderIcon />:allEvents?.data?.length)??0}</div>
                      {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+8%</span>
                         <span className="stats-card-change-label">from yesterday</span>
@@ -142,79 +179,30 @@ const Dashboard = () => {
               <div className="dashboard-grid">
                 <div className="dashboard-card">
                   <div className="dashboard-card-header">
-                    <h3 className="dashboard-card-title">Recent Appointments</h3>
+                    <h3 className="dashboard-card-title">Ongoing Events</h3>
                     <Calendar className="dashboard-card-icon" />
                   </div>
-                  <div className="dashboard-card-content">
-                    <div className="appointments-list">
-                      <div className="appointment-item">
-                        <div className="appointment-left">
-                          <div className="appointment-avatar">
-                            <User className="appointment-avatar-icon" />
-                          </div>
-                          <div className="appointment-info">
-                            <div className="appointment-patient">Sarah Johnson</div>
-                            <div className="appointment-type">General Checkup</div>
-                          </div>
-                        </div>
-                        <div className="appointment-right">
-                          <div className="appointment-time">10:30 AM</div>
-                          <span className="appointment-status confirmed">Confirmed</span>
-                        </div>
-                      </div>
-                      
-                      <div className="appointment-item">
-                        <div className="appointment-left">
-                          <div className="appointment-avatar">
-                            <User className="appointment-avatar-icon" />
-                          </div>
-                          <div className="appointment-info">
-                            <div className="appointment-patient">Michael Chen</div>
-                            <div className="appointment-type">Follow-up</div>
-                          </div>
-                        </div>
-                        <div className="appointment-right">
-                          <div className="appointment-time">2:00 PM</div>
-                          <span className="appointment-status pending">Pending</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  {
+                    currentEvents.map(event=>(
+                      <VerticalEventCard event={event}/>
+                    ))
+                  }
                 </div>
                 
                 <div className="dashboard-card">
                   <div className="dashboard-card-header">
-                    <h3 className="dashboard-card-title">Quick Actions</h3>
-                    <SettingsIcon className="dashboard-card-icon" />
+                    <h3 className="dashboard-card-title">Upcoming Events</h3>
                   </div>
-                  <div className="dashboard-card-content">
-                    <div className="quick-actions-grid">
-                      <button className="quick-action-btn red">
-                        <Calendar className="quick-action-icon red" />
-                        <span className="quick-action-text">Schedule</span>
-                      </button>
-                      <button className="quick-action-btn black">
-                        <Users className="quick-action-icon black" />
-                        <span className="quick-action-text">Patients</span>
-                      </button>
-                      <button className="quick-action-btn white">
-                        <FileText className="quick-action-icon white" />
-                        <span className="quick-action-text">Reports</span>
-                      </button>
-                      <button className="quick-action-btn black">
-                        <SettingsIcon className="quick-action-icon black" />
-                        <span className="quick-action-text">Settings</span>
-                      </button>
-                    </div>
-                  </div>
+                  <EventCarousel events={upcomingEvents}/>
                 </div>
               </div>
             </div>
           )}
 
           {activeMenuItem === 'Events' && <Events />}
-          {activeMenuItem === 'Events > Upcoming' && <Upcoming />}
-          {activeMenuItem === 'Events > Past Events' && <Past />}
+          {activeMenuItem === 'Events > Upcoming' && <EventsPage eventType={"Upcoming"} events={upcomingEvents}/>}
+          {activeMenuItem === 'Events > Past Events' && <EventsPage eventType={"Past"} events={pastEvents}/>}
+          {activeMenuItem === 'Events > Current Events' && <EventsPage eventType={"Current"} events={currentEvents}/>}
           {activeMenuItem === 'Network' && <Network />}
           {activeMenuItem === 'Network > Connections' && <Network />}
           {activeMenuItem === 'Network > Find Doctors' && <Network />}

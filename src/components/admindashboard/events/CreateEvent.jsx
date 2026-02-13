@@ -1,18 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './CreateEvent.css';
+import { toInputDate, toInputTime } from '../../../helpers/dateHandling';
+import { LoaderIcon } from '../../icons/Loader';
 
-const CreateEvent = ({ onBack, onEventCreated }) => {
-    const [showCreateModal, setShowCreateModal] = useState(false);
+const CreateEvent = ({ onBack, onEventCreated ,
+    isCreationLoading,isUpdateLoading,showCreateModal, setShowCreateModal,
+    eventData,setEventData,isUpdateEvent,handleUpdateEvent
+    }) => {
+
+
     const [newEvent, setNewEvent] = useState({
-        eventName: '',
-        banner: '',
-        trailerVideo: '',
-        venue: '',
-        additionalLocation: '',
-        chefGuest: [],
-        description: '',
-        startDate: '',
-        startTime: ''
+         eventName: eventData?.eventName??'',
+        banner: eventData?.banner??'',
+        trailer:eventData?.trailer?? '',
+        eventLocation:eventData?.eventLocation?? '',
+        additionalLocation: eventData?.additionalLocation??'',
+        guests:eventData?.guests??[],
+        description: eventData?.description??'',
+        startDate: toInputDate(eventData?.startDate)??'',
+        startTime: toInputTime(eventData?.startDate)??'',
+        registrationFee:eventData?.registrationFee??0
     });
 
     const handleCreateEvent = () => {
@@ -25,13 +32,15 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
             eventName: '',
             banner: '',
             trailerVideo: '',
-            venue: '',
+            eventLocation: '',   
             additionalLocation: '',
-            chefGuest: [],
+            guests: [],
             description: '',
             startDate: '',
-            startTime: ''
+            startTime: '',
+            registrationFee:0
         });
+        setEventData(null)
     };
 
     const handleSaveEvent = () => {
@@ -46,38 +55,75 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
             title: newEvent.eventName,
             date: newEvent.startDate,
             time: newEvent.startTime,
-            location: newEvent.venue,
+            location: newEvent.eventLocation,
             status: 'Upcoming',
             attendees: 0,
             ...newEvent
         };
-        
-        onEventCreated(newEventData);
-        alert('Event created successfully!');
-        handleCloseModal();
+        if(isUpdateEvent) handleUpdateEvent(newEventData)
+        else onEventCreated(newEventData);
+        // alert('Event created successfully!');
+        // handleCloseModal();
     };
 
-    const handleChefGuestChange = (guest) => {
-        if (newEvent.chefGuest.includes(guest)) {
+    const handleChiefGuestChange = (guest) => {
+        
+        if (newEvent.guests.includes(guest)) {
             setNewEvent({
                 ...newEvent,
-                chefGuest: newEvent.chefGuest.filter(g => g !== guest)
+                guests: newEvent.guests.filter(g => g !== guest)
             });
         } else {
             setNewEvent({
                 ...newEvent,
-                chefGuest: [...newEvent.chefGuest, guest]
+                guests: [...newEvent.guests, guest]
             });
         }
     };
 
     const handleKeyPress = (e) => {
         if (e.key === 'Enter' && e.target.value.trim()) {
-            handleChefGuestChange(e.target.value.trim());
+            handleChiefGuestChange(e.target.value.trim());
             e.target.value = '';
         }
     };
 
+    const handleProfileImageUpload = (e) => {
+
+    const file = e.target.files[0];
+
+    if (file) {
+
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+
+      reader.onloadend = () => {
+
+        setNewEvent({...newEvent, banner: reader.result})
+
+      };
+
+
+    }
+
+  };
+
+    useEffect(()=>{
+        setNewEvent({
+        eventName: eventData?.eventName??'',
+        banner: eventData?.banner??'',
+        trailer:eventData?.trailer?? '',
+        eventLocation:eventData?.eventLocation?? '',
+        additionalLocation: eventData?.additionalLocation??'',
+        guests:eventData?.guests??[],
+        description: eventData?.description??'',
+        startDate: toInputDate(eventData?.startDate)??'',
+        startTime: toInputTime(eventData?.startDate)??'',
+        registrationFee:eventData?.registrationFee??0
+        })
+    },[eventData])
+    console.log("EventData in create Event",eventData)
+    console.log("newEvent",newEvent,{isCreationLoading});
     return (
         <div className="dna-create-event-container">
             <button className="dna-create-event-btn" onClick={handleCreateEvent}>
@@ -106,7 +152,7 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                                     <input
                                         type="file"
                                         className="dna-create-event-form-input"
-                                        onChange={(e) => setNewEvent({...newEvent, banner: e.target.value})}
+                                        onChange={(e) => handleProfileImageUpload(e)}
                                         placeholder="Upload banner image"
                                         accept="image/*"
                                     />
@@ -126,23 +172,13 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                                     <input
                                         type="text"
                                         className="dna-create-event-form-input"
-                                        value={newEvent.venue}
-                                        onChange={(e) => setNewEvent({...newEvent, venue: e.target.value})}
-                                        placeholder="Enter venue address"
+                                        value={newEvent.eventLocation}
+                                        onChange={(e) => setNewEvent({...newEvent, eventLocation: e.target.value})}
+                                        placeholder="Enter Venue address"
                                     />
                                 </div>
                                 <div className="dna-create-event-form-item">
-                                    <label>Add Location</label>
-                                    <input
-                                        type="text"
-                                        className="dna-create-event-form-input"
-                                        value={newEvent.additionalLocation}
-                                        onChange={(e) => setNewEvent({...newEvent, additionalLocation: e.target.value})}
-                                        placeholder="Enter additional location"
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Chef Guest</label>
+                                    <label>Chief Guest</label>
                                     <div className="dna-create-event-chef-guest-container">
                                         <input
                                             type="text"
@@ -151,12 +187,12 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                                             onKeyPress={handleKeyPress}
                                         />
                                         <div className="dna-create-event-chef-guest-list">
-                                            {newEvent.chefGuest.map((guest, index) => (
+                                            {newEvent?.guests.map((guest, index) => (
                                                 <div key={index} className="dna-create-event-chef-guest-tag">
                                                     {guest}
                                                     <button 
                                                         className="dna-create-event-remove-guest"
-                                                        onClick={() => handleChefGuestChange(guest)}
+                                                        onClick={() => handleChiefGuestChange(guest)}
                                                     >
                                                         ×
                                                     </button>
@@ -173,6 +209,15 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                                         onChange={(e) => setNewEvent({...newEvent, description: e.target.value})}
                                         placeholder="Enter event description"
                                         rows="4"
+                                    />
+                                </div>
+                                <div className="dna-create-event-form-item">
+                                    <label>Registration Fee *</label>
+                                    <input
+                                        type="number"
+                                        className="dna-create-event-form-input"
+                                        value={Number(newEvent.registrationFee).toString()}
+                                        onChange={(e) => setNewEvent({...newEvent, registrationFee: e.target.value})}
                                     />
                                 </div>
                                 <div className="dna-create-event-form-item">
@@ -198,9 +243,12 @@ const CreateEvent = ({ onBack, onEventCreated }) => {
                                 <button className="dna-create-event-cancel-btn" onClick={handleCloseModal}>
                                     Cancel
                                 </button>
+                                {isUpdateEvent?<button className="dna-create-event-save-btn" onClick={handleSaveEvent}>
+                                    {isUpdateLoading?<LoaderIcon />:"Update Event"}
+                                </button>:
                                 <button className="dna-create-event-save-btn" onClick={handleSaveEvent}>
-                                    Create Event
-                                </button>
+                                    {isCreationLoading?<LoaderIcon />:"Create Event"}
+                                </button>}
                             </div>
                         </div>
                     </div>

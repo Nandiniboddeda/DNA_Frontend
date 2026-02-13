@@ -1,0 +1,75 @@
+import axiosInstance from "../axiosInstance";
+import { toast } from "react-toastify";
+
+
+
+export function createEvent(body){
+    try{axiosInstance.post("/api/createEvent",body,
+        { headers: {
+          "Content-Type": "multipart/form-data",
+        },})
+    
+        console.log("Event Created Succesfully",res.data)
+        toast.success("Event Created Successfully")
+    }
+    catch{
+        toast.error("Failed To Create Event")
+        console.log("Failed to create Event",err)
+    }
+    
+}
+
+export async function fetchEvents(){
+        try{
+            const response=await axiosInstance.get("/api/getEvents")
+            return response.data
+        }
+        catch(err){
+            console.log("Error in etching events",err)
+            return err
+        }
+}
+
+
+export async function deleteEvent(eventId){
+    try{
+        axiosInstance.delete(`api/deleteEvent/${eventId}`)
+    
+        console.log("Event Deleted Succesfully",res.data)
+        toast.success("Event Deleted Successfully")
+  }
+    catch{
+        toast.error("Failed To Delete the Event")
+        console.log("Failed to Delete the Event",err)
+    }
+}
+
+
+
+export async function updateEvent(eventId,body){
+    console.log("id",eventId,{body})
+    try {
+    const res = await axiosInstance.put(`api/updateEvent/${eventId}`, body,{
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+    console.log("Event Updated Successfully", res.data);
+    toast.success("Event Updated Successfully");    
+  } catch (err) {
+    toast.error("Failed To update the Event");
+    console.log("Failed to update the Event", err);
+  }
+}
+
+
+export async function getAllEvents(){
+    try{
+        const res=await axiosInstance.get("/api/getAllEvents")
+        return res.data
+    }
+    catch(err){
+        toast.err("Failed to fetch Events")
+        console.log("Falied to fetch Events",err.message)
+    }
+}

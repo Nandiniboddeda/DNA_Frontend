@@ -1,23 +1,44 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './EventsList.css';
+import { getFullDate, getTime } from '../../../helpers/dateHandling';
+import { getEventStatus } from '../../../helpers/eventHelpers';
+import { LoaderIcon } from '../../icons/Loader';
 
-const EventsList = ({ events, onEventView, onEventEdit, onEventDelete }) => {
+const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading}) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
-
+    const[filteredEvents,setFilteredEvents]=useState([])
+    console.log({events,isEventsLoading})
     // Filter events based on search and filter
-    const filteredEvents = events.filter(event => {
-        const searchLower = searchTerm.toLowerCase();
-        
-        if (filterField === 'all') {
-            return Object.values(event).some(value => 
-                value.toString().toLowerCase().includes(searchLower)
-            );
-        } else {
-            return event[filterField]?.toString().toLowerCase().includes(searchLower);
-        }
-    });
+    useEffect(() => {
+        setFilteredEvents(events?.filter(event => {
+            const searchLower = searchTerm.toLowerCase();
+            if(searchTerm.trim()===""){
+                return true
+            }
+            if (filterField === 'all') {
+                return Object.values(event).some(value =>
+                    value.toString().toLowerCase().includes(searchLower)
+                );
+            } else {
+                switch(filterField){
+                    case "startDate":
+                        return getFullDate(event["startDate"])?.toString().toLowerCase().includes(searchLower);
+                    case "startTime":
+                        return getTime(event["startDate"])?.toString().toLowerCase().includes(searchLower);
+                    case "status":
+                        return getEventStatus(event["startDate"])?.toString().toLowerCase().includes(searchLower);
+                    default:
+                        return event[filterField]?.toString().toLowerCase().includes(searchLower);
 
+                }
+            }
+        })
+        )
+    },[searchTerm,events])
+
+    
+    console.log("filteredEvents in eventList",filteredEvents)
     return (
         <div className="dna-events-list-container">
             {/* Search and Filter */}
@@ -29,12 +50,12 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete }) => {
                 >
                     <option value="all">All Fields</option>
                     <option value="id">ID</option>
-                    <option value="title">Title</option>
-                    <option value="date">Date</option>
-                    <option value="time">Time</option>
-                    <option value="location">Location</option>
+                    <option value="eventName">Title</option>
+                    <option value="startDate">Date</option>
+                    <option value="startTime">Time</option>
+                    <option value="eventLocation">Location</option>
                     <option value="status">Status</option>
-                    <option value="attendees">Attendees</option>
+                    <option value="noOfAttendees">Attendees</option>
                 </select>
                 <input 
                     type="text"
@@ -43,14 +64,11 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete }) => {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
-                <button className="dna-events-search-btn">
-                    🔍
-                </button>
             </div>
 
             {/* Events Table */}
             <div className="dna-events-table-container">
-                <table className="dna-events-data-table">
+                {<table className="dna-events-data-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -63,36 +81,41 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete }) => {
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        {filteredEvents.map(event => (
-                            <tr key={event.id}>
-                                <td>{event.id}</td>
-                                <td>{event.title}</td>
-                                <td>{event.date}</td>
-                                <td>{event.time}</td>
-                                <td>{event.location}</td>
+                    {(isEventsLoading||!filteredEvents)?
+                            <tr>
+                                <td colSpan="7" style={{ textAlign: 'center' }}>
+                                    <LoaderIcon />
+                                </td>   
+                            </tr>:<tbody>
+                        {filteredEvents&&filteredEvents?.length>0&&filteredEvents?.map((event,index) => (
+                            <tr key={event?.id}>
+                                <td>{index+1}</td>
+                                <td>{event?.eventName}</td>
+                                <td>{getFullDate(event?.startDate)}</td>
+                                <td>{getTime(event?.startDate)}</td>
+                                <td>{event?.eventLocation}</td>
                                 <td>
-                                    <span className={`dna-events-status ${event.status.toLowerCase()}`}>
-                                        {event.status}
+                                    <span className={`dna-events-status ${getEventStatus(event?.startDate)?.toLowerCase()}`}>
+                                        {getEventStatus(event?.startDate)}
                                     </span>
                                 </td>
-                                <td>{event.attendees}</td>
+                                <td>{event.noOfAttendees}</td>
                                 <td>
                                     <button 
                                         className="dna-events-action-btn"
-                                        onClick={() => onEventView(event.id)}
+                                        onClick={() => onEventView(event._id)}
                                     >
                                         View
                                     </button>
                                     <button 
                                         className="dna-events-action-btn"
-                                        onClick={() => onEventEdit(event.id)}
+                                        onClick={() => onEventEdit(event._id)}
                                     >
                                         Edit
                                     </button>
                                     <button 
                                         className="dna-events-action-btn danger"
-                                        onClick={() => onEventDelete(event.id)}
+                                        onClick={() => onEventDelete(event._id)}
                                     >
                                         Delete
                                     </button>
@@ -100,7 +123,7 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete }) => {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+}                </table>}
             </div>
         </div>
     );

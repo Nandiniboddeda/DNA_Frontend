@@ -1,19 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import CreateEvent from './CreateEvent';
 import EventsList from './EventsList';
 import './EventsManagement.css';
+import { useFetchEvents,useCreateEvent, useDeleteEvent, useUpdateEvent } from '../../../api/hooks';
 
 const EventsManagement = ({ onBack }) => {
-    const [events, setEvents] = useState([
-        { id: '#E001', title: 'Medical Conference 2024', date: '2024-03-15', time: '09:00 AM', location: 'Main Hall', status: 'Upcoming', attendees: 250 },
-        { id: '#E002', title: 'Doctor Training Workshop', date: '2024-03-20', time: '02:00 PM', location: 'Training Room A', status: 'Upcoming', attendees: 45 },
-        { id: '#E003', title: 'Patient Awareness Seminar', date: '2024-02-28', time: '10:30 AM', location: 'Conference Room B', status: 'Ongoing', attendees: 120 },
-        { id: '#E004', title: 'Health Check-up Camp', date: '2024-02-25', time: '08:00 AM', location: 'Community Center', status: 'Completed', attendees: 180 },
-        { id: '#E005', title: 'Medical Equipment Expo', date: '2024-04-10', time: '11:00 AM', location: 'Exhibition Hall', status: 'Upcoming', attendees: 350 }
-    ]);
 
-    const handleEventCreated = (newEvent) => {
-        setEvents([...events, newEvent]);
+    const [events, setEvents] = useState([]);
+    const [showCreateModal, setShowCreateModal] = useState(false);
+    const[eventData,setEventData]=useState(null);
+    const[isUpdate,setIsUpdate]=useState(false)
+
+
+
+    const{data:eventsData,isPending:isEventsLoading}= useFetchEvents()
+    const{mutate:createEvent,isPending:isCreationLoading}=useCreateEvent()
+    const{mutate:deleteEvent,isPending:isDeleteLoading}=useDeleteEvent()
+    const{mutate:updateEvent,isPending:isUpdateLoading}=useUpdateEvent()
+    
+    const HandleEventCreated = async(newEvent) => {
+        createEvent(newEvent)
     };
 
     const handleEventView = (eventId) => {
@@ -22,15 +28,30 @@ const EventsManagement = ({ onBack }) => {
 
     const handleEventEdit = (eventId) => {
         console.log('Edit event:', eventId);
+        setIsUpdate(true)
+        setEventData( events.find(event=>event._id===eventId))
+        setShowCreateModal(true)
     };
 
     const handleEventDelete = (eventId) => {
         const confirmDelete = window.confirm('Are you sure you want to delete this event?');
         if (confirmDelete) {
-            setEvents(events.filter(event => event.id !== eventId));
-            alert('Event deleted successfully!');
+            // setEvents(events.filter(event => event.id !== eventId));
+            // alert('Event deleted successfully!');
+            deleteEvent(eventId)
         }
     };
+
+    const handleUpdateEvent=async(newEvent)=>{
+        console.log("Event Createsss",newEvent)
+        updateEvent({eventId:eventData._id,body:newEvent})
+    }
+
+    useEffect(()=>{
+        setEvents(eventsData?.data)
+        console.log({eventsData})
+    },[eventsData])
+        console.log({eventsData})
 
     return (
         <div className="dna-events-management-content">
@@ -44,7 +65,16 @@ const EventsManagement = ({ onBack }) => {
                     <h2>Events Management</h2>
                 </div>
                 <div className="dna-events-header-right">
-                    <CreateEvent onEventCreated={handleEventCreated} />
+                    <CreateEvent 
+                    showCreateModal={showCreateModal} 
+                    setShowCreateModal={setShowCreateModal} 
+                    onEventCreated={HandleEventCreated} 
+                    isCreationLoading={isCreationLoading}
+                    isUpdateLoading={isUpdateLoading}
+                    eventData={eventData} 
+                    setEventData={setEventData}
+                    isUpdateEvent={isUpdate}
+                    handleUpdateEvent={handleUpdateEvent}/>
                 </div>
             </div>
             
@@ -53,6 +83,7 @@ const EventsManagement = ({ onBack }) => {
                 onEventView={handleEventView}
                 onEventEdit={handleEventEdit}
                 onEventDelete={handleEventDelete}
+                isEventsLoading={isEventsLoading}
             />
         </div>
     );
