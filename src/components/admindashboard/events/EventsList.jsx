@@ -4,7 +4,7 @@ import { getFullDate, getTime } from '../../../helpers/dateHandling';
 import { getEventStatus } from '../../../helpers/eventHelpers';
 import { LoaderIcon } from '../../icons/Loader';
 
-const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading}) => {
+const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading,isDeleteLoading,deleteEventId}) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
     const[filteredEvents,setFilteredEvents]=useState([])
@@ -116,8 +116,9 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                                     <button 
                                         className="dna-events-action-btn danger"
                                         onClick={() => onEventDelete(event._id)}
+                                        key={event._id}
                                     >
-                                        Delete
+                                        {(isDeleteLoading&&deleteEventId===event._id)?<LoaderIcon />:"Delete"}
                                     </button>
                                 </td>
                             </tr>
