@@ -86,3 +86,47 @@ export async function getAllUsersInUserDashboard(){
         console.log("Failed to fetch users data", error);
     }
 }
+
+//delete the user in admin  route call
+export async function deleteUserInAdmin (userId) {
+    try {
+        const res = await axiosInstance.delete(`/api/deleteUser/${userId}`)
+
+        console.log("User delete successfully", res.data);
+        toast.success("User deleted successfully...");
+    } catch (error) {
+        console.log("Failed to delete user", error);
+        toast.error("Failed to delete user");
+    }
+}
+
+//get all users in admin dashboard route call
+export async function getAllUsers(){
+    try {
+        const res = await axiosInstance.get(`/api/users`)
+        return res.data
+    } catch (error) {
+        console.log("Failed to fetch users data", error);
+        toast.error("Failed to fetch users data");
+    }
+}
+
+//admin can block the user route call
+export async function blockUserInAdmin(userId){
+    try {
+        const res = await axiosInstance.put(`/api/blockUser/${userId}`)
+        console.log("User blocked successfully", res.data);
+
+        const updatedStatus = res.data.status;
+
+        if(updatedStatus === "blocked"){
+            toast.success("User blocked successfully...");
+        }
+        else{
+            toast.success("User unblocked successfully...");
+        }
+    } catch (error) {
+        console.log("Failed to block user", error);
+        toast.error("Failed to block user");
+    }
+}
