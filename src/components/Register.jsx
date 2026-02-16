@@ -88,7 +88,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                 await onLoginSuccess(formData, 'register');
                 // After successful registration, navigate to login page
                 handleCloseForm();
-                onLogin();
+                // onLogin();
             } catch (error) {
                 // Error is handled by the AuthContext with toast notifications
             } finally {

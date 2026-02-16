@@ -2,11 +2,13 @@ import React, { useState, useRef, useEffect } from 'react';
 import { User, LogOut, Eye, Settings } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import './ProfileIcon.css';
+import { useNavigate } from 'react-router-dom';
 
 const ProfileIcon = ({ onMenuClick }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
+  const navigate=useNavigate()
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -19,9 +21,10 @@ const ProfileIcon = ({ onMenuClick }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async() => {
+    await logout();
     setIsOpen(false);
+    navigate("/landing")
   };
 
   const handleEditProfile = () => {
