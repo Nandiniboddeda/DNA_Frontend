@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Users, Stethoscope, UserCircle, Activity, DollarSign, TrendingUp } from 'lucide-react';
 import './DashboardOverview.css';
 import useAdminUsers from '../../../hooks/AdminHook';
 
@@ -20,7 +21,7 @@ const DashboardOverview = () => {
             <h2>Dashboard Overview</h2>
             <div className="dna-overview-stats-grid">
                 <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon">👥</div>
+                    <div className="dna-overview-stat-icon" style={{background: 'rgba(59, 130, 246, 0.1)'}}><Users size={24} style={{color: '#3b82f6'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Total Users</h3>
                         <span className="dna-overview-stat-number">
@@ -29,35 +30,35 @@ const DashboardOverview = () => {
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon">🟢</div>
+                    <div className="dna-overview-stat-icon" style={{background: 'rgba(16, 185, 129, 0.1)'}}><UserCircle size={24} style={{color: '#10b981'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Active Users</h3>
                         <span className="dna-overview-stat-number">{stats.activeUsers.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon">👨‍⚕️</div>
+                    <div className="dna-overview-stat-icon" style={{background: 'rgba(139, 92, 246, 0.1)'}}><Stethoscope size={24} style={{color: '#8b5cf6'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Total Doctors</h3>
                         <span className="dna-overview-stat-number">{stats.totalDoctors.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon">⚕️</div>
+                    <div className="dna-overview-stat-icon" style={{background: 'rgba(245, 158, 11, 0.1)'}}><Activity size={24} style={{color: '#f59e0b'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Active Doctors</h3>
                         <span className="dna-overview-stat-number">{stats.activeDoctors.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon">💰</div>
+                    <div className="dna-overview-stat-icon" style={{background: 'rgba(16, 185, 129, 0.1)'}}><DollarSign size={24} style={{color: '#10b981'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Total Revenue</h3>
                         <span className="dna-overview-stat-number">${stats.totalRevenue.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon">📈</div>
+                    <div className="dna-overview-stat-icon" style={{background: 'rgba(239, 68, 68, 0.1)'}}><TrendingUp size={24} style={{color: '#ef4444'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Monthly Revenue</h3>
                         <span className="dna-overview-stat-number">${stats.monthlyRevenue.toLocaleString()}</span>

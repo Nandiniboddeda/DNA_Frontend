@@ -138,6 +138,37 @@
     font-size: 0.9rem;
 }
 
+.dna-members-data-table td:nth-child(2),
+.dna-members-data-table td:nth-child(3),
+.dna-members-data-table td:nth-child(4) {
+    max-width: 150px;
+    min-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dna-members-data-table td:nth-child(2):hover,
+.dna-members-data-table td:nth-child(3):hover,
+.dna-members-data-table td:nth-child(4):hover {
+    white-space: normal;
+    overflow: auto;
+    max-height: 60px;
+}
+
+.dna-members-data-table td:nth-child(2):hover::-webkit-scrollbar,
+.dna-members-data-table td:nth-child(3):hover::-webkit-scrollbar,
+.dna-members-data-table td:nth-child(4):hover::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+.dna-members-data-table td:nth-child(2):hover::-webkit-scrollbar-thumb,
+.dna-members-data-table td:nth-child(3):hover::-webkit-scrollbar-thumb,
+.dna-members-data-table td:nth-child(4):hover::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
 .dna-members-data-table tr:hover td {
     background: #f8f9fa;
 }
@@ -165,27 +196,53 @@
 }
 
 .dna-members-action-btn {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 0.25rem 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid #dee2e6;
     border-radius: 6px;
+    background: white;
     cursor: pointer;
-    font-size: 0.8rem;
-    margin-right: 0.5rem;
     transition: all 0.3s ease;
+    margin: 0 0.25rem;
 }
 
-.dna-members-action-btn:hover {
-    background: #0056b3;
+.dna-members-action-btn.view {
+    color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+.dna-members-action-btn.view:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.dna-members-action-btn.edit {
+    color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.dna-members-action-btn.edit:hover {
+    background: #f59e0b;
+    color: white;
 }
 
 .dna-members-action-btn.block {
-    background: #dc3545;
+    color: #ef4444;
+    border-color: #ef4444;
 }
 
 .dna-members-action-btn.block:hover {
-    background: #c82333;
+    background: #ef4444;
+    color: white;
+}
+
+.dna-members-action-btn.unblock {
+    color: #10b981;
+    border-color: #10b981;
+}
+
+.dna-members-action-btn.unblock:hover {
+    background: #10b981;
+    color: white;
 }
 
 /* Confirmation Modal */

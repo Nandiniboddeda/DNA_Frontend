@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Eye, Edit, Trash2, Search } from 'lucide-react';
 import './UsersManagement.css';
 
 const UsersManagement = ({ onBack }) => {
@@ -12,6 +13,10 @@ const UsersManagement = ({ onBack }) => {
 
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
+
+    const handleView = (userId) => {
+        console.log('View user:', userId);
+    };
 
     const handleEdit = (userId) => {
         console.log('Edit user:', userId);
@@ -67,7 +72,7 @@ const UsersManagement = ({ onBack }) => {
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                         <button className="dna-users-search-btn">
-                            🔍
+                            <Search size={16} />
                         </button>
                     </div>
                 </div>
@@ -98,16 +103,22 @@ const UsersManagement = ({ onBack }) => {
                                 <td>{user.joined}</td>
                                 <td>
                                     <button 
-                                        className="dna-users-action-btn"
-                                        onClick={() => handleEdit(user.id)}
+                                        className="dna-users-action-btn view"
+                                        onClick={() => handleView(user.id)}
                                     >
-                                        Edit
+                                        <Eye size={16} />
                                     </button>
                                     <button 
-                                        className="dna-users-action-btn danger"
+                                        className="dna-users-action-btn edit"
+                                        onClick={() => handleEdit(user.id)}
+                                    >
+                                        <Edit size={16} />
+                                    </button>
+                                    <button 
+                                        className="dna-users-action-btn delete"
                                         onClick={() => handleDelete(user.id)}
                                     >
-                                        Delete
+                                        <Trash2 size={16} />
                                     </button>
                                 </td>
                             </tr>
