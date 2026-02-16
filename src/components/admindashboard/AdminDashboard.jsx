@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './AdminDashboard.css';
 import DashboardOverview from './Overview/DashboardOverview';
 import UsersManagement from './Users/UsersManagement';
@@ -6,11 +6,13 @@ import MembersManagement from './Members/MembersManagement';
 import EventsManagement from './events/EventsManagement';
 import SettingsManagement from './Settings/SettingsManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
+import useAdminUsers from '../../hooks/AdminHook';
 
 const AdminDashboard = () => {
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
+    const{refetchUsers}=useAdminUsers()
 
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊' },
@@ -59,6 +61,10 @@ const AdminDashboard = () => {
                 return <DashboardOverview />;
         }
     };
+
+    useEffect(()=>{
+        refetchUsers()
+    },[])
 
     return (
         <div className="dna-admin-dashboard">

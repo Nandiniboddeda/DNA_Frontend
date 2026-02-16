@@ -4,34 +4,84 @@ import { useNavigate } from "react-router-dom";
 import "./axiosIntercepter.css"
 
 function AxiosInterceptor({children}){
-    const[err,setErr]=useState(false)
+    const[authErr,setAuthErr]=useState(false)
+    const[adminErr,setAdminErr]=useState(false)
+    const[userErr,setUserErr]=useState(false)
+
     const navigate=useNavigate()
 
     axiosInstance.interceptors.response.use(
         (response) => response,
         (error) => {
-            console.error("Unauthorized access. Redirecting to login.", error);
+            console.error("Unauthorized access. Redirecting to login.", error.response);
             if (error.response && error.response.status === 401) {
                 console.error("Unauthorized access. Redirecting to login.");
                 // navigate("/landing")
-                setErr(true)
+                setAuthErr(true)
+            }
+            if(error.response && error.response.status === 404 && error.response.data.message==="Admin not found."){
+                console.error("Admin Not Found. Redirecting to login.");
+                // navigate("/landing")
+                setAdminErr(true)
+            }
+            if(error.response && error.response.status === 404 && error.response.data.message==="User not found."){
+                console.error("User Not Found. Redirecting to login.");
+                // navigate("/landing")
+                setUserErr(true)
             }
             return Promise.reject(error);
         }
     )
 
     function handleClick(){
-        navigate("/landing")
-        setErr(false)
+        if(userErr){
+            navigate("/admin")
+        }
+        else{
+            navigate("/landing")
+        }
+        setAuthErr(false)
+        setAdminErr(false)
+        setUserErr(false)
     }
 
     return(
         <>
             {
-              err&&(  
+              authErr&&(  
                 <div className="unauth-div">
                     <div className="unauth-popup">
                         <p>You are Unauthorised please login</p>
+                        <button onClick={()=>handleClick()}>OK</button>
+                    </div>
+                </div>
+                )
+            }
+            {
+              adminErr&&(  
+                <div className="unauth-div">
+                    <div className="unauth-popup">
+                        <p>You are Not an admin! Please login as user</p>
+                        <button onClick={()=>handleClick()}>OK</button>
+                    </div>
+                </div>
+                )
+            }
+            {
+              adminErr&&(  
+                <div className="unauth-div">
+                    <div className="unauth-popup">
+                        <p>You are Not an admin! Please login as user</p>
+                        <button onClick={()=>handleClick()}>OK</button>
+                    </div>
+                </div>
+                )
+            }
+            {
+              userErr&&(  
+                <div className="unauth-div">
+                    <div className="unauth-popup">
+                        <p>You are Not an User! Please login as admin</p>
                         <button onClick={()=>handleClick()}>OK</button>
                     </div>
                 </div>

@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 export async function createEvent(body){
     try{
         
-        const res=await axiosInstance.post("/api/createEvent",body,
+        const res=await axiosInstance.post("/api/admin/createEvent",body,
         { headers: {
           "Content-Type": "multipart/form-data",
         },})
@@ -23,7 +23,7 @@ export async function createEvent(body){
 
 export async function fetchEvents(){
         try{
-            const response=await axiosInstance.get("/api/getEvents")
+            const response=await axiosInstance.get("/api/admin/getEvents")
             return response.data
         }
         catch(err){
@@ -35,7 +35,7 @@ export async function fetchEvents(){
 
 export async function deleteEvent(eventId){
     try{
-        const res=await axiosInstance.delete(`api/deleteEvent/${eventId}`)
+        const res=await axiosInstance.delete(`/api/admin/deleteEvent/${eventId}`)
     
         console.log("Event Deleted Succesfully",res.data)
         toast.success("Event Deleted Successfully")
@@ -51,7 +51,7 @@ export async function deleteEvent(eventId){
 export async function updateEvent(eventId,body){
     console.log("id",eventId,{body})
     try {
-    const res = await axiosInstance.put(`api/updateEvent/${eventId}`, body,{
+    const res = await axiosInstance.put(`/api/admin/updateEvent/${eventId}`, body,{
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -67,7 +67,7 @@ export async function updateEvent(eventId,body){
 
 export async function getAllEvents(){
     try{
-        const res=await axiosInstance.get("/api/getAllEvents")
+        const res=await axiosInstance.get("/api/user/getAllEvents")
         return res.data
     }
     catch(err){
@@ -79,7 +79,7 @@ export async function getAllEvents(){
 //get all users route in user dashboard
 export async function getAllUsersInUserDashboard(){
     try {
-        const res = await axiosInstance.get("/api/userscount");
+        const res = await axiosInstance.get("/api/user/userscount");
         return res.data
     } catch (error) {
         toast.error("Failed to fetch users data");
@@ -90,7 +90,7 @@ export async function getAllUsersInUserDashboard(){
 //delete the user in admin  route call
 export async function deleteUserInAdmin (userId) {
     try {
-        const res = await axiosInstance.delete(`/api/deleteUser/${userId}`)
+        const res = await axiosInstance.delete(`/api/admin/deleteUser/${userId}`)
 
         console.log("User delete successfully", res.data);
         toast.success("User deleted successfully...");
@@ -103,7 +103,7 @@ export async function deleteUserInAdmin (userId) {
 //get all users in admin dashboard route call
 export async function getAllUsers(){
     try {
-        const res = await axiosInstance.get(`/api/users`)
+        const res = await axiosInstance.get(`/api/admin/users`)
         return res.data
     } catch (error) {
         console.log("Failed to fetch users data", error);
@@ -114,7 +114,7 @@ export async function getAllUsers(){
 //admin can block the user route call
 export async function blockUserInAdmin(userId){
     try {
-        const res = await axiosInstance.put(`/api/blockUser/${userId}`)
+        const res = await axiosInstance.put(`/api/admin/blockUser/${userId}`)
         console.log("User blocked successfully", res.data);
 
         const updatedStatus = res.data.status;

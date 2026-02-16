@@ -16,7 +16,7 @@ const useAdminUsers = () => {
 
             const token = localStorage.getItem("token");
 
-            const response = await axiosInstance.get(`/api/users`, {
+            const response = await axiosInstance.get(`/api/admin/users`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 }
@@ -36,7 +36,7 @@ const useAdminUsers = () => {
             setLoading(true);
             setError(null);
 
-            const response = await axiosInstance.post("/api/admin/login", loginData);
+            const response = await axiosInstance.post("/api/auth/adminLogin", loginData);
 
             localStorage.setItem("token", response.data.token);
 
@@ -61,12 +61,12 @@ const useAdminUsers = () => {
         }
     }
 
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (token) {
-            getAllUsers();
-        }
-    }, [])
+    // useEffect(() => {
+    //     const token = localStorage.getItem("token");
+    //     if (token) {
+    //         getAllUsers();
+    //     }
+    // }, [])
 
     return {
         users,
