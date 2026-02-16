@@ -13,6 +13,8 @@ const ViewProfile = ({ onMenuClick }) => {
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [activeTab, setActiveTab] = useState('about');
   const [isManualScroll, setIsManualScroll] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
   const sidebarRef = useRef(null);
   const [ profileImage, setProfileImage] = useState('');
 
@@ -174,12 +176,22 @@ const ViewProfile = ({ onMenuClick }) => {
     onMenuClick('Settings > Edit Profile'); // Go to Profile edit page
   };
 
+  const showCenteredAlert = (message) => {
+    setAlertMessage(message);
+    setShowAlert(true);
+    setTimeout(() => {
+      setShowAlert(false);
+    }, 2000);
+  };
+
   const handleLike = () => {
+    showCenteredAlert('Coming Soon!');
     setIsLiked(!isLiked);
     setLikeCount(prev => isLiked ? prev - 1 : prev + 1);
   };
 
   const handleShare = (platform) => {
+    showCenteredAlert('Coming Soon!');
     setShareCount(prev => prev + 1);
     setShowShareMenu(false);
     // Handle share logic based on platform
@@ -187,6 +199,7 @@ const ViewProfile = ({ onMenuClick }) => {
   };
 
   const copyProfileLink = () => {
+    showCenteredAlert('Coming Soon!');
     navigator.clipboard.writeText(window.location.href);
     setShowShareMenu(false);
     // Show toast notification
@@ -400,7 +413,7 @@ const ViewProfile = ({ onMenuClick }) => {
             <Briefcase size={32} />
             <h2 className="section-title">Experience</h2>
           </div>
-          <div className="">
+          <div className="view-experience">
             {profileData.workExperience.map((exp, index) => (
               <div key={exp.id} className="timeline-item">
                 <div className="timeline-content">
@@ -529,6 +542,19 @@ const ViewProfile = ({ onMenuClick }) => {
               <Image size={64} />
             </div>
             <p>{selectedImage.caption}</p>
+          </div>
+        </div>
+      )}
+    {/* Custom Centered Alert Modal */}
+      {showAlert && (
+        <div className="custom-alert-overlay">
+          <div className="custom-alert-modal">
+            <div className="custom-alert-content">
+              <div className="custom-alert-icon">
+                <CheckCircle size={32} />
+              </div>
+              <p className="custom-alert-message">{alertMessage}</p>
+            </div>
           </div>
         </div>
       )}
