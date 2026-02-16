@@ -3,6 +3,31 @@ import { toast } from "react-toastify";
 
 
 
+
+export async function adminLogin(loginData){
+   try{
+    console.log("loginData in adminLogin",loginData)
+     const res=await axiosInstance.post("/api/auth/adminLogin", loginData);
+     return res.data;
+    }
+    catch(err){
+        toast.error("Error in Login")
+        console.log("Error in Login",err)
+        return err;
+    }
+}
+
+export async function getHomePageData(){
+   try{ 
+    const res=await axiosInstance.get("/api/admin/getHomePageData")
+    return res.data;
+    }
+    catch(err){
+
+        console.log("Error in getHomePageData",err)
+        return err;
+    }}   
+
 export async function createEvent(body){
     try{
         
@@ -13,10 +38,12 @@ export async function createEvent(body){
     
         console.log("Event Created Succesfully",res.data)
         toast.success("Event Created Successfully")
+        return res.data;
     }
-    catch{
+    catch(err){
         toast.error("Failed To Create Event")
         console.log("Failed to create Event",err)
+        return err;
     }
     
 }
@@ -39,10 +66,12 @@ export async function deleteEvent(eventId){
     
         console.log("Event Deleted Succesfully",res.data)
         toast.success("Event Deleted Successfully")
+        return res.data
   }
-    catch{
+    catch(err){
         toast.error("Failed To Delete the Event")
         console.log("Failed to Delete the Event",err)
+        return err;
     }
 }
 
@@ -57,10 +86,12 @@ export async function updateEvent(eventId,body){
         },
       });
     console.log("Event Updated Successfully", res.data);
-    toast.success("Event Updated Successfully");    
+    toast.success("Event Updated Successfully");   
+    return res.data; 
   } catch (err) {
     toast.error("Failed To update the Event");
     console.log("Failed to update the Event", err);
+    return err;
   }
 }
 
@@ -72,7 +103,8 @@ export async function getAllEvents(){
     }
     catch(err){
         toast.err("Failed to fetch Events")
-        console.log("Falied to fetch Events",err.message)
+        console.log("Failed to fetch Events",err.message)
+        return err
     }
 }
 
@@ -84,6 +116,7 @@ export async function getAllUsersInUserDashboard(){
     } catch (error) {
         toast.error("Failed to fetch users data");
         console.log("Failed to fetch users data", error);
+        return error
     }
 }
 
@@ -94,9 +127,11 @@ export async function deleteUserInAdmin (userId) {
 
         console.log("User delete successfully", res.data);
         toast.success("User deleted successfully...");
+        return res.data
     } catch (error) {
         console.log("Failed to delete user", error);
         toast.error("Failed to delete user");
+        return error;
     }
 }
 
@@ -108,6 +143,7 @@ export async function getAllUsers(){
     } catch (error) {
         console.log("Failed to fetch users data", error);
         toast.error("Failed to fetch users data");
+        return error
     }
 }
 
@@ -125,8 +161,22 @@ export async function blockUserInAdmin(userId){
         else{
             toast.success("User unblocked successfully...");
         }
+        return res.data
     } catch (error) {
         console.log("Failed to block user", error);
         toast.error("Failed to block user");
+        return error
+    }
+}
+
+
+export async function getAllRoles(){
+    try{
+        const res=await axiosInstance.get("/api/admin/getRoles")
+        return res
+    }
+    catch(err){
+        console.log("Error in getRoles",err)
+        return err;
     }
 }
