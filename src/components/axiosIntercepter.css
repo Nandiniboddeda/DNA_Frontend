@@ -1,6 +1,6 @@
 
 .unauth-div{
-    position: absolute;
+    position: fixed;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,6 +9,7 @@
     background-color: rgba(0, 0, 0, 0.534);
     backdrop-filter: blur(10px);
     z-index: 9999999;
+    overflow: hidden;
 }
 
 .unauth-popup{
