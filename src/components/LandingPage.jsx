@@ -244,8 +244,8 @@ const LandingPage = () => {
           </nav>
 
           <div className="nav-actions">
-            <button className="btn btn-secondary" onClick={onLogin}>Login</button>
-            <button className="btn btn-primary" onClick={onRegister}>Join Now</button>
+            <button className="btn btn-secondary" onClick={handleLogin}>Login</button>
+            <button className="btn btn-primary" onClick={handleRegister}>Join Now</button>
           </div>
 
           <button className="mobile-menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -278,7 +278,7 @@ const LandingPage = () => {
             </p>
             
             <div className="hero-actions">
-              <button className="btn btn-primary btn-large" onClick={onRegister}>
+              <button className="btn btn-primary btn-large" onClick={handleRegister}>
                 Start Your Journey
                 <ArrowRight size={20} />
               </button>
@@ -482,7 +482,7 @@ const LandingPage = () => {
 
                   <button 
                     className={`pricing-button ${buttonClass}`}
-                    onClick={plan.highlighted ? onRegister : undefined}
+                    // onClick={plan.highlighted ? onRegister : undefined}
                   >
                     {plan.highlighted ? 'Get Started' : 'Launching Soon'}
                     <ArrowRight size={16} />
@@ -536,11 +536,11 @@ const LandingPage = () => {
                 referring, and growing together on DNA.
               </p>
               <div className="cta-actions">
-                <button className="btn btn-primary btn-large" onClick={onRegister}>
+                <button className="btn btn-primary btn-large" onClick={handleRegister}>
                   Join DNA Today
                   <ArrowRight size={20} />
                 </button>
-                <button className="btn btn-outline btn-large" onClick={onLogin}>
+                <button className="btn btn-outline btn-large" onClick={handleLogin}>
                   Sign In
                 </button>
               </div>
@@ -621,6 +621,23 @@ const LandingPage = () => {
           </div>
         </div>
       </footer>
+      
+      {/* Login and Register Forms */}
+      {showLoginForm && (
+        <Login 
+          onClose={handleCloseLogin}
+          onRegister={handleRegister}
+          onLoginSuccess={handleLoginSuccess}
+        />
+      )}
+      
+      {showRegisterForm && (
+        <Register 
+          onClose={handleCloseRegister}
+          onLoginSuccess={handleLoginSuccess}
+          onLogin={handleLogin}
+        />
+      )}
     </div>
   );
 };

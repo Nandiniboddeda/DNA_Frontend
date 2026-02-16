@@ -3,10 +3,13 @@ import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase
 import './Network.css';
 import { useAuth } from '../../../context/AuthContext';
 import { useGetAllUsersInUserDashboard } from '../../../api/hooks';
+import NetworkProfileView from './NetworkProfileView';
 
 const Network = () => {
   const [activeTab, setActiveTab] = useState('connections');
   const [searchTerm, setSearchTerm] = useState('');
+  const [showProfile, setShowProfile] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
   const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
   const { authUser } = useAuth();
 
@@ -53,7 +56,7 @@ const Network = () => {
                 <p className="network-designation">{connection.designation || connection.specialty}</p>
               </div>
               <div className="network-card-actions">
-                <button className="network-btn view-profile">
+                <button className="network-btn view-profile" onClick={() => handleViewProfile(connection)}>
                   View Profile
                 </button>
               </div>
@@ -95,7 +98,7 @@ const Network = () => {
               <p className="network-designation">{connection.designation || connection.specialty}</p>
             </div>
             <div className="network-card-actions">
-              <button className="network-btn view-profile">
+              <button className="network-btn view-profile" onClick={() => handleViewProfile(connection)}>
                 View Profile
               </button>
             </div>
@@ -151,6 +154,16 @@ const Network = () => {
     </div>
   );
 
+  const handleViewProfile = (user) => {
+    setSelectedUser(user);
+    setShowProfile(true);
+  };
+
+  const handleCloseProfile = () => {
+    setShowProfile(false);
+    setSelectedUser(null);
+  };
+
   const renderMessages = () => (
     <div className="messages-list">
       {messages.map((message) => (
@@ -191,48 +204,59 @@ const Network = () => {
 
   return (
     <div className="network-container">
-      <div className="network-header">
-        <h1 className="network-title">Network</h1>
-        <p className="network-subtitle">Connect with healthcare professionals</p>
-      </div>
+      {!showProfile && (
+        <>
+          <div className="network-header">
+            <h1 className="network-title">Network</h1>
+            <p className="network-subtitle">Connect with healthcare professionals</p>
+          </div>
 
-      <div className="network-controls">
-        <div className="network-search">
-          <Search className="network-search-icon" />
-          <input
-            type="text"
-            placeholder="Search network..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="network-search-input"
-          />
-        </div>
+          <div className="network-controls">
+            <div className="network-search">
+              <Search className="network-search-icon" />
+              <input
+                type="text"
+                placeholder="Search network..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="network-search-input"
+              />
+            </div>
 
-        <div className="network-filters">
-          <button className="network-filter-btn">
-            <Filter className="network-filter-icon" />
-            Filter
-          </button>
-        </div>
-      </div>
+            <div className="network-filters">
+              <button className="network-filter-btn">
+                <Filter className="network-filter-icon" />
+                Filter
+              </button>
+            </div>
+          </div>
 
-      <div className="network-tabs">
-        <button
-          className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
-          onClick={() => setActiveTab('connections')}
-        >
-          Connections
-        </button>
-        <button
-          className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
-          onClick={() => setActiveTab('find-doctors')}
-        >
-          Find Doctors
-        </button>
-      </div>
+          <div className="network-tabs">
+            <button
+              className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
+              onClick={() => setActiveTab('connections')}
+            >
+              Connections
+            </button>
+            <button
+              className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
+              onClick={() => setActiveTab('find-doctors')}
+            >
+              Find Doctors
+            </button>
+          </div>
+        </>
+      )}
 
       <div className="network-content">
-        {renderContent()}
+        {showProfile ? (
+          <NetworkProfileView 
+            user={selectedUser} 
+            onClose={handleCloseProfile} 
+          />
+        ) : (
+          renderContent()
+        )}
       </div>
     </div>
   );
