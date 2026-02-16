@@ -1,4 +1,4 @@
-/* DNA Admin Dashboard - Professional Medical Theme */
+/* DNA Admin Dashboard - Using Doctor Dashboard Styles */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -8,24 +8,99 @@
     box-sizing: border-box;
 }
 
-.dna-admin-dashboard {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+/* Doctor Dashboard Container and Sidebar Styles */
+.dashboard-container {
+  min-height: 100vh;
+  background: #FFFFFF;
+  display: flex;
 }
 
-/* Header */
-.dna-dashboard-header {
-    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
-    color: white;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+.dashboard-sidebar {
+  width: 256px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  background: #FFFFFF;
+  border-right: 1px solid #E5E5E5;
+  box-shadow: 4px 0 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 40;
+}
+
+.dashboard-sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.dashboard-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dna-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.dashboard-logo-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.dashboard-main {
+  flex: 1;
+  margin-left: 256px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Doctor Dashboard Header Styles */
+.dashboard-header {
+  background: #FFFFFF;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #E5E5E5;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.dashboard-header-content {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: visible;
+}
+
+.dashboard-header-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.dashboard-header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: visible;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 24px;
+  background: #F9FAFB;
 }
 
 .dna-header-left {
@@ -153,71 +228,92 @@
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 1.7rem;
-    background: none;
+    padding: 0.875rem 1.5rem;
+    background: transparent;
     border: none;
-    text-align: left;
+    border-left: 4px solid transparent;
+    color: #4B5563;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
-    border-left: 2px solid transparent;
-    box-sizing: border-box;
-    color: rgba(255, 255, 255, 0.7);
-    font-weight: 500;
     position: relative;
-    overflow: hidden;
-    justify-content: flex-start;
-    height: 40px;
-    margin-bottom: 10px;
-}
-
-.dna-nav-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
+    margin-bottom: 2px;
 }
 
 .dna-nav-item:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: #F3F4F6;
     border-left-color: #b11226;
-    color: white;
-    transform: translateX(2px);
-    box-shadow: 0 1px 6px rgba(177, 18, 38, 0.3);
-    width: 100%;
-}
-
-.dna-nav-item:hover::before {
-    left: 100%;
+    color: #1F2937;
 }
 
 .dna-nav-item.active {
-    background: linear-gradient(90deg, rgba(177, 18, 38, 0.4) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(177, 18, 38, 0.1) 0%, transparent 100%);
     border-left-color: #b11226;
-    color: white;
+    color: #b11226;
     font-weight: 600;
-    width: 98%;
-    box-shadow: inset 0 0 15px rgba(177, 18, 38, 0.2);
-    transform: translateX(1px);
 }
 
 .dna-nav-icon {
-    font-size: 1.3rem;
-    width: 24px;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+    min-width: 24px;
     text-align: center;
-    flex-shrink: 0;
 }
 
 .dna-nav-label {
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.5px;
+    flex: 1;
     text-align: left;
+}
+
+.dna-profile-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dna-profile-btn {
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    color: #4B5563;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dna-profile-btn:hover {
+    background: #E5E7EB;
+    border-color: #D1D5DB;
+}
+
+.dna-logout-btn-hover {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    margin-right: 0.5rem;
+    background: white;
+    color: #DC2626;
+    border: 1px solid #E5E7EB;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     white-space: nowrap;
+    z-index: 1000;
+}
+
+.dna-logout-btn-hover:hover {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
 }
 
 /* Main Content */
