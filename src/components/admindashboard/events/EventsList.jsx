@@ -3,6 +3,7 @@ import './EventsList.css';
 import { getFullDate, getTime } from '../../../helpers/dateHandling';
 import { getEventStatus } from '../../../helpers/eventHelpers';
 import { LoaderIcon } from '../../icons/Loader';
+import { Eye, Edit, Trash2 } from 'lucide-react';
 
 const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading,isDeleteLoading,deleteEventId}) => {
     const [searchTerm, setSearchTerm] = useState('');
@@ -101,25 +102,35 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                                 </td>
                                 <td>{event.noOfAttendees}</td>
                                 <td>
-                                    <button 
-                                        className="dna-events-action-btn"
-                                        onClick={() => onEventView(event._id)}
-                                    >
-                                        View
-                                    </button>
-                                    <button 
-                                        className="dna-events-action-btn"
-                                        onClick={() => onEventEdit(event._id)}
-                                    >
-                                        Edit
-                                    </button>
-                                    <button 
-                                        className="dna-events-action-btn danger"
-                                        onClick={() => onEventDelete(event._id)}
-                                        key={event._id}
-                                    >
-                                        {(isDeleteLoading&&deleteEventId===event._id)?<LoaderIcon />:"Delete"}
-                                    </button>
+                                    <div className="dna-events-action-btns">
+                                        <button 
+                                            className="dna-events-action-btn view"
+                                            onClick={() => onEventView(event._id)}
+                                            title="View"
+                                        >
+                                            <Eye size={16} />
+                                        </button>
+                                        <button 
+                                            className="dna-events-action-btn edit"
+                                            onClick={() => onEventEdit(event._id)}
+                                            title="Edit"
+                                        >
+                                            <Edit size={16} />
+                                        </button>
+                                        <button 
+                                            className="dna-events-action-btn delete"
+                                            onClick={() => onEventDelete(event._id)}
+                                            key={event._id}
+                                            title="Delete"
+                                            disabled={isDeleteLoading && deleteEventId === event._id}
+                                        >
+                                            {isDeleteLoading && deleteEventId === event._id ? (
+                                                <LoaderIcon />
+                                            ) : (
+                                                <Trash2 size={16} />
+                                            )}
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         ))}
