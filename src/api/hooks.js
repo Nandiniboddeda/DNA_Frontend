@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createEvent, deleteEvent, fetchEvents,getAllEvents,updateEvent } from "./routes";
+import { createEvent, deleteEvent, fetchEvents,getAllEvents,updateEvent, getAllUsersInUserDashboard, deleteUserInAdmin, getAllUsers, blockUserInAdmin } from "./routes";
 
 
 
@@ -51,5 +51,49 @@ export function useGetAllEvents(){
         queryKey:[],
         queryFn:()=>getAllEvents(),
         refetchOnWindowFocus:false
+    })
+}
+
+//get all users in user dashboard
+export function useGetAllUsersInUserDashboard(){
+    return useQuery({
+        queryKey:["getAllUsersInUserDashboard"],
+        queryFn: ()=>getAllUsersInUserDashboard(),
+        refetchOnWindowFocus: false
+    })
+}
+
+
+//delete the user in admin hook
+export function useDeleteUserInAdmin(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn: (userId)=> deleteUserInAdmin(userId),
+        onSuccess: async() =>{
+            await queryClient.invalidateQueries({ queryKey: ["adminUsers"] });
+        }
+    })
+}
+
+//getAll users in Admin dashboard hook
+export function useAdminUsersData (){
+    return useQuery({
+        queryKey:["adminUsers"],
+        queryFn: ()=> getAllUsers(),
+        refetchOnWindowFocus: false
+    })
+}
+
+
+//bloack the user in admin hook
+export function useBlockUserInAdmin(){
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        queryKey: ["blockUserInAdmin"],
+        mutationFn: (userId) =>blockUserInAdmin(userId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({ queryKey: ["adminUsers"] });
+        }
     })
 }

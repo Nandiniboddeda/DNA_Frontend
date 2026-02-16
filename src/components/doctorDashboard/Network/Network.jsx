@@ -1,26 +1,24 @@
 import React, { useState } from 'react';
 import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase } from 'lucide-react';
 import './Network.css';
-import useUserHook from '../../../hooks/UserHook';
 import { useAuth } from '../../../context/AuthContext';
+import { useGetAllUsersInUserDashboard } from '../../../api/hooks';
 
 const Network = () => {
   const [activeTab, setActiveTab] = useState('connections');
   const [searchTerm, setSearchTerm] = useState('');
-  const { users, loading } = useUserHook();
+  const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
   const { authUser } = useAuth();
 
   // Filter out the logged-in user from connections
-  const connections = users ? users.filter(user => user._id !== authUser?._id) : [];
+  const connections = [];
 
-  const findDoctors = [];
-
-  const groups = [];
+  const findDoctors = users ? users?.usersList.filter(user => user._id !== authUser?._id) : [];;
 
   const messages = [];
 
   const renderConnections = () => {
-    if (loading) {
+    if (isFetchLoading) {
       return (
         <div className="network-loading">
           <div className="loading-spinner">Loading connections...</div>
@@ -61,8 +59,8 @@ const Network = () => {
               </div>
             </div>
             <div className="network-card-body">
-              
-              
+
+
             </div>
             <div className="network-actions">
               <button className="network-btn connect">
@@ -82,37 +80,38 @@ const Network = () => {
 
   const renderFindDoctors = () => (
     <div className="network-grid">
-      {findDoctors.map((doctor) => (
-        <div key={doctor.id} className="network-card">
-          <div className="network-avatar">
-            {doctor.avatar ? (
-              <img src={doctor.avatar} alt={doctor.name} />
-            ) : (
-              <Users className="network-avatar-icon" />
-            )}
+      {findDoctors.map((connection) => (
+        <div key={connection.id} className="network-card">
+          <div className="network-card-header">
+            <div className="network-avatar">
+              {connection.profilepic ? (
+                <img src={connection.profilepic} alt={connection.fullName || connection.name} />
+              ) : (
+                <Users className="network-avatar-icon" />
+              )}
+            </div>
+            <div className="network-user-info">
+              <h3 className="network-name">{connection.fullName || connection.name}</h3>
+              <p className="network-designation">{connection.designation || connection.specialty}</p>
+            </div>
+            <div className="network-card-actions">
+              <button className="network-btn view-profile">
+                View Profile
+              </button>
+            </div>
           </div>
-          <div className="network-info">
-            <h3 className="network-name">{doctor.name}</h3>
-            <p className="network-specialty">{doctor.specialty}</p>
-            <div className="network-meta">
-              <div className="network-meta-item">
-                <MapPin className="network-meta-icon" />
-                <span>{doctor.location}</span>
-              </div>
-              <div className="network-meta-item">
-                <Briefcase className="network-meta-icon" />
-                <span>{doctor.experience}</span>
-              </div>
-            </div>
-            <div className="network-rating">
-              <Star className="network-rating-icon" />
-              <span>{doctor.rating}</span>
-            </div>
+          <div className="network-card-body">
+
+
           </div>
           <div className="network-actions">
             <button className="network-btn connect">
               <UserPlus />
               Connect
+            </button>
+            <button className="network-btn message">
+              <MessageCircle />
+              Message
             </button>
           </div>
         </div>
@@ -208,7 +207,7 @@ const Network = () => {
             className="network-search-input"
           />
         </div>
-        
+
         <div className="network-filters">
           <button className="network-filter-btn">
             <Filter className="network-filter-icon" />
@@ -229,12 +228,6 @@ const Network = () => {
           onClick={() => setActiveTab('find-doctors')}
         >
           Find Doctors
-        </button>
-        <button
-          className={`network-tab ${activeTab === 'groups' ? 'active' : ''}`}
-          onClick={() => setActiveTab('groups')}
-        >
-          Groups
         </button>
       </div>
 

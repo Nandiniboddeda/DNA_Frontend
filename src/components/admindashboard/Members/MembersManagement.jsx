@@ -1,22 +1,29 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './MembersManagement.css';
-import useAdminUsers from '../../../hooks/AdminHook';
+import { Trash } from 'lucide-react';
+import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin } from '../../../api/hooks';
 
 const MembersManagement = ({ onBack }) => {
-    const [members, setMembers] = useState([
-        { id: '#M001', name: 'Dr. Sarah Johnson', designation: 'Cardiology', status: 'Active', phone: '+1-555-0101', joined: '2023-06-15' },
-        { id: '#M002', name: 'Dr. Michael Chen', designation: 'Neurology', status: 'Active', phone: '+1-555-0102', joined: '2023-08-20' },
-        { id: '#M003', name: 'Dr. Emily Davis', designation: 'Pediatrics', status: 'Active', phone: '+1-555-0103', joined: '2023-09-10' },
-        { id: '#M004', name: 'Dr. James Wilson', designation: 'Orthopedics', status: 'Inactive', phone: '+1-555-0104', joined: '2023-11-05' },
-        { id: '#M005', name: 'Dr. Lisa Anderson', designation: 'Dermatology', status: 'Active', phone: '+1-555-0105', joined: '2024-01-12' }
-    ]);
+    const [members, setMembers] = useState([]);
 
     const [showBlockConfirm, setShowBlockConfirm] = useState(null);
-    const [blockedMembers, setBlockedMembers] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
 
-    const { users, loading } = useAdminUsers();
+    const { mutate: deleteUserInAdmin, isLoading: isDeleteLoading } = useDeleteUserInAdmin();
+    const { data, isLoading: loading } = useAdminUsersData();
+    const { mutate: blockUserInAdmin } = useBlockUserInAdmin();
+
+
+    const users = data?.usersList || [];
+    const totalUsers = data?.totalusers || 0;
+
+    console.log("users in members management", users);
+
+    useEffect(() => {
+        setMembers(users);
+    }, [users])
 
     console.log("something users", users);
     const handleView = (memberId) => {
@@ -27,26 +34,9 @@ const MembersManagement = ({ onBack }) => {
         console.log('Edit member:', memberId);
     };
 
-    const handleBlock = (memberId) => {
-        setShowBlockConfirm(memberId);
-    };
 
     const handleConfirmBlock = () => {
-        console.log('Block member:', showBlockConfirm);
-
-        // Update member status to 'Blocked'
-        setMembers(prevMembers =>
-            prevMembers.map(member =>
-                member.id === showBlockConfirm
-                    ? { ...member, status: 'Blocked' }
-                    : member
-            )
-        );
-
-        // Add to blocked members list
-        setBlockedMembers(prev => [...prev, showBlockConfirm]);
-
-        alert(`Member ${showBlockConfirm} has been blocked temporarily.`);
+        blockUserInAdmin(showBlockConfirm);
         setShowBlockConfirm(null);
     };
 
@@ -72,9 +62,15 @@ const MembersManagement = ({ onBack }) => {
         setShowBlockConfirm(null);
     };
 
-    const handleDelete = (memberId) => {
-        console.log('Delete member:', memberId);
+    const handleConfirmDelete = () => {
+        deleteUserInAdmin(showDeleteConfirm);
+        setShowDeleteConfirm(null);
     };
+
+    const handleCancelDelete = () => {
+        setShowDeleteConfirm(null);
+    }
+
 
     // Filter members based on search and filter
     const filteredMembers = members.filter(member => {
@@ -89,8 +85,8 @@ const MembersManagement = ({ onBack }) => {
         }
     });
 
-    const formatJoinDate = (createdAt) =>{
-        if(!createdAt)return "_";
+    const formatJoinDate = (createdAt) => {
+        if (!createdAt) return "_";
         const date = new Date(createdAt);
 
         return date.toLocaleDateString("en-GB", {
@@ -99,6 +95,8 @@ const MembersManagement = ({ onBack }) => {
             year: "numeric"
         })
     }
+
+
     return (
         <div className="dna-members-content">
             <div className="dna-members-page-header">
@@ -167,7 +165,7 @@ const MembersManagement = ({ onBack }) => {
                                 </td>
                             </tr>
                         )}
-                        {!loading && users.map((member, index) => {
+                        {!loading && members.map((member, index) => {
                             const status = member.status || "Active";
                             const joined = member.createdAt
                                 ? new Date(member.createdAt).toLocaleDateString()
@@ -205,21 +203,28 @@ const MembersManagement = ({ onBack }) => {
                                             Edit
                                         </button>
 
-                                        {blockedMembers.includes(member._id) ? (
+                                        {member.status === "Blocked" ? (
                                             <button
                                                 className="dna-members-action-btn"
-                                                onClick={() => handleUnblock(member._id)}
+                                                onClick={() => setShowBlockConfirm(member._id)}
                                             >
                                                 Unblock
                                             </button>
                                         ) : (
                                             <button
                                                 className="dna-members-action-btn block"
-                                                onClick={() => handleBlock(member._id)}
+                                                onClick={() => setShowBlockConfirm(member._id)}
                                             >
                                                 Block
                                             </button>
                                         )}
+
+                                        <button
+                                            className="dna-members-action-btn"
+                                            onClick={() => setShowDeleteConfirm(member._id)}
+                                        >
+                                            <Trash size={14} />
+                                        </button>
                                     </td>
                                 </tr>
                             );
@@ -234,8 +239,18 @@ const MembersManagement = ({ onBack }) => {
                 <div className="dna-members-confirm-overlay">
                     <div className="dna-members-confirm-modal">
                         <div className="dna-members-confirm-content">
-                            <h3>Block Member</h3>
-                            <p>Are you sure you want to block this member?</p>
+                            <h3>
+                                {members.find(m => m._id === showBlockConfirm)?.status === "Blocked"
+                                    ? "Unblock Member"
+                                    : "Block Member"}
+                            </h3>
+
+                            <p>
+                                {members.find(m => m._id === showBlockConfirm)?.status === "Blocked"
+                                    ? "Are you sure you want to unblock this member?"
+                                    : "Are you sure you want to block this member?"}
+                            </p>
+
                             <div className="dna-members-confirm-actions">
                                 <button
                                     className="dna-members-confirm-btn dna-members-confirm-yes"
@@ -254,6 +269,35 @@ const MembersManagement = ({ onBack }) => {
                     </div>
                 </div>
             )}
+            {/* DELETE CONFIRM */}
+            {
+                showDeleteConfirm && (
+                    <div className="dna-members-confirm-overlay">
+                        <div className="dna-members-confirm-modal">
+                            <div className="dna-members-confirm-content">
+                                <h3>Delete Member</h3>
+                                <p>Are you sure you want to delete this member?</p>
+
+                                <div className="dna-members-confirm-actions">
+                                    <button
+                                        className="dna-members-confirm-btn dna-members-confirm-yes"
+                                        onClick={handleConfirmDelete}
+                                    >
+                                        Yes
+                                    </button>
+
+                                    <button
+                                        className="dna-members-confirm-btn dna-members-confirm-no"
+                                        onClick={handleCancelDelete}
+                                    >
+                                        No
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )
+            }
         </div>
     );
 };
