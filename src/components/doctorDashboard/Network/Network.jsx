@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase } from 'lucide-react';
+import { Users, UserPlus, MessageCircle, Search, Star, MapPin, Briefcase } from 'lucide-react';
 import './Network.css';
 import { useAuth } from '../../../context/AuthContext';
 import { useGetAllUsersInUserDashboard } from '../../../api/hooks';
@@ -208,12 +208,6 @@ const Network = () => {
           />
         </div>
 
-        <div className="network-filters">
-          <button className="network-filter-btn">
-            <Filter className="network-filter-icon" />
-            Filter
-          </button>
-        </div>
       </div>
 
       <div className="network-tabs">

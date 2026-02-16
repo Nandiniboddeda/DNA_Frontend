@@ -1,45 +1,59 @@
-import React from 'react';
-import { User, Shield, Bell, Lock } from 'lucide-react';
+import React, { useState } from 'react';
+import { User, Shield, Bell, Lock, X } from 'lucide-react';
 import './Settings.css';
 
 const Settings = () => {
+  const [showPopup, setShowPopup] = useState(false);
+
+  const handleCardClick = () => {
+    setShowPopup(true);
+  };
+
+  const handleClosePopup = (e) => {
+    if (e) e.stopPropagation();
+    setShowPopup(false);
+  };
+
   return (
     <div className="settings-container">
       <div className="settings-header">
-        <h1>Settings</h1>
         <p>Manage your account settings and preferences</p>
       </div>
 
       <div className="settings-content">
         <div className="settings-info">
-          <div className="info-card">
+          <div className="info-card" onClick={handleCardClick}>
             <User className="info-icon" />
             <h3>Profile</h3>
-            {/*<p>Manage your personal information and professional details</p>
-            <p className="info-note">Use the navigation menu to access profile settings</p>*/}
           </div> 
           
-          <div className="info-card">
+          <div className="info-card" onClick={handleCardClick}>
             <Shield className="info-icon" />
             <h3>Privacy</h3>
-            {/*<p>Control your privacy and data sharing preferences</p>
-            <p className="info-note">Use the navigation menu to access privacy settings</p>*/}
           </div>
           
-          <div className="info-card">
+          <div className="info-card" onClick={handleCardClick}>
             <Bell className="info-icon" />
             <h3>Notifications</h3>
-            {/*<p>Manage how and when you receive notifications</p>
-            <p className="info-note">Use the navigation menu to access notification settings</p>*/}
           </div>
           
-          <div className="info-card">
+          <div className="info-card" onClick={handleCardClick}>
             <Lock className="info-icon" />
             <h3>Security</h3>
-            {/*<p>Manage your account security and authentication</p>
-            <p className="info-note">Use the navigation menu to access security settings</p>*/}
           </div>
         </div>
+
+        {showPopup && (
+          <div className="popup-overlay" onClick={handleClosePopup}>
+            <div className="popup-content" onClick={(e) => e.stopPropagation()}>
+              <button className="close-button" onClick={handleClosePopup}>
+                <X size={20} />
+              </button>
+              <h2>Coming Soon</h2>
+              <p>This feature is under development and will be available soon!</p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
