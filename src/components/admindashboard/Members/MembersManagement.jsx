@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './MembersManagement.css';
-import { Trash } from 'lucide-react';
+import { Trash, Search, Eye, Edit, Ban } from 'lucide-react';
 import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin } from '../../../api/hooks';
 
 const MembersManagement = ({ onBack }) => {
@@ -131,7 +131,7 @@ const MembersManagement = ({ onBack }) => {
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                         <button className="dna-members-search-btn">
-                            🔍
+                            <Search size={16} />
                         </button>
                     </div>
                 </div>
@@ -190,17 +190,17 @@ const MembersManagement = ({ onBack }) => {
 
                                     <td>
                                         <button
-                                            className="dna-members-action-btn"
+                                            className="dna-members-action-btn view"
                                             onClick={() => handleView(member._id)}
                                         >
-                                            View
+                                            <Eye size={16} />
                                         </button>
 
                                         <button
-                                            className="dna-members-action-btn"
+                                            className="dna-members-action-btn edit"
                                             onClick={() => handleEdit(member._id)}
                                         >
-                                            Edit
+                                            <Edit size={16} />
                                         </button>
 
                                         {member.status === "Blocked" ? (
@@ -208,14 +208,14 @@ const MembersManagement = ({ onBack }) => {
                                                 className="dna-members-action-btn"
                                                 onClick={() => setShowBlockConfirm(member._id)}
                                             >
-                                                Unblock
+                                                <Ban size={16} />
                                             </button>
                                         ) : (
                                             <button
                                                 className="dna-members-action-btn block"
                                                 onClick={() => setShowBlockConfirm(member._id)}
                                             >
-                                                Block
+                                                <Ban size={16} />
                                             </button>
                                         )}
 

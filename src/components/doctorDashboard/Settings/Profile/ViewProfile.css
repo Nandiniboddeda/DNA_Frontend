@@ -23,9 +23,6 @@
   box-sizing: border-box;
 
 }
-
-
-
 /* Profile Actions */
 
 .profile-actions {
@@ -193,9 +190,6 @@
   transition: background 0.2s ease;
 
 }
-
-
-
 .profile-actions-top-right .share-dropdown button:hover {
 
   background: #f3f4f6;
@@ -211,9 +205,6 @@
   gap: 1rem;
 
 }
-
-
-
 .like-button, .share-button, .edit-profile-button {
 
   display: flex;
@@ -252,8 +243,6 @@
 
 }
 
-
-
 .edit-profile-button {
 
   background: linear-gradient(135deg, #f45252 0%, #d81d1d 100%);
@@ -264,8 +253,6 @@
 
 }
 
-
-
 .edit-profile-button:hover {
 
   background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
@@ -273,8 +260,6 @@
   box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
 
 }
-
-
 
 .like-button.liked {
 
@@ -286,15 +271,11 @@
 
 }
 
-
-
 .share-container {
 
   position: relative;
 
 }
-
-
 
 .share-dropdown {
 
@@ -321,8 +302,6 @@
   overflow: hidden;
 
 }
-
-
 
 .share-dropdown button {
 
