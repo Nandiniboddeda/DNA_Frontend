@@ -8,14 +8,18 @@ import EventsManagement from './events/EventsManagement';
 import SettingsManagement from './Settings/SettingsManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 import useAdminUsers from '../../hooks/AdminHook';
+import { useFetchHomePageData } from '../../api/hooks';
 
 const AdminDashboard = () => {
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
-    const{refetchUsers}=useAdminUsers()
+    // const{refetchUsers}=useAdminUsers()
     const [profileClicked, setProfileClicked] = useState(false);
 
+    const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
+
+    console.log("Home page Data",homePageData)
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊' },
         { id: 'users', label: 'Users', icon: '👥' },
@@ -62,7 +66,7 @@ const AdminDashboard = () => {
     const renderContent = () => {
         switch(activeSection) {
             case 'dashboard':
-                return <DashboardOverview />;
+                return <DashboardOverview membersCount={homePageData?.data?.membersCount} isFetchLoading={isFetchLoading}/>;
             case 'users':
                 return <UsersManagement onBack={handleBack} />;
             case 'roles':
@@ -78,9 +82,9 @@ const AdminDashboard = () => {
         }
     };
 
-    useEffect(()=>{
-        refetchUsers()
-    },[])
+    // useEffect(()=>{
+    //     refetchUsers()
+    // },[])
 
     return (
         <div className="dashboard-container">
