@@ -11,12 +11,12 @@ const MembersManagement = ({ onBack }) => {
     const [filterField, setFilterField] = useState('all');
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
 
-    const { mutate: deleteUserInAdmin, isLoading: isDeleteLoading } = useDeleteUserInAdmin();
-    const { data, isLoading: loading } = useAdminUsersData();
+    const { mutate: deleteUserInAdmin, isPending: isDeleteLoading } = useDeleteUserInAdmin();
+    const { data, isPending: loading } = useAdminUsersData();
     const { mutate: blockUserInAdmin } = useBlockUserInAdmin();
 
 
-    const users = data?.usersList || [];
+    const users = data?.data || [];
     const totalUsers = data?.totalusers || 0;
 
     console.log("users in members management", users);

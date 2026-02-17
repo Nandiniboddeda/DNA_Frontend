@@ -13,8 +13,8 @@ function AxiosInterceptor({children}){
     axiosInstance.interceptors.response.use(
         (response) => response,
         (error) => {
-            console.error("Unauthorized access. Redirecting to login.", error.response);
-            if (error.response && error.response.status === 401) {
+            console.error("Error in res", error.response);
+            if (error.response && error.response.status === 401&& error.response.data.message!=="Invalid credentials") {
                 console.error("Unauthorized access. Redirecting to login.");
                 // navigate("/landing")
                 setAuthErr(true)
