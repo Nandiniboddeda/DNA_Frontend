@@ -1,0 +1,56 @@
+import { Users, UserPlus, MessageCircle } from "lucide-react";
+import './Network.css';
+
+const Connections = ({ getConnections }) => {
+
+
+    return (
+        <div className="network-grid">
+            {getConnections?.map((connection) => {
+
+                const myUserId = JSON.parse(localStorage.getItem("user"))?._id;
+
+                // Split the custom _id
+                const [firstId, secondId] = connection._id.split("_._");
+
+                const isFirstUser = firstId === myUserId;
+
+                const fullName = isFirstUser
+                    ? connection.receiverFullName
+                    : connection.senderFullName;
+
+                const designation = isFirstUser
+                    ? connection.receiverDesignation
+                    : connection.senderDesignation;
+
+                const profilePic = isFirstUser
+                    ? connection.receiverProfilePic
+                    : connection.senderProfilePic;
+
+                return (
+                    <div key={connection._id} className="network-card">
+                        <div className="network-card-header">
+                            <div className="network-avatar">
+                                {profilePic ? (
+                                    <img src={profilePic} alt={fullName} />
+                                ) : (
+                                    <Users />
+                                )}
+                            </div>
+
+                            <div className="network-user-info">
+                                <h3>{fullName}</h3>
+                                <p className="network-designation">
+                                    {designation}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    );
+
+}
+
+export default Connections;

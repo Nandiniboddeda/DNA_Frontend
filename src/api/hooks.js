@@ -1,7 +1,49 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createEvent, deleteEvent, fetchEvents,getAllEvents,updateEvent, getAllUsersInUserDashboard, deleteUserInAdmin, getAllUsers, blockUserInAdmin } from "./routes";
+import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createEvent,
+     deleteEvent,
+      fetchEvents,
+      getAllEvents,
+      updateEvent,
+     getAllUsersInUserDashboard, 
+     deleteUserInAdmin,
+     getAllUsers,
+     blockUserInAdmin,
+      adminLogin, 
+      getHomePageData, 
+      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
+import { toast } from "react-toastify";
 
 
+
+
+export function useAdminLogin(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(loginData)=>adminLogin(loginData),
+        onSuccess:(response)=>{
+            toast.success("Login Successfull")
+             localStorage.setItem("token", response.token);
+            console.log("admin login response :- ", response);
+        },
+        onError:(err)=>{
+            console.log("Error in Admin Login",err)
+            toast.error(err?.response?.data?.message)
+        }
+    })
+}
+
+export function useFetchHomePageData(){
+    return useQuery({
+        queryFn:()=>getHomePageData(),
+        refetchOnWindowFocus:false,
+        onSuccess:(res)=>{
+            console.log("Fetched Home Page Data",res)
+        },
+        onError:(err)=>{
+            console.log("Error in Home Page Data",err)
+        }
+    })
+}
 
 export function useFetchEvents(){
     return useQuery(
@@ -54,6 +96,17 @@ export function useGetAllEvents(){
     })
 }
 
+
+export function useFetchAllRoles(){
+    return useQuery({
+        queryKey:["roles"],
+        queryFn:()=>getAllRoles(),
+        refetchOnWindowFocus:false
+
+    })
+}
+
+
 //get all users in user dashboard
 export function useGetAllUsersInUserDashboard(){
     return useQuery({
@@ -97,3 +150,52 @@ export function useBlockUserInAdmin(){
         }
     })
 }
+
+//send the request hook
+export function useSendRequest() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["sendRequest"],
+        mutationFn: (body) => sendRequest(body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] })
+        }
+    })
+}
+
+//get all pending requests hook
+export function useGetAllPendingRequests() {
+    return useQuery({
+        queryKey: ["getPendingRequests"],
+        queryFn: () => getPendingRequests(),
+        refetchOnWindowFocus: false
+    })
+}
+
+
+
+//accept connection request call
+export function useAcceptRequest() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ requestId, status }) =>
+            acceptRequest(requestId, { status }),
+
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
+            queryClient.invalidateQueries({ queryKey: ["getAllConnections"] });
+        }
+    })
+}
+
+
+// connection request hook
+export function useGetAllConnections() {
+    return useQuery({
+        queryKey: ["getAllConnections"],
+        queryFn: () => getAllConnections(),
+        refetchOnWindowFocus: false
+    })
+}
+

@@ -135,7 +135,16 @@ const CreateEvent = ({ onBack, onEventCreated ,
                 <div className="dna-create-event-modal-overlay">
                     <div className="dna-create-event-modal">
                         <div className="dna-create-event-modal-content">
-                            <h3>Create New Event</h3>
+                            <div className="dna-create-event-modal-header">
+                                <button 
+                                    className="dna-create-event-back-btn"
+                                    onClick={handleCloseModal}
+                                    title="Back to Events"
+                                >
+                                    &times;
+                                </button>
+                                <h3>{isUpdateEvent ? 'Update Event' : 'Create New Event'}</h3>
+                            </div>
                             <div className="dna-create-event-form-grid">
                                 <div className="dna-create-event-form-item">
                                     <label>Event Name *</label>

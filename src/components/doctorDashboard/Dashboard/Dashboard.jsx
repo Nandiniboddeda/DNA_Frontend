@@ -31,16 +31,18 @@ const Dashboard = () => {
 
   const { upcomingEvents, setUpcomingEvents, currentEvents,
     setCurrentEvents, pastEvents, setPastEvents } = useAuth()
-  
+
   const { data: usersCount } = useGetAllUsersInUserDashboard();
-  
+
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [welMsgType,setWelMsgType]=useState(null)
+  const [welMsgType, setWelMsgType] = useState(null)
 
 
 
-  const { data: allEvents, isLoading: isFetchLoading } = useGetAllEvents()
+  const { data: allEvents, isLoading: isFetchLoading, error } = useGetAllEvents()
+  console.log("allEvents", allEvents)
+  console.log("errro in fetching events", error)
 
   const handleMenuClick = (item) => {
     setActiveMenuItem(item);
@@ -51,32 +53,32 @@ const Dashboard = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
-  useEffect(()=>{
-    const now=new Date().toLocaleTimeString("en-In",{
-      
-      hour:"2-digit",
+  useEffect(() => {
+    const now = new Date().toLocaleTimeString("en-In", {
+
+      hour: "2-digit",
       // minute:"2-digit",
-      hour12:false
+      hour12: false
 
     });
-    console.log("nowwwwwwww",now)
-    if(4<=now&&now<12){
+    console.log("nowwwwwwww", now)
+    if (4 <= now && now < 12) {
       setWelMsgType("morning")
     }
-    else if(12<=now&&now<16){
+    else if (12 <= now && now < 16) {
       setWelMsgType("afternoon")
     }
-    else if(16<=now&&now<19){
+    else if (16 <= now && now < 19) {
       setWelMsgType("evening")
     }
-    else{
+    else {
       setWelMsgType("night")
     }
-    console.log("now time",now)
+    console.log("now time", now)
     setPastEvents([])
     setCurrentEvents([])
     setUpcomingEvents([])
-    allEvents?.data?.forEach(event => {
+    allEvents?.data?.length > 0 && allEvents?.data?.forEach(event => {
       console.log("event in all events", event)
       switch (getEventStatus(event.startDate)) {
         case "Completed":
@@ -157,7 +159,7 @@ const Dashboard = () => {
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Doctors</div>
                       <div className="stats-card-value">
-                        { (isFetchLoading ? <LoaderIcon /> : usersCount?.usersCount) ?? 0  }
+                        {(isFetchLoading ? <LoaderIcon /> : usersCount?.usersCount) ?? 0}
                       </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>

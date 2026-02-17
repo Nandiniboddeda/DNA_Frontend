@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import './RoleManagement.css';
-import AddRole from './AddRole';
+// import AddRole from './AddRole';
 import { FiEdit2, FiTrash2, FiX } from 'react-icons/fi';
+import { useFetchAllRoles } from '../../../api/hooks';
 
 const RoleManagement = ({ onBack }) => {
-    const [roles, setRoles] = useState([]);
+    // const [roles, setRoles] = useState([]);
     const [showAddRole, setShowAddRole] = useState(false);
     const [editingRole, setEditingRole] = useState(null);
 
+    const {data:roles,isPending:isRoleFetchLoading}=useFetchAllRoles()
+    console.log("Roles in rolemanage,ent",roles)
     // Sample permissions
     const availablePermissions = [
         { id: 'dashboard', label: 'View Dashboard' },
@@ -18,44 +21,44 @@ const RoleManagement = ({ onBack }) => {
         { id: 'roles', label: 'Manage Roles' }
     ];
 
-    useEffect(() => {
-        // Load sample roles
-        const sampleRoles = [
-            {
-                id: 1,
-                name: 'Super Admin',
-                description: 'Full access to all system features',
-                permissions: ['dashboard', 'users', 'members', 'events', 'settings', 'roles'],
-                userCount: 2,
-                createdAt: '2024-01-15'
-            },
-            {
-                id: 2,
-                name: 'Admin',
-                description: 'Administrative access with limited permissions',
-                permissions: ['dashboard', 'users', 'members', 'events'],
-                userCount: 5,
-                createdAt: '2024-01-20'
-            },
-            {
-                id: 3,
-                name: 'Manager',
-                description: 'Management access for specific modules',
-                permissions: ['dashboard', 'members', 'events'],
-                userCount: 12,
-                createdAt: '2024-02-01'
-            },
-            {
-                id: 4,
-                name: 'Viewer',
-                description: 'Read-only access to dashboard and reports',
-                permissions: ['dashboard'],
-                userCount: 25,
-                createdAt: '2024-02-10'
-            }
-        ];
-        setRoles(sampleRoles);
-    }, []);
+    // useEffect(() => {
+    //     // Load sample roles
+    //     const sampleRoles = [
+    //         {
+    //             id: 1,
+    //             name: 'Super Admin',
+    //             description: 'Full access to all system features',
+    //             permissions: ['dashboard', 'users', 'members', 'events', 'settings', 'roles'],
+    //             userCount: 2,
+    //             createdAt: '2024-01-15'
+    //         },
+    //         {
+    //             id: 2,
+    //             name: 'Admin',
+    //             description: 'Administrative access with limited permissions',
+    //             permissions: ['dashboard', 'users', 'members', 'events'],
+    //             userCount: 5,
+    //             createdAt: '2024-01-20'
+    //         },
+    //         {
+    //             id: 3,
+    //             name: 'Manager',
+    //             description: 'Management access for specific modules',
+    //             permissions: ['dashboard', 'members', 'events'],
+    //             userCount: 12,
+    //             createdAt: '2024-02-01'
+    //         },
+    //         {
+    //             id: 4,
+    //             name: 'Viewer',
+    //             description: 'Read-only access to dashboard and reports',
+    //             permissions: ['dashboard'],
+    //             userCount: 25,
+    //             createdAt: '2024-02-10'
+    //         }
+    //     ];
+    //     setRoles(sampleRoles);
+    // }, []);
 
     const handleAddRole = (newRoleData) => {
         if (editingRole) {
@@ -65,7 +68,7 @@ const RoleManagement = ({ onBack }) => {
                     ? { ...role, name: newRoleData.name, description: newRoleData.description, permissions: newRoleData.permissions }
                     : role
             );
-            setRoles(updatedRoles);
+            // setRoles(updatedRoles);
             setEditingRole(null);
         } else {
             // Add new role
@@ -77,7 +80,7 @@ const RoleManagement = ({ onBack }) => {
                 userCount: 0,
                 createdAt: new Date().toISOString().split('T')[0]
             };
-            setRoles([...roles, newRole]);
+            // setRoles([...roles, newRole]);
         }
         setShowAddRole(false);
     };
@@ -85,7 +88,7 @@ const RoleManagement = ({ onBack }) => {
 
     const handleDeleteRole = (roleId) => {
         if (window.confirm('Are you sure you want to delete this role?')) {
-            setRoles(roles.filter(role => role.id !== roleId));
+            // setRoles(roles.filter(role => role.id !== roleId));
         }
     };
 
@@ -125,10 +128,10 @@ const RoleManagement = ({ onBack }) => {
                     </div>
 
                     <div className="roles-grid">
-                        {roles.map(role => (
+                        {roles?.data?.data?.map(role => (
                             <div key={role.id} className="role-card">
                                 <div className="role-header-info">
-                                    <h3>{role.name}</h3>
+                                    <h3>{role.roleName}</h3>
                                     <div className="role-actions">
                                         <button 
                                             className="edit-btn"
@@ -148,13 +151,13 @@ const RoleManagement = ({ onBack }) => {
                                 <div className="role-permissions">
                                     <h4>Permissions:</h4>
                                     <div className="permissions-list">
-                                        {role.permissions.map(permId => {
+                                        {role.access.map(permId => {
                                             const permission = availablePermissions.find(p => p.id === permId);
-                                            return permission ? (
+                                            return  (
                                                 <span key={permId} className="permission-tag">
-                                                    {permission.label}
+                                                    {permId}
                                                 </span>
-                                            ) : null;
+                                            );
                                         })}
                                     </div>
                                 </div>

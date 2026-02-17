@@ -36,7 +36,7 @@ const useAdminUsers = () => {
             setLoading(true);
             setError(null);
 
-            const response = await axiosInstance.post("/api/auth/adminLogin", loginData);
+            const response = 
 
             localStorage.setItem("token", response.data.token);
 
@@ -77,4 +77,4 @@ const useAdminUsers = () => {
     };
 };
 
-export default useAdminUsers;
+export default  useAdminUsers;
