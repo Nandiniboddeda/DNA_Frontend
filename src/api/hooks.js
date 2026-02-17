@@ -10,7 +10,7 @@ import { createEvent,
      blockUserInAdmin,
       adminLogin, 
       getHomePageData, 
-      getAllRoles} from "./routes";
+      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -96,6 +96,17 @@ export function useGetAllEvents(){
     })
 }
 
+
+export function useFetchAllRoles(){
+    return useQuery({
+        queryKey:["roles"],
+        queryFn:()=>getAllRoles(),
+        refetchOnWindowFocus:false
+
+    })
+}
+
+
 //get all users in user dashboard
 export function useGetAllUsersInUserDashboard(){
     return useQuery({
@@ -140,12 +151,51 @@ export function useBlockUserInAdmin(){
     })
 }
 
-
-export function useFetchAllRoles(){
-    return useQuery({
-        queryKey:["roles"],
-        queryFn:()=>getAllRoles(),
-        refetchOnWindowFocus:false
-
+//send the request hook
+export function useSendRequest() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["sendRequest"],
+        mutationFn: (body) => sendRequest(body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] })
+        }
     })
 }
+
+//get all pending requests hook
+export function useGetAllPendingRequests() {
+    return useQuery({
+        queryKey: ["getPendingRequests"],
+        queryFn: () => getPendingRequests(),
+        refetchOnWindowFocus: false
+    })
+}
+
+
+
+//accept connection request call
+export function useAcceptRequest() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ requestId, status }) =>
+            acceptRequest(requestId, { status }),
+
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
+            queryClient.invalidateQueries({ queryKey: ["getAllConnections"] });
+        }
+    })
+}
+
+
+// connection request hook
+export function useGetAllConnections() {
+    return useQuery({
+        queryKey: ["getAllConnections"],
+        queryFn: () => getAllConnections(),
+        refetchOnWindowFocus: false
+    })
+}
+
