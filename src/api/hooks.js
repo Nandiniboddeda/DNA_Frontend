@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createEvent, deleteEvent, fetchEvents,getAllEvents,updateEvent, getAllUsersInUserDashboard, deleteUserInAdmin, getAllUsers, blockUserInAdmin } from "./routes";
+import { createEvent, deleteEvent, fetchEvents, getAllEvents, updateEvent, getAllUsersInUserDashboard, deleteUserInAdmin, getAllUsers, blockUserInAdmin, sendRequest, getPendingRequests, acceptRequest, getAllConnections } from "./routes";
 
 
 
@@ -95,5 +95,53 @@ export function useBlockUserInAdmin(){
         onSuccess:()=>{
             queryClient.invalidateQueries({ queryKey: ["adminUsers"] });
         }
+    })
+}
+
+//send the request hook
+export function useSendRequest() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["sendRequest"],
+        mutationFn: (body) => sendRequest(body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] })
+        }
+    })
+}
+
+//get all pending requests hook
+export function useGetAllPendingRequests() {
+    return useQuery({
+        queryKey: ["getPendingRequests"],
+        queryFn: () => getPendingRequests(),
+        refetchOnWindowFocus: false
+    })
+}
+
+
+
+//accept connection request call
+export function useAcceptRequest() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ requestId, status }) =>
+            acceptRequest(requestId, { status }),
+
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
+            queryClient.invalidateQueries({ queryKey: ["getAllConnections"] });
+        }
+    })
+}
+
+
+// connection request hook
+export function useGetAllConnections() {
+    return useQuery({
+        queryKey: ["getAllConnections"],
+        queryFn: () => getAllConnections(),
+        refetchOnWindowFocus: false
     })
 }

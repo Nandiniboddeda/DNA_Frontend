@@ -5,12 +5,12 @@ import { toast } from "react-toastify";
 
 export async function createEvent(body){
     try{
-        
+
         const res=await axiosInstance.post("/api/admin/createEvent",body,
         { headers: {
-          "Content-Type": "multipart/form-data",
+                    "Content-Type": "multipart/form-data",
         },})
-    
+
         console.log("Event Created Succesfully",res.data)
         toast.success("Event Created Successfully")
     }
@@ -18,28 +18,28 @@ export async function createEvent(body){
         toast.error("Failed To Create Event")
         console.log("Failed to create Event",err)
     }
-    
+
 }
 
 export async function fetchEvents(){
         try{
             const response=await axiosInstance.get("/api/admin/getEvents")
-            return response.data
-        }
+        return response.data
+    }
         catch(err){
             console.log("Error in etching events",err)
-            return err
-        }
+        return err
+    }
 }
 
 
 export async function deleteEvent(eventId){
     try{
         const res=await axiosInstance.delete(`/api/admin/deleteEvent/${eventId}`)
-    
+
         console.log("Event Deleted Succesfully",res.data)
         toast.success("Event Deleted Successfully")
-  }
+    }
     catch{
         toast.error("Failed To Delete the Event")
         console.log("Failed to Delete the Event",err)
@@ -52,16 +52,16 @@ export async function updateEvent(eventId,body){
     console.log("id",eventId,{body})
     try {
     const res = await axiosInstance.put(`/api/admin/updateEvent/${eventId}`, body,{
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-    console.log("Event Updated Successfully", res.data);
-    toast.success("Event Updated Successfully");    
-  } catch (err) {
-    toast.error("Failed To update the Event");
-    console.log("Failed to update the Event", err);
-  }
+            headers: {
+                "Content-Type": "multipart/form-data",
+            },
+        });
+        console.log("Event Updated Successfully", res.data);
+        toast.success("Event Updated Successfully");
+    } catch (err) {
+        toast.error("Failed To update the Event");
+        console.log("Failed to update the Event", err);
+    }
 }
 
 
@@ -128,5 +128,55 @@ export async function blockUserInAdmin(userId){
     } catch (error) {
         console.log("Failed to block user", error);
         toast.error("Failed to block user");
+    }
+}
+
+//connect Request call 
+export async function sendRequest(body) {
+    try {
+        const res = await axiosInstance.post("/api/connections/send", body);
+        console.log("Connection request sent successfully", res.data);
+        toast.success("Connection request sent successfully...");
+    } catch (error) {
+        toast.error("Failed to send connection request");
+        console.log("Failed to send connection request", error);
+    }
+}
+
+//pending request call
+export async function getPendingRequests() {
+    try {
+        const res = await axiosInstance.get("/api/connections/pending");
+        return res.data
+    } catch (error) {
+        console.log("Failed to fetch pending requests", error);
+        toast.error("Failed to fetch pending requests");
+    }
+}
+
+//accept connection request call
+export async function acceptRequest(requestId, body) {
+    try {
+        const res = await axiosInstance.put(`/api/connections/accept/${requestId}`, body);
+        console.log("Connection request accepted successfully", res.data);
+        if (body.status === "accepted") {
+            toast.success("Connection request accepted successfully...");
+        } else {
+            toast.success("Connection request ignored successfully...");
+        }
+    } catch (error) {
+        toast.error("Failed to accept connection request");
+        console.log("Failed to accept connection request", error);
+    }
+}
+
+//get all connection call
+export async function getAllConnections() {
+    try {
+        const res = await axiosInstance.get("/api/connections");
+        return res.data;
+    } catch (error) {
+        console.log("Failed to fetch coonections", error);
+        toast.error("Failed to fetch connections");
     }
 }
