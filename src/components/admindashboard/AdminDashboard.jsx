@@ -6,6 +6,7 @@ import RoleManagement from './Roles/RoleManagement';
 import MembersManagement from './Members/MembersManagement';
 import EventsManagement from './events/EventsManagement';
 import SettingsManagement from './Settings/SettingsManagement';
+import PaymentManagement from './Payment/PaymentManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 import useAdminUsers from '../../hooks/AdminHook';
 import { useFetchHomePageData } from '../../api/hooks';
@@ -26,6 +27,7 @@ const AdminDashboard = () => {
         { id: 'roles', label: 'Role Management', icon: '🔐' },
         { id: 'members', label: 'Members', icon: '👨‍⚕️' },
         { id: 'events', label: 'Events', icon: '📅' },
+        { id: 'payment', label: 'Payment', icon: '💳' },
         { id: 'settings', label: 'Settings', icon: '⚙️' }
     ];
 
@@ -75,6 +77,8 @@ const AdminDashboard = () => {
                 return <MembersManagement onBack={handleBack} />;
             case 'events':
                 return <EventsManagement onBack={handleBack} />;
+            case 'payment':
+                return <PaymentManagement onBack={handleBack} />;
             case 'settings':
                 return <SettingsManagement onBack={handleBack} />;
             default:
