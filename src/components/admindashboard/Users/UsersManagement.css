@@ -84,7 +84,7 @@
     gap: 0.5rem;
 }
 
-.'dna-users-search-btn':hover {
+.dna-users-search-btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(177, 18, 38, 0.3);
 }
