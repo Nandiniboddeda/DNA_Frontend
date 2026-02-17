@@ -1,7 +1,49 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createEvent, deleteEvent, fetchEvents, getAllEvents, updateEvent, getAllUsersInUserDashboard, deleteUserInAdmin, getAllUsers, blockUserInAdmin, sendRequest, getPendingRequests, acceptRequest, getAllConnections } from "./routes";
+import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createEvent,
+     deleteEvent,
+      fetchEvents,
+      getAllEvents,
+      updateEvent,
+     getAllUsersInUserDashboard, 
+     deleteUserInAdmin,
+     getAllUsers,
+     blockUserInAdmin,
+      adminLogin, 
+      getHomePageData, 
+      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
+import { toast } from "react-toastify";
 
 
+
+
+export function useAdminLogin(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(loginData)=>adminLogin(loginData),
+        onSuccess:(response)=>{
+            toast.success("Login Successfull")
+             localStorage.setItem("token", response.token);
+            console.log("admin login response :- ", response);
+        },
+        onError:(err)=>{
+            console.log("Error in Admin Login",err)
+            toast.error(err?.response?.data?.message)
+        }
+    })
+}
+
+export function useFetchHomePageData(){
+    return useQuery({
+        queryFn:()=>getHomePageData(),
+        refetchOnWindowFocus:false,
+        onSuccess:(res)=>{
+            console.log("Fetched Home Page Data",res)
+        },
+        onError:(err)=>{
+            console.log("Error in Home Page Data",err)
+        }
+    })
+}
 
 export function useFetchEvents(){
     return useQuery(
@@ -143,5 +185,15 @@ export function useGetAllConnections() {
         queryKey: ["getAllConnections"],
         queryFn: () => getAllConnections(),
         refetchOnWindowFocus: false
+    })
+}
+
+
+export function useFetchAllRoles(){
+    return useQuery({
+        queryKey:["roles"],
+        queryFn:()=>getAllRoles(),
+        refetchOnWindowFocus:false
+
     })
 }

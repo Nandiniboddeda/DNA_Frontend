@@ -40,7 +40,9 @@ const Dashboard = () => {
 
 
 
-  const { data: allEvents, isLoading: isFetchLoading } = useGetAllEvents()
+  const { data: allEvents, isLoading: isFetchLoading,error } = useGetAllEvents()
+  console.log("allEvents",allEvents)
+  console.log("errro in fetching events",error)
 
   const handleMenuClick = (item) => {
     setActiveMenuItem(item);
@@ -76,7 +78,7 @@ const Dashboard = () => {
     setPastEvents([])
     setCurrentEvents([])
     setUpcomingEvents([])
-    allEvents?.data?.forEach(event => {
+    allEvents?.data?.length>0&&allEvents?.data?.forEach(event => {
       console.log("event in all events", event)
       switch (getEventStatus(event.startDate)) {
         case "Completed":

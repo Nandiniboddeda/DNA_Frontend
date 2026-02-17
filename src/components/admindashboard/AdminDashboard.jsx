@@ -2,21 +2,28 @@ import React, { useEffect, useState } from 'react';
 import './AdminDashboard.css';
 import DashboardOverview from './Overview/DashboardOverview';
 import UsersManagement from './Users/UsersManagement';
+import RoleManagement from './Roles/RoleManagement';
 import MembersManagement from './Members/MembersManagement';
 import EventsManagement from './events/EventsManagement';
 import SettingsManagement from './Settings/SettingsManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 import useAdminUsers from '../../hooks/AdminHook';
+import { useFetchHomePageData } from '../../api/hooks';
 
 const AdminDashboard = () => {
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
-    const{refetchUsers}=useAdminUsers()
+    // const{refetchUsers}=useAdminUsers()
+    const [profileClicked, setProfileClicked] = useState(false);
 
+    const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
+
+    console.log("Home page Data",homePageData)
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊' },
         { id: 'users', label: 'Users', icon: '👥' },
+        { id: 'roles', label: 'Role Management', icon: '🔐' },
         { id: 'members', label: 'Members', icon: '👨‍⚕️' },
         { id: 'events', label: 'Events', icon: '📅' },
         { id: 'settings', label: 'Settings', icon: '⚙️' }
@@ -45,12 +52,25 @@ const AdminDashboard = () => {
         }
     };
 
+    const handleProfileClick = () => {
+        setProfileClicked(!profileClicked);
+        setShowLogout(!profileClicked);
+    };
+
+    const handleLogoutClick = () => {
+        handleLogout();
+        setProfileClicked(false);
+        setShowLogout(false);
+    };
+
     const renderContent = () => {
         switch(activeSection) {
             case 'dashboard':
-                return <DashboardOverview />;
+                return <DashboardOverview membersCount={homePageData?.data?.membersCount} isFetchLoading={isFetchLoading}/>;
             case 'users':
                 return <UsersManagement onBack={handleBack} />;
+            case 'roles':
+                return <RoleManagement onBack={handleBack} />;
             case 'members':
                 return <MembersManagement onBack={handleBack} />;
             case 'events':
@@ -62,61 +82,65 @@ const AdminDashboard = () => {
         }
     };
 
-    useEffect(()=>{
-        refetchUsers()
-    },[])
+    // useEffect(()=>{
+    //     refetchUsers()
+    // },[])
 
     return (
-        <div className="dna-admin-dashboard">
-            {/* Header */}
-            <header className="dna-dashboard-header">
-                <div className="dna-header-left">
-                    <img src={dnaLogo} alt="DNA Network Logo" className="dna-logo-img" />
-                    <span className="dna-header-subtitle">Admin Dashboard</span>
-                </div>
-                <div className="dna-header-right">
-                    <div 
-                        className="dna-profile-container"
-                        onMouseEnter={() => setShowLogout(true)}
-                        onMouseLeave={() => setShowLogout(false)}
-                    >
-                        <button className="dna-profile-btn" title="Profile">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg>
-                        </button>
-                        {showLogout && (
-                            <button 
-                                className="dna-logout-btn-hover"
-                                onClick={handleLogout}
-                            >
-                                Logout
-                            </button>
-                        )}
+        <div className="dashboard-container">
+            {/* Sidebar Navigation */}
+            <div className="dashboard-sidebar">
+                <div className="dashboard-sidebar-header">
+                    <div className="dashboard-logo-container">
+                        <img src={dnaLogo} alt="DNA Network Logo" className="dna-logo-img" />
+                        <span className="dashboard-logo-text">Doctors Network Alliance</span>
                     </div>
                 </div>
-            </header>
+                <nav className="dna-sidebar-nav">
+                    {menuItems.map(item => (
+                        <button
+                            key={item.id}
+                            className={`dna-nav-item ${activeSection === item.id ? 'active' : ''}`}
+                            onClick={() => handleSectionChange(item.id)}
+                        >
+                            <span className="dna-nav-icon">{item.icon}</span>
+                            <span className="dna-nav-label">{item.label}</span>
+                        </button>
+                    ))}
+                </nav>
+            </div>
 
-            <div className="dna-dashboard-content">
-                {/* Sidebar */}
-                <aside className="dna-sidebar">
-                    <nav className="dna-sidebar-nav">
-                        {menuItems.map(item => (
-                            <button
-                                key={item.id}
-                                className={`dna-nav-item ${activeSection === item.id ? 'active' : ''}`}
-                                onClick={() => handleSectionChange(item.id)}
-                            >
-                                <span className="dna-nav-icon">{item.icon}</span>
-                                <span className="dna-nav-label">{item.label}</span>
-                            </button>
-                        ))}
-                    </nav>
-                </aside>
+            {/* Main Content Area */}
+            <div className="dashboard-main">
+                {/* Top Header */}
+                <header className="dashboard-header">
+                    <div className="dashboard-header-content">
+                        <div className="dashboard-header-left">
+                            <h1 className="dashboard-title text-black">{activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}</h1>
+                            <div className="dna-profile-container">
+                                <button className="dna-profile-btn" title="Profile" onClick={handleProfileClick}>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </button>
+                                {(showLogout || profileClicked) && (
+                                    <button 
+                                        className="dna-logout-btn-hover"
+                                        onClick={handleLogoutClick}
+                                    >
+                                        Logout
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                        <div className="dashboard-header-right">
+                        </div>
+                    </div>
+                </header>
 
-                {/* Main Content */}
-                <main className="dna-main-content">
+                {/* Dashboard Content */}
+                <main className="dashboard-content">
                     {renderContent()}
                 </main>
             </div>

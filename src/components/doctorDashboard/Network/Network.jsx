@@ -7,6 +7,7 @@ import FindDoctors from './FindDoctors';
 import Connections from './Connections';
 import PendingRequest from './PendingRequest';
 import ReceivedRequests from './ReceivedRequests';
+import NetworkProfileView from './NetworkProfileView';
 
 const Network = () => {
   const [activeTab, setActiveTab] = useState('connections');
@@ -15,6 +16,8 @@ const Network = () => {
   const[receivedRequests, setReceivedRequests] = useState([]);
   const[pendingRequests, setPendingRequests] = useState([]);
 
+  const [showProfile, setShowProfile] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
   const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
   const { authUser,_id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
@@ -147,22 +150,24 @@ const userId = authUser?._id;
 
   return (
     <div className="network-container">
-      <div className="network-header">
-        <h1 className="network-title">Network</h1>
-        <p className="network-subtitle">Connect with healthcare professionals</p>
-      </div>
+      {!showProfile && (
+        <>
+          <div className="network-header">
+            <h1 className="network-title">Network</h1>
+            <p className="network-subtitle">Connect with healthcare professionals</p>
+          </div>
 
-      <div className="network-controls">
-        <div className="network-search">
-          <Search className="network-search-icon" />
-          <input
-            type="text"
-            placeholder="Search network..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="network-search-input"
-          />
-        </div>
+          <div className="network-controls">
+            <div className="network-search">
+              <Search className="network-search-icon" />
+              <input
+                type="text"
+                placeholder="Search network..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="network-search-input"
+              />
+            </div>
 
 
       </div>
@@ -195,7 +200,14 @@ const userId = authUser?._id;
       </div>
 
       <div className="network-content">
-        {renderContent()}
+        {showProfile ? (
+          <NetworkProfileView 
+            user={selectedUser} 
+            onClose={handleCloseProfile} 
+          />
+        ) : (
+          renderContent()
+        )}
       </div>
     </div>
   );

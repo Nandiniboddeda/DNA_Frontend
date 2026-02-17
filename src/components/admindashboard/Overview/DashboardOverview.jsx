@@ -3,9 +3,9 @@ import { Users, Stethoscope, UserCircle, Activity, DollarSign, TrendingUp } from
 import './DashboardOverview.css';
 import useAdminUsers from '../../../hooks/AdminHook';
 
-const DashboardOverview = () => {
+const DashboardOverview = (props) => {
 
-    const {users, loading} = useAdminUsers();
+    // const {users, loading} = useAdminUsers();
 
     const [stats] = useState({
         totalUsers: 1247,
@@ -25,7 +25,7 @@ const DashboardOverview = () => {
                     <div className="dna-overview-stat-info">
                         <h3>Total Users</h3>
                         <span className="dna-overview-stat-number">
-                            {loading ? "Loading..." : users.length}
+                            {props.isFetchLoading ? "Loading..." : props.membersCount}
                         </span>
                     </div>
                 </div>

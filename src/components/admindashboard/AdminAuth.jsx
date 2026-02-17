@@ -1,18 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './AdminAuth.css';
 import useAdminUsers from '../../hooks/AdminHook';
+import { useAdminLogin } from '../../api/hooks';
 
 const AdminAuth = () => {
     const navigate = useNavigate(); 
-    const { adminLogin } = useAdminUsers();
+
+    const {mutate:adminLogin,isPending:isLoginLoading,data:adminLoginData,isSuccess,status}=useAdminLogin()
+    
     const [formData, setFormData] = useState({
         email: '',
         password: ''
     });
     const [showPassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState({});
-    const [isLoading, setIsLoading] = useState(false);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -56,19 +58,22 @@ const AdminAuth = () => {
             setErrors(validationErrors);
             return;
         }
+        console.log("handle submit in adminAuth",formData)
+        adminLogin(formData);
+        console.log("handle submit in adminAuth-adminLoginData",adminLoginData,isSuccess)
         
-        setIsLoading(true);
-        const res = await adminLogin(formData);
-        setIsLoading(false);
-
-        if(res.success){
-            navigate("/admin/dashboard");
-        }
     };
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
     };
+
+    useEffect(()=>{
+        console.log({isSuccess,isLoginLoading,status})
+        if(isSuccess){
+            navigate("/admin/dashboard");
+        }
+    },[isSuccess,isLoginLoading,status])
 
     return (
         <div className="dna-admin-auth-container">
@@ -162,8 +167,8 @@ const AdminAuth = () => {
                         {errors.password && <span className="dna-error-message">{errors.password}</span>}
                     </div>
 
-                    <button type="submit" className="dna-login-button" disabled={isLoading}>
-                        {isLoading ? (
+                    <button type="submit" className="dna-login-button" disabled={isLoginLoading}>
+                        {isLoginLoading ? (
                             <span className="dna-loading-spinner"></span>
                         ) : (
                             'Login to Admin Panel'

@@ -157,8 +157,35 @@
 
 .dna-events-action-btn.view {
     color: #3b82f6;
-    border-color: rgba(59, 130, 246, 0.3);
-    background-color: rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6;
+    background-color: transparent;
+}
+
+.dna-events-action-btn.view:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.dna-events-action-btn.edit {
+    color: #f59e0b;
+    border-color: #f59e0b;
+    background-color: transparent;
+}
+
+.dna-events-action-btn.edit:hover {
+    background: #f59e0b;
+    color: white;
+}
+
+.dna-events-action-btn.delete {
+    color: #ef4444;
+    border-color: #ef4444;
+    background-color: transparent;
+}
+
+.dna-events-action-btn.delete:hover:not(:disabled) {
+    background: #ef4444;
+    color: white;
 }
 
 .dna-events-action-btns {
