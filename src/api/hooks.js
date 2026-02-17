@@ -96,6 +96,17 @@ export function useGetAllEvents(){
     })
 }
 
+
+export function useFetchAllRoles(){
+    return useQuery({
+        queryKey:["roles"],
+        queryFn:()=>getAllRoles(),
+        refetchOnWindowFocus:false
+
+    })
+}
+
+
 //get all users in user dashboard
 export function useGetAllUsersInUserDashboard(){
     return useQuery({
@@ -188,12 +199,3 @@ export function useGetAllConnections() {
     })
 }
 
-
-export function useFetchAllRoles(){
-    return useQuery({
-        queryKey:["roles"],
-        queryFn:()=>getAllRoles(),
-        refetchOnWindowFocus:false
-
-    })
-}

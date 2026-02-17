@@ -13,13 +13,13 @@ const Network = () => {
   const [activeTab, setActiveTab] = useState('connections');
   const [searchTerm, setSearchTerm] = useState('');
   const [localPending, setLocalPending] = useState([]);
-  const[receivedRequests, setReceivedRequests] = useState([]);
-  const[pendingRequests, setPendingRequests] = useState([]);
+  const [receivedRequests, setReceivedRequests] = useState([]);
+  const [pendingRequests, setPendingRequests] = useState([]);
 
   const [showProfile, setShowProfile] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
-  const { authUser,_id } = useAuth();
+  const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
 
   // Filter out the logged-in user from connections
@@ -35,7 +35,7 @@ const Network = () => {
 
   console.log("Pending Requests:", pendingData);
   // Sent Requests (I sent to others)
-const userId = authUser?._id;
+  const userId = authUser?._id;
 
 
   const handleAccept = (requestId) => {
@@ -64,22 +64,22 @@ const userId = authUser?._id;
     );
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     console.log("Pending Requests1:", pendingData);
-        const userId = JSON.parse(localStorage.getItem("user"))?._id;
+    const userId = JSON.parse(localStorage.getItem("user"))?._id;
 
-    pendingData?.data.forEach(data=>{
-      const idsArr=data._id.split("_._")
-      if(String(idsArr[0])===String(userId)){
-        setPendingRequests(prev=>[...prev,data])
+    pendingData?.data.forEach(data => {
+      const idsArr = data._id.split("_._")
+      if (String(idsArr[0]) === String(userId)) {
+        setPendingRequests(prev => [...prev, data])
       }
-      else if(String(idsArr[1])===String(userId)){
-        setReceivedRequests(prev=>[...prev,data])
+      else if (String(idsArr[1]) === String(userId)) {
+        setReceivedRequests(prev => [...prev, data])
       }
     })
 
     console.log("User ID from localStorage:", userId);
-  },[pendingData])
+  }, [pendingData])
 
 
   const renderMessages = () => (
@@ -151,7 +151,7 @@ const userId = authUser?._id;
   return (
     <div className="network-container">
       {!showProfile && (
-        <>
+        <div>
           <div className="network-header">
             <h1 className="network-title">Network</h1>
             <p className="network-subtitle">Connect with healthcare professionals</p>
@@ -168,49 +168,50 @@ const userId = authUser?._id;
                 className="network-search-input"
               />
             </div>
+          </div>
 
+          <div className="network-tabs">
+            <button
+              className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
+              onClick={() => setActiveTab('connections')}
+            >
+              Connections
+            </button>
+            <button
+              className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
+              onClick={() => setActiveTab('find-doctors')}
+            >
+              Find Doctors
+            </button>
+            <button
+              className={`network-tab ${activeTab === 'pendingRequests' ? 'active' : ''}`}
+              onClick={() => setActiveTab('pendingRequests')}
+            >
+              Pending Requests
+            </button>
+            <button
+              className={`network-tab ${activeTab === 'requestReceived' ? 'active' : ''}`}
+              onClick={() => setActiveTab('requestReceived')}
+            >
+              Request Received
+            </button>
+          </div>
 
-      </div>
+          <div className="network-content">
+            {showProfile ? (
+              <NetworkProfileView
+                user={selectedUser}
+                onClose={handleCloseProfile}
+              />
+            ) : (
+              renderContent()
+            )}
+          </div>
 
-      <div className="network-tabs">
-        <button
-          className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
-          onClick={() => setActiveTab('connections')}
-        >
-          Connections
-        </button>
-        <button
-          className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
-          onClick={() => setActiveTab('find-doctors')}
-        >
-          Find Doctors
-        </button>
-        <button
-          className={`network-tab ${activeTab === 'pendingRequests' ? 'active' : ''}`}
-          onClick={() => setActiveTab('pendingRequests')}
-        >
-          Pending Requests
-        </button>
-        <button
-          className={`network-tab ${activeTab === 'requestReceived' ? 'active' : ''}`}
-          onClick={() => setActiveTab('requestReceived')}
-        >
-          Request Received
-        </button>
-      </div>
-
-      <div className="network-content">
-        {showProfile ? (
-          <NetworkProfileView 
-            user={selectedUser} 
-            onClose={handleCloseProfile} 
-          />
-        ) : (
-          renderContent()
-        )}
-      </div>
+        </div>
+      )}
     </div>
-  );
+      );
 };
 
-export default Network;
+      export default Network;
