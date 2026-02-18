@@ -10,7 +10,9 @@ import { createEvent,
      blockUserInAdmin,
       adminLogin, 
       getHomePageData, 
-      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
+      getAllRoles,
+      addRole,
+      deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -164,6 +166,40 @@ export function useSendRequest() {
 }
 
 //get all pending requests hook
+export function useGetAllPendingRequests() {
+    return useQuery({
+        queryKey:["fetchRoles"],
+        queryFn:()=>getAllRoles(),
+        refetchOnWindowFocus:false
+    })
+}
+
+export function useCreateRole(){
+    const queryClient=useQueryClient()
+    return useMutation(
+        {   
+            mutationFn:(body)=>addRole(body),
+            onSuccess:()=>{
+                queryClient.invalidateQueries(["fetchRoles"])
+            },
+            onError:(err)=>{
+                console.log("Error in useCreateRole",err)
+            }
+
+        }
+    )
+}
+
+export function useDeleteRole(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(roleId)=>deleteRole(roleId),
+        onSuccess:()=>{
+                queryClient.invalidateQueries(["fetchRoles"])
+            },
+    })
+}
+
 export function useGetAllPendingRequests() {
     return useQuery({
         queryKey: ["getPendingRequests"],

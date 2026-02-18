@@ -2,6 +2,7 @@ import { useState } from "react";
 import axiosInstance from "../axiosInstance";
 import { useNavigate } from "react-router-dom";
 import "./axiosIntercepter.css"
+import { toast } from "react-toastify";
 
 function AxiosInterceptor({children}){
     const[authErr,setAuthErr]=useState(false)
@@ -14,7 +15,13 @@ function AxiosInterceptor({children}){
         (response) => response,
         (error) => {
             console.error("Error in res", error.response);
+            toast.error(error?.response?.data?.message)
             if (error.response && error.response.status === 401&& error.response.data.message!=="Invalid credentials") {
+                console.error("Unauthorized access. Redirecting to login.");
+                // navigate("/landing")
+                setAuthErr(true)
+            }
+            if (error.response && error.response.status === 403&& error.response.data.message==="Invalid Token") {
                 console.error("Unauthorized access. Redirecting to login.");
                 // navigate("/landing")
                 setAuthErr(true)
@@ -29,6 +36,7 @@ function AxiosInterceptor({children}){
                 // navigate("/landing")
                 setUserErr(true)
             }
+            
             return Promise.reject(error);
         }
     )
@@ -37,9 +45,10 @@ function AxiosInterceptor({children}){
         if(userErr){
             navigate("/admin")
         }
-        else{
+        else if(adminErr){
             navigate("/landing")
         }
+        else navigate(-1)
         setAuthErr(false)
         setAdminErr(false)
         setUserErr(false)

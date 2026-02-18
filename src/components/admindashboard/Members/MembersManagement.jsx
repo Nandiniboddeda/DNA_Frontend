@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './MembersManagement.css';
 import { Trash, Search, Eye, Edit, Ban } from 'lucide-react';
 import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin } from '../../../api/hooks';
+import { hasAccess } from '../../../helpers/checkAccess';
 
 const MembersManagement = ({ onBack }) => {
     const [members, setMembers] = useState([]);
@@ -23,7 +24,7 @@ const MembersManagement = ({ onBack }) => {
 
     useEffect(() => {
         setMembers(users);
-    }, [users])
+    }, [])
 
     console.log("something users", users);
     const handleView = (memberId) => {
@@ -196,14 +197,14 @@ const MembersManagement = ({ onBack }) => {
                                             <Eye size={16} />
                                         </button>
 
-                                        <button
+                                       {hasAccess("members:update")&& <button
                                             className="dna-members-action-btn edit"
                                             onClick={() => handleEdit(member._id)}
                                         >
                                             <Edit size={16} />
-                                        </button>
+                                        </button>}
 
-                                        {member.status === "Blocked" ? (
+                                        {hasAccess("members:update")&&(member.status === "Blocked" ? (
                                             <button
                                                 className="dna-members-action-btn"
                                                 onClick={() => setShowBlockConfirm(member._id)}
@@ -217,14 +218,14 @@ const MembersManagement = ({ onBack }) => {
                                             >
                                                 <Ban size={16} />
                                             </button>
-                                        )}
+                                        ))}
 
-                                        <button
+                                        {hasAccess("members:delete")&&<button
                                             className="dna-members-action-btn"
                                             onClick={() => setShowDeleteConfirm(member._id)}
                                         >
                                             <Trash size={14} />
-                                        </button>
+                                        </button>}
                                     </td>
                                 </tr>
                             );

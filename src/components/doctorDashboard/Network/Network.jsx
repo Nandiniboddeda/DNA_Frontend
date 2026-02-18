@@ -25,7 +25,7 @@ const Network = () => {
   // Filter out the logged-in user from connections
   const connections = [];
 
-  const findDoctors = users ? users?.usersList.filter(user => user._id !== authUser?._id) : [];;
+  const findDoctors = users ? users?.usersList?.filter(user => user._id !== authUser?._id) : [];;
 
   const messages = [];
 

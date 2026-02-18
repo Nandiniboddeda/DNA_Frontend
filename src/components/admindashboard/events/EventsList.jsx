@@ -4,6 +4,7 @@ import { getFullDate, getTime } from '../../../helpers/dateHandling';
 import { getEventStatus } from '../../../helpers/eventHelpers';
 import { LoaderIcon } from '../../icons/Loader';
 import { Eye, Edit, Trash2 } from 'lucide-react';
+import { hasAccess } from '../../../helpers/checkAccess';
 
 const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading,isDeleteLoading,deleteEventId}) => {
     const [searchTerm, setSearchTerm] = useState('');
@@ -82,11 +83,28 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    {(isEventsLoading||!filteredEvents)?
-                            <tr>
+                    {
+                        !hasAccess("events:read")&&
+                        <tr>
                                 <td colSpan="7" style={{ textAlign: 'center' }}>
-                                    <LoaderIcon />
+                                    <span>You dont have access to view this</span>
                                 </td>   
+                            </tr>
+                    }
+                    {
+                        (isEventsLoading)&&
+                        <tr>
+                            <td colSpan="8" style={{ textAlign: 'center' }}>
+                                <LoaderIcon />
+                            </td>
+                        </tr>
+                    }
+                    {hasAccess("events:read")&&(!filteredEvents)&&!isEventsLoading&&filteredEvents?.length===0?
+                            <tr>
+                                 <td colSpan="8" style={{ textAlign: 'center' }}>
+                                    <span>There are no events created</span>
+                                </td> 
+                                  
                             </tr>:<tbody>
                         {filteredEvents&&filteredEvents?.length>0&&filteredEvents?.map((event,index) => (
                             <tr key={event?.id}>
@@ -110,14 +128,14 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                                         >
                                             <Eye size={16} />
                                         </button>
-                                        <button 
+                                        {hasAccess("events:update")&&<button 
                                             className="dna-events-action-btn edit"
                                             onClick={() => onEventEdit(event._id)}
                                             title="Edit"
                                         >
                                             <Edit size={16} />
-                                        </button>
-                                        <button 
+                                        </button>}
+                                        {hasAccess("events:delete")&&<button 
                                             className="dna-events-action-btn delete"
                                             onClick={() => onEventDelete(event._id)}
                                             key={event._id}
@@ -129,7 +147,7 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                                             ) : (
                                                 <Trash2 size={16} />
                                             )}
-                                        </button>
+                                        </button>}
                                     </div>
                                 </td>
                             </tr>

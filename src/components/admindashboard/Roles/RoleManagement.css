@@ -626,6 +626,14 @@
     gap: 1.5rem;
 }
 
+.roles-grid .loader{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
 .role-card {
     background: white;
     border-radius: 12px;

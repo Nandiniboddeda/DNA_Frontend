@@ -142,7 +142,7 @@ export async function getAllUsers(){
         return res.data
     } catch (error) {
         console.log("Failed to fetch users data", error);
-        toast.error("Failed to fetch users data");
+        toast.error(error.response.data);
         return error
     }
 }
@@ -226,5 +226,35 @@ export async function getAllConnections() {
     } catch (error) {
         console.log("Failed to fetch coonections", error);
         toast.error("Failed to fetch connections");
+    }
+}
+
+
+export async function addRole(body){
+    try{
+       const response=await axiosInstance.post("/api/admin/addRole",body)
+                toast.success("Role Created Successfully")
+
+       return response?.data
+    }
+    catch(error){
+        console.log("Error in addRole routes",error)
+                        toast.error("Role Creation Failed! Please try Again")
+
+        return error
+    }
+}
+
+export async function deleteRole(roleId){
+    try{
+        const response=await axiosInstance.delete(`/api/admin/deleteRole/${roleId}`)
+        toast.success("Role Created Successfully")
+       return response?.data
+    }
+    catch(error){
+        console.log("Error in deleteRole routes",error)
+        toast.error("Role Creation Failed! Please try Again")
+
+        return error
     }
 }

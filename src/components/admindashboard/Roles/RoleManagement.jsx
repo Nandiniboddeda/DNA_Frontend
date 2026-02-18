@@ -2,15 +2,22 @@ import React, { useState, useEffect } from 'react';
 import './RoleManagement.css';
 // import AddRole from './AddRole';
 import { FiEdit2, FiTrash2, FiX } from 'react-icons/fi';
-import { useFetchAllRoles } from '../../../api/hooks';
+import { useDeleteRole, useFetchAllRoles } from '../../../api/hooks';
+import { hasAccess } from '../../../helpers/checkAccess';
+import AddRole from './AddRole';
+import { Loader } from 'lucide-react';
 
 const RoleManagement = ({ onBack }) => {
     // const [roles, setRoles] = useState([]);
     const [showAddRole, setShowAddRole] = useState(false);
     const [editingRole, setEditingRole] = useState(null);
-
+    const [roleData,setRoleData]=useState()
+    
     const {data:roles,isPending:isRoleFetchLoading}=useFetchAllRoles()
-    console.log("Roles in rolemanage,ent",roles)
+    const {mutate:deleteRole,isPending:isRoleDeletePending}=useDeleteRole()
+
+
+    console.log("Roles in rolemanagement",roles)
     // Sample permissions
     const availablePermissions = [
         { id: 'dashboard', label: 'View Dashboard' },
@@ -89,6 +96,8 @@ const RoleManagement = ({ onBack }) => {
     const handleDeleteRole = (roleId) => {
         if (window.confirm('Are you sure you want to delete this role?')) {
             // setRoles(roles.filter(role => role.id !== roleId));
+            deleteRole(roleId)
+            console.log("in handleDelete",roleId)
         }
     };
 
@@ -97,14 +106,19 @@ const RoleManagement = ({ onBack }) => {
         setShowAddRole(true);
     };
 
+    console.log("role in roleMangementttt",editingRole)
+
+
+
 
     return (
         <div className="role-management">
-            {showAddRole ? (
+            {showAddRole&&(hasAccess("roles:write")||hasAccess("roles:update")) ? (
                 <AddRole 
                     onBack={() => setShowAddRole(false)}
                     onAddRole={handleAddRole}
                     editingRole={editingRole}
+                    roleData={roleData}
                 />
             ) : (
                 <>
@@ -117,34 +131,41 @@ const RoleManagement = ({ onBack }) => {
                             )}
                             <h2>Role Management</h2>
                         </div>
-                        <div className="dna-members-header-right">
+                        {hasAccess("roles:write")&&<div className="dna-members-header-right">
                             <button 
                                 className="add-role-btn"
                                 onClick={() => setShowAddRole(true)}
                             >
                                 + Add New Role
                             </button>
-                        </div>
+                        </div>}
                     </div>
 
                     <div className="roles-grid">
-                        {roles?.data?.data?.map(role => (
+                        {isRoleFetchLoading?
+                        <div className='loader'>
+                            <Loader />
+                        </div>
+                        :roles?.data?.data?.map(role => (
                             <div key={role.id} className="role-card">
                                 <div className="role-header-info">
                                     <h3>{role.roleName}</h3>
                                     <div className="role-actions">
-                                        <button 
+                                        {hasAccess("roles:update")&&<button 
                                             className="edit-btn"
-                                            onClick={() => openEditModal(role)}
+                                            onClick={() => {
+                                                
+                                                openEditModal(role)}}
+                                             
                                         >
                                             <FiEdit2 />
-                                        </button>
-                                        <button 
+                                        </button>}
+                                        {hasAccess("roles:delete")&&<button 
                                             className="delete-btn"
-                                            onClick={() => handleDeleteRole(role.id)}
+                                            onClick={() => handleDeleteRole(role._id)}
                                         >
-                                            <FiTrash2 />
-                                        </button>
+                                            {isRoleDeletePending?<Loader />:<FiTrash2 />}
+                                        </button>}
                                     </div>
                                 </div>
                                 <p className="role-description">{role.description}</p>
