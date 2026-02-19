@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase, ArrowLeft } from 'lucide-react';
 import './Network.css';
 import { useAuth } from '../../../context/AuthContext';
 import { useAcceptRequest, useGetAllConnections, useGetAllPendingRequests, useGetAllUsersInUserDashboard } from '../../../api/hooks';
@@ -9,13 +9,12 @@ import PendingRequest from './PendingRequest';
 import ReceivedRequests from './ReceivedRequests';
 import NetworkProfileView from './NetworkProfileView';
 
-const Network = () => {
+const Network = ({ onBack }) => {
   const [activeTab, setActiveTab] = useState('connections');
   const [searchTerm, setSearchTerm] = useState('');
   const [localPending, setLocalPending] = useState([]);
   const [receivedRequests, setReceivedRequests] = useState([]);
   const [pendingRequests, setPendingRequests] = useState([]);
-
   const [showProfile, setShowProfile] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
@@ -25,7 +24,11 @@ const Network = () => {
   // Filter out the logged-in user from connections
   const connections = [];
 
-  const findDoctors = users ? users?.usersList.filter(user => user._id !== authUser?._id) : [];;
+  const findDoctors = users ? users?.usersList.filter(user => user._id !== authUser?._id) : [];
+
+  console.log("Network.jsx - users data:", users);
+  console.log("Network.jsx - findDoctors data:", findDoctors);
+  console.log("Network.jsx - authUser:", authUser);
 
   const messages = [];
 
@@ -62,6 +65,17 @@ const Network = () => {
         }
       }
     );
+  };
+
+  const handleProfileView = (user) => {
+    console.log("handleProfileView called with user:", user);
+    setSelectedUser(user);
+    setShowProfile(true);
+  };
+
+  const handleCloseProfile = () => {
+    setShowProfile(false);
+    setSelectedUser(null);
   };
 
   useEffect(() => {
@@ -122,6 +136,7 @@ const Network = () => {
             searchTerm={searchTerm}
             authUser={authUser}
             isLoading={isFetchLoading}
+            onProfileView={handleProfileView}
           />
         )
       case 'pendingRequests':
@@ -150,7 +165,18 @@ const Network = () => {
 
   return (
     <div className="network-container">
-      {!showProfile && (
+      {onBack && (
+        <button className="network-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
+      {showProfile ? (
+        <NetworkProfileView
+          user={selectedUser}
+          onClose={handleCloseProfile}
+        />
+      ) : (
         <div>
           <div className="network-header">
             <h1 className="network-title">Network</h1>
@@ -198,20 +224,12 @@ const Network = () => {
           </div>
 
           <div className="network-content">
-            {showProfile ? (
-              <NetworkProfileView
-                user={selectedUser}
-                onClose={handleCloseProfile}
-              />
-            ) : (
-              renderContent()
-            )}
+            {renderContent()}
           </div>
-
         </div>
       )}
     </div>
-      );
+  );
 };
 
       export default Network;

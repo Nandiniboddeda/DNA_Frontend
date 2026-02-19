@@ -1,11 +1,17 @@
 import React from 'react';
-import { Shield, Eye, EyeOff, Lock, Users, Globe, Save } from 'lucide-react';
+import { Shield, Eye, EyeOff, Lock, Users, Globe, Save, ArrowLeft } from 'lucide-react';
 import './Privacy.css';
 
-const Privacy = () => {
+const Privacy = ({ onBack }) => {
   return (
     <div className="settings-container">
       <div className="settings-header">
+        {onBack && (
+          <button className="privacy-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            Back
+          </button>
+        )}
         <h1>Privacy Settings</h1>
         <p>Control your privacy and data sharing preferences</p>
       </div>

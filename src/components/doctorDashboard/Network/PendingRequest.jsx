@@ -1,11 +1,12 @@
 import React from "react";
-import { Users } from "lucide-react";
+import { Users, ArrowLeft } from "lucide-react";
 
 const PendingRequest = ({
     pendingRequests,
     isLoading,
     onAccept,
-    onIgnore
+    onIgnore,
+    onBack
 }) => {
     console.log("Pending Requests in Component:", pendingRequests);
     if (isLoading) {
@@ -22,7 +23,14 @@ const PendingRequest = ({
     }
 
     return (
-        <div className="network-grid">
+        <div className="pending-requests-container">
+            {onBack && (
+                <button className="pending-requests-back-btn" onClick={onBack}>
+                    <ArrowLeft size={20} />
+                    Back
+                </button>
+            )}
+            <h2>Pending Requests</h2>
             {pendingRequests.map((connection) => (
                 <div key={connection._id} className="network-card">
 
