@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import './Register.css';
 import PaymentPopup from './admindashboard/events/PaymentPopup';
+import { useAuth } from '../context/AuthContext';
 
 const Register = ({ onClose, onLogin, onLoginSuccess }) => {
+    const { setfromrequest } = useAuth();
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
@@ -118,6 +120,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
 
     const handlePaymentClose = () => {
         setShowPaymentPopup(false);
+        setfromrequest(null); // Reset fromrequest when closing
         handleCloseForm();
     };
 
@@ -242,7 +245,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                         </div>
                         <div className="login-link">
                             <p>Already registered user? <button className="btn-logins" onClick={() => { handleCloseForm(); onLogin(); }}>Login</button></p>
-                            <p className="payment-link-text">You already registered? <button className="btn-logins btn-payment-link" onClick={() => setShowPaymentPopup(true)}>Open Payment</button></p>
+                            <p className="payment-link-text">You already registered? <button className="btn-logins btn-payment-link" onClick={() => { setfromrequest(true); setShowPaymentPopup(true); }}>Open Payment</button></p>
                         </div>
                     </form>
                 </div>

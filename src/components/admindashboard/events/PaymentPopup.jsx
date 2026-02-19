@@ -1,7 +1,82 @@
-import { useState, useRef } from "react";
-import { useUpdatePaymentDetails } from "../../../api/hooks";
+import React, { useState, useRef } from "react";
+import { useUpdatePaymentDetails, useGetUserDetails } from "../../../api/hooks";
 import "./PaymentPopup.css";
 import { useAuth } from "../../../context/AuthContext";
+
+/* ─── Email Input Panel ─── */
+function EmailPanel({ onNext, email, setEmail }) {
+  const { setAuthUser } = useAuth();
+  const { data: userDetails, isLoading, error, refetch } = useGetUserDetails(email);
+  
+  const canProceed = email.trim().length > 0 && email.includes('@');
+
+  React.useEffect(() => {
+    if (userDetails?.success && userDetails?.data) {
+      // Store the user data in auth context
+      setAuthUser(userDetails.data);
+      // Show success message or enable proceed button
+    }
+  }, [userDetails, setAuthUser]);
+
+  React.useEffect(() => {
+    if (error) {
+      console.error('Failed to get user details:', error);
+    }
+  }, [error]);
+
+  const handleNext = async () => {
+    if (!canProceed) return;
+    // Manually trigger the API call when Next button is clicked
+    await refetch();
+  };
+
+  const canProceedToPayment = userDetails?.success && userDetails?.data;
+
+  return (
+    <div className="popup-panel">
+      <div className="panel-blob" />
+
+      {/* Header */}
+      <div className="popup-header">
+        <div>
+          <div className="popup-title">Enter Email</div>
+          <div className="popup-subtitle">Please provide your email address</div>
+        </div>
+      </div>
+
+      <div className="divider" />
+
+      {/* Email input */}
+      <div className="field-wrap">
+        <label className="field-label">Email Address</label>
+        <input
+          className="field-input"
+          type="email"
+          placeholder="Enter your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+
+      {/* Success message */}
+      {canProceedToPayment && (
+        <div style={{ color: 'green', fontSize: '14px', marginBottom: '10px' }}>
+          ✓ User found: {userDetails.data.fullName}
+        </div>
+      )}
+
+      {/* Next/Proceed button */}
+      <button
+        className="submit-btn"
+        disabled={!canProceed || isLoading}
+        onClick={canProceedToPayment ? onNext : handleNext}
+      >
+        <span className="shimmer" />
+        {isLoading ? 'Loading...' : canProceedToPayment ? 'Proceed to Payment →' : 'Next →'}
+      </button>
+    </div>
+  );
+}
 
 /* ─── Panel 1: Payment Details ─── */
 function PaymentPanel({ onSubmit }) {
@@ -146,12 +221,24 @@ function WaitPanel() {
 /* ─── Main Popup ─── */
 function PaymentPopup({ onClose }) {
   const [submitted, setSubmitted] = useState(false);
+  const [showEmail, setShowEmail] = useState(false);
+  const [email, setEmail] = useState("");
   const { mutate: paymentDetails } = useUpdatePaymentDetails();
-  const {authUser} = useAuth();
-  const userId = authUser?._id;
-  console.log("authUSer", authUser)
+  const { authUser, fromrequest } = useAuth();
+  const userId = authUser?._id || authUser?.userId; // Handle both _id and userId from API response
+  
+  console.log("authUSer", authUser);
+  console.log("fromrequest", fromrequest);
+  console.log("userId", userId);
+
+  // Check if we need to show email input first
+  React.useEffect(() => {
+    if (fromrequest === true) {
+      setShowEmail(true);
+    }
+  }, [fromrequest]);
+
   const handleSubmit = (paymentData) => {
-    
     paymentDetails(
       { userId, body: paymentData },
       {
@@ -166,12 +253,20 @@ function PaymentPopup({ onClose }) {
     );
   };
 
+  const handleEmailNext = () => {
+    setShowEmail(false);
+  };
+
   return (
     <div className="overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="popup-track">
         <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
         <div className={`popup-slides ${submitted ? "slide-right" : ""}`}>
-          <PaymentPanel onSubmit={handleSubmit} />
+          {showEmail && fromrequest === true ? (
+            <EmailPanel onNext={handleEmailNext} email={email} setEmail={setEmail} />
+          ) : (
+            <PaymentPanel onSubmit={handleSubmit} />
+          )}
           <WaitPanel />
         </div>
       </div>
