@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Clock, Users, MapPin, Filter, Search } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, Filter, Search, ArrowLeft } from 'lucide-react';
 import './EventsPage.css';
 import EventCard from '../../eventCard/EventCard';
 
-export const EventsPage = ({eventType,events}) => {
-
-
+export const EventsPage = ({ eventType, events, onBack }) => {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
@@ -46,6 +44,12 @@ console.log("Events in Events page",events)
 
   return (
     <div className="events-container">
+      {onBack && (
+        <button className="events-page-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
       <div className="events-header">
         <h1>{eventType}</h1>
         <p>Manage and view your {eventType} and appointments</p>

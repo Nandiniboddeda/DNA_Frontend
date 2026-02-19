@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { User, Shield, Bell, Lock, X } from 'lucide-react';
+import { User, Shield, Bell, Lock, ArrowLeft } from 'lucide-react';
 import './Settings.css';
 
-const Settings = () => {
+const Settings = ({ onBack }) => {
   const [showPopup, setShowPopup] = useState(false);
 
   const handleCardClick = () => {
@@ -17,6 +17,12 @@ const Settings = () => {
   return (
     <div className="settings-container">
       <div className="settings-header">
+        {onBack && (
+          <button className="settings-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            Back
+          </button>
+        )}
         <p>Manage your account settings and preferences</p>
       </div>
 

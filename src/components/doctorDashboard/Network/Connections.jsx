@@ -1,11 +1,19 @@
-import { Users, UserPlus, MessageCircle } from "lucide-react";
+import { Users, UserPlus, MessageCircle, ArrowLeft } from "lucide-react";
 import './Network.css';
 
-const Connections = ({ getConnections }) => {
+const Connections = ({ getConnections, onBack }) => {
 
 
     return (
-        <div className="network-grid">
+        <div className="network-connections-container">
+            {onBack && (
+                <button className="network-connections-back-btn" onClick={onBack}>
+                    <ArrowLeft size={20} />
+                    Back
+                </button>
+            )}
+            <h2>Connections</h2>
+            <div className="network-grid">
             {getConnections?.map((connection) => {
 
                 const myUserId = JSON.parse(localStorage.getItem("user"))?._id;
@@ -48,6 +56,7 @@ const Connections = ({ getConnections }) => {
                     </div>
                 );
             })}
+            </div>
         </div>
     );
 
