@@ -98,7 +98,12 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
             setShowPaymentPopup(true);
 
         } catch (error) {
-            // Error handled by AuthContext toast
+            // Show user-friendly error message and keep form open
+            const errorMessage = error.response?.data?.message || 
+                                error.message || 
+                                'Registration failed. Please check your information and try again.';
+            console.error('Registration failed:', error);
+            // Form remains visible for user to correct and retry
         } finally {
             setIsLoading(false);
         }

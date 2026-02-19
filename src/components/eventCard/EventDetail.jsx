@@ -15,42 +15,16 @@ import {
 } from 'lucide-react';
 import './EventDetail.css';
 
-const EventDetail = ({ eventId }) => {
-  const [event, setEvent] = useState(null);
-  const [loading, setLoading] = useState(true);
+const EventDetail = ({ event }) => {
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // If no event data is provided, show error
   useEffect(() => {
-    // Mock event data - replace with actual API call
-    const mockEvent = {
-      _id: eventId,
-      organisedBy: {
-        _id: "user123",
-        name: "Dr. Sarah Johnson",
-        email: "sarah.johnson@medical.com",
-        specialization: "Cardiology"
-      },
-      eventName: "International Medical Conference 2024",
-      description: "Join us for the most comprehensive medical conference of the year, featuring cutting-edge research, innovative treatments, and networking opportunities with leading healthcare professionals from around the world.",
-      eventLocation: "Grand Convention Center, 123 Medical Drive, New York, NY 10001",
-      startDate: "2024-03-15T09:00:00.000Z",
-      guests: ["Dr. Michael Chen", "Prof. Emily Rodriguez", "Dr. James Wilson", "Dr. Lisa Anderson"],
-      eventMedia: {
-        banner: "https://picsum.photos/seed/medical-conference/1200/400.jpg",
-        trailer: "https://www.w3schools.com/html/mov_bbb.mp4"
-      },
-      noOfAttendees: 450,
-      registrationFee: 299,
-      createdAt: "2024-01-10T10:30:00.000Z",
-      updatedAt: "2024-01-15T14:20:00.000Z"
-    };
-
-    // Simulate API call
-    setTimeout(() => {
-      setEvent(mockEvent);
-      setLoading(false);
-    }, 1000);
-  }, [eventId]);
+    if (!event) {
+      setError('No event data provided');
+    }
+  }, [event]);
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -104,10 +78,6 @@ const EventDetail = ({ eventId }) => {
       <div className="event-detail-error">
         <h2>Event Not Found</h2>
         <p>{error}</p>
-        <button onClick={() => navigate('/dashboard')} className="back-btn">
-          <ArrowLeft size={20} />
-          Back to Dashboard
-        </button>
       </div>
     );
   }
@@ -127,10 +97,6 @@ const EventDetail = ({ eventId }) => {
             className="banner-image"
           />
           <div className="banner-overlay">
-            <button onClick={() => navigate(-1)} className="back-btn">
-              <ArrowLeft size={20} />
-              Back
-            </button>
             <div className="banner-actions">
               <button onClick={handleShare} className="action-btn">
                 <Share2 size={20} />
@@ -237,7 +203,7 @@ const EventDetail = ({ eventId }) => {
                 <User size={32} />
               </div>
               <div className="organizer-info">
-                <h3>{event.organisedBy?.name || 'Unknown Organizer'}</h3>
+                <h3>{event.organisedBy?.fullName || 'Unknown Organizer'}</h3>
                 <p>{event.organisedBy?.specialization || 'Event Organizer'}</p>
                 <p>{event.organisedBy?.email || 'contact@event.com'}</p>
               </div>
@@ -252,7 +218,7 @@ const EventDetail = ({ eventId }) => {
             <div className="price-info">
               <DollarSign size={20} />
               <span className="price">
-                {event.registrationFee === 0 ? 'Free' : `₹${event.registrationFee}`}
+                {(!event.registrationFee || event.registrationFee === 0) ? 'Free' : `₹${event.registrationFee}`}
               </span>
             </div>
             <div className="attendee-info">
@@ -287,7 +253,7 @@ const EventDetail = ({ eventId }) => {
               </div>
               <div className="info-item">
                 <DollarSign size={16} />
-                <span>{event.registrationFee === 0 ? 'Free Event' : `₹${event.registrationFee}`}</span>
+                <span>{(!event.registrationFee || event.registrationFee === 0) ? 'Free Event' : `₹${event.registrationFee}`}</span>
               </div>
             </div>
           </div>
@@ -305,7 +271,7 @@ const EventDetail = ({ eventId }) => {
                 <span className="stat-label">Guests</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">{event.registrationFee === 0 ? 'Free' : `₹${event.registrationFee}`}</span>
+                <span className="stat-number">{(!event.registrationFee || event.registrationFee === 0) ? 'Free' : `₹${event.registrationFee}`}</span>
                 <span className="stat-label">Fee</span>
               </div>
             </div>
