@@ -9,6 +9,7 @@ import Login from './components/Login';
 import Dashboard from './components/doctorDashboard/Dashboard/Dashboard';
 import AdminAuth from './components/admindashboard/AdminAuth';
 import AdminDashboard from './components/admindashboard/AdminDashboard';
+import EventDetail from './components/eventCard/EventDetail';
 import DNA_logo_copy from './assets/DNA logo copy.jpg.jpeg';
 import './App.css';
 import AxiosInterceptor from './components/AxiosIntercepter';
@@ -48,6 +49,7 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/event/:eventId" element={<EventDetail />} />
             
             <Route path="*" element={<Navigate to="/" />} />
         </Routes>

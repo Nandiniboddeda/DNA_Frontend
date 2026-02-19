@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
 import { 
   Calendar, 
   MapPin, 
@@ -16,9 +15,7 @@ import {
 } from 'lucide-react';
 import './EventDetail.css';
 
-const EventDetail = () => {
-  const { eventId } = useParams();
-  const navigate = useNavigate();
+const EventDetail = ({ eventId }) => {
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
