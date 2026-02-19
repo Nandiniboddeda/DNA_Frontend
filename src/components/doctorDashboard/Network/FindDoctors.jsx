@@ -6,9 +6,9 @@ const FindDoctors = ({ findDoctors, searchTerm }) => {
 
     const {mutate: sendRequest } = useSendRequest();
 
-    const handleConnect = (receiverId) => {
+  const handleConnect = (receiverId) => {
         sendRequest({receiverId})
-    }
+  }
 
   const filteredDoctors = findDoctors.filter((connection) =>
     (connection.fullName || connection.name || "")
@@ -69,10 +69,10 @@ const FindDoctors = ({ findDoctors, searchTerm }) => {
               Connect
             </button>
 
-            <button className="network-btn message">
-              <MessageCircle />
-              Message
-            </button>
+              <button className="network-btn message">
+                <MessageCircle />
+                Message
+              </button>
           </div>
         </div>
       ))}

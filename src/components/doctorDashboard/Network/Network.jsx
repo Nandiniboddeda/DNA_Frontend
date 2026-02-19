@@ -25,7 +25,22 @@ const Network = () => {
   // Filter out the logged-in user from connections
   const connections = [];
 
-  const findDoctors = users ? users?.usersList.filter(user => user._id !== authUser?._id) : [];;
+  const myUserId = authUser?._id;
+
+  // Get all connected user IDs
+  const connectedUserIds = getConnections?.getConnections?.map(conn => {
+    const [firstId, secondId] = conn._id.split("_._");
+    return firstId === myUserId ? secondId : firstId;
+  }) || [];
+
+  // Filter users
+  const findDoctors = users
+    ? users.usersList.filter(user =>
+      user._id !== myUserId &&
+      !connectedUserIds.includes(user._id)
+    )
+    : [];
+
 
   const messages = [];
 
@@ -211,7 +226,7 @@ const Network = () => {
         </div>
       )}
     </div>
-      );
+  );
 };
 
-      export default Network;
+export default Network;

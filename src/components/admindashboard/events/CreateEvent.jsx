@@ -7,7 +7,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
     isCreationLoading,isUpdateLoading,showCreateModal, setShowCreateModal,
     eventData,setEventData,isUpdateEvent,handleUpdateEvent
     }) => {
-
+        
 
     const [newEvent, setNewEvent] = useState({
          eventName: eventData?.eventName??'',
@@ -61,9 +61,9 @@ const CreateEvent = ({ onBack, onEventCreated ,
             ...newEvent
         };
         if(isUpdateEvent) handleUpdateEvent(newEventData)
-        else onEventCreated(newEventData);
+        else onEventCreated(newEventData);        
         // alert('Event created successfully!');
-        // handleCloseModal();
+        handleCloseModal();
     };
 
     const handleChiefGuestChange = (guest) => {
@@ -108,7 +108,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
 
   };
 
-    useEffect(()=>{
+  useEffect(()=>{
         setNewEvent({
         eventName: eventData?.eventName??'',
         banner: eventData?.banner??'',
