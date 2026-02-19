@@ -247,7 +247,7 @@ const EventDetail = ({ event }) => {
                 <MapPin size={16} />
                 <span>{event.eventLocation}</span>
               </div>
-              <div className="info-item">
+              <div className="info-item"> 
                 <Users size={16} />
                 <span>{event.noOfAttendees} Attending</span>
               </div>
