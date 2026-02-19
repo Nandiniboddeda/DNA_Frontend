@@ -7,6 +7,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import './NavigationMenu.css';
+import { hasAccess } from '../../../helpers/checkAccess';
 
 const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   const [expandedItems, setExpandedItems] = useState({});
@@ -16,7 +17,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       name: 'Dashboard',
       icon: LayoutDashboard,
       badge: null,
-      subItems: []
+      subItems: [],
+      accessName:"*"
     },
     {
       name: 'Events',
@@ -26,7 +28,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         { name: 'Past Events', badge: null },
         { name: 'Current Events', badge: null },
         { name: 'Upcoming', badge: null },
-      ]
+      ],
+      accessName:"events:read"
     },
     {
       name: 'Network',
@@ -35,7 +38,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       subItems: [
         { name: 'Connections', badge: null },
         { name: 'Find Doctors', badge: null },
-      ]   
+      ]   ,
+      accessName:"network:read"
     },
     {
       name: 'Settings',
@@ -46,7 +50,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         { name: 'Privacy', badge: null },
         { name: 'Notifications', badge: null },
         { name: 'Security', badge: null }
-      ]
+      ],
+      accessName:"settings:read"
     }
   ];
 
@@ -91,7 +96,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
             
             return (
               <li key={item.name}>
-                <button
+                {hasAccess(item?.accessName)&&<button
                   onClick={() => {
                     if (hasSubItems) {
                       handleItemClick(item.name);
@@ -123,7 +128,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                       />
                     )}
                   </div>
-                </button>
+                </button>}
                 
                 {hasSubItems && isExpanded && (
                   <ul className="navigation-submenu">

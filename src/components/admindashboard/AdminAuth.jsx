@@ -70,9 +70,13 @@ const AdminAuth = () => {
 
     useEffect(()=>{
         console.log({isSuccess,isLoginLoading,status})
-        if(isSuccess){
+        console.log({adminLoginData:adminLoginData?.response})
+        const resStatus=adminLoginData?.success
+        console.log("response status",resStatus)
+        if(isSuccess&&resStatus){
             navigate("/admin/dashboard");
         }
+        
     },[isSuccess,isLoginLoading,status])
 
     return (

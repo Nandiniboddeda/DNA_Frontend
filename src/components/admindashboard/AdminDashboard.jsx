@@ -10,8 +10,14 @@ import PaymentManagement from './Payment/PaymentManagement';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 import useAdminUsers from '../../hooks/AdminHook';
 import { useFetchHomePageData } from '../../api/hooks';
+import { useAuth } from '../../context/AuthContext';
+import { hasAccess } from '../../helpers/checkAccess';
 
 const AdminDashboard = () => {
+
+
+    const{access,setAccess}=useAuth()
+
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
@@ -20,15 +26,15 @@ const AdminDashboard = () => {
 
     const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
 
-    console.log("Home page Data",homePageData)
+    console.log("Home page Data",homePageData,access) 
     const menuItems = [
-        { id: 'dashboard', label: 'Dashboard', icon: '📊' },
-        { id: 'users', label: 'Users', icon: '👥' },
-        { id: 'roles', label: 'Role Management', icon: '🔐' },
-        { id: 'members', label: 'Members', icon: '👨‍⚕️' },
-        { id: 'events', label: 'Events', icon: '📅' },
-        { id: 'payment', label: 'Payment', icon: '💳' },
-        { id: 'settings', label: 'Settings', icon: '⚙️' }
+        { id: 'dashboard', label: 'Dashboard', icon: '📊',accessName:"*" },
+        { id: 'users', label: 'Users', icon: '👥',accessName:"users:read" },
+        { id: 'roles', label: 'Role Management', icon: '🔐',accessName:"roles:read" },
+        { id: 'members', label: 'Members', icon: '👨‍⚕️',accessName:"members:read" },
+        { id: 'events', label: 'Events', icon: '📅',accessName:"events:read" },
+        { id: 'payment', label: 'Payment', icon: '💳',accessName:"payments:read" },
+        { id: 'settings', label: 'Settings', icon: '⚙️',accessName:"settings:read" }
     ];
 
     const handleSectionChange = (sectionId) => {
@@ -68,7 +74,11 @@ const AdminDashboard = () => {
     const renderContent = () => {
         switch(activeSection) {
             case 'dashboard':
-                return <DashboardOverview membersCount={homePageData?.data?.membersCount} isFetchLoading={isFetchLoading}/>;
+                return <DashboardOverview 
+                            membersCount={homePageData?.data?.membersCount} 
+                            isFetchLoading={isFetchLoading} 
+                            usersCount={homePageData?.data?.usersCount}
+                        />;
             case 'users':
                 return <UsersManagement onBack={handleBack} />;
             case 'roles':
@@ -82,13 +92,19 @@ const AdminDashboard = () => {
             case 'settings':
                 return <SettingsManagement onBack={handleBack} />;
             default:
-                return <DashboardOverview />;
+                return <DashboardOverview 
+                            membersCount={homePageData?.data?.membersCount} 
+                            isFetchLoading={isFetchLoading} 
+                            usersCount={homePageData?.data?.usersCount}
+                        />;
         }
     };
 
-    // useEffect(()=>{
-    //     refetchUsers()
-    // },[])
+    useEffect(()=>{
+        if(homePageData){
+            setAccess(homePageData?.data?.accessList)
+        }
+    },[homePageData])
 
     return (
         <div className="dashboard-container">
@@ -102,14 +118,14 @@ const AdminDashboard = () => {
                 </div>
                 <nav className="dna-sidebar-nav">
                     {menuItems.map(item => (
-                        <button
+                        hasAccess(item?.accessName)&&(<button
                             key={item.id}
                             className={`dna-nav-item ${activeSection === item.id ? 'active' : ''}`}
                             onClick={() => handleSectionChange(item.id)}
                         >
                             <span className="dna-nav-icon">{item.icon}</span>
                             <span className="dna-nav-label">{item.label}</span>
-                        </button>
+                        </button>)
                     ))}
                 </nav>
             </div>

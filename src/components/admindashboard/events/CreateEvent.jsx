@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './CreateEvent.css';
 import { toInputDate, toInputTime } from '../../../helpers/dateHandling';
 import { LoaderIcon } from '../../icons/Loader';
+import { hasAccess } from '../../../helpers/checkAccess';
 
 const CreateEvent = ({ onBack, onEventCreated ,
     isCreationLoading,isUpdateLoading,showCreateModal, setShowCreateModal,
@@ -126,11 +127,12 @@ const CreateEvent = ({ onBack, onEventCreated ,
     console.log("newEvent",newEvent,{isCreationLoading});
     return (
         <div className="dna-create-event-container">
+            {hasAccess("events:write")&&
             <button className="dna-create-event-btn" onClick={handleCreateEvent}>
                 + Create Event
-            </button>
+            </button>}
 
-            {/* Create Event Modal */}
+            {/* Create Event Modal */}  
             {showCreateModal && (
                 <div className="dna-create-event-modal-overlay">
                     <div className="dna-create-event-modal">

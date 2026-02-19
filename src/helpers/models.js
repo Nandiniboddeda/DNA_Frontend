@@ -5,3 +5,16 @@ export const welcomeMessages={
     night:"Burning the midnight oil? Respect.",
     default:"Welcome back! We missed you"
 }
+
+
+
+export const roles=["admin","member"]
+
+export const modulesFieldNameMapping={
+    "Users":"users",
+    "Role Management":"roles",
+    "Members":"members",
+    "Events":"events",
+    "Settings":"settings",
+    "Network":"network"
+}

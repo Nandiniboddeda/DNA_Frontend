@@ -82,9 +82,17 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
     setIsAutoScrolling(true);
   };
 
+
+  if((!events||events.length===0)){
+      return (
+        <div className='empty-div'>
+          <span>There Are No Events</span>
+        </div>
+      )
+  }
   return (
     <div className="carousel-container">
-      
+
       <div className="carousel-wrapper">
         {canScrollLeft && (
           <button 

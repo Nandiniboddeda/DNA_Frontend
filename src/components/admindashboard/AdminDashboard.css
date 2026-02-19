@@ -101,6 +101,7 @@
   flex: 1;
   padding: 24px;
   background: #F9FAFB;
+  position: relative;
 }
 
 .dna-header-left {

@@ -21,6 +21,7 @@ export const AuthProvider = ({ children }) => {
   const [upcomingEvents,setUpcomingEvents]=useState([])
   const [pastEvents,setPastEvents]=useState([])
   const [currentEvents,setCurrentEvents]=useState([])
+  const [access,setAccess]=useState([])
   const [fromrequest, setfromrequest]=useState(null);
   // Check for existing user data in localStorage
   useEffect(() => {
@@ -420,6 +421,8 @@ export const AuthProvider = ({ children }) => {
     setCurrentEvents,
     pastEvents,
     setPastEvents,
+    access,
+    setAccess,
     fromrequest,
     setfromrequest
   };
