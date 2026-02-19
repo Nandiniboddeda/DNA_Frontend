@@ -3,7 +3,7 @@ import { User, Briefcase, GraduationCap, Award, Video, Image, Home, Mail, Phone,
 import './ViewProfile.css';
 import { AuthContext } from '../../../../context/AuthContext';
 
-const ViewProfile = ({ onMenuClick }) => {
+const ViewProfile = ({ onMenuClick, onBack }) => {
   const { authUser } = useContext(AuthContext);
   const [activeSection, setActiveSection] = useState('overview');
   const [selectedImage, setSelectedImage] = useState(null);
@@ -213,6 +213,12 @@ const ViewProfile = ({ onMenuClick }) => {
 
   return (
     <div className="view-profile-container">
+      {onBack && (
+        <button className="view-profile-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
       {/* Sidebar */}
       <aside className="sidebar" ref={sidebarRef}>
 
