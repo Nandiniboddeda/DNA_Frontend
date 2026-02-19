@@ -106,7 +106,7 @@ console.log("Events in Events page",events)
               </button>
               <h2>{selectedEvent.eventName}</h2>
             </div>
-            <EventDetail eventId={selectedEvent._id} />
+            <EventDetail event={selectedEvent} />
           </div>
         ) : (
           <div className="events-grid">
