@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import './Payment.css';
 import { Search, Eye, Check, X } from 'lucide-react';
-import { useAdminUsersData, useGetPaymentUsers } from '../../../api/hooks';
+import { useAdminUsersData, useGetPaymentUsers, usePaymentMail, usePaymentVerified } from '../../../api/hooks';
+import { IoIosMail } from "react-icons/io";
+import { toast } from 'react-toastify';
 
 const PaymentManagement = ({ onBack }) => {
     const [payments, setPayments] = useState([]);
@@ -12,8 +14,10 @@ const PaymentManagement = ({ onBack }) => {
     const [showViewPopup, setShowViewPopup] = useState(false);
     const [selectedPayment, setSelectedPayment] = useState(null);
     const [pendingAction, setPendingAction] = useState(null);
-    
+
     const { data: getPaymentUsers, isPending: loading } = useGetPaymentUsers();
+    const { mutate: paymentVerified, isPending: verifying } = usePaymentVerified();
+    const {mutate: paymentMail} = usePaymentMail();
 
     const users = getPaymentUsers?.data || [];
     // const totalUsers = data?.totalusers || 0;
@@ -69,15 +73,18 @@ const PaymentManagement = ({ onBack }) => {
         setSelectedPayment(payment);
         setPopupMessage(`Are you sure you want to verify payment for ${payment.name}?`);
         setShowPopup(true);
+        console.log("payment.userId",payment.userId)
         setPendingAction(() => () => {
-            setPayments(prevPayments =>
-                prevPayments.map(p =>
-                    p.id === payment.id
-                        ? { ...p, status: 'verified' }
-                        : p
-                )
+            paymentVerified({userId: payment.userId},
+                {
+                onSuccess: () => {
+                    setPayments(prev =>
+                        prev.filter(p => p.userId !== payment.userId)
+                    );
+                }
+            }
             );
-            setPopupMessage(`Payment for ${payment.name} has been verified.\nPayment Reference ID: ${payment.paymentReferenceId}`);
+            closePopup();
         });
     };
 
@@ -97,6 +104,10 @@ const PaymentManagement = ({ onBack }) => {
             setPopupMessage(`Payment for ${payment.name} has been rejected.\nPayment Reference ID: ${payment.paymentReferenceId}`);
         });
     };
+
+    const handleMail = (payment) => {
+        paymentMail( payment.userId)
+    }
 
     const closePopup = () => {
         setShowPopup(false);
@@ -128,7 +139,7 @@ const PaymentManagement = ({ onBack }) => {
         if (!dateString) return "_";
         return dateString;
     };
-
+    
     return (
         <div className="dna-members-content">
             <div className="dna-members-page-header">
@@ -232,12 +243,19 @@ const PaymentManagement = ({ onBack }) => {
                                             <Check size={16} />
                                         </button>
 
-                                        <button
+                                        {/* <button
                                             className="dna-members-action-btn reject"
                                             onClick={() => handleReject(payment)}
                                             title="Reject Payment"
                                         >
                                             <X size={16} />
+                                        </button> */}
+                                        <button
+                                            className="dna-members-action-btn reject"
+                                            onClick={() => handleMail(payment)}
+                                            title="Payment Notification"
+                                        >
+                                            <IoIosMail size={16} />
                                         </button>
                                     </td>
                                 </tr>
@@ -261,15 +279,15 @@ const PaymentManagement = ({ onBack }) => {
                             </div>
                             <div className="payment-view-popup-body">
                                 <div className="payment-view-image-container">
-                                    <img 
-                                        src={selectedPayment?.paymentRefImg ||"https://img.freepik.com/free-vector/gradient-installment-illustration_23-2149397487.jpg?semt=ais_hybrid&w=740&q=80"} 
-                                        alt="Payment Illustration" 
+                                    <img
+                                        src={selectedPayment?.paymentRefImg ||"https://img.freepik.com/free-vector/gradient-installment-illustration_23-2149397487.jpg?semt=ais_hybrid&w=740&q=80"}
+                                        alt="Payment Illustration"
                                         className="payment-view-image"
                                     />
-                                    
+
                                 </div>
                             </div>
-                            
+
                         </div>
                     </div>
                 </div>
