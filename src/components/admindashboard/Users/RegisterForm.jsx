@@ -5,23 +5,28 @@ import "./RegisterForm.css"
 import { SectionDivider } from "../../../helpers/SectionDivider";
 import { ErrorMsg } from "../../../helpers/ErrorMsg";
 import { useFetchAllRoles } from "../../../api/hooks";
+import { RoleSelector } from "./RoleSelector";
 
 
-export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,isCreateUserLoading }) {
-
+export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, isCreateUserLoading, initialData, isEditMode=false,fromMembers=false }) {
 
   const [form, setForm] = useState({
-    fullName: "", email: "", password: "", bio: "", phoneNo: "",
+    fullName: initialData?.fullName || "", 
+    email: initialData?.email || "", 
+    password: "", 
+    bio: initialData?.bio || "", 
+    phoneNo: initialData?.phoneNo || "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedRoles, setSelectedRoles] = useState([]);
-  const [roleToAdd, setRoleToAdd] = useState("");
+  const [selectedRoles, setSelectedRoles] = useState(initialData?.role ? [initialData.role] : []);
+  const [roleToAdd, setRoleToAdd] = useState(initialData?.role._id || "");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [rolesFocused, setRolesFocused] = useState(false);
-   const [dashboardAccess, setDashboardAccess] = useState("member");
+  const [dashboardAccess, setDashboardAccess] = useState(initialData?.dashboardAccess || "member");
 
   const{data:rolesData}=useFetchAllRoles()
+  console.log("initial Data in register Form",initialData)
   // ── Handlers ────────────────────────────────────────────────────────────────
 
   const handleChange = (e) => {
@@ -29,17 +34,6 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
     setForm(f => ({ ...f, [name]: value }));
     if (errors[name]) setErrors(e => ({ ...e, [name]: "" }));
   };
-
-  const addRole = () => {
-    if (!roleToAdd) return showToast("Select a role first.", "error");
-    if (selectedRoles.includes(roleToAdd)) return showToast("Role already added.", "error");
-    setSelectedRoles(r => [...r, roleToAdd]);
-    setRoleToAdd("");
-    if (errors.roles) setErrors(e => ({ ...e, roles: "" }));
-  };
-
-  const removeRole = (role) => setSelectedRoles(r => r.filter(x => x !== role));
-
 
   // ── Validation ───────────────────────────────────────────────────────────────
 
@@ -49,11 +43,13 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
       errs.fullName = "Full name is required.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       errs.email = "Enter a valid email address.";
-    if (!form.password || form.password.length < 8)
+    if (!isEditMode && (!form.password || form.password.length < 8))
+      errs.password = "Password must be at least 8 characters.";
+    if (isEditMode && form.password && form.password.length < 8)
       errs.password = "Password must be at least 8 characters.";
     if (!form.phoneNo.trim() || form.phoneNo.trim().length < 7)
       errs.phoneNo = "Enter a valid phone number.";
-    if (roleToAdd==="")
+    if (roleToAdd === "")
       errs.roles = "Assign at least one role.";
     return errs;
   };
@@ -61,27 +57,44 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
   // ── Submit ───────────────────────────────────────────────────────────────────
 
   const handleSubmit = async (e) => {
+
+
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
 
     setLoading(true);
     try {
-    onLoginRedirect({
+      const data = {
         fullName: form.fullName,
         email: form.email,
-        password: form.password,
         bio: form.bio,
         phoneNo: form.phoneNo,
         roleId: roleToAdd,
+        role: roleToAdd,
         dashboardAccess
-      });
+      };
 
-      showToast("User created successfully!", "success");
+          console.log("in handle Submitttt",data)
 
-      // Redirect / callback after short delay
+
+      if (!isEditMode) {
+        data.password = form.password;
+      } else if (form.password) {
+        data.password = form.password;
+      }
+      if (isEditMode && onSuccess) {
+        // Call onSuccess for edit mode
+      onSuccess(data);
+
+      } else if (!isEditMode && onLoginRedirect) {
+        // Call onLoginRedirect for create mode
+        onLoginRedirect(data);
+      }
+
+      showToast(isEditMode ? "Member updated successfully!" : "User created successfully!", "success");
     } catch (err) {
-      showToast(err?.message || "Something went wrong.", "error");
+      console.log(err?.message || "Something went wrong.", "error");
     } finally {
       setLoading(false);
     }
@@ -90,9 +103,57 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
   // ── Render ───────────────────────────────────────────────────────────────────
   console.log("rolesDataa",rolesData) 
   console.log("forma",form,roleToAdd)
+
+
+
+
+  // -----------------> it is only for members page there is another component down 
+  if(fromMembers){
+    return(
+        <div className="popup-overlay">
+            <div className="popup-form" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+              <form className="registration-form" onSubmit={handleSubmit} noValidate>
+
+              {/* Header */}
+              <div className="popup-header">
+                <div>
+                  <p className="popup-header-sub">Admin Panel</p>
+                  <h2 id="formTitle">{isEditMode ? "Edit Member Role" : "Create New User"}</h2>
+                </div>
+                <button className="close-btn" onClick={onClose} aria-label="Close">×</button>
+              </div>
+            <RoleSelector 
+            rolesData={rolesData} 
+            isEditMode={isEditMode} 
+            onClose={onClose} 
+            handleSubmit={handleSubmit} 
+            errors={errors}
+            setRoleToAdd={setRoleToAdd}
+            roleToAdd={roleToAdd}
+            />
+             {/* ── Actions ── */}
+            <div className="form-actions">
+              <button type="button" className="btn-cancel" onClick={onClose}>
+                Cancel
+              </button>
+              <button type="submit" className="btn-submit" disabled={isCreateUserLoading || loading}>
+                {isCreateUserLoading || loading ? (
+                  isEditMode ? "Updating…" : "Creating…"
+                ) : (
+                  isEditMode ? "Update Member →" : "Create User →"
+                )}
+              </button>
+            </div>
+            </form>
+  </div>
+  </div>
+  )
+  }
+
+
   return (
     <>
-      
+
 
       <div className="popup-overlay">
         <div className="popup-form" role="dialog" aria-modal="true" aria-labelledby="formTitle">
@@ -101,7 +162,7 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
           <div className="popup-header">
             <div>
               <p className="popup-header-sub">Admin Panel</p>
-              <h2 id="formTitle">Create New User</h2>
+              <h2 id="formTitle">{isEditMode ? "Edit Member Role" : "Create New User"}</h2>
             </div>
             <button className="close-btn" onClick={onClose} aria-label="Close">×</button>
           </div>
@@ -151,32 +212,34 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
             </div>
 
             {/* ── Security ── */}
-            <div className="form-row">
-              <SectionDivider label="Security" />
+            {!isEditMode && (
+              <div className="form-row">
+                <SectionDivider label="Security" />
 
-              <div className="form-group full-width">
-                <label htmlFor="password">Password <span className="req">*</span></label>
-                <div className="input-wrapper">
-                  <input
-                    id="password" name="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Min. 8 characters"
-                    value={form.password} onChange={handleChange}
-                    className={errors.password ? "has-error" : ""}
-                    autoComplete="new-password"
-                  />
-                  <button
-                    type="button"
-                    className="password-toggle-btn"
-                    onClick={() => setShowPassword(s => !s)}
-                    aria-label="Toggle password visibility"
-                  >
-                    {showPassword ? "🙈" : "👁️"}
-                  </button>
+                <div className="form-group full-width">
+                  <label htmlFor="password">Password <span className="req">*</span></label>
+                  <div className="input-wrapper">
+                    <input
+                      id="password" name="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Min. 8 characters"
+                      value={form.password} onChange={handleChange}
+                      className={errors.password ? "has-error" : ""}
+                      autoComplete="new-password"
+                    />
+                    <button
+                      type="button"
+                      className="password-toggle-btn"
+                      onClick={() => setShowPassword(s => !s)}
+                      aria-label="Toggle password visibility"
+                    >
+                      {showPassword ? "🙈" : "👁️"}
+                    </button>
+                  </div>
+                  <ErrorMsg msg={errors.password} />
                 </div>
-                <ErrorMsg msg={errors.password} />
               </div>
-            </div>
+            )}
 
             {/* ── Profile ── */}
             <div className="form-row">
@@ -193,60 +256,16 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
             </div>
 
             {/* ── Roles ── */}
-            <div className="form-row">
-              <SectionDivider label="Roles & Access" />
-
-              <div className="form-group full-width">
-                <label>Assigned Roles <span className="req">*</span></label>
-
-                <div
-                  className={`roles-box ${rolesFocused ? "focused" : ""} ${errors.roles ? "has-error" : ""}`}
-                  onFocus={() => setRolesFocused(true)}
-                  onBlur={() => setRolesFocused(false)}
-                >
-                  <div className="roles-box-label">Current Roles</div>
-
-                  <div className="role-tags">
-                    {selectedRoles.length === 0
-                      ? <span className="role-empty">No roles added yet</span>
-                      : selectedRoles.map(role => (
-                          <span key={role} className="role-tag">
-                            {role.charAt(0).toUpperCase() + role.slice(1)}
-                            <button
-                              type="button"
-                              className="role-tag-remove"
-                              onClick={() => removeRole(role)}
-                              aria-label={`Remove ${role}`}
-                            >×</button>
-                          </span>
-                        ))
-                    }
-                  </div>
-
-                  <div className="role-add-row">
-                    <select
-                      className="role-select"
-                      value={roleToAdd}
-                      onChange={e => setRoleToAdd(e.target.value)}
-                      aria-label="Select a role to add"
-                    >
-                      <option value="">— Select a role —</option>
-                      {rolesData?.data?.data?.map(r => (
-                        <option key={r._id} value={r._id}>
-                          {r.roleName.charAt(0).toUpperCase() + r?.roleName?.slice(1)}
-                        </option>
-                      ))}
-                    </select>
-                    <button type="button" className="btn-add-role" >
-                      + Add Role
-                    </button>
-                  </div>
-                </div>
-
-                <ErrorMsg msg={errors.roles} />
-             
-
-             <div className="dashboard-toggle-row">
+            <RoleSelector 
+            rolesData={rolesData} 
+            isEditMode={isEditMode} 
+            onClose={onClose} 
+            handleSubmit={handleSubmit} 
+            errors={errors}
+            setRoleToAdd={setRoleToAdd}
+            roleToAdd={roleToAdd}
+            />
+             {!isEditMode&&<div className="dashboard-toggle-row">
                   <div className="dashboard-toggle-info">
                     <span className="dashboard-toggle-label">Dashboard Access</span>
                     <span className="dashboard-toggle-sub">
@@ -272,11 +291,7 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
                       Members
                     </span>
                   </div>
-                </div>
-
-              </div>
-            </div>
-
+                </div>}
 
             {/* ── Payment Status ── */}
             {/* <div className="form-row">
@@ -296,8 +311,12 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess,i
               <button type="button" className="btn-cancel" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="btn-submit" disabled={isCreateUserLoading}>
-                {isCreateUserLoading ? "Creating…" : "Create User →"}
+              <button type="submit" className="btn-submit" disabled={isCreateUserLoading || loading}>
+                {isCreateUserLoading || loading ? (
+                  isEditMode ? "Updating…" : "Creating…"
+                ) : (
+                  isEditMode ? "Update Member →" : "Create User →"
+                )}
               </button>
             </div>
 

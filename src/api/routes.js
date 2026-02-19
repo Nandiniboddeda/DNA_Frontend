@@ -336,11 +336,25 @@ export async function createUser(body){
 
 export async function updateUser(body){
     try{
-       const res=await axiosInstance.patch("/api/admin/updateUser",body)
+       const res=await axiosInstance.put("/api/admin/updateUser",body)
+       toast.success("User data Updated Successfully")
        return res.data;
     }
     catch(error){
         console.log("Error in updateUser",error)
+        return error;
+    }
+}
+
+export async function updateMemberRole(id,roleId){
+    try{
+        console.log({id,roleId})
+       const res=await axiosInstance.patch("/api/admin/updateMemberRole",{id,roleId})
+       toast.success("User Role Updated!")
+       return res.data;
+    }
+    catch(error){
+        console.log("Error in updateMemberRole",error)
         return error;
     }
 }

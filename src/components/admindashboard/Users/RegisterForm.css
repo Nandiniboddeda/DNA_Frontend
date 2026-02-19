@@ -19,7 +19,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 2000;
+    z-index: 99999000;
     animation: fadeIn 0.3s ease;
   }
 

@@ -19,7 +19,9 @@ import { createEvent,
       createUser,
       deleteUser,
       updateRole,
-      getMemberHomePageData} from "./routes";
+      getMemberHomePageData,
+      updateUser,
+      updateMemberRole} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -278,12 +280,35 @@ export function useCreateUser(){
     const queryClient=useQueryClient()
     return useMutation({
         mutationFn:(body)=>createUser(body),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        }
     })
 }
 
 export function useDeleteUser(){
-    return useQuery({
+    return useMutation({
         mutationFn:()=>deleteUser(),
+    })
+}
+
+export function useUpdateUser(){
+        const queryClient=useQueryClient()
+     return useMutation({
+        mutationFn:(body)=>updateUser(body),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        }
+    })
+}
+
+export function useUpdateMemberRole(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:({id,roleId})=>updateMemberRole(id,roleId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["adminUsers"]})
+        }
     })
 }
 

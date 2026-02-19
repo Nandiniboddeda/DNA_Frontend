@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import './MembersManagement.css';
-import { Trash, Search, Eye, Edit, Ban, Loader } from 'lucide-react';
-import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin } from '../../../api/hooks';
+import { Trash, Search, Eye, Edit, Ban, Loader, Check } from 'lucide-react';
+import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin, useUpdateMemberRole } from '../../../api/hooks';
 import { hasAccess } from '../../../helpers/checkAccess';
 import { LoaderIcon } from '../../icons/Loader';
 import NetworkProfileView from './membersviewprofile';
+import RegistrationForm from '../Users/RegisterForm';
 
 const MembersManagement = ({ onBack }) => {
     const [members, setMembers] = useState([]);
@@ -14,10 +15,14 @@ const MembersManagement = ({ onBack }) => {
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
     const [showProfile, setShowProfile] = useState(false);
     const [selectedMember, setSelectedMember] = useState(null);
+    const [showRoleEditForm, setShowRoleEditForm] = useState(false);
+    const [editingMember, setEditingMember] = useState(null);
 
     const { mutate: deleteUserInAdmin, isPending: isDeleteLoading } = useDeleteUserInAdmin();
     const { data, isPending: loading } = useAdminUsersData();
     const { mutate: blockUserInAdmin } = useBlockUserInAdmin();
+
+    const{mutate:updateMemberRole,isPending:isUpdateLoading,isSuccess}=useUpdateMemberRole()
 
 
     const users = data?.data || [];
@@ -30,6 +35,11 @@ const MembersManagement = ({ onBack }) => {
     // }, [])
 
     console.log("something users", users);
+
+    useEffect(() => {
+        setMembers(users);
+    }, [users]);
+
     const handleView = (memberId) => {
         const member = members.find(m => m._id === memberId);
         if (member) {
@@ -38,14 +48,29 @@ const MembersManagement = ({ onBack }) => {
         }
     };
 
+    const handleEditRole = (member) => {
+        setEditingMember(member);
+        setShowRoleEditForm(true);
+    };
+
+    const handleCloseRoleEditForm = () => {
+        setShowRoleEditForm(false);
+        setEditingMember(null);
+    };
+
+    const handleRoleEditSubmit = (data) => {
+        console.log('Role updated for:', editingMember._id, data);
+       
+        updateMemberRole({id:editingMember._id,roleId:data.roleId})
+        console.log("inhandleRoleEdit Submitttt",editingMember._id,data.roleId)
+    };
+
     const handleCloseProfile = () => {
         setShowProfile(false);
         setSelectedMember(null);
     };
 
-    const handleEdit = (memberId) => {
-        console.log('Edit member:', memberId);
-    };
+
 
 
     const handleConfirmBlock = () => {
@@ -110,6 +135,13 @@ const MembersManagement = ({ onBack }) => {
     }
 
 
+    useEffect(()=>{
+        if(isSuccess){
+            handleCloseRoleEditForm();
+        }
+    },[isSuccess])
+
+
     return (
         <div className="dna-members-content">
             {showProfile ? (
@@ -166,13 +198,14 @@ const MembersManagement = ({ onBack }) => {
                             <th>Phone</th>
                             <th>Status</th>
                             <th>Joined</th>
+                            <th>Role</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {loading && (
                             <tr>
-                                <td colSpan="7" style={{ textAlign: 'center' }}>
+                                <td colSpan="8" style={{ textAlign: 'center' }}>
                                     <LoaderIcon />
                                 </td>
                             </tr>
@@ -180,7 +213,7 @@ const MembersManagement = ({ onBack }) => {
 
                         {!loading && users.length === 0 && (
                             <tr>
-                                <td colSpan="7" style={{ textAlign: 'center' }}>
+                                <td colSpan="8" style={{ textAlign: 'center' }}>
                                     No members found
                                 </td>
                             </tr>
@@ -207,6 +240,19 @@ const MembersManagement = ({ onBack }) => {
                                     </td>
 
                                     <td>{formatJoinDate(member.createdAt)}</td>
+
+                                    <td>
+                                        <div className="dna-members-role-cell">
+                                            <span>{member?.role?.roleName?.charAt(0).toUpperCase() + member?.role?.roleName?.slice(1)}</span>
+                                            <button
+                                                className="dna-members-role-edit-btn"
+                                                onClick={() => handleEditRole(member)}
+                                                title="Edit role"
+                                            >
+                                                <Edit size={14} />
+                                            </button>
+                                        </div>
+                                    </td>
 
                                     <td>
                                         <button
@@ -316,6 +362,16 @@ const MembersManagement = ({ onBack }) => {
                             </div>
                         </div>
                     </div>
+                )}
+                {showRoleEditForm && editingMember && (
+                    <RegistrationForm
+                        onClose={handleCloseRoleEditForm}
+                        onSuccess={handleRoleEditSubmit}
+                        initialData={editingMember}
+                        isEditMode={true}
+                        fromMembers={true}
+                        isCreateUserLoading={isUpdateLoading}
+                    />
                 )}
                 </>
             )}

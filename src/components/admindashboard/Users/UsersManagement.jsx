@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Eye, Edit, Trash2, Search, Loader } from 'lucide-react';
 import './UsersManagement.css';
-import { useCreateUser, useGetAllUsersByAdmin } from '../../../api/hooks';
+import { useCreateUser, useGetAllUsersByAdmin, useUpdateUser } from '../../../api/hooks';
 import Register from '../../Register';
 import RegistrationForm from './RegisterForm';
 import { LoaderIcon } from '../../icons/Loader';
@@ -19,18 +19,23 @@ const UsersManagement = ({ onBack }) => {
     
     const{data:usersByAdmin,isPending:isUsersLoading}=useGetAllUsersByAdmin()
     const{mutate:createUser,isPending:isCreateUserLoading,isSuccess:isUserCreationSuccess}=useCreateUser()
+    const{mutate:updateUser,isPending:isUpdateLoading,isSuccess:isUpdateSuccess}=useUpdateUser()
+
 
 
 
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
     const [showAddUser,setShowAddUser]=useState(false)
+    const [editingMember, setEditingMember] = useState(null);
 
     const handleView = (userId) => {
         console.log('View user:', userId);
     };
 
-    const handleEdit = (userId) => {
+    const handleEdit = (user) => {
+        setEditingMember(user)
+        setShowAddUser(true) 
         console.log('Edit user:', userId);
     };
 
@@ -55,23 +60,28 @@ const UsersManagement = ({ onBack }) => {
         createUser(credentials)
         console.log("credentials",credentials,action)
     }
+    const handleUpdateUser=(data)=>{
+        updateUser({...data,id:editingMember._id})
+    }
 
 
     useEffect(()=>{
-        if(isUserCreationSuccess) {
+        if(isUserCreationSuccess||isUpdateSuccess) {
             setShowAddUser(false)
-            toast.success("User created SuccessFully!")
         }
-    },[isUserCreationSuccess])
+    },[isUserCreationSuccess,isUpdateSuccess])
 
     console.log("users in usersManagement",usersByAdmin)
 
     return (
         <div className="dna-users-content">
             {showAddUser&&<RegistrationForm
-                onLoginRedirect={handleCreateUser} 
+                onLoginRedirect={handleCreateUser}
+                onSuccess={handleUpdateUser} 
                 onClose={()=>setShowAddUser(false)} 
-                isCreateUserLoading={isCreateUserLoading}
+                isCreateUserLoading={isCreateUserLoading||isUpdateLoading}
+                initialData={editingMember}
+                isEditMode={!!editingMember}
             />}
 
             <div className="dna-page-header">
@@ -108,7 +118,11 @@ const UsersManagement = ({ onBack }) => {
                             <Search size={16} />
                         </button>
                     </div>
-                   {hasAccess("users:write")&& <button onClick={()=>setShowAddUser(true)}>
+                   {hasAccess("users:write")&& 
+                   <button onClick={()=>{
+                    setShowAddUser(true)
+                    setEditingMember(null)
+                    }}>
                         Add User
                     </button>}
                 </div>
@@ -161,7 +175,7 @@ const UsersManagement = ({ onBack }) => {
                                     </button>
                                    {hasAccess("users:update")&& <button 
                                         className="dna-users-action-btn edit"
-                                        onClick={() => handleEdit(user.id)}
+                                        onClick={() => handleEdit(user)}
                                     >
                                         <Edit size={16} />
                                     </button>}
