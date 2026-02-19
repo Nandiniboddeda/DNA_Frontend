@@ -10,7 +10,9 @@ import { createEvent,
      blockUserInAdmin,
       adminLogin, 
       getHomePageData, 
-      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
+      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
+      paymentDetails,
+      getPaymentUsers} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -180,7 +182,7 @@ export function useAcceptRequest() {
 
     return useMutation({
         mutationFn: ({ requestId, status }) =>
-            acceptRequest(requestId, { status }),
+        acceptRequest(requestId, { status }),
 
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
@@ -199,3 +201,24 @@ export function useGetAllConnections() {
     })
 }
 
+
+// payment details update hook
+export function useUpdatePaymentDetails(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: "paymentDetails",
+        mutationFn: ({userId, body})=> paymentDetails(userId, body),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({ queryKey: ["paymentDetails"]})
+        }
+    })
+}
+
+//get all payment users
+export function useGetPaymentUsers (){
+    return useQuery({
+        queryKey: ["getPaymentUsers"],
+        queryFn: ()=> getPaymentUsers(),
+        refetchOnWindowFocus: false
+    })
+}

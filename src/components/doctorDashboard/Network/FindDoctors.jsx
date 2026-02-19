@@ -10,9 +10,9 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
 
     const {mutate: sendRequest } = useSendRequest();
 
-    const handleConnect = (receiverId) => {
+  const handleConnect = (receiverId) => {
         sendRequest({receiverId})
-    }
+  }
 
     const handleViewProfile = (user) => {
         console.log("FindDoctors handleViewProfile called with user:", user);
@@ -94,10 +94,10 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
               Connect
             </button>
 
-            <button className="network-btn message">
-              <MessageCircle />
-              Message
-            </button>
+              <button className="network-btn message">
+                <MessageCircle />
+                Message
+              </button>
           </div>
         </div>
       ))}

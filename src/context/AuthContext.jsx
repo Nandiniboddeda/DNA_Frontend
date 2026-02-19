@@ -146,6 +146,8 @@ export const AuthProvider = ({ children }) => {
       console.log('Register response:', response.data);
 
       if (response.data.success) {
+        setAuthUser(response.data.userData);
+        setUser(response.data.userData)
         toast.success('Registration successful! Please login to continue.');
         return { success: true, message: response.data.message || 'Registration successful' };
       } else {

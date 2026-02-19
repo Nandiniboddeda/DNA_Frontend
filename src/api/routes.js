@@ -198,7 +198,7 @@ export async function getPendingRequests() {
         return res.data
     } catch (error) {
         console.log("Failed to fetch pending requests", error);
-        toast.error("Failed to fetch pending requests");
+        toast.error("Failed to fetch pending requests..!");
     }
 }
 
@@ -213,7 +213,7 @@ export async function acceptRequest(requestId, body) {
             toast.success("Connection request ignored successfully...");
         }
     } catch (error) {
-        toast.error("Failed to accept connection request");
+        toast.error("Failed to accept connection request..!");
         console.log("Failed to accept connection request", error);
     }
 }
@@ -225,6 +225,31 @@ export async function getAllConnections() {
         return res.data;
     } catch (error) {
         console.log("Failed to fetch coonections", error);
-        toast.error("Failed to fetch connections");
+        toast.error("Failed to fetch connections..!");
     }
 }
+
+//post payment details update call
+export async function paymentDetails(userId, body){
+    try {
+        const res = await axiosInstance.post(`/api/auth/payment/${userId}`, body);
+        console.log("payment data", res.data);
+        toast.success("Payment details updated successfully...")
+        return res.data
+    } catch (error) {
+        console.log("payment details update error", error)
+        toast.error("Failed to Payment details...!")
+    }
+}
+
+//get payment details admin call
+export async function getPaymentUsers(){
+    try {
+        const res= await axiosInstance.get("/api/admin/payment")
+        return res.data;
+    } catch (error) {
+        console.log("failed to fetch get payment data");
+        toast.error("Failed to fetch Users payment ...!");
+    }
+}
+

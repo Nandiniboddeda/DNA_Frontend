@@ -53,6 +53,12 @@ const Connections = ({ getConnections, onBack }) => {
                                 </p>
                             </div>
                         </div>
+                        <div className="network-actions">
+                        <button
+                            className="network-btn message"                        >
+                            Message
+                        </button>
+                    </div>
                     </div>
                 );
             })}

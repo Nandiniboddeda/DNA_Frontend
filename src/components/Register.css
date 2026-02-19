@@ -230,6 +230,28 @@ h2 {
     background: rgba(220, 38, 38, 0.05);
 }
 
+.payment-link-text {
+    margin-top: 10px !important;
+}
+
+.login-link .btn-payment-link {
+    color: #ff0000;
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.login-link .btn-payment-link:hover {
+    color: #cc0000;
+    text-decoration: underline;
+    background: rgba(255, 0, 0, 0.05);
+}
+
 /* Animations */
 @keyframes fadeIn {
     from { opacity: 0; }
