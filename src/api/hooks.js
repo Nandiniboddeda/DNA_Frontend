@@ -287,27 +287,6 @@ export function useDeleteUser(){
     })
 }
 
-export function useGetAllUsersByAdmin(){
-    return useQuery({
-        queryKey:["getAllUsersByAdmin"],
-        queryFn:()=>getAllUsersByAdmin(),
-        refetchOnWindowFocus:false
-    })
-}
-
-export function useCreateUser(){
-    const queryClient=useQueryClient()
-    return useMutation({
-        mutationFn:(body)=>createUser(body),
-    })
-}
-
-export function useDeleteUser(){
-    return useQuery({
-        mutationFn:()=>deleteUser(),
-    })
-}
-
 
 // payment details update hook
 export function useUpdatePaymentDetails(){

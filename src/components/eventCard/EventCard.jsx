@@ -1,7 +1,19 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './EventCard.css';
 
- function EventCard({ event }) {
+function EventCard({ event, onEventClick }) {
+  const navigate = useNavigate();
+  
+  // Debug: Check if event data is available
+  console.log('EventCard render:', event);
+  
+  // Handle case where event is not available
+  if (!event) {
+    console.error('No event data provided to EventCard');
+    return <div className="event-card-error">Event data not available</div>;
+  }
+
   const getEventStatus = (startDate, createdAt) => {
     const now = new Date();
     const eventDate = new Date(startDate);
@@ -29,8 +41,19 @@ import './EventCard.css';
   const status = getEventStatus(event.startDate, event.createdAt);
   const isPast = status.label === 'PAST';
 
+  const handleCardClick = () => {
+    console.log('EventCard clicked:', event);
+    if (onEventClick) {
+      console.log('Calling onEventClick with event:', event);
+      onEventClick(event);
+    } else {
+      console.log('Navigating to event detail page for:', event._id);
+      navigate(`/event/${event._id}`);
+    }
+  };
+
   return (
-    <div className={`event-card ${isPast ? 'event-card-past' : ''}`}>
+    <div className={`event-card ${isPast ? 'event-card-past' : ''}`} onClick={handleCardClick} style={{ cursor: 'pointer' }}>
       <div className="event-card-image-container">
         <img
           src={event?.eventMedia?.banner || 'https://placehold.net/building-800x600.png'}
