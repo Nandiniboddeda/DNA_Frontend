@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Register.css';
+import PaymentPopup from './admindashboard/events/PaymentPopup';
 
 const Register = ({ onClose, onLogin, onLoginSuccess }) => {
     const [formData, setFormData] = useState({
@@ -9,12 +10,13 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
         confirmPassword: '',
         phoneNo: '',
         designation: '',
-  
+
     });
     const [formErrors, setFormErrors] = useState({});
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showPaymentPopup, setShowPaymentPopup] = useState(false);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -82,18 +84,21 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (validateForm()) {
-            setIsLoading(true);
-            try {
-                await onLoginSuccess(formData, 'register');
-                // After successful registration, navigate to login page
-                handleCloseForm();
-                // onLogin();
-            } catch (error) {
-                // Error is handled by the AuthContext with toast notifications
-            } finally {
-                setIsLoading(false);
-            }
+        if (!validateForm()) return;
+
+        setIsLoading(true);
+        try {
+            // Call register on backend
+            await onLoginSuccess(formData, 'register');
+
+            // After register succeeds → show PaymentPopup
+            // LandingPage will NOT navigate because action === 'register'
+            setShowPaymentPopup(true);
+
+        } catch (error) {
+            // Error handled by AuthContext toast
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -105,134 +110,150 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
             confirmPassword: '',
             phoneNo: '',
             designation: '',
-
         });
         setFormErrors({});
+        setShowPaymentPopup(false);
         onClose();
+    };
+
+    const handlePaymentClose = () => {
+        setShowPaymentPopup(false);
+        handleCloseForm();
     };
 
     return (
         <div className="popup-overlay">
-            <div className="popup-form">
-                <div className="popup-header register-header">
-                    <h2>Register with Doctors Alliance Network</h2>
-                    <button className="close-btn" onClick={handleCloseForm}>×</button>
-                </div>
-                <form onSubmit={handleSubmit} className="registration-form">
-                    <div className="form-row">
-                        <div className="form-group">
-                            <label>Full Name *</label>
-                            <input
-                                type="text"
-                                name="fullName"
-                                value={formData.fullName}
-                                onChange={handleInputChange}
-                                className={formErrors.fullName ? 'error' : ''}
-                                placeholder="your full name"
-                            />
-                            {formErrors.fullName && <span className="error-message">{formErrors.fullName}</span>}
-                        </div>
-                        <div className="form-group">
-                            <label>Email *</label>
-                            <input
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleInputChange}
-                                className={formErrors.email ? 'error' : ''}
-                                placeholder="your email id"
-                            />
-                            {formErrors.email && <span className="error-message">{formErrors.email}</span>}
-                        </div>
+            {/* Hide register form when payment popup is visible */}
+            {!showPaymentPopup && (
+                <div className="popup-form">
+                    <div className="popup-header register-header">
+                        <h2>Register with Doctors Alliance Network</h2>
+                        <button className="close-btn" onClick={handleCloseForm}>×</button>
                     </div>
-
-                    <div className="form-row">
-                        <div className="form-group">
-                            <label>Password *</label>
-                            <div className="input-wrapper">
+                    <form onSubmit={handleSubmit} className="registration-form">
+                        <div className="form-row">
+                            <div className="form-group">
+                                <label>Full Name *</label>
                                 <input
-                                    type={showPassword ? "text" : "password"}
-                                    name="password"
-                                    value={formData.password}
+                                    type="text"
+                                    name="fullName"
+                                    value={formData.fullName}
                                     onChange={handleInputChange}
-                                    className={formErrors.password ? 'error' : ''}
-                                    placeholder="Min. 8 characters"
+                                    className={formErrors.fullName ? 'error' : ''}
+                                    placeholder="your full name"
                                 />
-                                <button 
-                                    type="button" 
-                                    className="password-toggle-btn"
-                                    onClick={togglePasswordVisibility}
-                                >
-                                    {showPassword ? "👁️" : "👁️‍🗨️"}
-                                </button>
+                                {formErrors.fullName && <span className="error-message">{formErrors.fullName}</span>}
                             </div>
-                            {formErrors.password && <span className="error-message">{formErrors.password}</span>}
-                        </div>
-                        <div className="form-group">
-                            <label>Confirm Password *</label>
-                            <div className="input-wrapper">
+                            <div className="form-group">
+                                <label>Email *</label>
                                 <input
-                                    type={showConfirmPassword ? "text" : "password"}
-                                    name="confirmPassword"
-                                    value={formData.confirmPassword}
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
                                     onChange={handleInputChange}
-                                    className={formErrors.confirmPassword ? 'error' : ''}
-                                    placeholder="Re-enter yourpassword"
+                                    className={formErrors.email ? 'error' : ''}
+                                    placeholder="your email id"
                                 />
-                                <button 
-                                    type="button" 
-                                    className="password-toggle-btn"
-                                    onClick={toggleConfirmPasswordVisibility}
-                                >
-                                    {showConfirmPassword ? "👁️" : "👁️‍🗨️"}
-                                </button>
+                                {formErrors.email && <span className="error-message">{formErrors.email}</span>}
                             </div>
-                            {formErrors.confirmPassword && <span className="error-message">{formErrors.confirmPassword}</span>}
                         </div>
-                    </div>
 
-                    <div className="form-row">
-                        <div className="form-group">
-                            <label>Phone Number *</label>
-                            <input
-                                type="tel"
-                                name="phoneNo"
-                                value={formData.phoneNo}
-                                onChange={handleInputChange}
-                                className={formErrors.phoneNo ? 'error' : ''}
-                                placeholder="minimum 10 digits"
-                            />
-                            {formErrors.phoneNo && <span className="error-message">{formErrors.phoneNo}</span>}
+                        <div className="form-row">
+                            <div className="form-group">
+                                <label>Password *</label>
+                                <div className="input-wrapper">
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        value={formData.password}
+                                        onChange={handleInputChange}
+                                        className={formErrors.password ? 'error' : ''}
+                                        placeholder="Min. 8 characters"
+                                    />
+                                    <button
+                                        type="button"
+                                        className="password-toggle-btn"
+                                        onClick={togglePasswordVisibility}
+                                    >
+                                        {showPassword ? "👁️" : "👁️‍🗨️"}
+                                    </button>
+                                </div>
+                                {formErrors.password && <span className="error-message">{formErrors.password}</span>}
+                            </div>
+                            <div className="form-group">
+                                <label>Confirm Password *</label>
+                                <div className="input-wrapper">
+                                    <input
+                                        type={showConfirmPassword ? "text" : "password"}
+                                        name="confirmPassword"
+                                        value={formData.confirmPassword}
+                                        onChange={handleInputChange}
+                                        className={formErrors.confirmPassword ? 'error' : ''}
+                                        placeholder="Re-enter your password"
+                                    />
+                                    <button
+                                        type="button"
+                                        className="password-toggle-btn"
+                                        onClick={toggleConfirmPasswordVisibility}
+                                    >
+                                        {showConfirmPassword ? "👁️" : "👁️‍🗨️"}
+                                    </button>
+                                </div>
+                                {formErrors.confirmPassword && <span className="error-message">{formErrors.confirmPassword}</span>}
+                            </div>
                         </div>
-                        <div className="form-group">
-                            <label>Designation *</label>
-                            <input
-                                type="text"
-                                name="designation"
-                                value={formData.designation}
-                                onChange={handleInputChange}
-                                className={formErrors.designation ? 'error' : ''}
-                                placeholder="your designation"
-                            />
-                            {formErrors.designation && <span className="error-message">{formErrors.designation}</span>}
+
+                        <div className="form-row">
+                            <div className="form-group">
+                                <label>Phone Number *</label>
+                                <input
+                                    type="tel"
+                                    name="phoneNo"
+                                    value={formData.phoneNo}
+                                    onChange={handleInputChange}
+                                    className={formErrors.phoneNo ? 'error' : ''}
+                                    placeholder="minimum 10 digits"
+                                />
+                                {formErrors.phoneNo && <span className="error-message">{formErrors.phoneNo}</span>}
+                            </div>
+                            <div className="form-group">
+                                <label>Designation *</label>
+                                <input
+                                    type="text"
+                                    name="designation"
+                                    value={formData.designation}
+                                    onChange={handleInputChange}
+                                    className={formErrors.designation ? 'error' : ''}
+                                    placeholder="your designation"
+                                />
+                                {formErrors.designation && <span className="error-message">{formErrors.designation}</span>}
+                            </div>
                         </div>
-                    </div>
 
                     
 
-                    <div className="form-actions">
-                        <button type="button" className="btn-cancel" onClick={handleCloseForm}>
-                            Cancel
-                        </button>
-                        <button type="submit" className="btn-submit" disabled={isLoading}>
-                            {isLoading ? 'Registering...' : 'Register'}
-                        </button>
-                    </div>
-                    <div className="login-link">
-                        <p>Already registered user? <button className="btn-logins" onClick={() => { handleCloseForm(); onLogin(); }}>Login</button></p>
-                    </div>
-                </form>
-            </div>
+                        <div className="form-actions">
+                            <button type="button" className="btn-cancel" onClick={handleCloseForm}>
+                                Cancel
+                            </button>
+                            <button type="submit" className="btn-submit" disabled={isLoading}>
+                                {isLoading ? 'Registering...' : 'Register'}
+                            </button>
+                        </div>
+                        <div className="login-link">
+                            <p>Already registered user? <button className="btn-logins" onClick={() => { handleCloseForm(); onLogin(); }}>Login</button></p>
+                            <p className="payment-link-text">You already registered? <button className="btn-logins btn-payment-link" onClick={() => setShowPaymentPopup(true)}>Open Payment</button></p>
+                        </div>
+                    </form>
+                </div>
+            )}
+
+            {/* Payment Popup shows AFTER register, register form hides */}
+            {showPaymentPopup && (
+                <PaymentPopup
+                    onClose={handlePaymentClose}
+                />
+            )}
         </div>
     );
 };

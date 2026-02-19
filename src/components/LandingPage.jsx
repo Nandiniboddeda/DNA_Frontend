@@ -84,10 +84,11 @@ const LandingPage = () => {
             } else {
                 console.log('Calling login function...');
                 await login(credentials);
+                handleCloseLogin();
+                handleCloseRegister();
+                navigate("/dashboard")
             }
-            handleCloseLogin();
-            handleCloseRegister();
-            navigate("/dashboard")
+            
         } catch (error) {
             console.error('Login/Registration error:', error);
             // Error is handled by the AuthContext with toast notifications
