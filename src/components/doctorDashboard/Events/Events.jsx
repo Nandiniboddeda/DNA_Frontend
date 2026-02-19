@@ -1,11 +1,17 @@
 import React from 'react';
-import { Calendar } from 'lucide-react';
+import { Calendar, ArrowLeft } from 'lucide-react';
 import './Events.css';
 
-const Events = () => {
+const Events = ({ onBack }) => {
   return (
     <div className="events-container">
       <div className="events-header">
+        {onBack && (
+          <button className="events-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            Back
+          </button>
+        )}
         <h1>Events</h1>
         <p>Manage your events and appointments</p>
       </div>

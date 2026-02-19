@@ -1,14 +1,23 @@
 import React from "react";
-import { Users, UserPlus, MessageCircle } from "lucide-react";
+import { Users, UserPlus, MessageCircle, ArrowLeft } from "lucide-react";
 import { useSendRequest } from "../../../api/hooks";
 
-const FindDoctors = ({ findDoctors, searchTerm }) => {
+const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
+
+    console.log("FindDoctors component received findDoctors:", findDoctors);
+    console.log("FindDoctors component received onProfileView:", onProfileView);
+    console.log("FindDoctors component - onProfileView type:", typeof onProfileView);
 
     const {mutate: sendRequest } = useSendRequest();
 
   const handleConnect = (receiverId) => {
         sendRequest({receiverId})
   }
+
+    const handleViewProfile = (user) => {
+        console.log("FindDoctors handleViewProfile called with user:", user);
+        onProfileView(user);
+    }
 
   const filteredDoctors = findDoctors.filter((connection) =>
     (connection.fullName || connection.name || "")
@@ -22,12 +31,25 @@ const FindDoctors = ({ findDoctors, searchTerm }) => {
         <Users className="empty-icon" />
         <h3>No doctors found</h3>
         <p>Try searching different keywords</p>
+        <button 
+          onClick={() => alert("TEST BUTTON CLICKED!")}
+          style={{background: 'red', color: 'white', padding: '10px', margin: '10px'}}
+        >
+          TEST BUTTON
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="network-grid">
+    <div className="find-doctors-container">
+      {onBack && (
+        <button className="find-doctors-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
+      <div className="network-grid">
       {filteredDoctors.map((connection) => (
         <div key={connection._id} className="network-card">
           <div className="network-card-header">
@@ -52,7 +74,10 @@ const FindDoctors = ({ findDoctors, searchTerm }) => {
             </div>
 
             <div className="network-card-actions">
-              <button className="network-btn view-profile">
+              <button 
+                className="network-btn view-profile"
+                onClick={() => handleViewProfile(connection)}
+              >
                 View Profile
               </button>
             </div>
@@ -76,6 +101,7 @@ const FindDoctors = ({ findDoctors, searchTerm }) => {
           </div>
         </div>
       ))}
+    </div>
     </div>
   );
 };

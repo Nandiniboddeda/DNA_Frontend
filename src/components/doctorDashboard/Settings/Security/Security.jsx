@@ -1,11 +1,17 @@
 import React from 'react';
-import { Lock, Key, Shield, Smartphone, Save, AlertTriangle } from 'lucide-react';
+import { Lock, Key, Shield, Smartphone, Save, AlertTriangle, ArrowLeft } from 'lucide-react';
 import './Security.css';
 
-const Security = () => {
+const Security = ({ onBack }) => {
   return (
     <div className="settings-container">
       <div className="settings-header">
+        {onBack && (
+          <button className="security-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            Back
+          </button>
+        )}
         <h1>Security Settings</h1>
         <p>Manage your account security and authentication</p>
       </div>

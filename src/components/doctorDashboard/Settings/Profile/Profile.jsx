@@ -1,6 +1,6 @@
 import React, { useState, useRef, useContext, useEffect } from 'react';
 
-import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye } from 'lucide-react';
+import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft } from 'lucide-react';
 
 import './Profile.css';
 
@@ -18,7 +18,7 @@ const profileSections = [
 
 
 
-const Profile = ({ onMenuClick }) => {
+const Profile = ({ onMenuClick, onBack }) => {
 
   const { updateProfile, authUser } = useContext(AuthContext);
   const [activeSection, setActiveSection] = useState('personal-info');
@@ -626,8 +626,13 @@ const Profile = ({ onMenuClick }) => {
 
 
   return (
-
     <div className="profile-page-wrapper">
+      {onBack && (
+        <button className="profile-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
       {/* Profile Page Sidebar */}
       <aside className="profile-page-sidebar" ref={sidebarRef}>
         <nav className="profile-page-nav">
