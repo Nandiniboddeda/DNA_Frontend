@@ -128,7 +128,7 @@ button:disabled {
   height: 1px;
   padding: 0;
   margin: -1px;
-  overflow: hidden;
+  /* overflow: hidden; */
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
@@ -136,6 +136,7 @@ button:disabled {
 
 html {
   scroll-behavior: smooth;
+  overflow: scroll;
 }
 
 @media (hover: none) {
