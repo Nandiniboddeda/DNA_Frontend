@@ -21,7 +21,10 @@ import { createEvent,
       updateRole,
       getMemberHomePageData,
       updateUser,
-      updateMemberRole} from "./routes";
+      updateMemberRole,
+      paymentVerified,
+      paymentMail,
+      getUserDetails} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -331,5 +334,41 @@ export function useGetPaymentUsers (){
         queryKey: ["getPaymentUsers"],
         queryFn: ()=> getPaymentUsers(),
         refetchOnWindowFocus: false
+    })
+}
+
+//put payment verify
+export function usePaymentVerified(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["paymentVerified"],
+        mutationFn: ({userId})=> paymentVerified(userId),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({queryKey: ["getPaymentUsers"]}),
+            queryClient.invalidateQueries({queryKey: ["paymentVerified"]})
+        }
+    })
+}
+
+//put payment check mail
+export function usePaymentMail(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["paymentMail"],
+        mutationFn: (userId)=> paymentMail(userId),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({queryKey: ["getPaymentUsers"]}),
+            queryClient.invalidateQueries({queryKey: ["paymentMail"]})
+        }
+    })
+}
+
+//get the user details without register hook
+export function useGetUserDetails(email){
+    return useQuery({
+        queryKey:["getUserDetails", email],
+        queryFn: ()=> getUserDetails(email),
+        enabled: false, 
+        refetchOnWindowFocus:false
     })
 }

@@ -368,4 +368,43 @@ export async function deleteUser(){
         console.log("Error in deleteUser",error)
         return error;
     }
+}//admin verified the user call
+export async function paymentVerified(userId) {
+    try {
+        const res = await axiosInstance.put(`/api/admin/verify/${userId}`);
+        console.log("payment verified log", res.data);
+        toast.success("Payment verified successfully...")
+        return res.data
+    } catch (error) {
+        console.log("failed to payment verified data");
+        toast.error("Failed to payment verified...!");
+    }
+}
+
+//admin send mail to user call
+export async function paymentMail(userId) {
+    try {
+        const res = await axiosInstance.put(`/api/admin/mail/${userId}`);
+        console.log("payment mail log", res.data);
+        toast.success("Email send successfully...")
+        return res.data
+    } catch (error) {
+        console.log("failed to email data");
+        toast.error("Failed to send email...!");
+    }
+}
+
+//get the user details without register call
+export async function getUserDetails(email) {
+    try {
+        const res = await axiosInstance.get(
+            "/api/auth/getUserDetails",
+            {
+                params: { email }   // query parameter
+            }
+        );
+        return res.data
+    } catch (error) {
+        console.log("failed to response get users");
+    }
 }

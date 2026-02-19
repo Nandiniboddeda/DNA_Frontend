@@ -22,6 +22,7 @@ export const AuthProvider = ({ children }) => {
   const [pastEvents,setPastEvents]=useState([])
   const [currentEvents,setCurrentEvents]=useState([])
   const [access,setAccess]=useState([])
+  const [fromrequest, setfromrequest]=useState(null);
   // Check for existing user data in localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
@@ -149,6 +150,7 @@ export const AuthProvider = ({ children }) => {
       if (response.data.success) {
         setAuthUser(response.data.userData);
         setUser(response.data.userData)
+        setfromrequest(false); // Set fromrequest to false when user registers
         toast.success('Registration successful! Please login to continue.');
         return { success: true, message: response.data.message || 'Registration successful' };
       } else {
@@ -403,6 +405,7 @@ export const AuthProvider = ({ children }) => {
     user,
     token,
     authUser,
+    setAuthUser,
     login,
     register,
     logout,
@@ -419,7 +422,9 @@ export const AuthProvider = ({ children }) => {
     pastEvents,
     setPastEvents,
     access,
-    setAccess
+    setAccess,
+    fromrequest,
+    setfromrequest
   };
 
   return (
