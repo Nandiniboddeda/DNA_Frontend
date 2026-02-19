@@ -14,7 +14,7 @@ import Security from '../Settings/Security/Security';
 import CompactProfileWidget from './CompactProfileWidget/CompactProfileWidget';
 import { FileText, Menu, X, Users, Calendar, User, Settings as SettingsIcon, Loader } from 'lucide-react';
 import './Dashboard.css';
-import { useGetAllEvents, useGetAllUsersInUserDashboard } from '../../../api/hooks';
+import { useFetchMemberHomePageData, useGetAllEvents, useGetAllUsersInUserDashboard } from '../../../api/hooks';
 import { useContext } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import { getEventStatus } from '../../../helpers/eventHelpers';
@@ -30,19 +30,16 @@ import { welcomeMessages } from '../../../helpers/models';
 const Dashboard = () => {
 
   const { upcomingEvents, setUpcomingEvents, currentEvents,
-    setCurrentEvents, pastEvents, setPastEvents } = useAuth()
+    setCurrentEvents, pastEvents, setPastEvents,setAccess } = useAuth()
 
-  const { data: usersCount } = useGetAllUsersInUserDashboard();
 
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [welMsgType, setWelMsgType] = useState(null)
 
 
-
-  const { data: allEvents, isLoading: isFetchLoading, error } = useGetAllEvents()
-  console.log("allEvents", allEvents)
-  console.log("errro in fetching events", error)
+  const{data:homePageData,isPending:isHomePageLoading}=useFetchMemberHomePageData()
+  console.log("homePageData", homePageData)
 
   const handleMenuClick = (item) => {
     setActiveMenuItem(item);
@@ -54,6 +51,8 @@ const Dashboard = () => {
   };
 
   useEffect(() => {
+
+    setAccess(homePageData?.data?.accesses)
     const now = new Date().toLocaleTimeString("en-In", {
 
       hour: "2-digit",
@@ -75,10 +74,11 @@ const Dashboard = () => {
       setWelMsgType("night")
     }
     console.log("now time", now)
+
     setPastEvents([])
     setCurrentEvents([])
     setUpcomingEvents([])
-    allEvents?.data?.length > 0 && allEvents?.data?.forEach(event => {
+    homePageData?.data?.allEvents?.length > 0 && homePageData?.data?.allEvents?.forEach(event => {
       console.log("event in all events", event)
       switch (getEventStatus(event.startDate)) {
         case "Completed":
@@ -93,7 +93,7 @@ const Dashboard = () => {
       }
     });
 
-  }, [allEvents])
+  }, [homePageData])
   console.log("eventsData in dashboard", { pastEvents, upcomingEvents, currentEvents })
 
   return (
@@ -159,7 +159,7 @@ const Dashboard = () => {
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Doctors</div>
                       <div className="stats-card-value">
-                        {(isFetchLoading ? <LoaderIcon /> : usersCount?.usersCount) ?? 0}
+                        {(isHomePageLoading ? <LoaderIcon /> : homePageData?.data.usersCount) ?? 0}
                       </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>
@@ -176,7 +176,7 @@ const Dashboard = () => {
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Events</div>
-                      <div className="stats-card-value">{(isFetchLoading ? <LoaderIcon /> : allEvents?.data?.length) ?? 0}</div>
+                      <div className="stats-card-value">{(isHomePageLoading ? <LoaderIcon /> : homePageData?.data?.allEvents?.length) ?? 0}</div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+8%</span>
                         <span className="stats-card-change-label">from yesterday</span>
@@ -213,7 +213,10 @@ const Dashboard = () => {
                     <Calendar className="dashboard-card-icon" />
                   </div>
                   {
-                    currentEvents.map(event => (
+                   !(currentEvents&&currentEvents?.length>0)?
+                   <div className='empty-div'>
+                    <span >There Are No Ongoing Events</span>
+                  </div>:currentEvents?.map(event => (
                       <VerticalEventCard event={event} />
                     ))
                   }

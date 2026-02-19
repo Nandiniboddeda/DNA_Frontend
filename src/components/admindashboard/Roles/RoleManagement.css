@@ -627,11 +627,12 @@
 }
 
 .roles-grid .loader{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    width: 100%;
+    position: absolute;
+    /* height: 100%; */
+    /* width: 100%; */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
 }
 
 .role-card {
@@ -903,6 +904,15 @@
 
 .save-btn:hover {
     background: #0056b3;
+}
+
+.empty-div{
+    min-height: 100%;
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-color: #660000; */
 }
 
 /* Responsive Design */

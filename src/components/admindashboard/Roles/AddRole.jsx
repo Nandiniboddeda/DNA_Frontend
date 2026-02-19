@@ -1,17 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import './RoleManagement.css';
 import { FiBarChart2, FiUsers, FiShield, FiUser, FiCalendar, FiSettings, FiEdit2, FiTrash2 } from 'react-icons/fi';
-import { useCreateRole } from '../../../api/hooks';
+import { useCreateRole, useUpdateRole } from '../../../api/hooks';
+import { MdPayments } from "react-icons/md";
+import { FaHandshakeAngle } from "react-icons/fa6";
+
 
 const AddRole = ({ onBack, onAddRole, editingRole }) => {
     const [formData, setFormData] = useState({
         name:'',
         description: '',
-        permissions: {}
+        permissions: {},
+        id:null
     });
 
     const [selectedModule, setSelectedModule] = useState('dashboard'); // Default to dashboard
     const{mutate:addRole,isPending:roleLoading}=useCreateRole()
+    const{mutate:updateRole,isPending:roloeUpdateLoading}=useUpdateRole()
 
     // All admin dashboard modules with their permissions based on actual dashboard structure
     const modulePermissions = {
@@ -45,6 +50,18 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
             update: false,
             delete: false
         },
+        payments: {
+            write: false,
+            read: false,
+            update: false,
+            delete: false
+        },
+        network: {
+            write: false,
+            read: false,
+            update: false,
+            delete: false
+        },
         settings: {
             write: false,
             read: false,
@@ -63,6 +80,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         roles: 'Role Management',
         members: 'Members',
         events: 'Events',
+        payments:"Payments",
+        network:"Network",
         settings: 'Settings'
     };
 
@@ -72,6 +91,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         roles: <FiShield />,
         members: <FiUser />,
         events: <FiCalendar />,
+        network:<FaHandshakeAngle />,
+        payments:<MdPayments />,
         settings: <FiSettings />
     };
 
@@ -170,6 +191,17 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
        })
 
        console.log("Accessessss",accesses)
+       if(editingRole){
+        updateRole({
+        roleId:formData.id,
+        body:{
+            role:formData.name,
+            access:accesses
+            }
+        })
+        return;
+       }
+
        addRole({
         role:formData.name,
         access:accesses
@@ -186,7 +218,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
             setFormData({
                 name: editingRole.roleName,
                 description: editingRole.description,
-                permissions: {}
+                permissions: {},
+                id:editingRole._id
             });
             
             // Convert permissions array back to object format
@@ -362,7 +395,9 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
                             className="save-btn"
                             onClick={handleCreateRole}
                         >
-                            {editingRole ? 'Update' : 'Create'}
+                            {editingRole ? 
+                          (roloeUpdateLoading?"Updating...":'Update' ):
+                             (roleLoading?"Creating...":'Create')}
                         </button>
                     </div>
                 </form>

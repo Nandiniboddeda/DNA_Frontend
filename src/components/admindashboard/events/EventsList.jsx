@@ -99,7 +99,7 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                             </td>
                         </tr>
                     }
-                    {hasAccess("events:read")&&(!filteredEvents)&&!isEventsLoading&&filteredEvents?.length===0?
+                    {hasAccess("events:read")&&!isEventsLoading&&filteredEvents?.length===0?
                             <tr>
                                  <td colSpan="8" style={{ textAlign: 'center' }}>
                                     <span>There are no events created</span>

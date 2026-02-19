@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './Payment.css';
 import { Search, Eye, Check, X } from 'lucide-react';
 import { useAdminUsersData } from '../../../api/hooks';
+import { hasAccess } from '../../../helpers/checkAccess';
 
 const PaymentManagement = ({ onBack }) => {
     const [payments, setPayments] = useState([]);
@@ -180,7 +181,7 @@ const PaymentManagement = ({ onBack }) => {
                             <th>Joined</th>
                             <th>Amount</th>
                             <th>Payment Reference ID</th>
-                            <th>Actions</th>
+                            {hasAccess("payments:update")&&<th>Actions</th>}
                         </tr>
                     </thead>
                     <tbody>
@@ -215,7 +216,7 @@ const PaymentManagement = ({ onBack }) => {
                                     <td>{formatJoinDate(payment.joined)}</td>
                                     <td>{payment.amount || "—"}</td>
                                     <td>{payment.paymentReferenceId || "—"}</td>
-                                    <td>
+                                    {hasAccess("payments:update")&&<td>
                                         <button
                                             className="dna-members-action-btn view"
                                             onClick={() => handleView(payment)}
@@ -239,7 +240,7 @@ const PaymentManagement = ({ onBack }) => {
                                         >
                                             <X size={16} />
                                         </button>
-                                    </td>
+                                    </td>}
                                 </tr>
                             );
                         })}

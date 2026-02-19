@@ -8,6 +8,7 @@ export async function adminLogin(loginData){
    try{
     console.log("loginData in adminLogin",loginData)
      const res=await axiosInstance.post("/api/auth/adminLogin", loginData);
+     toast.success("Login Successfull")
      return res.data;
     }
     catch(err){
@@ -26,7 +27,20 @@ export async function getHomePageData(){
 
         console.log("Error in getHomePageData",err)
         return err;
-    }}   
+    }
+}   
+
+export async function getMemberHomePageData(){
+    try{ 
+    const res=await axiosInstance.get("/api/user/homePageData")
+    return res.data;
+    }
+    catch(err){
+
+        console.log("Error in getMemberHomePageData",err)
+        return err;
+    }
+}   
 
 export async function createEvent(body){
     try{
@@ -245,10 +259,23 @@ export async function addRole(body){
     }
 }
 
+export async function updateRole(roleId,body){
+    try{
+        const res=await axiosInstance.put(`/api/admin/updateRole/${roleId}`,body)
+        toast.success("Role Updated Successfully")
+        return res.data;
+    }
+    catch(error){
+        console.error("error in updateRole",error)
+        toast.error("Role Update Failed")
+        return error
+    }
+}
+
 export async function deleteRole(roleId){
     try{
         const response=await axiosInstance.delete(`/api/admin/deleteRole/${roleId}`)
-        toast.success("Role Created Successfully")
+        toast.success("Role Deleted Successfully")
        return response?.data
     }
     catch(error){
@@ -256,5 +283,49 @@ export async function deleteRole(roleId){
         toast.error("Role Creation Failed! Please try Again")
 
         return error
+    }
+}
+
+export async function getAllUsersByAdmin(){
+    try{
+       const res=await axiosInstance.get("/api/admin/getAllUsersByAdmin")
+       return res.data;
+    }
+    catch(error){
+        console.log("Error in getAllUSersByAdmin",error)
+        return error;
+    }
+}
+
+export async function createUser(body){
+    try{
+       const res=await axiosInstance.post("/api/admin/addUser",body)
+       return res.data;
+    }
+    catch(error){
+        console.log("Error in createUser",error)
+        return error;
+    }
+}
+
+export async function updateUser(body){
+    try{
+       const res=await axiosInstance.patch("/api/admin/updateUser",body)
+       return res.data;
+    }
+    catch(error){
+        console.log("Error in updateUser",error)
+        return error;
+    }
+}
+
+export async function deleteUser(){
+    try{
+       const res=await axiosInstance.delete("/api/admin/getAllUsersByAdmin")
+       return res.data;
+    }
+    catch(error){
+        console.log("Error in deleteUser",error)
+        return error;
     }
 }

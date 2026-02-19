@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import './MembersManagement.css';
-import { Trash, Search, Eye, Edit, Ban } from 'lucide-react';
+import { Trash, Search, Eye, Edit, Ban, Loader } from 'lucide-react';
 import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin } from '../../../api/hooks';
 import { hasAccess } from '../../../helpers/checkAccess';
+import { LoaderIcon } from '../../icons/Loader';
 
 const MembersManagement = ({ onBack }) => {
     const [members, setMembers] = useState([]);
@@ -22,9 +23,9 @@ const MembersManagement = ({ onBack }) => {
 
     console.log("users in members management", users);
 
-    useEffect(() => {
-        setMembers(users);
-    }, [])
+    // useEffect(() => {
+    //     setMembers(users);
+    // }, [])
 
     console.log("something users", users);
     const handleView = (memberId) => {
@@ -154,7 +155,7 @@ const MembersManagement = ({ onBack }) => {
                         {loading && (
                             <tr>
                                 <td colSpan="7" style={{ textAlign: 'center' }}>
-                                    Loading...
+                                    <LoaderIcon />
                                 </td>
                             </tr>
                         )}
@@ -166,7 +167,7 @@ const MembersManagement = ({ onBack }) => {
                                 </td>
                             </tr>
                         )}
-                        {!loading && members.map((member, index) => {
+                        {!loading && users.map((member, index) => {
                             const status = member.status || "Active";
                             const joined = member.createdAt
                                 ? new Date(member.createdAt).toLocaleDateString()

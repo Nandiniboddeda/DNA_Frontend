@@ -12,7 +12,12 @@ import { createEvent,
       getHomePageData, 
       getAllRoles,
       addRole,
-      deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
+      deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
+      getAllUsersByAdmin,
+      createUser,
+      deleteUser,
+      updateRole,
+      getMemberHomePageData} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -23,7 +28,6 @@ export function useAdminLogin(){
     return useMutation({
         mutationFn:(loginData)=>adminLogin(loginData),
         onSuccess:(response)=>{
-            toast.success("Login Successfull")
              localStorage.setItem("token", response.token);
             console.log("admin login response :- ", response);
         },
@@ -43,6 +47,19 @@ export function useFetchHomePageData(){
         },
         onError:(err)=>{
             console.log("Error in Home Page Data",err)
+        }
+    })
+}
+
+export function useFetchMemberHomePageData(){
+    return useQuery({
+        queryFn:()=>getMemberHomePageData(),
+        refetchOnWindowFocus:false,
+        onSuccess:(res)=>{
+            console.log("Fetched member Home Page Data",res)
+        },
+        onError:(err)=>{
+            console.log("Error in member Home Page Data",err)
         }
     })
 }
@@ -166,13 +183,13 @@ export function useSendRequest() {
 }
 
 //get all pending requests hook
-export function useGetAllPendingRequests() {
-    return useQuery({
-        queryKey:["fetchRoles"],
-        queryFn:()=>getAllRoles(),
-        refetchOnWindowFocus:false
-    })
-}
+// export function useGetAllPendingRequests() {
+//     return useQuery({
+//         queryKey:["fetchRoles"],
+//         queryFn:()=>getAllRoles(),
+//         refetchOnWindowFocus:false
+//     })
+// }
 
 export function useCreateRole(){
     const queryClient=useQueryClient()
@@ -189,6 +206,18 @@ export function useCreateRole(){
         }
     )
 }
+
+export function useUpdateRole(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:({roleId,body})=>updateRole(roleId,body),
+        onSuccess:()=>{
+                queryClient.invalidateQueries(["fetchRoles"])
+            },
+    })
+}
+
+
 
 export function useDeleteRole(){
     const queryClient=useQueryClient()
@@ -232,6 +261,27 @@ export function useGetAllConnections() {
         queryKey: ["getAllConnections"],
         queryFn: () => getAllConnections(),
         refetchOnWindowFocus: false
+    })
+}
+
+export function useGetAllUsersByAdmin(){
+    return useQuery({
+        queryKey:["getAllUsersByAdmin"],
+        queryFn:()=>getAllUsersByAdmin(),
+        refetchOnWindowFocus:false
+    })
+}
+
+export function useCreateUser(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(body)=>createUser(body),
+    })
+}
+
+export function useDeleteUser(){
+    return useQuery({
+        mutationFn:()=>deleteUser(),
     })
 }
 

@@ -33,6 +33,7 @@ const AdminDashboard = () => {
         { id: 'roles', label: 'Role Management', icon: '🔐',accessName:"roles:read" },
         { id: 'members', label: 'Members', icon: '👨‍⚕️',accessName:"members:read" },
         { id: 'events', label: 'Events', icon: '📅',accessName:"events:read" },
+        { id: 'payment', label: 'Payment', icon: '💳',accessName:"payments:read" },
         { id: 'settings', label: 'Settings', icon: '⚙️',accessName:"settings:read" }
     ];
 
@@ -73,7 +74,11 @@ const AdminDashboard = () => {
     const renderContent = () => {
         switch(activeSection) {
             case 'dashboard':
-                return <DashboardOverview membersCount={homePageData?.data?.membersCount} isFetchLoading={isFetchLoading}/>;
+                return <DashboardOverview 
+                            membersCount={homePageData?.data?.membersCount} 
+                            isFetchLoading={isFetchLoading} 
+                            usersCount={homePageData?.data?.usersCount}
+                        />;
             case 'users':
                 return <UsersManagement onBack={handleBack} />;
             case 'roles':
@@ -87,7 +92,11 @@ const AdminDashboard = () => {
             case 'settings':
                 return <SettingsManagement onBack={handleBack} />;
             default:
-                return <DashboardOverview />;
+                return <DashboardOverview 
+                            membersCount={homePageData?.data?.membersCount} 
+                            isFetchLoading={isFetchLoading} 
+                            usersCount={homePageData?.data?.usersCount}
+                        />;
         }
     };
 

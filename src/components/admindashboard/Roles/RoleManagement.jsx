@@ -6,12 +6,14 @@ import { useDeleteRole, useFetchAllRoles } from '../../../api/hooks';
 import { hasAccess } from '../../../helpers/checkAccess';
 import AddRole from './AddRole';
 import { Loader } from 'lucide-react';
+import { LoaderIcon } from '../../icons/Loader';
 
 const RoleManagement = ({ onBack }) => {
     // const [roles, setRoles] = useState([]);
     const [showAddRole, setShowAddRole] = useState(false);
     const [editingRole, setEditingRole] = useState(null);
     const [roleData,setRoleData]=useState()
+    const[deleteRoleId,setDeleteRoleId]=useState(null)
     
     const {data:roles,isPending:isRoleFetchLoading}=useFetchAllRoles()
     const {mutate:deleteRole,isPending:isRoleDeletePending}=useDeleteRole()
@@ -96,6 +98,7 @@ const RoleManagement = ({ onBack }) => {
     const handleDeleteRole = (roleId) => {
         if (window.confirm('Are you sure you want to delete this role?')) {
             // setRoles(roles.filter(role => role.id !== roleId));
+            setDeleteRoleId(roleId)
             deleteRole(roleId)
             console.log("in handleDelete",roleId)
         }
@@ -107,7 +110,6 @@ const RoleManagement = ({ onBack }) => {
     };
 
     console.log("role in roleMangementttt",editingRole)
-
 
 
 
@@ -144,12 +146,12 @@ const RoleManagement = ({ onBack }) => {
                     <div className="roles-grid">
                         {isRoleFetchLoading?
                         <div className='loader'>
-                            <Loader />
+                            <LoaderIcon />
                         </div>
-                        :roles?.data?.data?.map(role => (
+                        :(roles?.data?.data?.length===0)?<div className='empty-div'><span>There Are No Roles</span></div>:roles?.data?.data?.map(role => (
                             <div key={role.id} className="role-card">
                                 <div className="role-header-info">
-                                    <h3>{role.roleName}</h3>
+                                    <h3>{role.roleName.charAt(0).toUpperCase() + role?.roleName?.slice(1)}</h3>
                                     <div className="role-actions">
                                         {hasAccess("roles:update")&&<button 
                                             className="edit-btn"
@@ -164,7 +166,7 @@ const RoleManagement = ({ onBack }) => {
                                             className="delete-btn"
                                             onClick={() => handleDeleteRole(role._id)}
                                         >
-                                            {isRoleDeletePending?<Loader />:<FiTrash2 />}
+                                            {(isRoleDeletePending&&deleteRoleId===role._id)?<Loader />:<FiTrash2 />}
                                         </button>}
                                     </div>
                                 </div>
