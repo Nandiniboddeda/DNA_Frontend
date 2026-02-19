@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, X, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit } from 'lucide-react';
 import './NetworkProfileView.css';
 import { AuthContext } from '../../../context/AuthContext';
+// import doctorDoodle from '../../../assets/doctor-doodle.svg';
 import doctorDoodle from '../../../assets/doctor-doodle.svg';
 
 const NetworkProfileView = ({ user, onClose }) => {
@@ -139,6 +140,11 @@ const NetworkProfileView = ({ user, onClose }) => {
 
   return (
     <div className="network-view-profile-container">
+      {/* Close Button */}
+      <button className="network-profile-close-btn" onClick={onClose}>
+        <X size={24} />
+      </button>
+      
       {/* Main Content Only - No Sidebar */}
       <main className="network-main-content-only">
         {/* Overview Section */}
@@ -363,7 +369,7 @@ const NetworkProfileView = ({ user, onClose }) => {
 
                 return (
                   <div key={video.id} className="network-video-card">
-                    <div className="network-video-player-container">
+                    <div className="network-video-player-container-view">
                       {youtubeId ? (
                         <iframe
                           src={`https://www.youtube.com/embed/${youtubeId}`}

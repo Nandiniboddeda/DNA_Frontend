@@ -4,14 +4,16 @@ import { Trash, Search, Eye, Edit, Ban, Loader } from 'lucide-react';
 import { useAdminUsersData, useBlockUserInAdmin, useDeleteUserInAdmin } from '../../../api/hooks';
 import { hasAccess } from '../../../helpers/checkAccess';
 import { LoaderIcon } from '../../icons/Loader';
+import NetworkProfileView from './membersviewprofile';
 
 const MembersManagement = ({ onBack }) => {
     const [members, setMembers] = useState([]);
-
     const [showBlockConfirm, setShowBlockConfirm] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
+    const [showProfile, setShowProfile] = useState(false);
+    const [selectedMember, setSelectedMember] = useState(null);
 
     const { mutate: deleteUserInAdmin, isPending: isDeleteLoading } = useDeleteUserInAdmin();
     const { data, isPending: loading } = useAdminUsersData();
@@ -29,7 +31,16 @@ const MembersManagement = ({ onBack }) => {
 
     console.log("something users", users);
     const handleView = (memberId) => {
-        console.log('View member:', memberId);
+        const member = members.find(m => m._id === memberId);
+        if (member) {
+            setSelectedMember(member);
+            setShowProfile(true);
+        }
+    };
+
+    const handleCloseProfile = () => {
+        setShowProfile(false);
+        setSelectedMember(null);
     };
 
     const handleEdit = (memberId) => {
@@ -101,8 +112,15 @@ const MembersManagement = ({ onBack }) => {
 
     return (
         <div className="dna-members-content">
-            <div className="dna-members-page-header">
-                <div className="dna-members-header-left">
+            {showProfile ? (
+                <NetworkProfileView
+                    user={selectedMember}
+                    onClose={handleCloseProfile}
+                />
+            ) : (
+                <>
+                    <div className="dna-members-page-header">
+                        <div className="dna-members-header-left">
                     {onBack && (
                         <button className="dna-members-back-btn" onClick={onBack}>
                             ← Back
@@ -298,8 +316,9 @@ const MembersManagement = ({ onBack }) => {
                             </div>
                         </div>
                     </div>
-                )
-            }
+                )}
+                </>
+            )}
         </div>
     );
 };

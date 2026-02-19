@@ -13,6 +13,8 @@ import { createEvent,
       getAllRoles,
       addRole,
       deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
+      paymentDetails,
+      getPaymentUsers,
       getAllUsersByAdmin,
       createUser,
       deleteUser,
@@ -245,7 +247,7 @@ export function useAcceptRequest() {
 
     return useMutation({
         mutationFn: ({ requestId, status }) =>
-            acceptRequest(requestId, { status }),
+        acceptRequest(requestId, { status }),
 
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
@@ -285,3 +287,45 @@ export function useDeleteUser(){
     })
 }
 
+export function useGetAllUsersByAdmin(){
+    return useQuery({
+        queryKey:["getAllUsersByAdmin"],
+        queryFn:()=>getAllUsersByAdmin(),
+        refetchOnWindowFocus:false
+    })
+}
+
+export function useCreateUser(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(body)=>createUser(body),
+    })
+}
+
+export function useDeleteUser(){
+    return useQuery({
+        mutationFn:()=>deleteUser(),
+    })
+}
+
+
+// payment details update hook
+export function useUpdatePaymentDetails(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: "paymentDetails",
+        mutationFn: ({userId, body})=> paymentDetails(userId, body),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({ queryKey: ["paymentDetails"]})
+        }
+    })
+}
+
+//get all payment users
+export function useGetPaymentUsers (){
+    return useQuery({
+        queryKey: ["getPaymentUsers"],
+        queryFn: ()=> getPaymentUsers(),
+        refetchOnWindowFocus: false
+    })
+}

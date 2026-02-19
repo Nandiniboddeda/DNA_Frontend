@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './Payment.css';
 import { Search, Eye, Check, X } from 'lucide-react';
-import { useAdminUsersData } from '../../../api/hooks';
+import { useAdminUsersData, useGetPaymentUsers } from '../../../api/hooks';
 import { hasAccess } from '../../../helpers/checkAccess';
 
 const PaymentManagement = ({ onBack }) => {
@@ -14,10 +14,10 @@ const PaymentManagement = ({ onBack }) => {
     const [selectedPayment, setSelectedPayment] = useState(null);
     const [pendingAction, setPendingAction] = useState(null);
     
-    const { data, isPending: loading } = useAdminUsersData();
+    const { data: getPaymentUsers, isPending: loading } = useGetPaymentUsers();
 
-    const users = data?.data || [];
-    const totalUsers = data?.totalusers || 0;
+    const users = getPaymentUsers?.data || [];
+    // const totalUsers = data?.totalusers || 0;
 
     // Transform user data to payment data based on schema
     useEffect(() => {
@@ -263,63 +263,14 @@ const PaymentManagement = ({ onBack }) => {
                             <div className="payment-view-popup-body">
                                 <div className="payment-view-image-container">
                                     <img 
-                                        src="https://img.freepik.com/free-vector/gradient-installment-illustration_23-2149397487.jpg?semt=ais_hybrid&w=740&q=80" 
+                                        src={selectedPayment?.paymentRefImg ||"https://img.freepik.com/free-vector/gradient-installment-illustration_23-2149397487.jpg?semt=ais_hybrid&w=740&q=80"} 
                                         alt="Payment Illustration" 
                                         className="payment-view-image"
                                     />
-                                    <div className="payment-details-overlay">
-                                        <div className="payment-details-grid">
-                                            <div className="payment-detail-item">
-                                                <label>Name:</label>
-                                                <span>{selectedPayment.name || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Phone:</label>
-                                                <span>{selectedPayment.phone || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Email:</label>
-                                                <span>{selectedPayment.email || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Designation:</label>
-                                                <span>{selectedPayment.designation || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Hospital Name:</label>
-                                                <span>{selectedPayment.hospitalName || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Payment Reference ID:</label>
-                                                <span>{selectedPayment.paymentReferenceId || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Status:</label>
-                                                <span className={`payment-detail-status ${selectedPayment.status?.toLowerCase()}`}>
-                                                    {selectedPayment.status || "pending"}
-                                                </span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Amount:</label>
-                                                <span>{selectedPayment.amount || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Joined:</label>
-                                                <span>{selectedPayment.joined || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>User ID:</label>
-                                                <span>{selectedPayment.userId || "—"}</span>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                 </div>
                             </div>
-                            <div className="payment-popup-footer">
-                                <button className="payment-popup-btn" onClick={closeViewPopup}>
-                                    Close
-                                </button>
-                            </div>
+                            
                         </div>
                     </div>
                 </div>

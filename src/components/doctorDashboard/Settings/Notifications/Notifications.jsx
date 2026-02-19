@@ -1,11 +1,17 @@
 import React from 'react';
-import { Bell, Mail, MessageSquare, Calendar, Save, Volume2 } from 'lucide-react';
+import { Bell, Mail, MessageSquare, Calendar, Save, Volume2, ArrowLeft } from 'lucide-react';
 import './Notifications.css';
 
-const Notifications = () => {
+const Notifications = ({ onBack }) => {
   return (
     <div className="settings-container">
       <div className="settings-header">
+        {onBack && (
+          <button className="notifications-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            Back
+          </button>
+        )}
         <h1>Notification Settings</h1>
         <p>Manage how and when you receive notifications</p>
       </div>

@@ -1,12 +1,13 @@
 import React from "react";
-import { Users } from "lucide-react";
+import { Users, ArrowLeft } from "lucide-react";
 import './Network.css';
 
 const ReceivedRequests = ({
   receivedRequests,
   isLoading,
   onAccept,
-  onIgnore
+  onIgnore,
+  onBack
 }) => {
 
   if (isLoading) {
@@ -23,7 +24,14 @@ const ReceivedRequests = ({
   }
 
   return (
-    <div className="network-grid">
+    <div className="received-requests-container">
+      {onBack && (
+        <button className="received-requests-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
+      <h2>Received Requests</h2>
       {receivedRequests.map((connection) => (
         <div key={connection._id} className="network-card">
 
