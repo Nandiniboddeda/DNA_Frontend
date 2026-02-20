@@ -306,7 +306,7 @@ export async function deleteRole(roleId){
     }
     catch(error){
         console.log("Error in deleteRole routes",error)
-        toast.error("Role Creation Failed! Please try Again")
+        // toast.error("Role Creation Failed! Please try Again")
 
         return error
     }
@@ -359,16 +359,21 @@ export async function updateMemberRole(id,roleId){
     }
 }
 
-export async function deleteUser(){
+export async function deleteUser(userId){
     try{
-       const res=await axiosInstance.delete("/api/admin/getAllUsersByAdmin")
+        
+       const res=await axiosInstance.delete(`/api/admin/deleteUser/${userId}`)
+       toast.success("User Deleted Successfully")
        return res.data;
     }
     catch(error){
         console.log("Error in deleteUser",error)
         return error;
     }
-}//admin verified the user call
+}
+
+
+//admin verified the user call
 export async function paymentVerified(userId) {
     try {
         const res = await axiosInstance.put(`/api/admin/verify/${userId}`);
