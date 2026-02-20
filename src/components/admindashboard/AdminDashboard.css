@@ -62,9 +62,21 @@
   background: #FFFFFF;
   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
   border-bottom: 1px solid #E5E5E5;
+  transition: opacity 0.3s ease;
   position: sticky;
   top: 0;
   z-index: 30;
+}
+
+/* Modal open state for dashboard header */
+.dashboard-main .dashboard-header.modal-open {
+  opacity: 0.3 !important;
+  pointer-events: none;
+}
+
+.dashboard-header.modal-open {
+  opacity: 0.3 !important;
+  pointer-events: none;
 }
 
 .dashboard-header-content {

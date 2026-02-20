@@ -15,7 +15,6 @@ import { hasAccess } from '../../helpers/checkAccess';
 
 const AdminDashboard = () => {
 
-
     const{access,setAccess}=useAuth()
 
     const [activeSection, setActiveSection] = useState('dashboard');
@@ -23,6 +22,9 @@ const AdminDashboard = () => {
     const [showLogout, setShowLogout] = useState(false);
     // const{refetchUsers}=useAdminUsers()
     const [profileClicked, setProfileClicked] = useState(false);
+    
+    // Track if any modal is open
+    const [isAnyModalOpen, setIsAnyModalOpen] = useState(false);
 
     const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
 
@@ -71,6 +73,11 @@ const AdminDashboard = () => {
         setShowLogout(false);
     };
 
+    const handleModalStateChange = (isModalOpen) => {
+        console.log('AdminDashboard received modal state:', isModalOpen);
+        setIsAnyModalOpen(isModalOpen);
+    };
+
     const renderContent = () => {
         switch(activeSection) {
             case 'dashboard':
@@ -84,9 +91,9 @@ const AdminDashboard = () => {
             case 'roles':
                 return <RoleManagement onBack={handleBack} />;
             case 'members':
-                return <MembersManagement onBack={handleBack} />;
+                return <MembersManagement onBack={handleBack} onModalStateChange={handleModalStateChange} />;
             case 'events':
-                return <EventsManagement onBack={handleBack} />;
+                return <EventsManagement onBack={handleBack} onModalStateChange={handleModalStateChange} />;
             case 'payment':
                 return <PaymentManagement onBack={handleBack} />;
             case 'settings':
@@ -133,7 +140,8 @@ const AdminDashboard = () => {
             {/* Main Content Area */}
             <div className="dashboard-main">
                 {/* Top Header */}
-                <header className="dashboard-header">
+                <header className={`dashboard-header ${isAnyModalOpen ? 'modal-open' : ''}`}>
+                    {console.log('Header className:', `dashboard-header ${isAnyModalOpen ? 'modal-open' : ''}`)}
                     <div className="dashboard-header-content">
                         <div className="dashboard-header-left">
                             <h1 className="dashboard-title text-black">{activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}</h1>

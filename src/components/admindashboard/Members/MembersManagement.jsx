@@ -7,7 +7,7 @@ import { LoaderIcon } from '../../icons/Loader';
 import NetworkProfileView from './membersviewprofile';
 import RegistrationForm from '../Users/RegisterForm';
 
-const MembersManagement = ({ onBack }) => {
+const MembersManagement = ({ onBack, onModalStateChange }) => {
     const [members, setMembers] = useState([]);
     const [showBlockConfirm, setShowBlockConfirm] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
@@ -39,6 +39,14 @@ const MembersManagement = ({ onBack }) => {
     useEffect(() => {
         setMembers(users);
     }, [users]);
+
+    // Track all modal states and notify parent component
+    useEffect(() => {
+        if (onModalStateChange) {
+            const hasAnyModalOpen = showBlockConfirm || showDeleteConfirm || showProfile || showRoleEditForm;
+            onModalStateChange(hasAnyModalOpen);
+        }
+    }, [showBlockConfirm, showDeleteConfirm, showProfile, showRoleEditForm, onModalStateChange]);
 
     const handleView = (memberId) => {
         const member = members.find(m => m._id === memberId);

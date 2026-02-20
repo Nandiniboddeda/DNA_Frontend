@@ -5,7 +5,7 @@ import EventDetail from '../../eventCard/EventDetail';
 import './EventsManagement.css';
 import { useFetchEvents,useCreateEvent, useDeleteEvent, useUpdateEvent } from '../../../api/hooks';
 
-const EventsManagement = ({ onBack }) => {
+const EventsManagement = ({ onBack, onModalStateChange }) => {
 
     const [events, setEvents] = useState([]);
     const [showCreateModal, setShowCreateModal] = useState(false);
@@ -14,6 +14,16 @@ const EventsManagement = ({ onBack }) => {
     const[deleteEventId,setDeleteEventId]=useState(null)
     const[selectedEvent,setSelectedEvent]=useState(null)
     const[isViewingEvent,setIsViewingEvent]=useState(false)
+    const[hasModalOpen, setHasModalOpen] = useState(false)
+
+    // Track modal state for opacity effect
+    useEffect(() => {
+        setHasModalOpen(showCreateModal || isViewingEvent);
+        if (onModalStateChange) {
+            onModalStateChange(showCreateModal || isViewingEvent);
+        }
+        console.log('Modal state changed:', { showCreateModal, isViewingEvent, hasModalOpen: showCreateModal || isViewingEvent });
+    }, [showCreateModal, isViewingEvent, onModalStateChange]);
 
 
 
@@ -68,7 +78,7 @@ const EventsManagement = ({ onBack }) => {
         console.log({eventsData})
 
     return (
-        <div className="dna-events-management-content">
+        <div className={`dna-events-management-content ${hasModalOpen ? 'modal-open' : ''}`}>
             {isViewingEvent ? (
                 <div>
                     <div className="dna-events-page-header">

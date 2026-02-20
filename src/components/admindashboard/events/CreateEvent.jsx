@@ -180,11 +180,10 @@ const CreateEvent = ({ onBack, onEventCreated ,
                                 <div className="dna-create-event-form-item">
                                     <label>Event Trailer Video (optional)</label>
                                     <input
-                                        type="file"
+                                        type="url"
                                         className="dna-create-event-form-input"
                                         onChange={(e) => setNewEvent({...newEvent, trailerVideo: e.target.value})}
-                                        placeholder="Upload trailer video"
-                                        accept="video/*"
+                                        placeholder="Enter trailer video URL"
                                     />
                                 </div>
                                 <div className="dna-create-event-form-item">
@@ -238,6 +237,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
                                         className="dna-create-event-form-input"
                                         value={Number(newEvent.registrationFee).toString()}
                                         onChange={(e) => setNewEvent({...newEvent, registrationFee: e.target.value})}
+                                        min="0"
                                     />
                                 </div>
                                 <div className="dna-create-event-form-item">
