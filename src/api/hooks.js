@@ -25,6 +25,7 @@ import { createEvent,
       paymentVerified,
       paymentMail,
       getUserDetails,
+      updateMemberFromAdmin,
       getFindDoctors,
       getViewProfile} from "./routes";
 import { toast } from "react-toastify";
@@ -315,6 +316,16 @@ export function useUpdateMemberRole(){
     const queryClient=useQueryClient()
     return useMutation({
         mutationFn:({id,roleId})=>updateMemberRole(id,roleId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["adminUsers"]})
+        }
+    })
+}
+
+export function useUpdateMemberFromAdmin(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(memberData)=>updateMemberFromAdmin(memberData),
         onSuccess:()=>{
             queryClient.invalidateQueries({queryKey:["adminUsers"]})
         }

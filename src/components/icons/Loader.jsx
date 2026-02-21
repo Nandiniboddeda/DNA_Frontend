@@ -1,7 +1,8 @@
 import { LuLoaderCircle } from "react-icons/lu";
 import "./loader.css"
 import { Loader2, Loader2Icon, LoaderPinwheelIcon } from "lucide-react";
+import { GiMedicines } from "react-icons/gi";
 
 export function LoaderIcon(){
-    return <Loader2Icon className='loader'/>
+    return <GiMedicines className='loader'/>
 }

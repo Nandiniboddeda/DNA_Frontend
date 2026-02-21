@@ -359,6 +359,18 @@ export async function updateMemberRole(id,roleId){
     }
 }
 
+export async function updateMemberFromAdmin(memberData){
+    try{
+        const res=await axiosInstance.put(`/api/admin/update-profile`,memberData);
+        toast.success("Member Update Successfull")
+        return res.data;
+    }
+    catch(error){
+        console.log("Error in updateMemberFromAdmin",error)
+        return error;
+    }
+}
+
 export async function deleteUser(userId){
     try{
         
