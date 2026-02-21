@@ -6,6 +6,7 @@ import { hasAccess } from '../../../helpers/checkAccess';
 import { LoaderIcon } from '../../icons/Loader';
 import NetworkProfileView from './membersviewprofile';
 import RegistrationForm from '../Users/RegisterForm';
+import MemberEdit from './memberedit';
 
 const MembersManagement = ({ onBack, onModalStateChange }) => {
     const [members, setMembers] = useState([]);
@@ -17,6 +18,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
     const [selectedMember, setSelectedMember] = useState(null);
     const [showRoleEditForm, setShowRoleEditForm] = useState(false);
     const [editingMember, setEditingMember] = useState(null);
+    const [showEdit, setShowEdit] = useState(false);
 
     const { mutate: deleteUserInAdmin, isPending: isDeleteLoading } = useDeleteUserInAdmin();
     const { data, isPending: loading } = useAdminUsersData();
@@ -78,7 +80,18 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
         setSelectedMember(null);
     };
 
+    const handleEdit = (memberId) => {
+        const member = members.find(m => m._id === memberId);
+        if (member) {
+            setSelectedMember(member);
+            setShowEdit(true);
+        }
+    };
 
+    const handleCloseEdit = () => {
+        setShowEdit(false);
+        setSelectedMember(null);
+    };
 
 
     const handleConfirmBlock = () => {
@@ -97,9 +110,6 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                     : member
             )
         );
-
-        // Remove from blocked members list
-        setBlockedMembers(prev => prev.filter(id => id !== memberId));
 
         alert(`Member ${memberId} has been unblocked.`);
     };
@@ -156,6 +166,12 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                 <NetworkProfileView
                     user={selectedMember}
                     onClose={handleCloseProfile}
+                />
+            ) : showEdit ? (
+                <MemberEdit
+                    member={selectedMember}
+                    onClose={handleCloseEdit}
+                    onBack={handleCloseEdit}
                 />
             ) : (
                 <>

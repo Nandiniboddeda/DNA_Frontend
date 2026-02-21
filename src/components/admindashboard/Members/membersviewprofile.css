@@ -176,7 +176,7 @@
   display: flex;
   align-items: flex-start;
   gap: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: -3rem;
 }
 
 .sidebar-header {
@@ -745,9 +745,9 @@
 /* Profile Close Button */
 .network-profile-close-btn {
   position: fixed;
-  top: 2rem;
+  top: 7rem;
   right: 2rem;
-  background: #6b7280;
+  background: #ee250a;
   color: white;
   border: none;
   border-radius: 8px;
@@ -911,11 +911,11 @@
 .network-content-section:nth-child(8) { animation-delay: 0.8s; }
 
 /* Section Header */
-.network-section-header {
+.network-section-header-member {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: -0.5rem;
 }
 
 .network-section-title {
@@ -930,33 +930,34 @@
 .network-profile-header-row {
   display: flex;
   align-items: flex-start;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 2.5rem;
+  margin-bottom: 1rem;
+  justify-content: space-between;
 }
 
-.network-sidebar-header {
+.members-sidebar-header {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  flex: 1;
-  padding: 3rem;
+  flex: 0 0 auto;
+  padding: 2.5rem;
   background: rgba(255, 255, 255, 0.95);
   border: 2px solid #e5e7eb;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  justify-content: flex-start;
-  max-width: 35%;
-  min-height: 200px;
+  justify-content: center;
+  max-width: 280px;
+  min-height: 180px;
   position: relative;
 }
 
-.network-sidebar-header>* {
+.members-sidebar-header>* {
   position: relative;
   z-index: 1;
 }
 
-.network-sidebar-header::before {
+.members-sidebar-header::before {
   content: '';
   position: absolute;
   top: 0;
@@ -973,19 +974,23 @@
   pointer-events: none;
 }
 
-.network-profile-image-container {
-  width: 150px;
-  height: 150px;
-  margin: 0;
+.network-profile-image-container-member {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1rem auto;
   position: relative;
   flex-shrink: 0;
 }
-
-.network-request-button-container {
-  display: flex;
-  justify-content: center;
+.network-intro-video-container-view {
   margin-top: 1rem;
+  text-align: center;
+  flex: 1;
+  max-width: 500px;
+  margin-bottom: 2rem;
+  margin-left: auto;
+  margin-right: auto;
 }
+
 
 .network-profile-request-btn {
   background: #3b82f6;
@@ -1048,9 +1053,8 @@
 
 .network-profile-text-info {
   text-align: center;
-  position: relative;
-  z-index: 2;
-  width: 100%;
+  flex: 1;
+  margin-top: 0;
 }
 
 .network-doctor-view-name {
@@ -1085,11 +1089,12 @@
 }
 
 /* Intro Video Container */
-.network-intro-video-container {
+.network-intro-video-container-member {
   margin-top: 7px;
   text-align: center;
   flex: 1;
   max-width: 600px;
+  width: 600px;
   margin-bottom: 2rem;
 }
 
