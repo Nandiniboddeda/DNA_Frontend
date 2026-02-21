@@ -24,7 +24,9 @@ import { createEvent,
       updateMemberRole,
       paymentVerified,
       paymentMail,
-      getUserDetails} from "./routes";
+      getUserDetails,
+      getFindDoctors,
+      getViewProfile} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -374,5 +376,25 @@ export function useGetUserDetails(email){
         queryFn: ()=> getUserDetails(email),
         enabled: false, 
         refetchOnWindowFocus:false
+    })
+}
+
+//get findDoctor hook
+export function useGetFindDoctor(){
+    return useQuery({
+        queryKey:["getFindDoctors"],
+        queryFn: ()=> getFindDoctors(),
+        refetchOnWindowFocus: false
+    })
+}
+
+//get viewprofile hook
+export function useGetViewProfile(userId){
+    console.log("useGetViewProfile----useGetViewProfile",userId)
+    return useQuery({
+        queryKey: ["getViewProfile", userId],
+        queryFn: ()=> getViewProfile(userId),
+        enabled: !!userId,
+        refetchOnWindowFocus: false
     })
 }

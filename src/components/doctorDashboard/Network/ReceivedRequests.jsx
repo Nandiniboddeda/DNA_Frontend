@@ -48,8 +48,8 @@ const ReceivedRequests = ({
             </div>
 
             <div className="network-user-info">
-              <h3>{connection.sender?.fullName}</h3>
-              <p className="network-designation">{connection.sender?.designation}</p>
+              <h3>{connection?.senderFullName}</h3>             
+              <p className="network-designation">{connection.senderDesignation}</p>
             </div>
           </div>
 

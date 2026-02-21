@@ -413,3 +413,23 @@ export async function getUserDetails(email) {
         console.log("failed to response get users");
     }
 }
+
+//get findDoctors list call
+export async function getFindDoctors(){
+    try {
+        const res = await axiosInstance.get("/api/user/finddoctor");
+        return res.data
+    } catch (error) {
+        console.log("get find doctors call fail..!")
+    }
+}
+
+//get viewprofile details call
+export async function getViewProfile(userId){
+    try {
+        const res = await axiosInstance.get(`/api/user/viewprofile/${userId}`)
+        return res.data
+    } catch (error) {
+        console.log("get view doctors call faild..!")
+    }
+}

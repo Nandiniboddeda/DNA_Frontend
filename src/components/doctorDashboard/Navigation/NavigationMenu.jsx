@@ -39,6 +39,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       subItems: [
         { name: 'Connections', badge: null },
         { name: 'Find Doctors', badge: null },
+        { name: 'Pending Requests', badge: null },
+        { name: 'Request Received', badge: null },
       ]   ,
       accessName:"network:read"
     },

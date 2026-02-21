@@ -1,6 +1,6 @@
-import React from "react";
-import { Users, UserPlus, MessageCircle, ArrowLeft } from "lucide-react";
-import { useSendRequest } from "../../../api/hooks";
+import React, { useState } from "react";
+import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react";
+import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
 
 const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
 
@@ -9,6 +9,8 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
     console.log("FindDoctors component - onProfileView type:", typeof onProfileView);
 
     const {mutate: sendRequest } = useSendRequest();
+    const [selectedUserId, setSelectedUserId] = useState("");
+    const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
 
   const handleConnect = (receiverId) => {
         sendRequest({receiverId})
@@ -16,7 +18,12 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
 
     const handleViewProfile = (user) => {
         console.log("FindDoctors handleViewProfile called with user:", user);
-        onProfileView(user);
+        setSelectedUserId(user?._id);
+        onProfileView({
+            ...user,
+            isLoading: isProfileLoading,
+            profileData: profileData?.data
+        });
     }
 
   const filteredDoctors = findDoctors.filter((connection) =>

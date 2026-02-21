@@ -4,8 +4,16 @@ import './NetworkProfileView.css';
 import { AuthContext } from '../../../context/AuthContext';
 // import doctorDoodle from '../../../assets/doctor-doodle.svg';
 import doctorDoodle from '../../../assets/doctor-doodle.svg';
+import { useGetViewProfile } from '../../../api/hooks';
 
-const NetworkProfileView = ({ user, onClose }) => {
+const NetworkProfileView = ({ user1, onClose }) => {
+
+
+  const [selectedUserId, setSelectedUserId] = useState("");
+  const[profileData,setProfileData]=useState(null)
+      console.log("FindDoctors handleViewProfile called with user:------>",user1)
+    const { data: user, isLoading: isProfileLoading } = useGetViewProfile(user1?._id);
+
   const [selectedImage, setSelectedImage] = useState(null);
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(234);
@@ -17,43 +25,46 @@ const NetworkProfileView = ({ user, onClose }) => {
   const [requestStatus, setRequestStatus] = useState('none'); // 'none', 'pending', 'accepted'
 
   // Profile data from the selected user - matching actual database schema
-  const profileData = {
-    profileImage: user?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
-    fullName: user?.fullName || user?.name || 'Dr. Name',
-    designation: user?.designation || user?.specialty || 'Doctor',
-    email: user?.email || 'email@example.com',
-    phone: user?.phoneNo || '+1 (555) 123-4567',
-    bio: user?.bio || 'Doctor biography will be displayed here.',
-    hospitalName: user?.hospitalName || '',
-    introVideo: user?.profile?.introVideo || '',
-    totalExperience: user?.profile?.yearsOfExperience || 0,
-    workExperience: user?.profile?.experience ? user.profile.experience.map(exp => ({
-      id: exp._id || Date.now(),
-      role: exp.jobTitle || user?.designation || 'Doctor',
-      hospital: exp.hospital || '',
-      duration: { 
-        from: exp.from || '', 
-        to: exp.to || '' 
-      }
-    })) : [],
-    education: user?.profile?.education?.length
-      ? user.profile.education.map((edu, index) => ({
-        id: edu._id || index,
-        degree: edu.degree || '',
+useEffect(()=>{
+  console.log("User data from API:", user);
+  if (user?.data) {
+    setProfileData({
+      profileImage: user.data.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
+      fullName: user.data.fullName || user.data.name || 'Dr. Name',
+      designation: user.data.designation || user.data.specialty || 'Doctor',
+      email: user.data.email || 'email@example.com',
+      phone: user.data.phoneNo || '+1 (555) 123-4567',
+      bio: user.data.bio || 'Doctor biography will be displayed here.',
+      hospitalName: user.data.hospitalName || '',
+      introVideo: user.data.profile?.introVideo || '',
+      totalExperience: user.data.profile?.yearsOfExperience || 0,
+      workExperience: user.data.profile?.experience ? user.data.profile.experience.map(exp => ({
+        id: exp._id || Date.now(),
+        role: exp.jobTitle || user.data.designation || 'Doctor',
+        hospital: exp.hospital || '',
+        duration: { 
+          from: exp.from || '', 
+          to: exp.to || '' 
+        }
+      })) : [],
+      education: user.data.profile?.education?.length
+        ? user.data.profile.education.map((edu, index) => ({
+          id: edu._id || index,
+          degree: edu.degree || '',
         university: edu.university || '',
         year: edu.year || ''
       }))
       : [],
-    achievements: user?.profile?.achievements?.length
-      ? user.profile.achievements.map((ach, index) => ({
+    achievements: user.data.profile?.achievements?.length
+      ? user.data.profile.achievements.map((ach, index) => ({
         id: ach._id || index,
         name: ach.achievementsName || '',
         organization: ach.issuingOrganization || '',
         image: ach.achievementsImages || ''
       }))
       : [],
-    videos: user?.profile?.mediaUpload
-      ? user.profile.mediaUpload
+    videos: user.data.profile?.mediaUpload
+      ? user.data.profile.mediaUpload
         .filter(item => item.type === "video")
         .map(video => ({
           id: video._id,
@@ -61,8 +72,8 @@ const NetworkProfileView = ({ user, onClose }) => {
           url: video.url
         }))
       : [],
-    gallery: user?.profile?.mediaUpload
-      ? user.profile.mediaUpload
+    gallery: user.data.profile?.mediaUpload
+      ? user.data.profile.mediaUpload
         .filter(item => item.type === "image")
         .map(img => ({
           id: img._id,
@@ -70,20 +81,22 @@ const NetworkProfileView = ({ user, onClose }) => {
           caption: "Gallery Image"
         }))
       : [],
-  };
+  });
+  }
+}, [user]);
 
   const truncateText = (text, maxLength = 200) => {
-    if (text.length <= maxLength) {
+    if (text?.length <= maxLength) {
       return text;
     }
-    return text.slice(0, maxLength) + '...';
+    return text?.slice(0, maxLength) + '...';
   };
 
   const truncateTextShort = (text, maxLength = 100) => {
-    if (text.length <= maxLength) {
+    if (text?.length <= maxLength) {
       return text;
     }
-    return text.slice(0, maxLength) + '...';
+    return text?.slice(0, maxLength) + '...';
   };
 
   const toggleBioExpansion = () => {
@@ -153,8 +166,8 @@ const NetworkProfileView = ({ user, onClose }) => {
             <div className="network-profile-header-row">
               <div className="network-sidebar-header">
                 <div className="network-profile-image-container">
-                  {profileData.profileImage ? (
-                    <img src={profileData.profileImage}
+                  {profileData?.profileImage ? (
+                    <img src={profileData?.profileImage}
                       alt="Profile" className="network-profile-image" />
                   ) : (
                     <div className="network-profile-image-placeholder">
@@ -163,18 +176,18 @@ const NetworkProfileView = ({ user, onClose }) => {
                   )}
                 </div>
                 <div className="network-profile-text-info">
-                  <h2 className="network-doctor-view-name">{profileData.fullName}</h2>
-                  <p className="network-doctor-view-designation">{profileData.designation}</p>
+                  <h2 className="network-doctor-view-name">{profileData?.fullName}</h2>
+                  <p className="network-doctor-view-designation">{profileData?.designation}</p>
                 </div>
               </div>
 
               {/* Intro Video */}
-              {profileData.introVideo && (
+              {profileData?.introVideo && (
                 <div className="network-intro-video-container">
                   <div className="network-video-player">
-                    {profileData.introVideo.includes('youtube.com') || profileData.introVideo.includes('youtu.be') ? (
+                    {profileData?.introVideo?.includes('youtube.com') || profileData?.introVideo?.includes('youtu.be') ? (
                       <iframe
-                        src={`https://www.youtube.com/embed/${getYouTubeVideoId(profileData.introVideo)}`}
+                        src={`https://www.youtube.com/embed/${getYouTubeVideoId(profileData?.introVideo)}`}
                         title="Intro Video"
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -183,7 +196,7 @@ const NetworkProfileView = ({ user, onClose }) => {
                       />
                     ) : (
                       <video controls className="network-video-element">
-                        <source src={profileData.introVideo} type="video/mp4" />
+                        <source src={profileData?.introVideo} type="video/mp4" />
                         Your browser does not support the video tag.
                       </video>
                     )}
@@ -214,7 +227,7 @@ const NetworkProfileView = ({ user, onClose }) => {
               </div>
               <div className="network-card-content">
                 <h3>Hospital</h3>
-                <p>{profileData.hospitalName}</p>
+                <p>{profileData?.hospitalName}</p>
               </div>
             </div>
 
@@ -224,7 +237,7 @@ const NetworkProfileView = ({ user, onClose }) => {
               </div>
               <div className="network-card-content">
                 <h3>Email</h3>
-                <p>{profileData.email}</p>
+                <p>{profileData?.email}</p>
               </div>
             </div>
 
@@ -234,7 +247,7 @@ const NetworkProfileView = ({ user, onClose }) => {
               </div>
               <div className="network-card-content">
                 <h3>Phone</h3>
-                <p>{profileData.phone}</p>
+                <p>{profileData?.phone}</p>
               </div>
             </div>
 
@@ -244,7 +257,7 @@ const NetworkProfileView = ({ user, onClose }) => {
               </div>
               <div className="network-card-content">
                 <h3>Experience</h3>
-                <p>{profileData.totalExperience}+ Years</p>
+                <p>{profileData?.totalExperience}+ Years</p>
               </div>
             </div>
           </div>
@@ -260,9 +273,9 @@ const NetworkProfileView = ({ user, onClose }) => {
           <div className="network-tab-content">
             <div className="network-about-content">
               <p className={expandedBio ? 'expanded' : 'truncated'}>
-                {expandedBio ? profileData.bio : truncateText(profileData.bio, 200)}
+                {expandedBio ? profileData?.bio : truncateText(profileData?.bio, 200)}
               </p>
-              {profileData.bio.length > 200 && (
+              {profileData?.bio?.length > 200 && (
                 <button 
                   className="network-read-more-btn" 
                   onClick={toggleBioExpansion}
@@ -275,24 +288,24 @@ const NetworkProfileView = ({ user, onClose }) => {
         </section>
 
         {/* Experience Section */}
-        {profileData.workExperience.length > 0 && (
+        {profileData?.workExperience?.length > 0 && (
           <section id="experience" className="network-content-section">
             <div className="network-section-header">
               <Briefcase size={32} />
               <h2 className="network-section-title">Experience</h2>
             </div>
             <div className="network-view-experience">
-              {profileData.workExperience.map((exp, index) => (
-                <div key={exp.id} className="network-timeline-item">
+              {profileData?.workExperience?.map((exp, index) => (
+                <div key={exp?.id} className="network-timeline-item">
                   <div className="network-timeline-content">
                     <div className="network-timeline-header">
-                      <h3>{exp.role}</h3>
+                      <h3>{exp?.role}</h3>
                       <span className="network-timeline-duration">
-                        {exp.duration.from} - {exp.duration.to}
+                        {exp?.duration?.from} - {exp?.duration?.to}
                       </span>
                     </div>
-                    <p className="network-timeline-hospital" title={exp.hospital}>
-                      {exp.hospital.length > 50 ? truncateTextShort(exp.hospital, 50) : exp.hospital}
+                    <p className="network-timeline-hospital" title={exp?.hospital}>
+                      {exp?.hospital?.length > 50 ? truncateTextShort(exp?.hospital, 50) : exp?.hospital}
                     </p>
                   </div>
                 </div>
@@ -302,26 +315,26 @@ const NetworkProfileView = ({ user, onClose }) => {
         )}
 
         {/* Education Section */}
-        {profileData.education.length > 0 && (
+        {profileData?.education?.length > 0 && (
           <section id="education" className="network-content-section">
             <div className="network-section-header">
               <GraduationCap size={32} />
               <h2 className="network-section-title">Education</h2>
             </div>
             <div className="network-education-grid">
-              {profileData.education.map((edu) => (
-                <div key={edu.id} className="network-education-card">
+              {profileData?.education?.map((edu) => (
+                <div key={edu?.id} className="network-education-card">
                   <div className="network-education-icon">
                     <GraduationCap size={24} />
                   </div>
                   <div className="network-education-content">
-                    <h3 title={edu.degree}>
-                      {edu.degree.length > 60 ? truncateTextShort(edu.degree, 60) : edu.degree}
+                    <h3 title={edu?.degree}>
+                      {edu?.degree?.length > 60 ? truncateTextShort(edu?.degree, 60) : edu?.degree}
                     </h3>
-                    <p title={edu.university}>
-                      {edu.university.length > 50 ? truncateTextShort(edu.university, 50) : edu.university}
+                    <p title={edu?.university}>
+                      {edu?.university?.length > 50 ? truncateTextShort(edu?.university, 50) : edu?.university}
                     </p>
-                    <span className="network-education-year">{edu.year}</span>
+                    <span className="network-education-year">{edu?.year}</span>
                   </div>
                 </div>
               ))}
@@ -330,7 +343,7 @@ const NetworkProfileView = ({ user, onClose }) => {
         )}
 
         {/* Achievements Section */}
-        {profileData.achievements.length > 0 && (
+        {profileData?.achievements.length > 0 && (
           <section id="achievements" className="network-content-section">
             <div className="network-section-header">
               <Award size={32} />
@@ -357,18 +370,18 @@ const NetworkProfileView = ({ user, onClose }) => {
         )}
 
         {/* Videos Section */}
-        {profileData.videos.length > 0 && (
+        {profileData?.videos?.length > 0 && (
           <section id="videos" className="network-content-section">
             <div className="network-section-header">
               <Video size={32} />
               <h2 className="network-section-title">Videos & Media</h2>
             </div>
             <div className="network-videos-grid">
-              {profileData.videos.map((video) => {
-                const youtubeId = getYouTubeVideoId(video.url);
+              {profileData?.videos?.map((video) => {
+                const youtubeId = getYouTubeVideoId(video?.url);
 
                 return (
-                  <div key={video.id} className="network-video-card">
+                  <div key={video?.id} className="network-video-card">
                     <div className="network-video-player-container-view">
                       {youtubeId ? (
                         <iframe
@@ -381,7 +394,7 @@ const NetworkProfileView = ({ user, onClose }) => {
                         />
                       ) : (
                         <video controls className="network-video-element-container">
-                          <source src={video.url} type="video/mp4" />
+                          <source src={video?.url} type="video/mp4" />
                           Your browser does not support the video tag.
                         </video>
                       )}
@@ -394,18 +407,18 @@ const NetworkProfileView = ({ user, onClose }) => {
         )}
 
         {/* Gallery Section */}
-        {profileData.gallery.length > 0 && (
+        {profileData?.gallery?.length > 0 && (
           <section id="gallery" className="network-content-section">
             <div className="network-section-header">
               <Image size={32} />
               <h2 className="network-section-title">Gallery</h2>
             </div>
             <div className="network-gallery-grid">
-              {profileData.gallery.map((item, index) => (
-                <div key={item.id} className="network-gallery-item" onClick={() => openLightbox(item)}>
+              {profileData?.gallery?.map((item, index) => (
+                <div key={item?.id} className="network-gallery-item" onClick={() => openLightbox(item)}>
                   <img
-                    src={item.url}
-                    alt={item.caption}
+                    src={item?.url}
+                    alt={item?.caption}
                     className="network-gallery-image"
                   />
                 </div>
@@ -425,7 +438,7 @@ const NetworkProfileView = ({ user, onClose }) => {
             <div className="network-lightbox-image-placeholder">
               <Image size={64} />
             </div>
-            <p>{selectedImage.caption}</p>
+            <p>{selectedImage?.caption}</p>
           </div>
         </div>
       )}
