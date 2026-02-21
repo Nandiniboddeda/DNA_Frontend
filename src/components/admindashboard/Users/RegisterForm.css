@@ -27,12 +27,14 @@
     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     border-radius: 20px;
     width: 90%;
+    margin-top: 20px;
     max-width: 523px;
-    max-height: 92vh;
+    max-height: 75vh;
     margin-right: -10px;
     overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     animation: slideIn 0.3s ease;
+    padding: 0 !important;
   }
 
   .popup-form::-webkit-scrollbar { width: 5px; }
@@ -511,4 +513,46 @@
     .form-row { grid-template-columns: 1fr; }
     .popup-header { padding: 15px 20px; }
     .registration-form { padding: 20px; }
+  }
+
+  /* AGGRESSIVE SPACING OVERRIDES - Remove all extra spaces */
+  .registration-form {
+    padding: 8px 20px 8px 20px !important;
+  }
+
+  .registration-form .popup-header {
+    padding: 12px 16px !important;
+  }
+
+  .registration-form .section-divider {
+    margin: 2px 0 6px !important;
+    gap: 8px !important;
+  }
+
+  .registration-form .form-row {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .registration-form .form-group {
+    margin-bottom: 8px !important;
+  }
+
+  .registration-form .roles-box {
+    padding: 10px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .registration-form .form-actions {
+    margin-top: 15px !important;
+    padding-top: 12px !important;
+  }
+
+  .registration-form .role-tags {
+    margin-bottom: 8px !important;
+  }
+
+  .registration-form .dashboard-toggle-row {
+    margin-top: 8px !important;
+    padding: 10px 12px !important;
   }

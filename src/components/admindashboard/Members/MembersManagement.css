@@ -122,13 +122,18 @@
     border-collapse: collapse;
 }
 
-.dna-members-data-table th {
+.dna-members-data-table thead {
     background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+}
+
+.dna-members-data-table th {
     color: white;
     padding: 1rem;
     text-align: center;
     font-weight: 600;
     font-size: 0.9rem;
+    background: transparent;
+    border: none;
 }
 
 .dna-members-data-table td {
@@ -211,7 +216,7 @@
 }
 
 .dna-members-action-btn.view:hover {
-    background: #3b82f6;
+    background: #3b82f6 !important;
     color: white;
 }
 
@@ -221,7 +226,7 @@
 }
 
 .dna-members-action-btn.edit:hover {
-    background: #f59e0b;
+    background: #f59e0b !important;
     color: white;
 }
 
@@ -231,6 +236,16 @@
 }
 
 .dna-members-action-btn.block:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.dna-members-action-btn.delete {
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+.dna-members-action-btn.delete:hover {
     background: #ef4444;
     color: white;
 }

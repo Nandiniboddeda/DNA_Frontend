@@ -87,7 +87,7 @@ const AdminDashboard = () => {
                             usersCount={homePageData?.data?.usersCount}
                         />;
             case 'users':
-                return <UsersManagement onBack={handleBack} />;
+                return <UsersManagement onBack={handleBack} onModalStateChange={handleModalStateChange} />;
             case 'roles':
                 return <RoleManagement onBack={handleBack} />;
             case 'members':
