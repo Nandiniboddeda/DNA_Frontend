@@ -9,11 +9,12 @@ const CreateEvent = ({ onBack, onEventCreated ,
     eventData,setEventData,isUpdateEvent,handleUpdateEvent,isCreateSuccess,isUpdateSuccess
     }) => {
         
+        console.log("eventData in createEvent",eventData?.eventMedia?.banner)
 
     const [newEvent, setNewEvent] = useState({
          eventName: eventData?.eventName??'',
-        banner: eventData?.banner??'',
-        trailer:eventData?.trailer?? '',
+        banner: eventData?.eventMedia?.banner??'',
+        trailer:eventData?.eventMedia?.trailer?? '',
         eventLocation:eventData?.eventLocation?? '',
         additionalLocation: eventData?.additionalLocation??'',
         guests:eventData?.guests??[],
@@ -22,6 +23,8 @@ const CreateEvent = ({ onBack, onEventCreated ,
         startTime: toInputTime(eventData?.startDate)??'',
         registrationFee:eventData?.registrationFee??0
     });
+            console.log("newEvent eventData in createEvent",newEvent)
+
 
     const handleCreateEvent = () => {
         setShowCreateModal(true);
@@ -32,7 +35,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
         setNewEvent({
             eventName: '',
             banner: '',
-            trailerVideo: '',
+            trailer: '',
             eventLocation: '',   
             additionalLocation: '',
             guests: [],
@@ -112,8 +115,8 @@ const CreateEvent = ({ onBack, onEventCreated ,
   useEffect(()=>{
         setNewEvent({
         eventName: eventData?.eventName??'',
-        banner: eventData?.banner??'',
-        trailer:eventData?.trailer?? '',
+        banner: eventData?.eventMedia?.banner??'',
+        trailer:eventData?.eventMedia?.trailer?? '',
         eventLocation:eventData?.eventLocation?? '',
         additionalLocation: eventData?.additionalLocation??'',
         guests:eventData?.guests??[],
@@ -182,7 +185,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
                                     <input
                                         type="url"
                                         className="dna-create-event-form-input"
-                                        onChange={(e) => setNewEvent({...newEvent, trailerVideo: e.target.value})}
+                                        onChange={(e) => setNewEvent({...newEvent, trailer: e.target.value})}
                                         placeholder="Enter trailer video URL"
                                     />
                                 </div>
