@@ -230,15 +230,15 @@ const Dashboard = () => {
             </div>
           )}
 
-          {activeMenuItem === 'Events' && <Events />}
+          {activeMenuItem === 'Events' && <Events onMenuClick={handleMenuClick} />}
           {activeMenuItem === 'Events > Upcoming' && <EventsPage eventType={"Upcoming"} events={upcomingEvents} />}
           {activeMenuItem === 'Events > Past Events' && <EventsPage eventType={"Past"} events={pastEvents} />}
           {activeMenuItem === 'Events > Current Events' && <EventsPage eventType={"Current"} events={currentEvents} />}
           {activeMenuItem === 'Network' && <Network />}
-          {activeMenuItem === 'Network > Connections' && <Network />}
-          {activeMenuItem === 'Network > Find Doctors' && <Network />}
-          {activeMenuItem === 'Network > Groups' && <Network />}
-          {activeMenuItem === 'Network > Messages' && <Network />}
+          {activeMenuItem === 'Network > Connections' && <Network initialTab="connections" />}
+          {activeMenuItem === 'Network > Find Doctors' && <Network initialTab="find-doctors" />}
+          {activeMenuItem === 'Network > Pending Requests' && <Network initialTab="pendingRequests" />}
+          {activeMenuItem === 'Network > Request Received' && <Network initialTab="requestReceived" />}
           {activeMenuItem === 'Settings' && <Settings />}
           {activeMenuItem === 'Settings > Profile' && <ViewProfile onMenuClick={handleMenuClick} />}
           {activeMenuItem === 'Settings > Edit Profile' && <Profile onMenuClick={handleMenuClick} />}
