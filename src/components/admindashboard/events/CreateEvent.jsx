@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import './CreateEvent.css';
 import { toInputDate, toInputTime } from '../../../helpers/dateHandling';
 import { LoaderIcon } from '../../icons/Loader';
+import { hasAccess } from '../../../helpers/checkAccess';
 
 const CreateEvent = ({ onBack, onEventCreated ,
     isCreationLoading,isUpdateLoading,showCreateModal, setShowCreateModal,
     eventData,setEventData,isUpdateEvent,handleUpdateEvent
     }) => {
-
+        
 
     const [newEvent, setNewEvent] = useState({
          eventName: eventData?.eventName??'',
@@ -61,9 +62,9 @@ const CreateEvent = ({ onBack, onEventCreated ,
             ...newEvent
         };
         if(isUpdateEvent) handleUpdateEvent(newEventData)
-        else onEventCreated(newEventData);
+        else onEventCreated(newEventData);        
         // alert('Event created successfully!');
-        // handleCloseModal();
+        handleCloseModal();
     };
 
     const handleChiefGuestChange = (guest) => {
@@ -108,7 +109,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
 
   };
 
-    useEffect(()=>{
+  useEffect(()=>{
         setNewEvent({
         eventName: eventData?.eventName??'',
         banner: eventData?.banner??'',
@@ -126,11 +127,12 @@ const CreateEvent = ({ onBack, onEventCreated ,
     console.log("newEvent",newEvent,{isCreationLoading});
     return (
         <div className="dna-create-event-container">
+            {hasAccess("events:write")&&
             <button className="dna-create-event-btn" onClick={handleCreateEvent}>
                 + Create Event
-            </button>
+            </button>}
 
-            {/* Create Event Modal */}
+            {/* Create Event Modal */}  
             {showCreateModal && (
                 <div className="dna-create-event-modal-overlay">
                     <div className="dna-create-event-modal">
@@ -169,11 +171,10 @@ const CreateEvent = ({ onBack, onEventCreated ,
                                 <div className="dna-create-event-form-item">
                                     <label>Event Trailer Video (optional)</label>
                                     <input
-                                        type="file"
+                                        type="url"
                                         className="dna-create-event-form-input"
                                         onChange={(e) => setNewEvent({...newEvent, trailerVideo: e.target.value})}
-                                        placeholder="Upload trailer video"
-                                        accept="video/*"
+                                        placeholder="Enter trailer video URL"
                                     />
                                 </div>
                                 <div className="dna-create-event-form-item">
@@ -227,6 +228,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
                                         className="dna-create-event-form-input"
                                         value={Number(newEvent.registrationFee).toString()}
                                         onChange={(e) => setNewEvent({...newEvent, registrationFee: e.target.value})}
+                                        min="0"
                                     />
                                 </div>
                                 <div className="dna-create-event-form-item">

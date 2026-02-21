@@ -1,16 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import CreateEvent from './CreateEvent';
 import EventsList from './EventsList';
+import EventDetail from '../../eventCard/EventDetail';
 import './EventsManagement.css';
 import { useFetchEvents,useCreateEvent, useDeleteEvent, useUpdateEvent } from '../../../api/hooks';
 
-const EventsManagement = ({ onBack }) => {
+const EventsManagement = ({ onBack, onModalStateChange }) => {
 
     const [events, setEvents] = useState([]);
     const [showCreateModal, setShowCreateModal] = useState(false);
     const[eventData,setEventData]=useState(null);
     const[isUpdate,setIsUpdate]=useState(false)
     const[deleteEventId,setDeleteEventId]=useState(null)
+    const[selectedEvent,setSelectedEvent]=useState(null)
+    const[isViewingEvent,setIsViewingEvent]=useState(false)
+    const[hasModalOpen, setHasModalOpen] = useState(false)
+
+    // Track modal state for opacity effect
+    useEffect(() => {
+        setHasModalOpen(showCreateModal || isViewingEvent);
+        if (onModalStateChange) {
+            onModalStateChange(showCreateModal || isViewingEvent);
+        }
+        console.log('Modal state changed:', { showCreateModal, isViewingEvent, hasModalOpen: showCreateModal || isViewingEvent });
+    }, [showCreateModal, isViewingEvent, onModalStateChange]);
 
 
 
@@ -24,7 +37,11 @@ const EventsManagement = ({ onBack }) => {
     };
 
     const handleEventView = (eventId) => {
-        console.log('View event:', eventId);
+        const event = events.find(e => e._id === eventId);
+        if (event) {
+            setSelectedEvent(event);
+            setIsViewingEvent(true);
+        }
     };
 
     const handleEventEdit = (eventId) => {
@@ -32,6 +49,11 @@ const EventsManagement = ({ onBack }) => {
         setIsUpdate(true)
         setEventData( events.find(event=>event._id===eventId))
         setShowCreateModal(true)
+    };
+
+    const handleBackToList = () => {
+        setIsViewingEvent(false);
+        setSelectedEvent(null);
     };
 
     const handleEventDelete = (eventId) => {
@@ -56,39 +78,55 @@ const EventsManagement = ({ onBack }) => {
         console.log({eventsData})
 
     return (
-        <div className="dna-events-management-content">
-            <div className="dna-events-page-header">
-                <div className="dna-events-header-left">
-                    {onBack && (
-                        <button className="dna-events-back-btn" onClick={onBack}>
-                            ← Back
-                        </button>
-                    )}
-                    <h2>Events Management</h2>
+        <div className={`dna-events-management-content ${hasModalOpen ? 'modal-open' : ''}`}>
+            {isViewingEvent ? (
+                <div>
+                    <div className="dna-events-page-header">
+                        <div className="dna-events-header-left">
+                            <button className="dna-events-back-btn" onClick={handleBackToList}>
+                                ← Back to Events
+                            </button>
+                            <h2>Event Details</h2>
+                        </div>
+                    </div>
+                    <EventDetail event={selectedEvent} />
                 </div>
-                <div className="dna-events-header-right">
-                    <CreateEvent 
-                    showCreateModal={showCreateModal} 
-                    setShowCreateModal={setShowCreateModal} 
-                    onEventCreated={HandleEventCreated} 
-                    isCreationLoading={isCreationLoading}
-                    isUpdateLoading={isUpdateLoading}
-                    eventData={eventData} 
-                    setEventData={setEventData}
-                    isUpdateEvent={isUpdate}
-                    handleUpdateEvent={handleUpdateEvent}/>
+            ) : (
+                <div>
+                    <div className="dna-events-page-header">
+                        <div className="dna-events-header-left">
+                            {onBack && (
+                                <button className="dna-events-back-btn" onClick={onBack}>
+                                    ← Back
+                                </button>
+                            )}
+                            <h2>Events Management</h2>
+                        </div>
+                        <div className="dna-events-header-right">
+                            <CreateEvent 
+                            showCreateModal={showCreateModal} 
+                            setShowCreateModal={setShowCreateModal} 
+                            onEventCreated={HandleEventCreated} 
+                            isCreationLoading={isCreationLoading}
+                            isUpdateLoading={isUpdateLoading}
+                            eventData={eventData} 
+                            setEventData={setEventData}
+                            isUpdateEvent={isUpdate}
+                            handleUpdateEvent={handleUpdateEvent}/>
+                        </div>
+                    </div>
+                    
+                    <EventsList 
+                        events={events}
+                        onEventView={handleEventView}
+                        onEventEdit={handleEventEdit}
+                        onEventDelete={handleEventDelete}
+                        isEventsLoading={isEventsLoading}
+                        isDeleteLoading={isDeleteLoading}
+                        deleteEventId={deleteEventId}
+                    />
                 </div>
-            </div>
-            
-            <EventsList 
-                events={events}
-                onEventView={handleEventView}
-                onEventEdit={handleEventEdit}
-                onEventDelete={handleEventDelete}
-                isEventsLoading={isEventsLoading}
-                isDeleteLoading={isDeleteLoading}
-                deleteEventId={deleteEventId}
-            />
+            )}
         </div>
     );
 };

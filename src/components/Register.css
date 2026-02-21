@@ -10,22 +10,30 @@
     justify-content: center;
     align-items: center;
     z-index: 2000;
-    animation: fadeIn 0.3s ease;
+    padding: 60px;
+    box-sizing: border-box;
 }
 
 .popup-form {
     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     border-radius: 20px;
-    width: 90%;
-    max-width: 550px;
-    max-height: 90vh;
+    width: 85%;
+    max-width: 500px;
+    max-height: 85vh;
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    animation: slideIn 0.3s ease;
+    margin: 0 auto;
+    position: absolute;
+    min-height: 250px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: none !important;
+    animation: none !important;
 }
 
 .popup-header {
-    background: linear-gradient(45deg, #000000, #dc2626);
+    background: linear-gradient(45deg, #ffffff, #ffffff);
     color: white;
     padding: 20px 30px;
     border-radius: 20px 20px 0 0;
@@ -230,6 +238,28 @@ h2 {
     background: rgba(220, 38, 38, 0.05);
 }
 
+.payment-link-text {
+    margin-top: 10px !important;
+}
+
+.login-link .btn-payment-link {
+    color: #ff0000;
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.login-link .btn-payment-link:hover {
+    color: #cc0000;
+    text-decoration: underline;
+    background: rgba(255, 0, 0, 0.05);
+}
+
 /* Animations */
 @keyframes fadeIn {
     from { opacity: 0; }
@@ -255,9 +285,18 @@ h2 {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .popup-overlay {
+        padding: 40px;
+    }
+    
     .popup-form {
-        width: 95%;
-        margin: 20px;
+        width: 85%;
+        max-width: 450px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-height: 250px;
     }
     
     .form-row {
@@ -270,5 +309,62 @@ h2 {
     
     .registration-form {
         padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .popup-overlay {
+        padding: 30px;
+    }
+    
+    .popup-form {
+        width: 90%;
+        max-width: 380px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        min-height: 250px;
+    }
+    
+    .popup-header {
+        padding: 12px 15px;
+    }
+    
+    .popup-header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .registration-form {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 320px) {
+    .popup-overlay {
+        padding: 20px;
+    }
+    
+    .popup-form {
+        width: 85%;
+        max-width: 260px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 15px;
+        min-height: 250px;
+    }
+    
+    .popup-header {
+        padding: 10px 12px;
+    }
+    
+    .popup-header h2 {
+        font-size: 1rem;
+    }
+    
+    .registration-form {
+        padding: 12px;
     }
 }

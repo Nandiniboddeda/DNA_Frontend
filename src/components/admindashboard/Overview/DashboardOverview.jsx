@@ -25,7 +25,7 @@ const DashboardOverview = (props) => {
                     <div className="dna-overview-stat-info">
                         <h3>Total Users</h3>
                         <span className="dna-overview-stat-number">
-                            {props.isFetchLoading ? "Loading..." : props.membersCount}
+                            {props?.isFetchLoading ? "Loading..." : props?.usersCount}
                         </span>
                     </div>
                 </div>
@@ -40,7 +40,7 @@ const DashboardOverview = (props) => {
                     <div className="dna-overview-stat-icon" style={{background: 'rgba(139, 92, 246, 0.1)'}}><Stethoscope size={24} style={{color: '#8b5cf6'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Total Doctors</h3>
-                        <span className="dna-overview-stat-number">{stats.totalDoctors.toLocaleString()}</span>
+                        <span className="dna-overview-stat-number"> {props.isFetchLoading ? "Loading..." : props.membersCount}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">

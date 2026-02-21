@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Clock, Users, MapPin, Filter, Search, ArrowLeft } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, Filter, Search, ArrowLeft, X } from 'lucide-react';
 import './EventsPage.css';
 import EventCard from '../../eventCard/EventCard';
+import EventDetail from '../../eventCard/EventDetail';
 
 export const EventsPage = ({ eventType, events, onBack }) => {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
   const [filteredEvents,setFilteredEvents]=useState(events)
+  const [selectedEvent, setSelectedEvent] = useState(null);
 console.log("Events in Events page",events)
 
   const getEventTypeColor = (type) => {
@@ -29,6 +31,16 @@ console.log("Events in Events page",events)
       cancelled: 'red'
     };
     return colors[status] || 'gray';
+  };
+
+  const handleEventClick = (event) => {
+    console.log('handleEventClick called with event:', event);
+    setSelectedEvent(event);
+  };
+
+  const handleCloseDetail = () => {
+    console.log('handleCloseDetail called');
+    setSelectedEvent(null);
   };
 
   // useEffect(()=>{
@@ -85,16 +97,21 @@ console.log("Events in Events page",events)
       </div>
 
       <div className="events-content">
-        {filteredEvents.length === 0 ? (
-          <div className="no-events">
-            <Calendar className="no-events-icon" />
-            <h3>No {eventType}</h3>
-            <p>There are no {eventType} scheduled. Check back later!</p>
+        {selectedEvent ? (
+          <div className="event-detail-inline">
+            <div className="inline-header">
+              <button className="back-to-events-btn" onClick={handleCloseDetail}>
+                <ArrowLeft size={20} />
+                Back to {eventType}
+              </button>
+              <h2>{selectedEvent.eventName}</h2>
+            </div>
+            <EventDetail event={selectedEvent} />
           </div>
-        ) : ( 
+        ) : (
           <div className="events-grid">
             {filteredEvents.map((event) => (
-              <EventCard event={event}/>
+              <EventCard event={event} onEventClick={handleEventClick}/>
             ))}
           </div>
         )}
@@ -102,4 +119,3 @@ console.log("Events in Events page",events)
     </div>
   );
 };
-

@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import './Payment.css';
 import { Search, Eye, Check, X } from 'lucide-react';
-import { useAdminUsersData } from '../../../api/hooks';
+import { useAdminUsersData, useGetPaymentUsers, usePaymentMail, usePaymentVerified } from '../../../api/hooks';
+import { hasAccess } from '../../../helpers/checkAccess';
+import { IoIosMail } from "react-icons/io";
+import { toast } from 'react-toastify';
 
 const PaymentManagement = ({ onBack }) => {
     const [payments, setPayments] = useState([]);
@@ -12,11 +15,13 @@ const PaymentManagement = ({ onBack }) => {
     const [showViewPopup, setShowViewPopup] = useState(false);
     const [selectedPayment, setSelectedPayment] = useState(null);
     const [pendingAction, setPendingAction] = useState(null);
-    
-    const { data, isPending: loading } = useAdminUsersData();
 
-    const users = data?.data || [];
-    const totalUsers = data?.totalusers || 0;
+    const { data: getPaymentUsers, isPending: loading } = useGetPaymentUsers();
+    const { mutate: paymentVerified, isPending: verifying } = usePaymentVerified();
+    const {mutate: paymentMail} = usePaymentMail();
+
+    const users = getPaymentUsers?.data || [];
+    // const totalUsers = data?.totalusers || 0;
 
     // Transform user data to payment data based on schema
     useEffect(() => {
@@ -69,15 +74,18 @@ const PaymentManagement = ({ onBack }) => {
         setSelectedPayment(payment);
         setPopupMessage(`Are you sure you want to verify payment for ${payment.name}?`);
         setShowPopup(true);
+        console.log("payment.userId",payment.userId)
         setPendingAction(() => () => {
-            setPayments(prevPayments =>
-                prevPayments.map(p =>
-                    p.id === payment.id
-                        ? { ...p, status: 'verified' }
-                        : p
-                )
+            paymentVerified({userId: payment.userId},
+                {
+                onSuccess: () => {
+                    setPayments(prev =>
+                        prev.filter(p => p.userId !== payment.userId)
+                    );
+                }
+            }
             );
-            setPopupMessage(`Payment for ${payment.name} has been verified.\nPayment Reference ID: ${payment.paymentReferenceId}`);
+            closePopup();
         });
     };
 
@@ -97,6 +105,10 @@ const PaymentManagement = ({ onBack }) => {
             setPopupMessage(`Payment for ${payment.name} has been rejected.\nPayment Reference ID: ${payment.paymentReferenceId}`);
         });
     };
+
+    const handleMail = (payment) => {
+        paymentMail( payment.userId)
+    }
 
     const closePopup = () => {
         setShowPopup(false);
@@ -128,7 +140,7 @@ const PaymentManagement = ({ onBack }) => {
         if (!dateString) return "_";
         return dateString;
     };
-
+    
     return (
         <div className="dna-members-content">
             <div className="dna-members-page-header">
@@ -180,7 +192,7 @@ const PaymentManagement = ({ onBack }) => {
                             <th>Joined</th>
                             <th>Amount</th>
                             <th>Payment Reference ID</th>
-                            <th>Actions</th>
+                            {hasAccess("payments:update")&&<th>Actions</th>}
                         </tr>
                     </thead>
                     <tbody>
@@ -215,7 +227,7 @@ const PaymentManagement = ({ onBack }) => {
                                     <td>{formatJoinDate(payment.joined)}</td>
                                     <td>{payment.amount || "—"}</td>
                                     <td>{payment.paymentReferenceId || "—"}</td>
-                                    <td>
+                                    {hasAccess("payments:update")&&<td>
                                         <button
                                             className="dna-members-action-btn view"
                                             onClick={() => handleView(payment)}
@@ -232,14 +244,21 @@ const PaymentManagement = ({ onBack }) => {
                                             <Check size={16} />
                                         </button>
 
-                                        <button
+                                        {/* <button
                                             className="dna-members-action-btn reject"
                                             onClick={() => handleReject(payment)}
                                             title="Reject Payment"
                                         >
                                             <X size={16} />
+                                        </button> */}
+                                        <button
+                                            className="dna-members-action-btn reject"
+                                            onClick={() => handleMail(payment)}
+                                            title="Payment Notification"
+                                        >
+                                            <IoIosMail size={16} />
                                         </button>
-                                    </td>
+                                    </td>}
                                 </tr>
                             );
                         })}
@@ -261,64 +280,15 @@ const PaymentManagement = ({ onBack }) => {
                             </div>
                             <div className="payment-view-popup-body">
                                 <div className="payment-view-image-container">
-                                    <img 
-                                        src="https://img.freepik.com/free-vector/gradient-installment-illustration_23-2149397487.jpg?semt=ais_hybrid&w=740&q=80" 
-                                        alt="Payment Illustration" 
+                                    <img
+                                        src={selectedPayment?.paymentRefImg ||"https://img.freepik.com/free-vector/gradient-installment-illustration_23-2149397487.jpg?semt=ais_hybrid&w=740&q=80"}
+                                        alt="Payment Illustration"
                                         className="payment-view-image"
                                     />
-                                    <div className="payment-details-overlay">
-                                        <div className="payment-details-grid">
-                                            <div className="payment-detail-item">
-                                                <label>Name:</label>
-                                                <span>{selectedPayment.name || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Phone:</label>
-                                                <span>{selectedPayment.phone || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Email:</label>
-                                                <span>{selectedPayment.email || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Designation:</label>
-                                                <span>{selectedPayment.designation || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Hospital Name:</label>
-                                                <span>{selectedPayment.hospitalName || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Payment Reference ID:</label>
-                                                <span>{selectedPayment.paymentReferenceId || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Status:</label>
-                                                <span className={`payment-detail-status ${selectedPayment.status?.toLowerCase()}`}>
-                                                    {selectedPayment.status || "pending"}
-                                                </span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Amount:</label>
-                                                <span>{selectedPayment.amount || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>Joined:</label>
-                                                <span>{selectedPayment.joined || "—"}</span>
-                                            </div>
-                                            <div className="payment-detail-item">
-                                                <label>User ID:</label>
-                                                <span>{selectedPayment.userId || "—"}</span>
-                                            </div>
-                                        </div>
-                                    </div>
+
                                 </div>
                             </div>
-                            <div className="payment-popup-footer">
-                                <button className="payment-popup-btn" onClick={closeViewPopup}>
-                                    Close
-                                </button>
-                            </div>
+
                         </div>
                     </div>
                 </div>

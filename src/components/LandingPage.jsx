@@ -84,13 +84,16 @@ const LandingPage = () => {
             } else {
                 console.log('Calling login function...');
                 await login(credentials);
+                handleCloseLogin();
+                handleCloseRegister();
+                navigate("/dashboard")
             }
-            handleCloseLogin();
-            handleCloseRegister();
-            navigate("/dashboard")
+            
         } catch (error) {
             console.error('Login/Registration error:', error);
             // Error is handled by the AuthContext with toast notifications
+            // Re-throw error so Register component can handle it properly
+            throw error;
         }
     };
   const [scrollY, setScrollY] = useState(0);

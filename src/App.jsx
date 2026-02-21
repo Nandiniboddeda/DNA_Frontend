@@ -9,9 +9,15 @@ import Login from './components/Login';
 import Dashboard from './components/doctorDashboard/Dashboard/Dashboard';
 import AdminAuth from './components/admindashboard/AdminAuth';
 import AdminDashboard from './components/admindashboard/AdminDashboard';
+import EventDetail from './components/eventCard/EventDetail';
 import DNA_logo_copy from './assets/DNA logo copy.jpg.jpeg';
 import './App.css';
 import AxiosInterceptor from './components/AxiosIntercepter';
+import UsersManagement from './components/admindashboard/Users/UsersManagement';
+import RoleManagement from './components/admindashboard/Roles/RoleManagement';
+import MembersManagement from './components/admindashboard/Members/MembersManagement';
+import EventsManagement from './components/admindashboard/events/EventsManagement';
+import SettingsManagement from './components/admindashboard/Settings/SettingsManagement';
 
 function App() {
    
@@ -43,11 +49,18 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
         <Routes>
             <Route path='/' element={<Navigate to="/landing" replace/>}/>
             <Route path='/landing' element={<LandingPage/>}/>
-            
+            <Route path="/dashboard" element={<Dashboard />} />
+
             <Route path="/admin" element={<AdminAuth />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/users" element={<UsersManagement />} />
+            <Route path="/admin/rolemanagement" element={<RoleManagement />} />
+            <Route path="/admin/members" element={<MembersManagement />} />
+            <Route path="/admin/events" element={<EventsManagement />} />
+            <Route path="/admin/settings" element={<SettingsManagement />} />
+
+
             
-            <Route path="/dashboard" element={<Dashboard />} />
             
             <Route path="*" element={<Navigate to="/" />} />
         </Routes>

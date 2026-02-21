@@ -10,7 +10,21 @@ import { createEvent,
      blockUserInAdmin,
       adminLogin, 
       getHomePageData, 
-      getAllRoles, sendRequest, getPendingRequests, acceptRequest, getAllConnections} from "./routes";
+      getAllRoles,
+      addRole,
+      deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
+      paymentDetails,
+      getPaymentUsers,
+      getAllUsersByAdmin,
+      createUser,
+      deleteUser,
+      updateRole,
+      getMemberHomePageData,
+      updateUser,
+      updateMemberRole,
+      paymentVerified,
+      paymentMail,
+      getUserDetails} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -21,7 +35,6 @@ export function useAdminLogin(){
     return useMutation({
         mutationFn:(loginData)=>adminLogin(loginData),
         onSuccess:(response)=>{
-            toast.success("Login Successfull")
              localStorage.setItem("token", response.token);
             console.log("admin login response :- ", response);
         },
@@ -41,6 +54,19 @@ export function useFetchHomePageData(){
         },
         onError:(err)=>{
             console.log("Error in Home Page Data",err)
+        }
+    })
+}
+
+export function useFetchMemberHomePageData(){
+    return useQuery({
+        queryFn:()=>getMemberHomePageData(),
+        refetchOnWindowFocus:false,
+        onSuccess:(res)=>{
+            console.log("Fetched member Home Page Data",res)
+        },
+        onError:(err)=>{
+            console.log("Error in member Home Page Data",err)
         }
     })
 }
@@ -164,6 +190,52 @@ export function useSendRequest() {
 }
 
 //get all pending requests hook
+// export function useGetAllPendingRequests() {
+//     return useQuery({
+//         queryKey:["fetchRoles"],
+//         queryFn:()=>getAllRoles(),
+//         refetchOnWindowFocus:false
+//     })
+// }
+
+export function useCreateRole(){
+    const queryClient=useQueryClient()
+    return useMutation(
+        {   
+            mutationFn:(body)=>addRole(body),
+            onSuccess:()=>{
+                queryClient.invalidateQueries(["fetchRoles"])
+            },
+            onError:(err)=>{
+                console.log("Error in useCreateRole",err)
+            }
+
+        }
+    )
+}
+
+export function useUpdateRole(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:({roleId,body})=>updateRole(roleId,body),
+        onSuccess:()=>{
+                queryClient.invalidateQueries(["fetchRoles"])
+            },
+    })
+}
+
+
+
+export function useDeleteRole(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(roleId)=>deleteRole(roleId),
+        onSuccess:()=>{
+                queryClient.invalidateQueries(["fetchRoles"])
+            },
+    })
+}
+
 export function useGetAllPendingRequests() {
     return useQuery({
         queryKey: ["getPendingRequests"],
@@ -180,7 +252,7 @@ export function useAcceptRequest() {
 
     return useMutation({
         mutationFn: ({ requestId, status }) =>
-            acceptRequest(requestId, { status }),
+        acceptRequest(requestId, { status }),
 
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
@@ -199,3 +271,104 @@ export function useGetAllConnections() {
     })
 }
 
+export function useGetAllUsersByAdmin(){
+    return useQuery({
+        queryKey:["getAllUsersByAdmin"],
+        queryFn:()=>getAllUsersByAdmin(),
+        refetchOnWindowFocus:false
+    })
+}
+
+export function useCreateUser(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(body)=>createUser(body),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        }
+    })
+}
+
+export function useDeleteUser(){
+    return useMutation({
+        mutationFn:()=>deleteUser(),
+    })
+}
+
+export function useUpdateUser(){
+        const queryClient=useQueryClient()
+     return useMutation({
+        mutationFn:(body)=>updateUser(body),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        }
+    })
+}
+
+export function useUpdateMemberRole(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:({id,roleId})=>updateMemberRole(id,roleId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["adminUsers"]})
+        }
+    })
+}
+
+
+// payment details update hook
+export function useUpdatePaymentDetails(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: "paymentDetails",
+        mutationFn: ({userId, body})=> paymentDetails(userId, body),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({ queryKey: ["paymentDetails"]})
+        }
+    })
+}
+
+//get all payment users
+export function useGetPaymentUsers (){
+    return useQuery({
+        queryKey: ["getPaymentUsers"],
+        queryFn: ()=> getPaymentUsers(),
+        refetchOnWindowFocus: false
+    })
+}
+
+//put payment verify
+export function usePaymentVerified(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["paymentVerified"],
+        mutationFn: ({userId})=> paymentVerified(userId),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({queryKey: ["getPaymentUsers"]}),
+            queryClient.invalidateQueries({queryKey: ["paymentVerified"]})
+        }
+    })
+}
+
+//put payment check mail
+export function usePaymentMail(){
+    const queryClient = useQueryClient();
+    return useMutation({
+        queryKey: ["paymentMail"],
+        mutationFn: (userId)=> paymentMail(userId),
+        onSuccess: ()=>{
+            queryClient.invalidateQueries({queryKey: ["getPaymentUsers"]}),
+            queryClient.invalidateQueries({queryKey: ["paymentMail"]})
+        }
+    })
+}
+
+//get the user details without register hook
+export function useGetUserDetails(email){
+    return useQuery({
+        queryKey:["getUserDetails", email],
+        queryFn: ()=> getUserDetails(email),
+        enabled: false, 
+        refetchOnWindowFocus:false
+    })
+}

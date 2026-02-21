@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
-import { Eye, Edit, Trash2, Search } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Eye, Edit, Trash2, Search, Loader } from 'lucide-react';
 import './UsersManagement.css';
+import { useCreateUser, useGetAllUsersByAdmin, useUpdateUser } from '../../../api/hooks';
+import Register from '../../Register';
+import RegistrationForm from './RegisterForm';
+import { LoaderIcon } from '../../icons/Loader';
+import { hasAccess } from '../../../helpers/checkAccess';
+import { toast } from 'react-toastify';
 
 const UsersManagement = ({ onBack }) => {
     const [users] = useState([
@@ -10,15 +16,26 @@ const UsersManagement = ({ onBack }) => {
         { id: '#004', name: 'Emily Davis', email: 'emily.d@email.com', status: 'Active', joined: '2024-02-05' },
         { id: '#005', name: 'James Wilson', email: 'james.w@email.com', status: 'Active', joined: '2024-02-10' }
     ]);
+    
+    const{data:usersByAdmin,isPending:isUsersLoading}=useGetAllUsersByAdmin()
+    const{mutate:createUser,isPending:isCreateUserLoading,isSuccess:isUserCreationSuccess}=useCreateUser()
+    const{mutate:updateUser,isPending:isUpdateLoading,isSuccess:isUpdateSuccess}=useUpdateUser()
+
+
+
 
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
+    const [showAddUser,setShowAddUser]=useState(false)
+    const [editingMember, setEditingMember] = useState(null);
 
     const handleView = (userId) => {
         console.log('View user:', userId);
     };
 
-    const handleEdit = (userId) => {
+    const handleEdit = (user) => {
+        setEditingMember(user)
+        setShowAddUser(true) 
         console.log('Edit user:', userId);
     };
 
@@ -27,9 +44,9 @@ const UsersManagement = ({ onBack }) => {
     };
 
     // Filter users based on search and filter
-    const filteredUsers = users.filter(user => {
+    const filteredUsers = usersByAdmin?.data?.filter(user => {
         const searchLower = searchTerm.toLowerCase();
-        
+         
         if (filterField === 'all') {
             return Object.values(user).some(value => 
                 value.toString().toLowerCase().includes(searchLower)
@@ -39,8 +56,34 @@ const UsersManagement = ({ onBack }) => {
         }
     });
 
+    const handleCreateUser=(credentials, action = 'login')=>{
+        createUser(credentials)
+        console.log("credentials",credentials,action)
+    }
+    const handleUpdateUser=(data)=>{
+        updateUser({...data,id:editingMember._id})
+    }
+
+
+    useEffect(()=>{
+        if(isUserCreationSuccess||isUpdateSuccess) {
+            setShowAddUser(false)
+        }
+    },[isUserCreationSuccess,isUpdateSuccess])
+
+    console.log("users in usersManagement",usersByAdmin)
+
     return (
         <div className="dna-users-content">
+            {showAddUser&&<RegistrationForm
+                onLoginRedirect={handleCreateUser}
+                onSuccess={handleUpdateUser} 
+                onClose={()=>setShowAddUser(false)} 
+                isCreateUserLoading={isCreateUserLoading||isUpdateLoading}
+                initialData={editingMember}
+                isEditMode={!!editingMember}
+            />}
+
             <div className="dna-page-header">
                 <div className="dna-header-left">
                     {onBack && (
@@ -75,6 +118,13 @@ const UsersManagement = ({ onBack }) => {
                             <Search size={16} />
                         </button>
                     </div>
+                   {hasAccess("users:write")&& 
+                   <button onClick={()=>{
+                    setShowAddUser(true)
+                    setEditingMember(null)
+                    }}>
+                        Add User
+                    </button>}
                 </div>
             </div>
             <div className="dna-users-table-container">
@@ -84,42 +134,57 @@ const UsersManagement = ({ onBack }) => {
                             <th>ID</th>
                             <th>Name</th>
                             <th>Email</th>
-                            <th>Status</th>
-                            <th>Joined</th>
+                            <th>Role</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {filteredUsers.map(user => (
-                            <tr key={user.id}>
-                                <td>{user.id}</td>
-                                <td>{user.name}</td>
+                        {
+                            isUsersLoading ? (
+                                <tr>
+                                    <td colSpan="6" style={{ textAlign: 'center' }}>
+                                        <LoaderIcon />
+                                    </td>
+
+                                </tr>) : (!filteredUsers || filteredUsers?.length === 0) && (
+                                    <tr>
+                                        <td colSpan="6" style={{ textAlign: 'center' }}>
+                                            <span>There are no Users created</span>
+                                        </td>
+
+                                    </tr>
+                                )
+                        }
+                        {filteredUsers?.length>0&&filteredUsers.map(user => (
+                            <tr key={user._id}>
+                                <td>{user._id}</td>
+                                <td>{user.fullName}</td>
                                 <td>{user.email}</td>
                                 <td>
-                                    <span className={`dna-users-status ${user.status.toLowerCase()}`}>
-                                        {user.status}
+                                    <span className={`dna-users-status ${user?.status?.toLowerCase()}`}>
+                                        {user?.role?.roleName?.charAt(0).toUpperCase() + user?.role?.roleName?.slice(1)}
+
                                     </span>
-                                </td>
-                                <td>{user.joined}</td>
+                                </td>                          
                                 <td>
                                     <button 
                                         className="dna-users-action-btn view"
-                                        onClick={() => handleView(user.id)}
+                                        onClick={() => handleView(user?.id)}
                                     >
                                         <Eye size={16} />
                                     </button>
-                                    <button 
+                                   {hasAccess("users:update")&& <button 
                                         className="dna-users-action-btn edit"
-                                        onClick={() => handleEdit(user.id)}
+                                        onClick={() => handleEdit(user)}
                                     >
                                         <Edit size={16} />
-                                    </button>
-                                    <button 
+                                    </button>}
+                                    {hasAccess("users:delete")&&<button 
                                         className="dna-users-action-btn delete"
                                         onClick={() => handleDelete(user.id)}
                                     >
                                         <Trash2 size={16} />
-                                    </button>
+                                    </button>}
                                 </td>
                             </tr>
                         ))}

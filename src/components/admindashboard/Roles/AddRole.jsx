@@ -1,93 +1,98 @@
 import React, { useState, useEffect } from 'react';
 import './RoleManagement.css';
 import { FiBarChart2, FiUsers, FiShield, FiUser, FiCalendar, FiSettings, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { useCreateRole, useUpdateRole } from '../../../api/hooks';
+import { MdPayments } from "react-icons/md";
+import { FaHandshakeAngle } from "react-icons/fa6";
+
 
 const AddRole = ({ onBack, onAddRole, editingRole }) => {
     const [formData, setFormData] = useState({
-        name: '',
+        name:'',
         description: '',
-        permissions: {}
+        permissions: {},
+        id:null
     });
 
     const [selectedModule, setSelectedModule] = useState('dashboard'); // Default to dashboard
+    const{mutate:addRole,isPending:roleLoading}=useCreateRole()
+    const{mutate:updateRole,isPending:roloeUpdateLoading}=useUpdateRole()
 
     // All admin dashboard modules with their permissions based on actual dashboard structure
     const modulePermissions = {
         dashboard: {
-            create: false,
+            write: false,
             read: false,
             update: false,
             delete: false
         },
         users: {
-            create: false,
+            write: false,
             read: false,
             update: false,
             delete: false
         },
         roles: {
-            create: false,
+            write: false,
             read: false,
             update: false,
             delete: false
         },
         members: {
-            create: false,
+            write: false,
             read: false,
             update: false,
             delete: false
         },
         events: {
-            create: false,
+            write: false,
+            read: false,
+            update: false,
+            delete: false
+        },
+        payments: {
+            write: false,
+            read: false,
+            update: false,
+            delete: false
+        },
+        network: {
+            write: false,
             read: false,
             update: false,
             delete: false
         },
         settings: {
-            create: false,
+            write: false,
             read: false,
             update: false,
             delete: false
         }
     };
 
-    useEffect(() => {
-        if (editingRole) {
-            setFormData({
-                name: editingRole.name,
-                description: editingRole.description,
-                permissions: {}
-            });
-            
-            // Convert permissions array back to object format
-            const convertedPermissions = { ...modulePermissions };
-            editingRole.permissions.forEach(perm => {
-                const [module, action] = perm.split('_');
-                if (convertedPermissions[module] && convertedPermissions[module][action] !== undefined) {
-                    convertedPermissions[module][action] = true;
-                }
-            });
-            setPermissions(convertedPermissions);
-        }
-    }, [editingRole]);
+   
 
     const [permissions, setPermissions] = useState(modulePermissions);
 
     const moduleLabels = {
-        dashboard: 'Dashboard',
+        // dashboard: 'Dashboard',
         users: 'Users',
         roles: 'Role Management',
         members: 'Members',
         events: 'Events',
+        payments:"Payments",
+        network:"Network",
         settings: 'Settings'
     };
 
     const moduleIcons = {
-        dashboard: <FiBarChart2 />,
+        // dashboard: <FiBarChart2 />,
         users: <FiUsers />,
         roles: <FiShield />,
         members: <FiUser />,
         events: <FiCalendar />,
+        network:<FaHandshakeAngle />,
+        payments:<MdPayments />,
         settings: <FiSettings />
     };
 
@@ -143,7 +148,7 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         setPermissions(prev => ({
             ...prev,
             [module]: {
-                create: true,
+                write: true,
                 read: true,
                 update: true,
                 delete: true
@@ -155,7 +160,7 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         setPermissions(prev => ({
             ...prev,
             [module]: {
-                create: false,
+                write: false,
                 read: false,
                 update: false,
                 delete: false
@@ -174,6 +179,60 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         if (count === 4) return 'all';
         return 'partial';
     };
+
+    const handleCreateRole=()=>{
+    const accesses=[]
+    Object.keys(permissions).forEach(request=>{
+        const access=permissions[request]
+        if(access["write"]) accesses.push(`${request}:write`)
+        if(access["update"]) accesses.push(`${request}:update`)
+        if(access["delete"]) accesses.push(`${request}:delete`)
+        if(access["read"]) accesses.push(`${request}:read`)
+       })
+
+       console.log("Accessessss",accesses)
+       if(editingRole){
+        updateRole({
+        roleId:formData.id,
+        body:{
+            role:formData.name,
+            access:accesses
+            }
+        })
+        return;
+       }
+
+       addRole({
+        role:formData.name,
+        access:accesses
+        })
+    }
+
+    console.log("permissions",permissions)
+    console.log("formData in addRole",formData,editingRole)
+
+
+
+     useEffect(() => {
+        if (editingRole) {
+            setFormData({
+                name: editingRole.roleName,
+                description: editingRole.description,
+                permissions: {},
+                id:editingRole._id
+            });
+            
+            // Convert permissions array back to object format
+            const convertedPermissions = { ...modulePermissions };
+            editingRole?.access?.forEach(acc => {
+                const [module, action] = acc.split(':');
+                if (convertedPermissions[module] && convertedPermissions[module][action] !== undefined) {
+                    convertedPermissions[module][action] = true;
+                }
+            });
+            setPermissions(convertedPermissions);
+        }
+    }, [editingRole]);
 
     return (
         <div className="add-role-page">
@@ -235,7 +294,7 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
                                             <thead>
                                                 <tr>
                                                     <th>Module</th>
-                                                    <th>Create</th>
+                                                    <th>Write</th>
                                                     <th>Read</th>
                                                     <th>Update</th>
                                                     <th>Delete</th>
@@ -259,8 +318,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
                                                             <label className="permission-switch">
                                                                 <input
                                                                     type="checkbox"
-                                                                    checked={permissions[module].create}
-                                                                    onChange={() => handlePermissionToggle(module, 'create')}
+                                                                    checked={permissions[module].write}
+                                                                    onChange={() => handlePermissionToggle(module, 'write')}
                                                                 />
                                                                 <span className="switch-slider"></span>
                                                             </label>
@@ -334,8 +393,11 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
                         <button
                             type="submit"
                             className="save-btn"
+                            onClick={handleCreateRole}
                         >
-                            {editingRole ? 'Update' : 'Create'}
+                            {editingRole ? 
+                          (roloeUpdateLoading?"Updating...":'Update' ):
+                             (roleLoading?"Creating...":'Create')}
                         </button>
                     </div>
                 </form>
