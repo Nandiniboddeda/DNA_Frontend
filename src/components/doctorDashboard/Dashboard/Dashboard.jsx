@@ -25,6 +25,7 @@ import { LoaderIcon } from '../../icons/Loader';
 import { EventsPage } from '../Events/EventsPage';
 import useUserHook from '../../../hooks/UserHook';
 import { welcomeMessages } from '../../../helpers/models';
+import { socket } from '../../../socket';
 
 
 const Dashboard = () => {
@@ -95,6 +96,42 @@ const Dashboard = () => {
 
   }, [homePageData])
   console.log("eventsData in dashboard", { pastEvents, upcomingEvents, currentEvents })
+
+
+    useEffect(() => {
+    function onConnect() {
+      // setIsConnected(true);
+    }
+
+    function onDisconnect() {
+      // setIsConnected(false);
+    }
+
+    function onFooEvent(value) {
+      // setFooEvents(previous => [...previous, value]);
+    }
+    
+    socket.connect()
+
+    socket.on('connect', onConnect);
+    socket.on('disconnect', onDisconnect);
+    socket.on('foo', onFooEvent);
+
+    return () => {
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+      socket.off('foo', onFooEvent);
+    };
+  }, []);
+
+
+  //  socket.on("user-count",(res)=>{
+  //       console.log("coutttttt",res)
+  //       setActiveUsers(res?.count)
+  //   })
+    
+ 
+ 
 
   return (
     <div className="dashboard-container">

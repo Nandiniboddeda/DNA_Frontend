@@ -1,12 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Bell, Check, X, Calendar, MessageCircle, AlertCircle } from 'lucide-react';
 import './NotificationIcon.css';
+import { socket } from '../../../socket';
 
 const NotificationIcon = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [notifications, setNotifications] = useState([]);
+  const [notifications,setNotifications]=useState([])
   
   const dropdownRef = useRef(null);
+
+   
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -19,26 +22,41 @@ const NotificationIcon = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const unreadCount = notifications.filter(n => !n.read).length;
+  const unreadCount = notifications?.length;
 
   const markAsRead = (id) => {
-    setNotifications(notifications.map(n => 
+    setNotifications(notifications?.map(n => 
       n.id === id ? { ...n, read: true } : n
     ));
   };
 
   const markAllAsRead = () => {
-    setNotifications(notifications.map(n => ({ ...n, read: true })));
+    setNotifications(notifications?.map(n => ({ ...n, read: true })));
   };
 
   const removeNotification = (id) => {
-    setNotifications(notifications.filter(n => n.id !== id));
+    setNotifications(notifications?.filter(n => n.id !== id));
   };
 
   const clearAll = () => {
     setNotifications([]);
     setIsOpen(false);
   };
+
+  useEffect(()=>{
+    function handleNotification(data){
+    console.log("notification Dataaa",data)
+    setNotifications(prev=>[...prev,data])
+  }
+  socket.on("notification",handleNotification)
+
+  return()=>{
+    socket.off("notification",handleNotification)
+  }
+  },[socket])
+
+
+  console.log("notification listenerssssssssss",socket.listeners("notification").length);
 
   return (
     <div className="notification-icon-container" ref={dropdownRef}>
@@ -67,7 +85,7 @@ const NotificationIcon = () => {
                   Mark all as read
                 </button>
               )}
-              {notifications.length > 0 && (
+              {notifications?.length > 0 && (
                 <button
                   onClick={clearAll}
                   className="notification-action-btn danger"
@@ -79,41 +97,41 @@ const NotificationIcon = () => {
           </div>
 
           <div className="notification-list">
-            {notifications.length === 0 ? (
+            {notifications?.length === 0 ? (
               <div className="notification-empty">
                 <Bell className="notification-empty-icon" />
                 <p className="notification-empty-text">No notifications</p>
               </div>
             ) : (
-              notifications.map((notification) => {
-                const Icon = notification.icon;
+              notifications?.map((notification) => {
+                // const Icon = notification?.icon;
                 return (
                   <div
-                    key={notification.id}
+                    // key={notification?.id}  
                     className={`notification-item ${
-                      !notification.read ? 'unread' : ''
+                      !notification?.read ? 'unread' : ''
                     }`}
                   >
                     <div className="notification-content">
-                      <div className={`notification-icon-wrapper ${notification.type}`}>
-                        <Icon className={`notification-icon ${notification.type}`} />
+                      <div className={`notification-icon-wrapper ${notification?.notificationType}`}>
+                        {/* <Icon className={`notification-icon ${notification?.notificationType}`} /> */}
                       </div>
                       <div className="notification-details">
                         <div className="notification-item-header">
                           <p className="notification-item-title">
-                            {notification.title}
+                            {/* {notification?.title} */}
                           </p>
                           <div className="notification-item-actions">
-                            {!notification.read && (
+                            {!notification?.read && (
                               <button
-                                onClick={() => markAsRead(notification.id)}
+                                // onClick={() => markAsRead(notification?.id)}
                                 className="notification-item-action"
                               >
                                 <Check className="notification-item-action-icon" />
                               </button>
                             )}
                             <button
-                              onClick={() => removeNotification(notification.id)}
+                              // onClick={() => removeNotification(notification?.id)}
                               className="notification-item-action"
                             >
                               <X className="notification-item-action-icon" />
@@ -121,11 +139,11 @@ const NotificationIcon = () => {
                           </div>
                         </div>
                         <p className="notification-item-message">
-                          {notification.message}
+                          {notification?.notificationMessage}
                         </p>
-                        <p className="notification-item-time">
-                          {notification.time}
-                        </p>
+                        {/* <p className="notification-item-time">
+                          {notification?.time}
+                        </p> */}
                       </div>
                     </div>
                   </div>
