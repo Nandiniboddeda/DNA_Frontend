@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { 
   LayoutDashboard, 
   Calendar, 
@@ -10,8 +10,9 @@ import './NavigationMenu.css';
 import { hasAccess } from '../../../helpers/checkAccess';
 
 const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
-  const [expandedItems, setExpandedItems] = useState({});
-
+  const [submenuPosition, setSubmenuPosition] = useState(null);
+  const [hoveredItem, setHoveredItem] = useState(null);
+  const hoverTimeoutRef = useRef(null);
   const menuItems = [
     {
       name: 'Dashboard',
@@ -38,6 +39,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       subItems: [
         { name: 'Connections', badge: null },
         { name: 'Find Doctors', badge: null },
+        { name: 'Pending Requests', badge: null },
+        { name: 'Request Received', badge: null },
       ]   ,
       accessName:"network:read"
     },
@@ -55,13 +58,6 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
     }
   ];
 
-  const toggleExpanded = (itemName) => {
-    setExpandedItems(prev => ({
-      ...prev,
-      [itemName]: !prev[itemName]
-    }));
-  };
-
   const handleItemClick = (itemName, isSubItem = false, parentItem = null) => {
     if (onItemClick) {
       if (isSubItem && parentItem) {
@@ -70,10 +66,23 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         onItemClick(itemName);
       }
     }
-    
-    if (!isSubItem && menuItems.find(item => item.name === itemName)?.subItems.length > 0) {
-      toggleExpanded(itemName);
-    }
+  };
+
+  const handleMenuItemHover = (e, itemName) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    clearTimeout(hoverTimeoutRef.current);
+    setHoveredItem(itemName);
+    setSubmenuPosition({
+      top: rect.top,
+      left: rect.right + 10
+    });
+  };
+
+  const handleMouseLeave = () => {
+    hoverTimeoutRef.current = setTimeout(() => {
+      setHoveredItem(null);
+      setSubmenuPosition(null);
+    }, 100);
   };
 
   const isActive = (itemName, isSubItem = false, parentItem = null) => {
@@ -91,19 +100,12 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         <ul className="navigation-list">
           {menuItems.map((item) => {
             const Icon = item.icon;
-            const isExpanded = expandedItems[item.name];
             const hasSubItems = item.subItems.length > 0;
             
             return (
-              <li key={item.name}>
+              <li key={item.name} onMouseEnter={(e) => handleMenuItemHover(e, item.name)} onMouseLeave={handleMouseLeave}>
                 {hasAccess(item?.accessName)&&<button
-                  onClick={() => {
-                    if (hasSubItems) {
-                      handleItemClick(item.name);
-                    } else {
-                      onItemClick(item.name);
-                    }
-                  }}
+                  onClick={() => onItemClick(item.name)}
                   className={`navigation-main-item ${
                     isActive(item.name) ? 'active' : ''
                   } bg-transparent border-0 font-medium py-2 px-3 rounded-lg transition-all duration-300  hover:bg-opacity-10 hover:shadow-lg hover:shadow-white/10 hover:scale-105 active:scale-95 flex items-center justify-between w-full text-left`}
@@ -122,25 +124,35 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                     
                     {hasSubItems && (
                       <ChevronDown 
-                        className={`navigation-chevron w-4 h-4  transition-all duration-300 ${
-                          isExpanded ? 'open rotate-180' : ''
-                        } hover:text-red-400`} 
+                        className={`navigation-chevron w-4 h-4  transition-all duration-300 hover:text-red-400`} 
                       />
                     )}
                   </div>
                 </button>}
                 
-                {hasSubItems && isExpanded && (
-                  <ul className="navigation-submenu">
+                {hasSubItems && hoveredItem === item.name && (
+                  <ul 
+                    className="navigation-submenu" 
+                    style={submenuPosition ? {
+                      top: `${submenuPosition.top}px`,
+                      left: `${submenuPosition.left}px`,
+                      display: 'flex'
+                    } : { display: 'none' }}
+                    onMouseEnter={() => {
+                      clearTimeout(hoverTimeoutRef.current);
+                      setHoveredItem(item.name);
+                    }}
+                    onMouseLeave={handleMouseLeave}
+                  >
                     {item.subItems.map((subItem) => (
                       <li key={subItem.name}>
                         <button
                           onClick={() => handleItemClick(subItem.name, true, item.name)}
                           className={`navigation-submenu-item ${
                             isActive(subItem.name, true, item.name) ? 'active' : ''
-                          } bg-transparent border-0 text-sm py-2 px-3 rounded-lg transition-all duration-300 hover:bg-white hover:bg-opacity-10 hover:shadow-md hover:shadow-white/5 hover:translate-x-1 active:scale-95 flex items-center justify-between w-full text-left ml-4`}
+                          }`}
                         >
-                          <span className="navigation-submenu-text ">{subItem.name}</span>
+                          <span className="navigation-submenu-text">{subItem.name}</span>
                           {subItem.badge && (
                             <span className="navigation-submenu-badge bg-red-500 bg-opacity-20 text-xs px-2 py-1 rounded-full border border-red-500 border-opacity-30">
                               {subItem.badge}

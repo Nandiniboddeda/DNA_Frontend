@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './EventCard.css';
 
-function EventCard({ event, onEventClick }) {
+function EventCard({ event, onEventClick, carouselMode = false }) {
   const navigate = useNavigate();
   
   // Debug: Check if event data is available
@@ -48,10 +48,54 @@ function EventCard({ event, onEventClick }) {
       onEventClick(event);
     } else {
       console.log('Navigating to event detail page for:', event._id);
-      navigate(`/event/${event._id}`);
+      // navigate(`/event/${event._id}`);
     }
   };
 
+  // Carousel Mode - Full Image with Overlay
+  if (carouselMode) {
+    return (
+      <div 
+        className="event-carousel-card"
+        onClick={handleCardClick}
+        style={{
+          backgroundImage: `url(${event?.eventMedia?.banner || 'https://placehold.net/building-800x600.png'})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="event-carousel-overlay"></div>
+        
+        <div className="event-carousel-tag-container">
+          <span className={`event-carousel-tag ${status.className}`}>
+            {status.label}
+          </span>
+        </div>
+
+        <div className="event-carousel-content">
+          <h2 className="event-carousel-title">{event.eventName}</h2>
+          <div className="event-carousel-meta">
+            <div className="event-carousel-meta-item">
+              <svg className="event-carousel-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>{formatDate(event.startDate)}</span>
+            </div>
+            
+            <div className="event-carousel-meta-item">
+              <svg className="event-carousel-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>{event.eventLocation}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Regular Mode
   return (
     <div className={`event-card ${isPast ? 'event-card-past' : ''}`} onClick={handleCardClick} style={{ cursor: 'pointer' }}>
       <div className="event-card-image-container">

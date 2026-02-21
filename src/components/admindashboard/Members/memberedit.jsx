@@ -6,6 +6,7 @@ import './memberedit.css';
 
 import { AuthContext } from '../../../context/AuthContext';
 import NetworkProfileView from './membersviewprofile';
+import { useUpdateMemberFromAdmin } from '../../../api/hooks';
 
 // Profile page section navigation items
 const profileSections = [
@@ -17,13 +18,14 @@ const profileSections = [
   { id: 'media-upload', label: 'Media Upload', icon: Video }
 ];
 
-const Profile = ({ onMenuClick, onBack, member }) => {
+const Profile = ({ onMenuClick, onBack, member ,fromAdmin=false}) => {
   const { updateProfile, authUser } = useContext(AuthContext);
   const [activeSection, setActiveSection] = useState('personal-info');
   const [showViewProfile, setShowViewProfile] = useState(false);
   const sidebarRef = useRef(null);
 
   const [profileData, setProfileData] = useState({
+    userId:"",
     profileImage: '',
     fullName: '',
     email: '',
@@ -41,7 +43,6 @@ const Profile = ({ onMenuClick, onBack, member }) => {
   });
 
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
 
   const [newInterest, setNewInterest] = useState('');
@@ -50,6 +51,7 @@ const Profile = ({ onMenuClick, onBack, member }) => {
   const fileInputRef = useRef(null);
   const awardImagesRef = useRef(null);
   const filesRef = useRef(null);
+  const{mutate:updateMembersFromAdmin,data:updateData,isPending:isSubmitting,isSuccess:isUpdateSuccess}=useUpdateMemberFromAdmin()
 
   // Populate profile data with member data when component loads or member changes
   useEffect(() => {
@@ -74,6 +76,7 @@ const Profile = ({ onMenuClick, onBack, member }) => {
 
       setProfileData(prev => ({
         ...prev,
+        userId:member._id||"",
         profileImage: member.profilepic || '',
         fullName: member.fullName || '',
         email: member.email || '',
@@ -305,6 +308,7 @@ const Profile = ({ onMenuClick, onBack, member }) => {
     const formData = new FormData();
 
     // Basic info
+    formData.append("userId", profileData.userId);
     formData.append("fullName", profileData.fullName);
     formData.append("email", profileData.email);
     formData.append("phoneNo", profileData.phone);
@@ -336,9 +340,22 @@ const Profile = ({ onMenuClick, onBack, member }) => {
       formData.append("mediaUploadImages", file);
     });
 
-    console.log("FormData built, calling AuthContext");
+    console.log("FormData built, calling AuthContext",formData);
+    let response
+
+    if(fromAdmin){
+      console.log("FormData built,insideee fromdinnnn")
+      updateMembersFromAdmin(formData)
+      return;
+    }
     await updateProfile(formData);
   };
+
+  useEffect(()=>{
+    if(isUpdateSuccess&&updateData.success){
+        onBack()
+      }
+  },[updateData])
 
   return (
     <div className="profile-page-wrapper">

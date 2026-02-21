@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Shield, Bell, Lock, ArrowLeft } from 'lucide-react';
+import { User, Shield, Bell, Lock, ArrowLeft, X } from 'lucide-react';
 import './Settings.css';
 
 const Settings = ({ onBack }) => {

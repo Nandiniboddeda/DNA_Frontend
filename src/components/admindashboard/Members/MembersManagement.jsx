@@ -172,6 +172,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                     member={selectedMember}
                     onClose={handleCloseEdit}
                     onBack={handleCloseEdit}
+                    fromAdmin={true}
                 />
             ) : (
                 <>

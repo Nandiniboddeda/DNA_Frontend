@@ -2,22 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase, ArrowLeft } from 'lucide-react';
 import './Network.css';
 import { useAuth } from '../../../context/AuthContext';
-import { useAcceptRequest, useGetAllConnections, useGetAllPendingRequests, useGetAllUsersInUserDashboard } from '../../../api/hooks';
+import { useAcceptRequest, useGetAllConnections, useGetAllPendingRequests, useGetAllUsersInUserDashboard, useGetFindDoctor } from '../../../api/hooks';
 import FindDoctors from './FindDoctors';
 import Connections from './Connections';
 import PendingRequest from './PendingRequest';
 import ReceivedRequests from './ReceivedRequests';
 import NetworkProfileView from './NetworkProfileView';
 
-const Network = ({ onBack }) => {
-  const [activeTab, setActiveTab] = useState('connections');
+const Network = ({ onBack, initialTab = 'connections' }) => {
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [searchTerm, setSearchTerm] = useState('');
   const [localPending, setLocalPending] = useState([]);
   const [receivedRequests, setReceivedRequests] = useState([]);
   const [pendingRequests, setPendingRequests] = useState([]);
   const [showProfile, setShowProfile] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
-  const { data: users, isLoading: isFetchLoading } = useGetAllUsersInUserDashboard();
+  const { data: users, isLoading: isFetchLoading } = useGetFindDoctor();
   const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
 
@@ -32,11 +32,10 @@ const Network = ({ onBack }) => {
     return firstId === myUserId ? secondId : firstId;
   }) || [];
 
-  // Filter users
+  // Filter users - note: findDoctors API doesn't return _id fields, so we can't filter by connectedUserIds
   const findDoctors = users
     ? users.usersList.filter(user =>
-      user._id !== myUserId &&
-      !connectedUserIds.includes(user._id)
+       user.fullName && user.fullName !== authUser?.fullName
     )
     : [];
 
@@ -184,7 +183,7 @@ const Network = ({ onBack }) => {
       )}
       {showProfile ? (
         <NetworkProfileView
-          user={selectedUser}
+          user1={selectedUser}
           onClose={handleCloseProfile}
         />
       ) : (

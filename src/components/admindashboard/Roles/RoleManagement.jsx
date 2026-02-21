@@ -145,7 +145,7 @@ const RoleManagement = ({ onBack }) => {
 
                     <div className="roles-grid">
                         {isRoleFetchLoading?
-                        <div className='loader'>
+                        <div className='roles-loader'>
                             <LoaderIcon />
                         </div>
                         :(roles?.data?.data?.length===0)?<div className='empty-div'><span>There Are No Roles</span></div>:roles?.data?.data?.map(role => (
@@ -166,7 +166,7 @@ const RoleManagement = ({ onBack }) => {
                                             className="delete-btn"
                                             onClick={() => handleDeleteRole(role._id)}
                                         >
-                                            {(isRoleDeletePending&&deleteRoleId===role._id)?<Loader />:<FiTrash2 />}
+                                            {(isRoleDeletePending&&deleteRoleId===role._id)?<LoaderIcon />:<FiTrash2 />}
                                         </button>}
                                     </div>
                                 </div>

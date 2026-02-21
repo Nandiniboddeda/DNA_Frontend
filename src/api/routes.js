@@ -306,7 +306,7 @@ export async function deleteRole(roleId){
     }
     catch(error){
         console.log("Error in deleteRole routes",error)
-        toast.error("Role Creation Failed! Please try Again")
+        // toast.error("Role Creation Failed! Please try Again")
 
         return error
     }
@@ -359,16 +359,33 @@ export async function updateMemberRole(id,roleId){
     }
 }
 
-export async function deleteUser(){
+export async function updateMemberFromAdmin(memberData){
     try{
-       const res=await axiosInstance.delete("/api/admin/getAllUsersByAdmin")
+        const res=await axiosInstance.put(`/api/admin/update-profile`,memberData);
+        toast.success("Member Update Successfull")
+        return res.data;
+    }
+    catch(error){
+        console.log("Error in updateMemberFromAdmin",error)
+        return error;
+    }
+}
+
+export async function deleteUser(userId){
+    try{
+        
+       const res=await axiosInstance.delete(`/api/admin/deleteUser/${userId}`)
+       toast.success("User Deleted Successfully")
        return res.data;
     }
     catch(error){
         console.log("Error in deleteUser",error)
         return error;
     }
-}//admin verified the user call
+}
+
+
+//admin verified the user call
 export async function paymentVerified(userId) {
     try {
         const res = await axiosInstance.put(`/api/admin/verify/${userId}`);
@@ -406,5 +423,25 @@ export async function getUserDetails(email) {
         return res.data
     } catch (error) {
         console.log("failed to response get users");
+    }
+}
+
+//get findDoctors list call
+export async function getFindDoctors(){
+    try {
+        const res = await axiosInstance.get("/api/user/finddoctor");
+        return res.data
+    } catch (error) {
+        console.log("get find doctors call fail..!")
+    }
+}
+
+//get viewprofile details call
+export async function getViewProfile(userId){
+    try {
+        const res = await axiosInstance.get(`/api/user/viewprofile/${userId}`)
+        return res.data
+    } catch (error) {
+        console.log("get view doctors call faild..!")
     }
 }
