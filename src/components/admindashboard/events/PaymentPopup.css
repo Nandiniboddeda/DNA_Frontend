@@ -72,12 +72,25 @@ body {
   transform: translateX(-480px);
 }
 
+.paymentsection{
+  padding: 40px 36px 36px;
+}
+.emailsection{
+  padding-left: 40px ;
+  padding-right: 40px;
+}
 /* ── SINGLE PANEL ── */
 .popup-panel {
   width: 480px;
   flex-shrink: 0;
-  padding: 40px 36px 36px;
   position: relative;
+  background: #ffffff;
+  color: #333333;
+}
+
+.popup-panel-email{
+  width: 80%;
+  flex-shrink: 0;
   background: #ffffff;
   color: #333333;
 }

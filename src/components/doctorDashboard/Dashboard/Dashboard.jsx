@@ -133,7 +133,7 @@ const Dashboard = () => {
           <div className="dashboard-header-content">
             <div className="dashboard-header-left">
               <h1 className="dashboard-title text-black">{activeMenuItem}
-              </h1>
+              </h1>              
               <p className="dashboard-subtitle">
                 {welcomeMessages[welMsgType]}
               </p>
