@@ -138,39 +138,39 @@ const NetworkProfileView = ({ user, onClose }) => {
   };
 
   return (
-    <div className="network-view-profile-container">
+    <div className="view-profile-container">
       {/* Close Button */}
-      <button className="network-profile-close-btn" onClick={onClose}>
+      <button className="close-profile-btn" onClick={onClose}>
         <X size={24} />
       </button>
       
       {/* Main Content Only - No Sidebar */}
-      <main className="network-main-content-only">
+      <main className="main-content-only">
         {/* Overview Section */}
-        <section id="overview" className="network-content-section">
-          <div className="network-section-header">
-            <div className="network-profile-header-row">
-              <div className="network-sidebar-header">
-                <div className="network-profile-image-container">
+        <section id="overview" className="content-section">
+          <div className="section-header">
+            <div className="profile-header-row">
+              <div className="sidebar-header">
+                <div className="profile-image-container">
                   {profileData.profileImage ? (
                     <img src={profileData.profileImage}
-                      alt="Profile" className="network-profile-image" />
+                      alt="Profile" className="profile-image" />
                   ) : (
-                    <div className="network-profile-image-placeholder">
+                    <div className="profile-image-placeholder">
                       <User size={64} />
                     </div>
                   )}
                 </div>
-                <div className="network-profile-text-info">
-                  <h2 className="network-doctor-view-name">{profileData.fullName}</h2>
-                  <p className="network-doctor-view-designation">{profileData.designation}</p>
+                <div className="profile-text-info">
+                  <h2 className="doctor-view-name">{profileData.fullName}</h2>
+                  <p className="doctor-view-designation">{profileData.designation}</p>
                 </div>
               </div>
 
               {/* Intro Video */}
               {profileData.introVideo && (
-                <div className="network-intro-video-container">
-                  <div className="network-video-player">
+                <div className="network-intro-video-container-view">
+                  <div className="video-player-container-view">
                     {profileData.introVideo.includes('youtube.com') || profileData.introVideo.includes('youtu.be') ? (
                       <iframe
                         src={`https://www.youtube.com/embed/${getYouTubeVideoId(profileData.introVideo)}`}
@@ -178,10 +178,10 @@ const NetworkProfileView = ({ user, onClose }) => {
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
-                        className="network-video-iframe"
+                        className="video-iframe-container"
                       />
                     ) : (
-                      <video controls className="network-video-element">
+                      <video controls className="video-element-container">
                         <source src={profileData.introVideo} type="video/mp4" />
                         Your browser does not support the video tag.
                       </video>
@@ -189,59 +189,45 @@ const NetworkProfileView = ({ user, onClose }) => {
                   </div>
                 </div>
               )}
-              
-              {/* Request Button After Intro Video */}
-              <div className="network-request-button-container">
-                <button 
-                  className={`network-profile-request-btn ${
-                    requestStatus === 'pending' ? 'pending' : 
-                    requestStatus === 'accepted' ? 'message' : ''
-                  }`}
-                  onClick={handleSendRequest}
-                >
-                  {requestStatus === 'none' ? 'Send Request' : 
-                   requestStatus === 'pending' ? 'Pending' : 'Message'}
-                </button>
-              </div>
             </div>
           </div>
 
-          <div className="network-overview-grid">
-            <div className="network-overview-card">
-              <div className="network-card-icon">
+          <div className="overview-grid">
+            <div className="overview-card">
+              <div className="card-icon">
                 <MapPin size={24} />
               </div>
-              <div className="network-card-content">
+              <div className="card-content">
                 <h3>Hospital</h3>
                 <p>{profileData.hospitalName}</p>
               </div>
             </div>
 
-            <div className="network-overview-card">
-              <div className="network-card-icon">
+            <div className="overview-card">
+              <div className="card-icon">
                 <Mail size={24} />
               </div>
-              <div className="network-card-content">
+              <div className="card-content">
                 <h3>Email</h3>
                 <p>{profileData.email}</p>
               </div>
             </div>
 
-            <div className="network-overview-card">
-              <div className="network-card-icon">
+            <div className="overview-card">
+              <div className="card-icon">
                 <Phone size={24} />
               </div>
-              <div className="network-card-content">
+              <div className="card-content">
                 <h3>Phone</h3>
                 <p>{profileData.phone}</p>
               </div>
             </div>
 
-            <div className="network-overview-card">
-              <div className="network-card-icon">
+            <div className="overview-card">
+              <div className="card-icon">
                 <Calendar size={24} />
               </div>
-              <div className="network-card-content">
+              <div className="card-content">
                 <h3>Experience</h3>
                 <p>{profileData.totalExperience}+ Years</p>
               </div>
@@ -250,20 +236,20 @@ const NetworkProfileView = ({ user, onClose }) => {
         </section>
 
         {/* About Section */}
-        <section id="about" className="network-content-section">
+        <section id="about" className="content-section">
           <div className="network-section-header">
             <User size={32} />
-            <h2 className="network-section-title">About</h2>
+            <h2 className="section-title">About</h2>
           </div>
 
-          <div className="network-tab-content">
-            <div className="network-about-content">
+          <div className="tab-content">
+            <div className="about-content">
               <p className={expandedBio ? 'expanded' : 'truncated'}>
                 {expandedBio ? profileData.bio : truncateText(profileData.bio, 200)}
               </p>
               {profileData.bio.length > 200 && (
                 <button 
-                  className="network-read-more-btn" 
+                  className="read-more-btn" 
                   onClick={toggleBioExpansion}
                 >
                   {expandedBio ? 'Read Less' : 'Read More'}
@@ -275,22 +261,22 @@ const NetworkProfileView = ({ user, onClose }) => {
 
         {/* Experience Section */}
         {profileData.workExperience.length > 0 && (
-          <section id="experience" className="network-content-section">
+          <section id="experience" className="content-section">
             <div className="network-section-header">
               <Briefcase size={32} />
-              <h2 className="network-section-title">Experience</h2>
+              <h2 className="section-title">Experience</h2>
             </div>
-            <div className="network-view-experience">
+            <div className="view-experience">
               {profileData.workExperience.map((exp, index) => (
-                <div key={exp.id} className="network-timeline-item">
-                  <div className="network-timeline-content">
-                    <div className="network-timeline-header">
+                <div key={exp.id} className="timeline-item">
+                  <div className="timeline-content">
+                    <div className="timeline-header">
                       <h3>{exp.role}</h3>
-                      <span className="network-timeline-duration">
+                      <span className="timeline-duration">
                         {exp.duration.from} - {exp.duration.to}
                       </span>
                     </div>
-                    <p className="network-timeline-hospital" title={exp.hospital}>
+                    <p className="timeline-hospital" title={exp.hospital}>
                       {exp.hospital.length > 50 ? truncateTextShort(exp.hospital, 50) : exp.hospital}
                     </p>
                   </div>
@@ -302,25 +288,25 @@ const NetworkProfileView = ({ user, onClose }) => {
 
         {/* Education Section */}
         {profileData.education.length > 0 && (
-          <section id="education" className="network-content-section">
-            <div className="network-section-header">
+          <section id="education" className="content-section">
+          <div className="section-header">
               <GraduationCap size={32} />
-              <h2 className="network-section-title">Education</h2>
+              <h2 className="section-title">Education</h2>
             </div>
-            <div className="network-education-grid">
+            <div className="education-grid">
               {profileData.education.map((edu) => (
-                <div key={edu.id} className="network-education-card">
-                  <div className="network-education-icon">
+                <div key={edu.id} className="education-card">
+                  <div className="education-icon">
                     <GraduationCap size={24} />
                   </div>
-                  <div className="network-education-content">
+                  <div className="education-content">
                     <h3 title={edu.degree}>
                       {edu.degree.length > 60 ? truncateTextShort(edu.degree, 60) : edu.degree}
                     </h3>
                     <p title={edu.university}>
                       {edu.university.length > 50 ? truncateTextShort(edu.university, 50) : edu.university}
                     </p>
-                    <span className="network-education-year">{edu.year}</span>
+                    <span className="education-year">{edu.year}</span>
                   </div>
                 </div>
               ))}
@@ -330,18 +316,18 @@ const NetworkProfileView = ({ user, onClose }) => {
 
         {/* Achievements Section */}
         {profileData.achievements.length > 0 && (
-          <section id="achievements" className="network-content-section">
-            <div className="network-section-header">
+          <section id="achievements" className="content-section">
+          <div className="section-header">
               <Award size={32} />
-              <h2 className="network-section-title">Achievements & Awards</h2>
+              <h2 className="section-title">Achievements & Awards</h2>
             </div>
-            <div className="network-achievements-grid">
+            <div className="achievements-grid">
               {profileData.achievements.map((achievement) => (
-                <div key={achievement.id} className="network-achievement-card">
-                  <div className="network-achievement-icon">
+                <div key={achievement.id} className="achievement-card">
+                  <div className="achievement-icon">
                     <Award size={24} />
                   </div>
-                  <div className="network-achievement-content">
+                  <div className="achievement-content">
                     <h3 title={achievement.name}>
                       {achievement.name.length > 50 ? truncateTextShort(achievement.name, 50) : achievement.name}
                     </h3>
@@ -357,18 +343,18 @@ const NetworkProfileView = ({ user, onClose }) => {
 
         {/* Videos Section */}
         {profileData.videos.length > 0 && (
-          <section id="videos" className="network-content-section">
-            <div className="network-section-header">
+          <section id="videos" className="content-section">
+          <div className="section-header">
               <Video size={32} />
-              <h2 className="network-section-title">Videos & Media</h2>
+              <h2 className="section-title">Videos & Media</h2>
             </div>
-            <div className="network-videos-grid">
+            <div className="videos-grid">
               {profileData.videos.map((video) => {
                 const youtubeId = getYouTubeVideoId(video.url);
 
                 return (
-                  <div key={video.id} className="network-video-card">
-                    <div className="network-video-player-container-view">
+                  <div key={video.id} className="video-card">
+                    <div className="video-player-container-view">
                       {youtubeId ? (
                         <iframe
                           src={`https://www.youtube.com/embed/${youtubeId}`}
@@ -376,12 +362,12 @@ const NetworkProfileView = ({ user, onClose }) => {
                           frameBorder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                           allowFullScreen
-                          className="network-video-iframe-container"
+                          className="video-iframe-container"
                         />
                       ) : (
-                        <video controls className="network-video-element-container">
+                        <video controls className="video-element-container">
                           <source src={video.url} type="video/mp4" />
-                          Your browser does not support the video tag.
+                          Your browser does not support video tag.
                         </video>
                       )}
                     </div>
@@ -394,18 +380,18 @@ const NetworkProfileView = ({ user, onClose }) => {
 
         {/* Gallery Section */}
         {profileData.gallery.length > 0 && (
-          <section id="gallery" className="network-content-section">
-            <div className="network-section-header">
+          <section id="gallery" className="content-section">
+            <div className="section-header">
               <Image size={32} />
-              <h2 className="network-section-title">Gallery</h2>
+              <h2 className="section-title">Gallery</h2>
             </div>
-            <div className="network-gallery-grid">
+            <div className="gallery-grid">
               {profileData.gallery.map((item, index) => (
-                <div key={item.id} className="network-gallery-item" onClick={() => openLightbox(item)}>
+                <div key={item.id} className="gallery-item" onClick={() => openLightbox(item)}>
                   <img
                     src={item.url}
                     alt={item.caption}
-                    className="network-gallery-image"
+                    className="gallery-image"
                   />
                 </div>
               ))}
@@ -416,12 +402,12 @@ const NetworkProfileView = ({ user, onClose }) => {
 
       {/* Lightbox */}
       {selectedImage && (
-        <div className="network-lightbox" onClick={closeLightbox}>
-          <div className="network-lightbox-content">
-            <button className="network-lightbox-close" onClick={closeLightbox}>
+        <div className="lightbox" onClick={closeLightbox}>
+          <div className="lightbox-content">
+            <button className="lightbox-close" onClick={closeLightbox}>
               <X size={24} />
             </button>
-            <div className="network-lightbox-image-placeholder">
+            <div className="lightbox-image-placeholder">
               <Image size={64} />
             </div>
             <p>{selectedImage.caption}</p>
@@ -431,13 +417,13 @@ const NetworkProfileView = ({ user, onClose }) => {
 
       {/* Custom Centered Alert Modal */}
       {showAlert && (
-        <div className="network-custom-alert-overlay">
-          <div className="network-custom-alert-modal">
-            <div className="network-custom-alert-content">
-              <div className="network-custom-alert-icon">
+        <div className="custom-alert-overlay">
+          <div className="custom-alert-modal">
+            <div className="custom-alert-content">
+              <div className="custom-alert-icon">
                 <CheckCircle size={32} />
               </div>
-              <p className="network-custom-alert-message">{alertMessage}</p>
+              <p className="custom-alert-message">{alertMessage}</p>
             </div>
           </div>
         </div>
