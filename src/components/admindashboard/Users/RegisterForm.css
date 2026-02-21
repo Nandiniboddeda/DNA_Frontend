@@ -15,12 +15,9 @@
   .popup-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.8);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 99999000;
-    animation: fadeIn 0.3s ease;
   }
 
   .popup-form {

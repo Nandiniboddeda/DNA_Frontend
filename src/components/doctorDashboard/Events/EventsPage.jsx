@@ -79,21 +79,7 @@ console.log("Events in Events page",events)
           />
         </div>
         
-        <div className="filter-controls">
-          <Filter className="filter-icon" />
-          <select
-            value={filterType}
-            onChange={(e) => setFilterType(e.target.value)}
-            className="filter-select"
-          >
-            <option value="all">All Types</option>
-            <option value="conference">Conferences</option>
-            <option value="meeting">Meetings</option>
-            <option value="workshop">Workshops</option>
-            <option value="symposium">Symposiums</option>
-            <option value="social">Social</option>
-          </select>
-        </div>
+        
       </div>
 
       <div className="events-content">
