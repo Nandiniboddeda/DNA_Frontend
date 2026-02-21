@@ -14,11 +14,12 @@ import {
   Ticket
 } from 'lucide-react';
 import './EventDetail.css';
+import { googleMapsLink, handleEventTrailerUrl } from '../../helpers/eventHelpers';
 
 const EventDetail = ({ event }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
+  console.log("event in eventDetailsss",event)
   // If no event data is provided, show error
   useEffect(() => {
     if (!event) {
@@ -86,6 +87,7 @@ const EventDetail = ({ event }) => {
     return null;
   }
 
+ 
   return (
     <div className="event-detail-container">
       {/* Header with Banner */}
@@ -144,10 +146,19 @@ const EventDetail = ({ event }) => {
             {event.eventMedia?.trailer && (
               <div className="video-container">
                 <h3>Event Trailer</h3>
-                <video controls className="event-video">
+                {/* <video controls className="event-video">
                   <source src={event.eventMedia.trailer} type="video/mp4" />
                   Your browser does not support the video tag.
-                </video>
+                </video> */}
+                <iframe 
+                width="560"
+                height="315" 
+                src={handleEventTrailerUrl(event.eventMedia?.trailer)}
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen></iframe>
               </div>
             )}
             <div className="banner-container">
@@ -169,7 +180,7 @@ const EventDetail = ({ event }) => {
                 <div>
                   <h3>Location</h3>
                   <p>{event.eventLocation}</p>
-                  <button className="map-btn">View on Map</button>
+                  <a href={googleMapsLink(event.eventLocation)} target="_blank" rel='noopener noreferrer'><button className="map-btn">View on Map</button></a>
                 </div>
               </div>
             </div>
@@ -216,7 +227,6 @@ const EventDetail = ({ event }) => {
           {/* Registration Card */}
           <div className="registration-card">
             <div className="price-info">
-              <DollarSign size={20} />
               <span className="price">
                 {(!event.registrationFee || event.registrationFee === 0) ? 'Free' : `₹${event.registrationFee}`}
               </span>

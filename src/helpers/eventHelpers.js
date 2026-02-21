@@ -22,3 +22,22 @@ export function getEventStatus(date){
         }
     
 }
+
+
+ export function handleEventTrailerUrl(eventTrailer){
+
+    const eventsUrlArr=eventTrailer.split("/")
+    const youtubeString=`https://www.youtube.com/embed/${eventsUrlArr[3]}` 
+    console.log("youtubeStringgggg",youtubeString)
+    return youtubeString
+  }
+
+  export function googleMapsLink(location){
+
+    const encodedLink=encodeURIComponent(location)
+
+    const googleLink=`https://www.google.com/maps/place/${encodedLink}`
+
+    return googleLink
+
+}

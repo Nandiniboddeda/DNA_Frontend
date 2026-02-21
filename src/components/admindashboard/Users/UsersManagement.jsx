@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Eye, Edit, Trash2, Search, Loader } from 'lucide-react';
 import './UsersManagement.css';
-import { useCreateUser, useGetAllUsersByAdmin, useUpdateUser } from '../../../api/hooks';
+import { useCreateUser, useDeleteUser, useGetAllUsersByAdmin, useUpdateUser } from '../../../api/hooks';
 import Register from '../../Register';
 import RegistrationForm from './RegisterForm';
 import { LoaderIcon } from '../../icons/Loader';
@@ -20,7 +20,7 @@ const UsersManagement = ({ onBack }) => {
     const{data:usersByAdmin,isPending:isUsersLoading}=useGetAllUsersByAdmin()
     const{mutate:createUser,isPending:isCreateUserLoading,isSuccess:isUserCreationSuccess}=useCreateUser()
     const{mutate:updateUser,isPending:isUpdateLoading,isSuccess:isUpdateSuccess}=useUpdateUser()
-
+    const{mutate:deleteUser,isPending:isDeletePending,isSuccess:isDeleteSuccess}=useDeleteUser()
 
 
 
@@ -41,6 +41,8 @@ const UsersManagement = ({ onBack }) => {
 
     const handleDelete = (userId) => {
         console.log('Delete user:', userId);
+        deleteUser(userId)
+
     };
 
     // Filter users based on search and filter
@@ -167,12 +169,12 @@ const UsersManagement = ({ onBack }) => {
                                     </span>
                                 </td>                          
                                 <td>
-                                    <button 
+                                    {/* <button 
                                         className="dna-users-action-btn view"
                                         onClick={() => handleView(user?.id)}
                                     >
                                         <Eye size={16} />
-                                    </button>
+                                    </button> */}
                                    {hasAccess("users:update")&& <button 
                                         className="dna-users-action-btn edit"
                                         onClick={() => handleEdit(user)}
@@ -181,7 +183,7 @@ const UsersManagement = ({ onBack }) => {
                                     </button>}
                                     {hasAccess("users:delete")&&<button 
                                         className="dna-users-action-btn delete"
-                                        onClick={() => handleDelete(user.id)}
+                                        onClick={() => handleDelete(user._id)}
                                     >
                                         <Trash2 size={16} />
                                     </button>}

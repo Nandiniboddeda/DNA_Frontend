@@ -159,7 +159,7 @@ const Dashboard = () => {
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Doctors</div>
                       <div className="stats-card-value">
-                        {(isHomePageLoading ? <LoaderIcon /> : homePageData?.data.usersCount) ?? 0}
+                        {(isHomePageLoading ? <LoaderIcon /> : homePageData?.data?.usersCount) ?? 0}
                       </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>
@@ -192,7 +192,9 @@ const Dashboard = () => {
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Pending Requests</div>
-                      <div className="stats-card-value">7</div>
+                      <div className="stats-card-value">
+                     {(isHomePageLoading ? <LoaderIcon /> : homePageData?.data?.pendingRequestsCount) ?? 0}
+                      </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text negative">-2</span>
                         <span className="stats-card-change-label">from last week</span>
@@ -207,27 +209,23 @@ const Dashboard = () => {
 
               {/* Dashboard Grid */}
               <div className="dashboard-grid">
-                <div className="dashboard-card">
-                  <div className="dashboard-card-header">
-                    <h3 className="dashboard-card-title">Ongoing Events</h3>
-                    <Calendar className="dashboard-card-icon" />
-                  </div>
-                  {
-                   !(currentEvents&&currentEvents?.length>0)?
-                   <div className='empty-div'>
-                    <span >There Are No Ongoing Events</span>
-                  </div>:currentEvents?.map(event => (
-                      <VerticalEventCard event={event} />
-                    ))
-                  }
-                </div>
-
-                <div className="dashboard-card">
+                <div className='event-body'>
+                    <div className="dashboard-card-header">
+                      <h3 className="dashboard-card-title">Ongoing Events</h3>
+                    </div>
+                    <div className="dashboard-card">
+                          <EventCarousel events={currentEvents} />
+                    </div>
+              </div>
+              <div className='event-body'>
                   <div className="dashboard-card-header">
                     <h3 className="dashboard-card-title">Upcoming Events</h3>
                   </div>
-                  <EventCarousel events={upcomingEvents} />
-                </div>
+                  <div className="dashboard-card">
+                    <EventCarousel events={upcomingEvents} />
+                  </div>
+              </div>  
+                
               </div>
             </div>
           )}

@@ -2,107 +2,52 @@
 
 .carousel-container {
   width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.carousel-header {
+  height: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-  padding: 0 10px;
-}
-
-.carousel-title {
-  font-size: 32px;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin: 0;
-}
-
-.auto-scroll-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background-color: #ffffff;
-  border: 2px solid #dee2e6;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.auto-scroll-toggle:hover {
-  background-color: #f8f9fa;
-  border-color: #b11226;
-}
-
-.auto-scroll-toggle.active {
-  background-color: #b11226;
-  border-color: #b11226;
-}
-
-.auto-scroll-toggle.active svg {
-  stroke: #ffffff;
-}
-
-.auto-scroll-toggle svg {
-  stroke: #495057;
+  flex-direction: column;
+  padding: 0;
 }
 
 .carousel-wrapper {
   position: relative;
   width: 100%;
-  height: 500px; /* Fixed height for the carousel */
+  height: 100%;
+  flex: 1;
 }
 
 .carousel-track {
   display: flex;
-  gap: 20px;
+  gap: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
-  padding: 10px 0;
+  padding: 0;
   height: 100%;
+  width: 100%;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #b11226 #f8f9fa;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
 }
 
 .carousel-track::-webkit-scrollbar {
-  height: 8px;
-}
-
-.carousel-track::-webkit-scrollbar-track {
-  background: #f8f9fa;
-  border-radius: 10px;
-}
-
-.carousel-track::-webkit-scrollbar-thumb {
-  background: #b11226;
-  border-radius: 10px;
-}
-
-.carousel-track::-webkit-scrollbar-thumb:hover {
-  background: #8d0e1e;
+  display: none;
 }
 
 .carousel-item {
-  flex: 0 0 100%; /* Fixed width for each card */
+  flex: 0 0 100%;
   height: 100%;
+  width: 100%;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .carousel-nav {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
+  /* transform: translateY(-50%); */
   width: 50px;
   height: 50px;
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.9);
   border: none;
   border-radius: 50%;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -110,7 +55,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  z-index: 20;
   transition: all 0.3s ease;
 }
 
@@ -129,94 +74,73 @@
 }
 
 .carousel-nav-left {
-  left: -25px;
+  left: 10px;
 }
 
 .carousel-nav-right {
-  right: -25px;
+  right: 10px;
 }
 
 .carousel-nav:disabled {
-  opacity: 0;
-  cursor: default;
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.carousel-nav-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
   pointer-events: none;
 }
 
 .carousel-indicators {
-  margin-top: 20px;
-  text-align: center;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  z-index: 25;
 }
 
 .carousel-indicator-text {
-  font-size: 14px;
-  color: #6c757d;
-  font-style: italic;
+  font-size: 13px;
+  color: #FFFFFF;
+  font-weight: 500;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .carousel-wrapper {
-    height: 480px;
-  }
-
-  .carousel-item {
-    flex: 0 0 320px;
+  .carousel-nav {
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (max-width: 768px) {
-  .carousel-container {
-    padding: 20px 10px;
-  }
-
-  .carousel-title {
-    font-size: 24px;
-  }
-
-  .carousel-wrapper {
-    height: 450px;
-  }
-
-  .carousel-item {
-    flex: 0 0 280px;
-  }
-
   .carousel-nav {
     width: 40px;
     height: 40px;
   }
 
   .carousel-nav-left {
-    left: -10px;
+    left: 8px;
   }
 
   .carousel-nav-right {
-    right: -10px;
-  }
-
-  .auto-scroll-toggle {
-    width: 38px;
-    height: 38px;
+    right: 8px;
   }
 }
 
 @media (max-width: 480px) {
-  .carousel-wrapper {
-    height: 420px;
+  .carousel-nav {
+    width: 36px;
+    height: 36px;
   }
 
-  .carousel-item {
-    flex: 0 0 260px;
-  }
-}
-
-/* Hide scrollbar on mobile for cleaner look (optional) */
-@media (max-width: 768px) {
-  .carousel-track::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .carousel-track {
-    scrollbar-width: none;
+  .carousel-nav svg {
+    width: 20px;
+    height: 20px;
   }
 }

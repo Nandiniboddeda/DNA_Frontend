@@ -28,9 +28,9 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
 
 
     const{data:eventsData,isPending:isEventsLoading}= useFetchEvents()
-    const{mutate:createEvent,isPending:isCreationLoading}=useCreateEvent()
-    const{mutate:deleteEvent,isPending:isDeleteLoading}=useDeleteEvent()
-    const{mutate:updateEvent,isPending:isUpdateLoading}=useUpdateEvent()
+    const{mutate:createEvent,isPending:isCreationLoading,isSuccess:isCreateSuccess}=useCreateEvent()
+    const{mutate:deleteEvent,isPending:isDeleteLoading,isSuccess:isDeleteSuccess}=useDeleteEvent()
+    const{mutate:updateEvent,isPending:isUpdateLoading,isSuccess:isUpdateSuccess}=useUpdateEvent()
     
     const HandleEventCreated = async(newEvent) => {
         createEvent(newEvent)
@@ -112,7 +112,10 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
                             eventData={eventData} 
                             setEventData={setEventData}
                             isUpdateEvent={isUpdate}
-                            handleUpdateEvent={handleUpdateEvent}/>
+                            handleUpdateEvent={handleUpdateEvent}
+                            isCreateSuccess={isCreateSuccess}
+                            isUpdateSuccess={isUpdateSuccess}
+                            />
                         </div>
                     </div>
                     

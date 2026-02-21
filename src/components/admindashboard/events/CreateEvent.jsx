@@ -6,7 +6,7 @@ import { hasAccess } from '../../../helpers/checkAccess';
 
 const CreateEvent = ({ onBack, onEventCreated ,
     isCreationLoading,isUpdateLoading,showCreateModal, setShowCreateModal,
-    eventData,setEventData,isUpdateEvent,handleUpdateEvent
+    eventData,setEventData,isUpdateEvent,handleUpdateEvent,isCreateSuccess,isUpdateSuccess
     }) => {
         
 
@@ -64,7 +64,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
         if(isUpdateEvent) handleUpdateEvent(newEventData)
         else onEventCreated(newEventData);        
         // alert('Event created successfully!');
-        handleCloseModal();
+        
     };
 
     const handleChiefGuestChange = (guest) => {
@@ -123,6 +123,15 @@ const CreateEvent = ({ onBack, onEventCreated ,
         registrationFee:eventData?.registrationFee??0
         })
     },[eventData])
+
+
+
+    useEffect(()=>{
+        if(isCreateSuccess||isUpdateSuccess){
+            handleCloseModal();
+        }
+    },[isCreateSuccess,isUpdateSuccess])
+
     console.log("EventData in create Event",eventData)
     console.log("newEvent",newEvent,{isCreationLoading});
     return (

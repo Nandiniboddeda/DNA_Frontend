@@ -290,8 +290,12 @@ export function useCreateUser(){
 }
 
 export function useDeleteUser(){
+    const queryClient=useQueryClient()
     return useMutation({
-        mutationFn:()=>deleteUser(),
+        mutationFn:(userId)=>deleteUser(userId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        }
     })
 }
 
