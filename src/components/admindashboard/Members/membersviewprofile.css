@@ -4,9 +4,11 @@
 .view-profile-container {
   width: 100%;
   max-width: 1200px;
-  min-height: 100vh;
+  height: calc(100vh - 120px);
   background: #f8fafc;
   margin: 0 auto;
+  position: relative;
+  overflow: hidden;
 }
 
 /* Main Content Only - No Sidebar */
@@ -18,6 +20,7 @@
   background: #f8fafc;
   overflow-y: auto;
   box-sizing: border-box;
+  height: 100%;
 }
 
 /* Profile Actions - Top Right */
@@ -31,23 +34,37 @@
   z-index: 100;
 }
 
-/* Close Profile Button */
-.close-profile-btn {
-  background: #6b7280;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  transition: background 0.3s ease;
+/* Back Profile Button */
+.back-profile-btn {
+    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(177, 18, 38, 0.2);
+    min-height: 40px;
+    position: fixed;
+    top: 6rem;
+    left: 21rem;
+    z-index: 1000;
 }
 
-.close-profile-btn:hover {
-  background: #4b5563;
+.back-profile-btn:hover {
+    background: linear-gradient(135deg, #8b0000 0%, #660000 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(177, 18, 38, 0.3);
+}
+
+.back-profile-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(177, 18, 38, 0.2);
 }
 
 /* Like Button */
@@ -185,10 +202,10 @@
   gap: 1.5rem;
 }
 
-.profile-image-container {
+.profile-image-container-member {
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid #ffffff;
@@ -496,7 +513,7 @@
 
 /* Videos Section */
 .videos-grid {
-  display: grid;
+  display: flex;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 1.5rem;
 }
@@ -511,7 +528,7 @@
 .video-player-container-view {
   position: relative;
   width: 100%;
-  height: 300px;
+  height: auto;
   background: #000;
 }
 
@@ -531,7 +548,7 @@
 
 /* Gallery Section */
 .gallery-grid {
-  display: grid;
+  display: flex;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1rem;
 }
@@ -1402,7 +1419,7 @@
 
 /* Videos Section */
 .network-videos-grid {
-  display: grid;
+  display: flex;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 1.5rem;
 }
@@ -1455,11 +1472,7 @@
   transform: scale(1.02);
 }
 
-.network-gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+
 
 /* Lightbox */
 .network-lightbox {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, X, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit, Lock } from 'lucide-react';
+import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, ArrowLeft, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit, Lock } from 'lucide-react';
 import './NetworkProfileView.css';
 import { AuthContext } from '../../../context/AuthContext';
 import doctorDoodle from '../../../assets/doctor-doodle.svg';
@@ -172,8 +172,8 @@ const NetworkProfileView = ({ user1, onClose }) => {
 
   return (
     <div className="network-view-profile-container">
-      {/* Close Button */}
-      <button className="network-profile-close-btn" onClick={() => {
+      {/* Back Button */}
+      <button className="network-profile-back-btn" onClick={() => {
         if (requestStatus === 'pending') {
           // If request was sent, pass the updated status back to parent
           onClose({
@@ -186,7 +186,7 @@ const NetworkProfileView = ({ user1, onClose }) => {
           onClose();
         }
       }}>
-        <X size={24} />
+        <ArrowLeft size={24} />
       </button>
 
       {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}
@@ -350,7 +350,7 @@ const NetworkProfileView = ({ user1, onClose }) => {
         </section>
 
         {/* Experience Section */}
-        {profileData?.workExperience?.length > 0 && (
+        {profileData?.workExperience?.length > 0 ? (
           <section id="experience" className="network-content-section">
             <div className="network-section-header">
               <Briefcase size={32} />
@@ -374,10 +374,23 @@ const NetworkProfileView = ({ user1, onClose }) => {
               ))}
             </div>
           </section>
+        ) : (
+          <section id="experience" className="network-content-section">
+            <div className="network-section-header">
+              <Briefcase size={32} />
+              <h2 className="network-section-title">Experience</h2>
+            </div>
+            <div className="network-no-data-found">
+              <div className="network-no-data-icon">
+                <Briefcase size={64} />
+              </div>
+              <h2>No Data Found</h2>
+            </div>
+          </section>
         )}
 
         {/* Education Section */}
-        {profileData?.education?.length > 0 && (
+        {profileData?.education?.length > 0 ? (
           <section id="education" className="network-content-section">
             <div className="network-section-header">
               <GraduationCap size={32} />
@@ -400,10 +413,23 @@ const NetworkProfileView = ({ user1, onClose }) => {
               ))}
             </div>
           </section>
+        ) : (
+          <section id="education" className="network-content-section">
+            <div className="network-section-header">
+              <GraduationCap size={32} />
+              <h2 className="network-section-title">Education</h2>
+            </div>
+            <div className="network-no-data-found">
+              <div className="network-no-data-icon">
+                <GraduationCap size={64} />
+              </div>
+              <h2>No Data Found</h2>
+            </div>
+          </section>
         )}
 
         {/* Achievements Section */}
-        {profileData?.achievements?.length > 0 && (
+        {profileData?.achievements?.length > 0 ? (
           <section id="achievements" className="network-content-section">
             <div className="network-section-header">
               <Award size={32} />
@@ -425,10 +451,23 @@ const NetworkProfileView = ({ user1, onClose }) => {
               ))}
             </div>
           </section>
+        ) : (
+          <section id="achievements" className="network-content-section">
+            <div className="network-section-header">
+              <Award size={32} />
+              <h2 className="network-section-title">Achievements & Awards</h2>
+            </div>
+            <div className="network-no-data-found">
+              <div className="network-no-data-icon">
+                <Award size={64} />
+              </div>
+              <h2>No Data Found</h2>
+            </div>
+          </section>
         )}
 
         {/* Videos Section */}
-        {profileData?.videos?.length > 0 && (
+        {profileData?.videos?.length > 0 ? (
           <section id="videos" className="network-content-section">
             <div className="network-section-header">
               <Video size={32} />
@@ -461,10 +500,23 @@ const NetworkProfileView = ({ user1, onClose }) => {
               })}
             </div>
           </section>
+        ) : (
+          <section id="videos" className="network-content-section">
+            <div className="network-section-header">
+              <Video size={32} />
+              <h2 className="network-section-title">Videos & Media</h2>
+            </div>
+            <div className="network-no-data-found">
+              <div className="network-no-data-icon">
+                <Video size={64} />
+              </div>
+              <h2>No Data Found</h2>
+            </div>
+          </section>
         )}
 
         {/* Gallery Section */}
-        {profileData?.gallery?.length > 0 && (
+        {profileData?.gallery?.length > 0 ? (
           <section id="gallery" className="network-content-section">
             <div className="network-section-header">
               <Image size={32} />
@@ -476,6 +528,19 @@ const NetworkProfileView = ({ user1, onClose }) => {
                   <img src={item?.url} alt={item?.caption} className="network-gallery-image" />
                 </div>
               ))}
+            </div>
+          </section>
+        ) : (
+          <section id="gallery" className="network-content-section">
+            <div className="network-section-header">
+              <Image size={32} />
+              <h2 className="network-section-title">Gallery</h2>
+            </div>
+            <div className="network-no-data-found">
+              <div className="network-no-data-icon">
+                <Image size={64} />
+              </div>
+              <h2>No Data Found</h2>
             </div>
           </section>
         )}

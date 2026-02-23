@@ -24,6 +24,21 @@ const Profile = ({ onMenuClick, onBack }) => {
   const [activeSection, setActiveSection] = useState('personal-info');
   const sidebarRef = useRef(null);
 
+  // Check if user data exists
+  if (!authUser) {
+    return (
+      <div className="view-profile-container">
+        <div className="no-data-found">
+          <div className="no-data-icon">
+            <User size={64} />
+          </div>
+          <h2>No Profile Data Found</h2>
+          <p>Please complete your profile information to see your details here.</p>
+        </div>
+      </div>
+    );
+  }
+
   const [profileData, setProfileData] = useState({
 
     profileImage: '',
