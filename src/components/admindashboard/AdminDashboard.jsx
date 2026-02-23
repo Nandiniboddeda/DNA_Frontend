@@ -12,6 +12,7 @@ import useAdminUsers from '../../hooks/AdminHook';
 import { useFetchHomePageData } from '../../api/hooks';
 import { useAuth } from '../../context/AuthContext';
 import { hasAccess } from '../../helpers/checkAccess';
+import { socket } from '../../socket';
 
 const AdminDashboard = () => {
 
@@ -20,6 +21,7 @@ const AdminDashboard = () => {
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
+    const [activeUsers,setActiveUsers]=useState(0)
     // const{refetchUsers}=useAdminUsers()
     const [profileClicked, setProfileClicked] = useState(false);
     
@@ -85,6 +87,7 @@ const AdminDashboard = () => {
                             membersCount={homePageData?.data?.membersCount} 
                             isFetchLoading={isFetchLoading} 
                             usersCount={homePageData?.data?.usersCount}
+                            activeUsers={activeUsers}
                         />;
             case 'users':
                 return <UsersManagement onBack={handleBack} />;
@@ -112,6 +115,36 @@ const AdminDashboard = () => {
             setAccess(homePageData?.data?.accessList)
         }
     },[homePageData])
+
+
+      useEffect(() => {
+    function onConnect(err) {
+    //   setIsConnected(true);
+      console.log("Websocket connecteddd",err)
+    }
+
+    function onDisconnect() {
+    //   setIsConnected(false);
+    }
+
+    function onFooEvent(value) {
+    //   setFooEvents(previous => [...previous, value]);
+    }
+
+    // socket.on('connect', onConnect);
+    socket.on('disconnect', onDisconnect);
+    socket.on('foo', onFooEvent);
+    socket.connect()
+
+    return () => {
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+      socket.off('foo', onFooEvent);
+    };
+  }, []);
+
+ 
+   
 
     return (
         <div className="dashboard-container">

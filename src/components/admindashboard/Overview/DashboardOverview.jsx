@@ -33,7 +33,7 @@ const DashboardOverview = (props) => {
                     <div className="dna-overview-stat-icon" style={{background: 'rgba(16, 185, 129, 0.1)'}}><UserCircle size={24} style={{color: '#10b981'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Active Users</h3>
-                        <span className="dna-overview-stat-number">{stats.activeUsers.toLocaleString()}</span>
+                        <span className="dna-overview-stat-number">{props.activeUsers.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">

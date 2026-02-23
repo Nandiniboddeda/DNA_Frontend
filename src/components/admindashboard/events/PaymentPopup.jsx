@@ -33,7 +33,7 @@ function EmailPanel({ onNext, email, setEmail }) {
   const canProceedToPayment = userDetails?.success && userDetails?.data;
 
   return (
-    <div className="popup-panel">
+    <div className="popup-panel-email">
       <div className="panel-blob" />
 
       {/* Header */}
@@ -44,9 +44,8 @@ function EmailPanel({ onNext, email, setEmail }) {
         </div>
       </div>
 
-      <div className="divider" />
-
       {/* Email input */}
+      <div className="emailsection">
       <div className="field-wrap">
         <label className="field-label">Email Address</label>
         <input
@@ -74,6 +73,7 @@ function EmailPanel({ onNext, email, setEmail }) {
         <span className="shimmer" />
         {isLoading ? 'Loading...' : canProceedToPayment ? 'Proceed to Payment →' : 'Next →'}
       </button>
+      </div>
     </div>
   );
 }
@@ -112,7 +112,6 @@ function PaymentPanel({ onSubmit }) {
 
   return (
     <div className="popup-panel">
-      <div className="panel-blob" />
 
       {/* Header */}
       <div className="popup-header">
@@ -123,8 +122,7 @@ function PaymentPanel({ onSubmit }) {
         </div>
       </div>
 
-      <div className="divider" />
-
+      <div className="paymentsection">
       {/* Upload screenshot */}
       <div className="section-label">Upload Payment Screenshot</div>
       <div
@@ -177,6 +175,7 @@ function PaymentPanel({ onSubmit }) {
         <span className="shimmer" />
         Submit Payment →
       </button>
+      </div>
     </div>
   );
 }

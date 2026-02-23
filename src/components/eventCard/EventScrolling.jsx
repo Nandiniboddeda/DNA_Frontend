@@ -3,11 +3,12 @@ import React, { useRef, useState, useEffect } from 'react';
 import EventCard from './EventCard';
 import './EventScrolling.css'
 
-export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
+export default function EventCarousel({ events, autoScrollInterval = 7000 }) {
   const carouselRef = useRef(null);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   // Check scroll position to show/hide navigation buttons
   const checkScrollPosition = () => {
@@ -15,10 +16,15 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
       const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
       setCanScrollLeft(scrollLeft > 0);
       setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+      
+      // Calculate current index based on scroll position
+      const itemWidth = clientWidth;
+      const index = Math.round(scrollLeft / itemWidth);
+      setCurrentIndex(index);
     }
   };
 
-  // Auto scroll functionality
+  // Auto scroll functionality - scroll one event at a time
   useEffect(() => {
     if (!isAutoScrolling || !carouselRef.current) return;
 
@@ -30,8 +36,8 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
         if (scrollLeft >= scrollWidth - clientWidth - 10) {
           carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
         } else {
-          // Scroll by one card width (370px = 350px card + 20px gap)
-          carouselRef.current.scrollBy({ left: 370, behavior: 'smooth' });
+          // Scroll by one full card width (one event per scroll)
+          carouselRef.current.scrollBy({ left: clientWidth, behavior: 'smooth' });
         }
       }
     }, autoScrollInterval);
@@ -42,21 +48,16 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
   // Manual scroll functions
   const scrollLeft = () => {
     if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: -370, behavior: 'smooth' });
+      carouselRef.current.scrollBy({ left: -carouselRef.current.clientWidth, behavior: 'smooth' });
       setIsAutoScrolling(false);
     }
   };
 
   const scrollRight = () => {
     if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: 370, behavior: 'smooth' });
+      carouselRef.current.scrollBy({ left: carouselRef.current.clientWidth, behavior: 'smooth' });
       setIsAutoScrolling(false);
     }
-  };
-
-  // Toggle auto-scroll
-  const toggleAutoScroll = () => {
-    setIsAutoScrolling(!isAutoScrolling);
   };
 
   // Update scroll position indicators
@@ -78,7 +79,7 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
   };
 
   const handleMouseLeave = () => {
-    // Optional: Resume auto-scroll when mouse leaves
+    // Resume auto-scroll when mouse leaves
     setIsAutoScrolling(true);
   };
 
@@ -92,19 +93,17 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
   }
   return (
     <div className="carousel-container">
-
       <div className="carousel-wrapper">
-        {canScrollLeft && (
-          <button 
-            className="carousel-nav carousel-nav-left"
-            onClick={scrollLeft}
-            aria-label="Scroll left"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <polyline points="15 18 9 12 15 6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        )}
+        <button 
+          className={`carousel-nav carousel-nav-left ${!canScrollLeft ? 'carousel-nav-disabled' : ''}`}
+          onClick={scrollLeft}
+          aria-label="Scroll left"
+          disabled={!canScrollLeft}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="15 18 9 12 15 6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
 
         <div 
           className="carousel-track"
@@ -114,28 +113,27 @@ export default function EventCarousel({ events, autoScrollInterval = 3000 }) {
         >
           {events.map((event, index) => (
             <div key={index} className="carousel-item">
-              <EventCard event={event} />
+              <EventCard event={event} carouselMode={true} />
             </div>
           ))}
         </div>
 
-        {canScrollRight && (
-          <button 
-            className="carousel-nav carousel-nav-right"
-            onClick={scrollRight}
-            aria-label="Scroll right"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <polyline points="9 18 15 12 9 6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        )}
-      </div>
+        <button 
+          className={`carousel-nav carousel-nav-right ${!canScrollRight ? 'carousel-nav-disabled' : ''}`}
+          onClick={scrollRight}
+          aria-label="Scroll right"
+          disabled={!canScrollRight}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="9 18 15 12 9 6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
 
-      <div className="carousel-indicators">
-        <span className="carousel-indicator-text">
-          {isAutoScrolling ? 'Auto-scrolling...' : 'Manual mode'}
-        </span>
+        <div className="carousel-indicators">
+          <span className="carousel-indicator-text">
+            {currentIndex + 1} / {events.length}
+          </span>
+        </div>
       </div>
     </div>
   );

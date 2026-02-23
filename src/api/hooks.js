@@ -24,7 +24,10 @@ import { createEvent,
       updateMemberRole,
       paymentVerified,
       paymentMail,
-      getUserDetails} from "./routes";
+      getUserDetails,
+      updateMemberFromAdmin,
+      getFindDoctors,
+      getViewProfile} from "./routes";
 import { toast } from "react-toastify";
 
 
@@ -290,8 +293,12 @@ export function useCreateUser(){
 }
 
 export function useDeleteUser(){
+    const queryClient=useQueryClient()
     return useMutation({
-        mutationFn:()=>deleteUser(),
+        mutationFn:(userId)=>deleteUser(userId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        }
     })
 }
 
@@ -309,6 +316,16 @@ export function useUpdateMemberRole(){
     const queryClient=useQueryClient()
     return useMutation({
         mutationFn:({id,roleId})=>updateMemberRole(id,roleId),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["adminUsers"]})
+        }
+    })
+}
+
+export function useUpdateMemberFromAdmin(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        mutationFn:(memberData)=>updateMemberFromAdmin(memberData),
         onSuccess:()=>{
             queryClient.invalidateQueries({queryKey:["adminUsers"]})
         }
@@ -370,5 +387,25 @@ export function useGetUserDetails(email){
         queryFn: ()=> getUserDetails(email),
         enabled: false, 
         refetchOnWindowFocus:false
+    })
+}
+
+//get findDoctor hook
+export function useGetFindDoctor(){
+    return useQuery({
+        queryKey:["getFindDoctors"],
+        queryFn: ()=> getFindDoctors(),
+        refetchOnWindowFocus: false
+    })
+}
+
+//get viewprofile hook
+export function useGetViewProfile(userId){
+    console.log("useGetViewProfile----useGetViewProfile",userId)
+    return useQuery({
+        queryKey: ["getViewProfile", userId],
+        queryFn: ()=> getViewProfile(userId),
+        enabled: !!userId,
+        refetchOnWindowFocus: false
     })
 }

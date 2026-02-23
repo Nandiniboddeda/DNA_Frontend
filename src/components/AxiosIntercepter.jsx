@@ -15,7 +15,9 @@ function AxiosInterceptor({children}){
         (response) => response,
         (error) => {
             console.error("Error in res", error.response);
-            toast.error(error?.response?.data?.message)
+            
+            toast.error(error?.response?.data?.message||"Something Went Wrong! Please try Reloading")
+            
             if (error.response && error.response.status === 401&& error.response.data.message!=="Invalid credentials") {
                 console.error("Unauthorized access. Redirecting to login.");
                 // navigate("/landing")

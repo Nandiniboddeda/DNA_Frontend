@@ -5,6 +5,7 @@ import { useAdminUsersData, useGetPaymentUsers, usePaymentMail, usePaymentVerifi
 import { hasAccess } from '../../../helpers/checkAccess';
 import { IoIosMail } from "react-icons/io";
 import { toast } from 'react-toastify';
+import { LoaderIcon } from '../../icons/Loader';
 
 const PaymentManagement = ({ onBack }) => {
     const [payments, setPayments] = useState([]);
@@ -199,7 +200,7 @@ const PaymentManagement = ({ onBack }) => {
                         {loading && (
                             <tr>
                                 <td colSpan="8" style={{ textAlign: 'center' }}>
-                                    Loading...
+                                    <LoaderIcon />
                                 </td>
                             </tr>
                         )}
