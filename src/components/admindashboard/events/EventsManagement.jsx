@@ -4,6 +4,7 @@ import EventsList from './EventsList';
 import EventDetail from '../../eventCard/EventDetail';
 import './EventsManagement.css';
 import { useFetchEvents,useCreateEvent, useDeleteEvent, useUpdateEvent } from '../../../api/hooks';
+import { Search } from 'lucide-react';
 
 const EventsManagement = ({ onBack, onModalStateChange }) => {
 
@@ -15,6 +16,8 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
     const[selectedEvent,setSelectedEvent]=useState(null)
     const[isViewingEvent,setIsViewingEvent]=useState(false)
     const[hasModalOpen, setHasModalOpen] = useState(false)
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filterField, setFilterField] = useState('all');
 
     // Track modal state for opacity effect
     useEffect(() => {
@@ -101,18 +104,47 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
                                 </button>
                             )}
                             <h2>Events Management</h2>
+                            <div className="dna-events-search-container">
+                                <select 
+                                    className="dna-events-filter-select"
+                                    value={filterField}
+                                    onChange={(e) => setFilterField(e.target.value)}
+                                >
+                                    <option value="all">All Fields</option>
+                                    <option value="id">ID</option>
+                                    <option value="eventName">Title</option>
+                                    <option value="startDate">Date</option>
+                                    <option value="startTime">Time</option>
+                                    <option value="eventLocation">Location</option>
+                                    <option value="status">Status</option>
+                                    <option value="noOfAttendees">Attendees</option>
+                                </select>
+                                <div className="dna-events-search-input-wrapper">
+                                    <input 
+                                        type="text"
+                                        className="dna-events-search-input"
+                                        placeholder="Search events..."
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                    />
+                                    <Search size={16} className="dna-events-search-icon" />
+                                </div>
+                                <button className="dna-events-search-btn">
+                                    <Search size={16} />
+                                </button>
+                            </div>
                         </div>
                         <div className="dna-events-header-right">
                             <CreateEvent 
-                            showCreateModal={showCreateModal} 
-                            setShowCreateModal={setShowCreateModal} 
-                            onEventCreated={HandleEventCreated} 
-                            isCreationLoading={isCreationLoading}
-                            isUpdateLoading={isUpdateLoading}
-                            eventData={eventData} 
-                            setEventData={setEventData}
-                            isUpdateEvent={isUpdate}
-                            handleUpdateEvent={handleUpdateEvent}
+                                showCreateModal={showCreateModal} 
+                                setShowCreateModal={setShowCreateModal} 
+                                onEventCreated={HandleEventCreated} 
+                                isCreationLoading={isCreationLoading}
+                                isUpdateLoading={isUpdateLoading}
+                                eventData={eventData} 
+                                setEventData={setEventData}
+                                isUpdateEvent={isUpdate}
+                                handleUpdateEvent={handleUpdateEvent}
                             isCreateSuccess={isCreateSuccess}
                             isUpdateSuccess={isUpdateSuccess}
                             />
@@ -121,6 +153,10 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
                     
                     <EventsList 
                         events={events}
+                        searchTerm={searchTerm}
+                        filterField={filterField}
+                        setSearchTerm={setSearchTerm}
+                        setFilterField={setFilterField}
                         onEventView={handleEventView}
                         onEventEdit={handleEventEdit}
                         onEventDelete={handleEventDelete}

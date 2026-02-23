@@ -19,6 +19,13 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.dna-events-header-left h2 {
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .dna-events-header-right {
@@ -51,6 +58,65 @@
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
+}
+
+.dna-events-search-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+    margin-left: auto;
+    flex-shrink: 0;
+    margin-left: 330px;
+}
+
+.dna-events-search-input-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.dna-events-search-input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+    width: 250px;
+    transition: border-color 0.3s ease;
+}
+
+.dna-events-search-icon {
+    position: absolute;
+    right: 10px;
+    color: #6c757d;
+    pointer-events: none;
+    display: none;
+}
+
+.dna-events-search-btn {
+    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dna-events-search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(177, 18, 38, 0.3);
 }
 
 /* Responsive Design */

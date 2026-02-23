@@ -114,14 +114,18 @@
     border-collapse: collapse;
 }
 
-.dna-members-data-table th {
+.dna-members-data-table thead {
     background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+}
+
+.dna-members-data-table th {
     color: white;
     padding: 1rem;
-    text-align: left;
+    text-align: center;
     font-weight: 600;
     font-size: 0.9rem;
-    border-bottom: 2px solid #8b0000;
+    background: transparent;
+    border: none;
 }
 
 .dna-members-data-table td {
