@@ -16,7 +16,6 @@
     padding: 0.25rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     width: fit-content;
-    margin-left: 388px;
 }
 
 .dna-events-filter-select {
@@ -83,18 +82,13 @@
     border-collapse: collapse;
 }
 
-.dna-events-data-table thead {
-    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
-}
-
 .dna-events-data-table th {
+    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
     color: white;
     padding: 1rem;
     text-align: center;
     font-weight: 600;
     font-size: 0.9rem;
-    background: transparent;
-    border: none;
 }
 
 .dna-events-data-table td {
