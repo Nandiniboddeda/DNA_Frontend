@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, X, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit, Lock } from 'lucide-react';
+import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, ArrowLeft, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit, Lock } from 'lucide-react';
 import './NetworkProfileView.css';
 import { AuthContext } from '../../../context/AuthContext';
 import doctorDoodle from '../../../assets/doctor-doodle.svg';
@@ -172,8 +172,8 @@ const NetworkProfileView = ({ user1, onClose }) => {
 
   return (
     <div className="network-view-profile-container">
-      {/* Close Button */}
-      <button className="network-profile-close-btn" onClick={() => {
+      {/* Back Button */}
+      <button className="network-profile-back-btn" onClick={() => {
         if (requestStatus === 'pending') {
           // If request was sent, pass the updated status back to parent
           onClose({
@@ -186,7 +186,7 @@ const NetworkProfileView = ({ user1, onClose }) => {
           onClose();
         }
       }}>
-        <X size={24} />
+        <ArrowLeft size={24} />
       </button>
 
       {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}

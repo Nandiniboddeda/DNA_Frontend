@@ -2674,6 +2674,7 @@
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
+}
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -2687,7 +2688,7 @@
 }
 
 .network-no-data-found .network-no-data-icon {
-  color: #6b7280;
+  color: hsl(220, 9%, 46%);
   margin-bottom: 1.5rem;
   animation: pulse 2s infinite;
 }
@@ -2723,7 +2724,7 @@
   color: #1f2937;
   margin: 0 0 0.5rem 0;
 }
-}
+
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -2754,7 +2755,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
-
+}
 /* Network No Data Found Styles */
 .network-no-data-found {
   display: flex;
@@ -2806,7 +2807,7 @@
   color: #1f2937;
   margin: 0 0 0.5rem 0;
 }
-}
+
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -2837,7 +2838,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
-
+}
 /* Network No Data Found Styles */
 .network-no-data-found {
   display: flex;
@@ -2889,7 +2890,7 @@
   color: #1f2937;
   margin: 0 0 0.5rem 0;
 }
-}
+
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -3264,11 +3265,11 @@
   margin: 0 0 0.5rem 0;
 }
 
-/* Profile Close Button */
-.network-profile-close-btn {
+/* Profile Back Button */
+.network-profile-back-btn {
   position: fixed;
   top: 9rem;
-  right: 71rem;
+  left: 2rem;
   background: #6b7280;
   color: white;
   border: none;
@@ -3282,15 +3283,8 @@
   transition: background 0.3s ease;
 }
 
-/* Network No Data Found Styles */
-.network-no-data-found {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 213px;
-  text-align: center;
-  padding: 3rem;
+.network-profile-back-btn:hover {
+  background: #4b5563;
 }
 
 .network-no-data-found .network-no-data-icon {
@@ -7013,4 +7007,290 @@
   font-weight: 600;
   color: #1f2937;
   margin: 0 0 0.5rem 0;
+}
+/* ============================================
+   LOCK SCREEN OVERLAY
+   ============================================ */
+.network-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 41, 59, 0.78) 100%);
+  backdrop-filter: blur(2px);
+  animation: lockOverlayFadeIn 0.5s ease forwards;
+}
+
+@keyframes lockOverlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- Floating particles ---- */
+.network-lock-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.network-lock-particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat 6s ease-in-out infinite;
+}
+
+.network-lock-particle--1  { width: 12px; height: 12px; background: rgba(59,130,246,0.5);  left: 10%; top: 20%; animation-delay: 0s;   animation-duration: 7s; }
+.network-lock-particle--2  { width: 8px;  height: 8px;  background: rgba(99,102,241,0.4);  left: 80%; top: 15%; animation-delay: 1s;   animation-duration: 8s; }
+.network-lock-particle--3  { width: 16px; height: 16px; background: rgba(16,185,129,0.3);  left: 25%; top: 70%; animation-delay: 2s;   animation-duration: 6s; }
+.network-lock-particle--4  { width: 10px; height: 10px; background: rgba(245,158,11,0.4);  left: 70%; top: 75%; animation-delay: 0.5s; animation-duration: 9s; }
+.network-lock-particle--5  { width: 6px;  height: 6px;  background: rgba(239,68,68,0.3);   left: 50%; top: 10%; animation-delay: 3s;   animation-duration: 7s; }
+.network-lock-particle--6  { width: 14px; height: 14px; background: rgba(59,130,246,0.35); left: 15%; top: 50%; animation-delay: 1.5s; animation-duration: 8s; }
+.network-lock-particle--7  { width: 9px;  height: 9px;  background: rgba(99,102,241,0.45); left: 88%; top: 45%; animation-delay: 2.5s; animation-duration: 6s; }
+.network-lock-particle--8  { width: 11px; height: 11px; background: rgba(16,185,129,0.4);  left: 40%; top: 85%; animation-delay: 4s;   animation-duration: 9s; }
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0px) scale(1);    opacity: 0; }
+  20%  { opacity: 1; }
+  50%  { transform: translateY(-40px) scale(1.2); opacity: 0.8; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(-80px) scale(0.8); opacity: 0; }
+}
+
+/* ---- Lock Modal Card ---- */
+.network-lock-modal {
+  position: relative;
+  background: linear-gradient(160deg, #ffffff 0%, #f0f7ff 100%);
+  border-radius: 24px;
+  padding: 3rem 2.5rem 2.5rem;
+  text-align: center;
+  width: 90%;
+  max-width: 440px;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  animation: lockModalSlideUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  overflow: hidden;
+}
+
+/* subtle top gradient accent */
+.network-lock-modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #dc2626, #ef4444, #f87171);
+  border-radius: 24px 24px 0 0;
+}
+
+@keyframes lockModalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Lock Icon with pulsing rings ---- */
+.network-lock-icon-wrapper {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.network-lock-icon-ring {
+  position: absolute;
+  border-radius: 50%;
+  animation: lockRingPulse 2.5s ease-in-out infinite;
+}
+
+.network-lock-icon-ring--outer {
+  width: 96px;
+  height: 96px;
+  border: 2px solid rgba(239, 68, 68, 0.25);
+  animation-delay: 0s;
+}
+
+.network-lock-icon-ring--inner {
+  width: 72px;
+  height: 72px;
+  border: 2px solid rgba(239, 68, 68, 0.4);
+  animation-delay: 0.4s;
+}
+
+@keyframes lockRingPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.6; }
+  50%       { transform: scale(1.08); opacity: 1;   }
+}
+
+.network-lock-icon-center {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow:
+    0 8px 24px rgba(239, 68, 68, 0.5),
+    0 2px 8px rgba(0,0,0,0.2);
+  animation: lockIconBounce 3s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes lockIconBounce {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ---- Heading ---- */
+.network-lock-heading {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Subtext ---- */
+.network-lock-subtext {
+  font-size: 0.975rem;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0 0 1.5rem 0;
+  padding: 0 0.5rem;
+}
+
+/* ---- Status Badge ---- */
+.network-lock-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  
+  letter-spacing: 0.01em;
+}
+
+.network-lock-status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.network-lock-status-badge.not-connected {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.network-lock-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: statusDotPulse 1.5s ease-in-out infinite;
+}
+
+.pending .network-lock-status-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245,158,11,0.4);
+}
+
+.not-connected .network-lock-status-dot {
+  background: #94a3b8;
+  box-shadow: 0 0 0 0 rgba(148,163,184,0.4);
+}
+
+@keyframes statusDotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(245,158,11,0); }
+}
+
+/* ---- Connect Button ---- */
+.network-lock-connect-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.25rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: white;
+  font-size: 0.975rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
+  letter-spacing: 0.01em;
+}
+
+.network-lock-connect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.55);
+}
+
+.network-lock-connect-btn:active {
+  transform: translateY(0);
+}
+
+.network-lock-connect-btn-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  pointer-events: none;
+  animation: btnShimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+.network-lock-connect-btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Preview strips (decorative) ---- */
+.network-lock-preview-strips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0.5rem;
+}
+
+.network-lock-strip {
+  height: 10px;
+  background: linear-gradient(90deg, #e2e8f0, #cbd5e1, #e2e8f0);
+  border-radius: 999px;
+  background-size: 200% 100%;
+  animation: stripShimmer 2s linear infinite;
+  width: 100%;
+}
+
+.network-lock-strip--short  { width: 55%; }
+.network-lock-strip--medium { width: 75%; }
+
+@keyframes stripShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
