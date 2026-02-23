@@ -8,7 +8,7 @@ import { LoaderIcon } from '../../icons/Loader';
 import { hasAccess } from '../../../helpers/checkAccess';
 import { toast } from 'react-toastify';
 
-const UsersManagement = ({ onBack, onModalStateChange }) => {
+const UsersManagement = ({ onBack }) => {
     const [users] = useState([
         { id: '#001', name: 'John Smith', email: 'john.smith@email.com', status: 'Active', joined: '2024-01-15' },
         { id: '#002', name: 'Sarah Johnson', email: 'sarah.j@email.com', status: 'Active', joined: '2024-01-20' },
@@ -22,18 +22,12 @@ const UsersManagement = ({ onBack, onModalStateChange }) => {
     const{mutate:updateUser,isPending:isUpdateLoading,isSuccess:isUpdateSuccess}=useUpdateUser()
     const{mutate:deleteUser,isPending:isDeletePending,isSuccess:isDeleteSuccess}=useDeleteUser()
 
+
+
     const [searchTerm, setSearchTerm] = useState('');
     const [filterField, setFilterField] = useState('all');
     const [showAddUser,setShowAddUser]=useState(false)
     const [editingMember, setEditingMember] = useState(null);
-
-    // Track modal state for opacity effect
-    useEffect(() => {
-        if (onModalStateChange) {
-            onModalStateChange(showAddUser);
-        }
-        console.log('UsersManagement modal state changed:', { showAddUser });
-    }, [showAddUser, onModalStateChange]);
 
     const handleView = (userId) => {
         console.log('View user:', userId);
@@ -93,13 +87,15 @@ const UsersManagement = ({ onBack, onModalStateChange }) => {
             />}
 
             <div className="dna-page-header">
-                <div className={`dna-header-left ${showAddUser ? 'modal-open' : ''}`}>
+                <div className="dna-header-left">
                     {onBack && (
                         <button className="dna-back-btn" onClick={onBack}>
                             ← Back
                         </button>
                     )}
                     <h2>User Management</h2>
+                </div>
+                <div className="dna-header-right">
                     <div className="dna-search-container">
                         <select 
                             className="dna-filter-select"
@@ -123,14 +119,14 @@ const UsersManagement = ({ onBack, onModalStateChange }) => {
                         <button className="dna-users-search-btn">
                             <Search size={16} />
                         </button>
-                       {hasAccess("users:write")&& 
-                       <button className="dna-add-user-btn" onClick={()=>{
-                        setShowAddUser(true)
-                        setEditingMember(null)
-                        }}>
-                            Add User
-                        </button>}
                     </div>
+                   {hasAccess("users:write")&& 
+                   <button onClick={()=>{
+                    setShowAddUser(true)
+                    setEditingMember(null)
+                    }}>
+                        Add User
+                    </button>}
                 </div>
             </div>
             <div className="dna-users-table-container">

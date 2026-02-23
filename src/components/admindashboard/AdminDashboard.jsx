@@ -90,7 +90,7 @@ const AdminDashboard = () => {
                             activeUsers={activeUsers}
                         />;
             case 'users':
-                return <UsersManagement onBack={handleBack} onModalStateChange={handleModalStateChange} />;
+                return <UsersManagement onBack={handleBack} />;
             case 'roles':
                 return <RoleManagement onBack={handleBack} />;
             case 'members':

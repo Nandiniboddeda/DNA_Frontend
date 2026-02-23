@@ -311,7 +311,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                                         ))}
 
                                         {hasAccess("members:delete")&&<button
-                                            className="dna-members-action-btn delete"
+                                            className="dna-members-action-btn"
                                             onClick={() => setShowDeleteConfirm(member._id)}
                                         >
                                             <Trash size={14} />
