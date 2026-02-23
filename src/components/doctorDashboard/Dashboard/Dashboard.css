@@ -71,6 +71,8 @@
   margin-left: 256px;
   display: flex;
   flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .dashboard-header {
@@ -115,7 +117,8 @@
   padding: 24px;
   flex: 1;
   background: #FFFFFF;
-  min-height: calc(100vh - 80px);
+  height: calc(100vh - 80px);
+  overflow-y: auto;
   position: relative;
 }
 
@@ -583,11 +586,18 @@
   
   .dashboard-main {
     margin-left: 0;
+    height: 100vh;
   }
   
-  .dashboard-header-content {
-    padding: 12px 16px;
-    padding-left: 60px;
+  .dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  
+  .dashboard-content {
+    height: calc(100vh - 80px);
+    overflow-y: auto;
   }
   
   .dashboard-content {

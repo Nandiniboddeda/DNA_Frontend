@@ -12,11 +12,25 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
   const [shareCount, setShareCount] = useState(89);
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [activeTab, setActiveTab] = useState('about');
-  const [isManualScroll, setIsManualScroll] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const sidebarRef = useRef(null);
   const [ profileImage, setProfileImage] = useState('');
+
+  // Check if user data exists
+  if (!authUser) {
+    return (
+      <div className="view-profile-container">
+        <div className="no-data-found">
+          <div className="no-data-icon">
+            <User size={64} />
+          </div>
+          <h2>No Profile Data Found</h2>
+          <p>Please complete your profile information to see your details here.</p>
+        </div>
+      </div>
+    );
+  }
 
   console.log("datacoming", authUser);
   // Real profile data from authUser
@@ -123,41 +137,10 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
     }
   }, [authUser?.profilepic]);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isManualScroll) return; // Don't interfere with manual scrolling
-
-      const sections = navigationItems.map(item => item.id);
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isManualScroll]);
+  // Removed automatic scroll detection - only manual scroll on click
 
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      setIsManualScroll(true); // Prevent scroll handler from interfering
-      element.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(sectionId);
-
-      // Re-enable scroll handler after a delay
-      setTimeout(() => {
-        setIsManualScroll(false);
-      }, 1000); // Give enough time for smooth scroll to complete
-    }
+    setActiveSection(sectionId);
   };
 
   const openLightbox = (image) => {
@@ -276,265 +259,324 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
           </div>
         </div>
         {/* Overview Section */}
-        <section id="overview" className="content-section">
-          <div className="section-header">
-            <div className="profile-header-row">
-              <div className="sidebar-header">
-                <div className="profile-image-container">
-                  {profileImage ? (
-                    <img src={profileImage}
-                      alt="Profile" className="profile-image" />
-                  ) : (
-                    <div className="profile-image-placeholder">
-                      <User size={64} />
-                    </div>
-                  )}
+        {activeSection === 'overview' && (
+          <section id="overview" className="content-section">
+            <div className="section-header">
+              <div className="profile-header-row">
+                <div className="sidebar-header">
+                  <div className="profile-image-container">
+                    {profileImage ? (
+                      <img src={profileImage}
+                        alt="Profile" className="profile-image" />
+                    ) : (
+                      <div className="profile-image-placeholder">
+                        <User size={64} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="profile-text-info">
+                    <h2 className="doctor-view-name">{profileData.fullName}</h2>
+                    <p className="doctor-view-designation">{profileData.designation}</p>
+                  </div>
                 </div>
-                <div className="profile-text-info">
-                  <h2 className="doctor-view-name">{profileData.fullName}</h2>
-                  <p className="doctor-view-designation">{profileData.designation}</p>
+
+                {/* Intro Video */}
+                {profileData.introVideo && (
+                  <div className="intro-video-container">
+
+                    <div className="video-player">
+                      {profileData.introVideo.includes('youtube.com') || profileData.introVideo.includes('youtu.be') ? (
+                        <iframe
+                          src={`https://www.youtube.com/embed/${getYouTubeVideoId(profileData.introVideo)}`}
+                          title="Intro Video"
+                          frameBorder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="video-iframe"
+                        />
+                      ) : (
+                        <video controls className="video-element">
+                          <source src={profileData.introVideo} type="video/mp4" />
+                          Your browser does not support the video tag.
+                        </video>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+
+            <div className="overview-grid">
+              <div className="overview-card">
+                <div className="card-icon">
+                  <MapPin size={24} />
+                </div>
+                <div className="card-content">
+                  <h3>Hospital</h3>
+                  <p>{profileData.hospitalName}</p>
                 </div>
               </div>
 
-              {/* Intro Video */}
-              {profileData.introVideo && (
-                <div className="intro-video-container">
+              <div className="overview-card">
+                <div className="card-icon">
+                  <Mail size={24} />
+                </div>
+                <div className="card-content">
+                  <h3>Email</h3>
+                  <p>{profileData.email}</p>
+                </div>
+              </div>
 
-                  <div className="video-player">
-                    {profileData.introVideo.includes('youtube.com') || profileData.introVideo.includes('youtu.be') ? (
-                      <iframe
-                        src={`https://www.youtube.com/embed/${getYouTubeVideoId(profileData.introVideo)}`}
-                        title="Intro Video"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="video-iframe"
-                      />
-                    ) : (
-                      <video controls className="video-element">
-                        <source src={profileData.introVideo} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    )}
-                  </div>
+              <div className="overview-card">
+                <div className="card-icon">
+                  <Phone size={24} />
+                </div>
+                <div className="card-content">
+                  <h3>Phone</h3>
+                  <p>{profileData.phone}</p>
+                </div>
+              </div>
+
+              <div className="overview-card">
+                <div className="card-icon">
+                  <Calendar size={24} />
+                </div>
+                <div className="card-content">
+                  <h3>Experience</h3>
+                  <p>{profileData.totalExperience}+ Years</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* About Section */}
+        {activeSection === 'about' && (
+          <section id="about" className="content-section">
+            <div className="section-header">
+              <User size={32} />
+              <h2 className="section-title">About</h2>
+            </div>
+
+
+            <div className="tab-content">
+              {activeTab === 'about' && (
+                <div className="about-content">
+                  <p>{profileData.bio}</p>
+                </div>
+              )}
+              {activeTab === 'specialties' && (
+                <div className="specialties-grid">
+                  {profileData.specialties.map((specialty, index) => (
+                    <div key={index} className="specialty-card">
+                      <CheckCircle size={20} />
+                      <span>{specialty}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {activeTab === 'languages' && (
+                <div className="languages-grid">
+                  {profileData.languages.map((language, index) => (
+                    <div key={index} className="language-card">
+                      <Globe size={20} />
+                      <span>{language}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {activeTab === 'availability' && (
+                <div className="availability-schedule">
+                  {Object.entries(profileData.availability).map(([day, hours]) => (
+                    <div key={day} className="schedule-item">
+                      <div className="day-name">{day.charAt(0).toUpperCase() + day.slice(1)}</div>
+                      <div className="day-hours">{hours}</div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
-          </div>
-
-
-          <div className="overview-grid">
-            <div className="overview-card">
-              <div className="card-icon">
-                <MapPin size={24} />
-              </div>
-              <div className="card-content">
-                <h3>Hospital</h3>
-                <p>{profileData.hospitalName}</p>
-              </div>
-            </div>
-
-            <div className="overview-card">
-              <div className="card-icon">
-                <Mail size={24} />
-              </div>
-              <div className="card-content">
-                <h3>Email</h3>
-                <p>{profileData.email}</p>
-              </div>
-            </div>
-
-            <div className="overview-card">
-              <div className="card-icon">
-                <Phone size={24} />
-              </div>
-              <div className="card-content">
-                <h3>Phone</h3>
-                <p>{profileData.phone}</p>
-              </div>
-            </div>
-
-            <div className="overview-card">
-              <div className="card-icon">
-                <Calendar size={24} />
-              </div>
-              <div className="card-content">
-                <h3>Experience</h3>
-                <p>{profileData.totalExperience}+ Years</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="content-section">
-          <div className="section-header">
-            <User size={32} />
-            <h2 className="section-title">About</h2>
-          </div>
-
-
-          <div className="tab-content">
-            {activeTab === 'about' && (
-              <div className="about-content">
-                <p>{profileData.bio}</p>
-              </div>
-            )}
-            {activeTab === 'specialties' && (
-              <div className="specialties-grid">
-                {profileData.specialties.map((specialty, index) => (
-                  <div key={index} className="specialty-card">
-                    <CheckCircle size={20} />
-                    <span>{specialty}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-            {activeTab === 'languages' && (
-              <div className="languages-grid">
-                {profileData.languages.map((language, index) => (
-                  <div key={index} className="language-card">
-                    <Globe size={20} />
-                    <span>{language}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-            {activeTab === 'availability' && (
-              <div className="availability-schedule">
-                {Object.entries(profileData.availability).map(([day, hours]) => (
-                  <div key={day} className="schedule-item">
-                    <div className="day-name">{day.charAt(0).toUpperCase() + day.slice(1)}</div>
-                    <div className="day-hours">{hours}</div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Experience Section */}
-        <section id="experience" className="content-section">
-          <div className="section-header">
-            <Briefcase size={32} />
-            <h2 className="section-title">Experience</h2>
-          </div>
-          <div className="view-experience">
-            {profileData.workExperience.map((exp, index) => (
-              <div key={exp.id} className="timeline-item">
-                <div className="timeline-content">
-                  <div className="timeline-header">
-                    <h3>{exp.role}</h3>
-                    <span className="timeline-duration">
-                      {exp.duration.from} - {exp.duration.to}
-                    </span>
+        {activeSection === 'experience' && (
+          <section id="experience" className="content-section">
+            <div className="section-header">
+              <Briefcase size={32} />
+              <h2 className="section-title">Experience</h2>
+            </div>
+            {profileData.workExperience && profileData.workExperience.length > 0 ? (
+              <div className="view-experience">
+                {profileData.workExperience.map((exp, index) => (
+                  <div key={exp.id} className="timeline-item">
+                    <div className="timeline-content">
+                      <div className="timeline-header">
+                        <h3>{exp.role}</h3>
+                        <span className="timeline-duration">
+                          {exp.duration.from} - {exp.duration.to}
+                        </span>
+                      </div>
+                      <p className="timeline-hospital">{exp.hospital}</p>
+                    </div>
                   </div>
-                  <p className="timeline-hospital">{exp.hospital}</p>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            ) : (
+              <div className="no-data-found">
+                <div className="no-data-icon">
+                  <Briefcase size={64} />
+                </div>
+                <h2>No Data Found</h2>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Education Section */}
-        <section id="education" className="content-section">
-          <div className="section-header">
-            <GraduationCap size={32} />
-            <h2 className="section-title">Education</h2>
-          </div>
-          <div className="education-grid">
-            {profileData.education.map((edu) => (
-              <div key={edu.id} className="education-card">
-                <div className="education-icon">
-                  <GraduationCap size={24} />
-                </div>
-                <div className="education-content">
-                  <h3>{edu.degree}</h3>
-                  <p>{edu.university}</p>
-                  <span className="education-year">{edu.year}</span>
-                </div>
+        {activeSection === 'education' && (
+          <section id="education" className="content-section">
+            <div className="section-header">
+              <GraduationCap size={32} />
+              <h2 className="section-title">Education</h2>
+            </div>
+            {profileData.education && profileData.education.length > 0 ? (
+              <div className="education-grid">
+                {profileData.education.map((edu) => (
+                  <div key={edu.id} className="education-card">
+                    <div className="education-icon">
+                      <GraduationCap size={24} />
+                    </div>
+                    <div className="education-content">
+                      <h3>{edu.degree}</h3>
+                      <p>{edu.university}</p>
+                      <span className="education-year">{edu.year}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            ) : (
+              <div className="no-data-found">
+                <div className="no-data-icon">
+                  <GraduationCap size={64} />
+                </div>
+                <h2>No Data Found</h2>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Achievements Section */}
-        <section id="achievements" className="content-section">
-          <div className="section-header">
-            <Award size={32} />
-            <h2 className="section-title">Achievements & Awards</h2>
-          </div>
-          <div className="achievements-grid">
-            {profileData.achievements.map((achievement) => (
-              <div key={achievement.id} className="achievement-card">
-                <div className="achievement-icon">
-                  <Award size={24} />
-                </div>
-                <div className="achievement-content">
-                  <h3>{achievement.name}</h3>
-                  <p>{achievement.organization}</p>
-                </div>
+        {activeSection === 'achievements' && (
+          <section id="achievements" className="content-section">
+            <div className="section-header">
+              <Award size={32} />
+              <h2 className="section-title">Achievements & Awards</h2>
+            </div>
+            {profileData.achievements && profileData.achievements.length > 0 ? (
+              <div className="achievements-grid">
+                {profileData.achievements.map((achievement) => (
+                  <div key={achievement.id} className="achievement-card">
+                    <div className="achievement-icon">
+                      <Award size={24} />
+                    </div>
+                    <div className="achievement-content">
+                      <h3>{achievement.name}</h3>
+                      <p>{achievement.organization}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            ) : (
+              <div className="no-data-found">
+                <div className="no-data-icon">
+                  <Trophy size={64} />
+                </div>
+                <h2>No Data Found</h2>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Videos Section */}
-        <section id="videos" className="content-section">
-          <div className="section-header">
-            <Video size={32} />
-            <h2 className="section-title">Videos & Media</h2>
-          </div>
-          <div className="videos-grid">
-            {profileData.videos.map((video) => {
-              const youtubeId = getYouTubeVideoId(video.url);
+        {activeSection === 'videos' && (
+          <section id="videos" className="content-section">
+            <div className="section-header">
+              <Video size={32} />
+              <h2 className="section-title">Videos & Media</h2>
+            </div>
+            {profileData.videos && profileData.videos.length > 0 ? (
+              <div className="videos-grid">
+                {profileData.videos.map((video) => {
+                  const youtubeId = getYouTubeVideoId(video.url);
 
-              return (
-                <div key={video.id} className="video-card">
-                  <div className="video-player-container">
-                    {youtubeId ? (
-                      <iframe
-                        src={`https://www.youtube.com/embed/${youtubeId}`}
-                        title="Profile Video"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="video-iframe-container"
-                      />
-                    ) : (
-                      <video controls className="video-element-container">
-                        <source src={video.url} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    )}
-                  </div>
+                  return (
+                    <div key={video.id} className="video-card">
+                      <div className="video-player-container">
+                        {youtubeId ? (
+                          <iframe
+                            src={`https://www.youtube.com/embed/${youtubeId}`}
+                            title="Profile Video"
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="video-iframe-container"
+                          />
+                        ) : (
+                          <video controls className="video-element-container">
+                            <source src={video.url} type="video/mp4" />
+                            Your browser does not support the video tag.
+                          </video>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="no-data-found">
+                <div className="no-data-icon">
+                  <Video size={64} />
                 </div>
-              );
-            })}
-          </div>
-        </section>
+                <h2>No Data Found</h2>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Gallery Section */}
-        <section id="gallery" className="content-section">
-          <div className="section-header">
-            <Image size={32} />
-            <h2 className="section-title">Gallery</h2>
-          </div>
-          <div className="gallery-grid">
-            {profileData.gallery.map((item, index) => (
-              <div key={item.id} className="gallery-item" onClick={() => openLightbox(item)}>
-                <img
-                  src={item.url}
-                  alt={item.caption}
-                  className="gallery-image"
-                />
-                {/*<div className="gallery-overlay">
-                  <p>{item.caption}</p>
-                </div>*/}
+        {activeSection === 'gallery' && (
+          <section id="gallery" className="content-section">
+            <div className="section-header">
+              <Image size={32} />
+              <h2 className="section-title">Gallery</h2>
+            </div>
+            {profileData.gallery && profileData.gallery.length > 0 ? (
+              <div className="gallery-grid">
+                {profileData.gallery.map((item, index) => (
+                  <div key={item.id} className="gallery-item" onClick={() => openLightbox(item)}>
+                    <img
+                      src={item.url}
+                      alt={item.caption}
+                      className="gallery-image"
+                    />
+                    {/*<div className="gallery-overlay">
+                    <p>{item.caption}</p>
+                  </div>*/}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            ) : (
+              <div className="no-gallery-data">
+                <div className="no-data-icon">
+                  <Image size={64} />
+                </div>
+                <h3>No Data Found</h3>
+              </div>
+            )}
+          </section>
+        )}
       </main>
 
       {/* Lightbox */}

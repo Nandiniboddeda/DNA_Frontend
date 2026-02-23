@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, X, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit } from 'lucide-react';
+import { User, Briefcase, GraduationCap, Award, Video, Image, MapPin, Mail, Phone, Calendar, X, ThumbsUp, Share2, Linkedin, Twitter, Globe, CheckCircle, Edit, ArrowLeft } from 'lucide-react';
 import './membersviewprofile.css';
 import { AuthContext } from '../../../context/AuthContext';
 import doctorDoodle from '../../../assets/doctor-doodle.svg';
@@ -139,9 +139,10 @@ const NetworkProfileView = ({ user, onClose }) => {
 
   return (
     <div className="view-profile-container">
-      {/* Close Button */}
-      <button className="close-profile-btn" onClick={onClose}>
-        <X size={24} />
+      {/* Back Button */}
+      <button className="back-profile-btn" onClick={onClose}>
+        <ArrowLeft size={16} />
+        Back
       </button>
       
       {/* Main Content Only - No Sidebar */}
@@ -151,7 +152,7 @@ const NetworkProfileView = ({ user, onClose }) => {
           <div className="section-header">
             <div className="profile-header-row">
               <div className="sidebar-header">
-                <div className="profile-image-container">
+                <div className="profile-image-container-member">
                   {profileData.profileImage ? (
                     <img src={profileData.profileImage}
                       alt="Profile" className="profile-image" />

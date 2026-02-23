@@ -91,31 +91,53 @@
 
 .network-tabs {
   display: flex;
-  border-bottom: 1px solid #e5e7eb;
-  margin-bottom: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
   overflow-x: auto;
 }
 
 .network-tab {
-  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
   background: transparent;
   border: none;
   color: #6b7280;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
-  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  border-radius: 8px;
   white-space: nowrap;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
 }
 
 .network-tab:hover {
   color: #374151;
+  background: #f9fafb;
 }
 
 .network-tab.active {
   color: #3b82f6;
-  border-bottom-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 1px 2px rgba(59, 130, 246, 0.1);
+  font-weight: 600;
+}
+
+.network-tab svg {
+  flex-shrink: 0;
+}
+
+.network-tab span {
+  font-size: 14px;
+  line-height: 1;
 }
 
 .network-content {
@@ -611,6 +633,21 @@
   
   .network-search {
     max-width: none;
+  }
+  
+  .network-tabs {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .network-tab {
+    padding: 12px 16px;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  
+  .network-tab span {
+    font-size: 13px;
   }
   
   .network-grid {

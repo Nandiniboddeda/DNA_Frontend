@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase, ArrowLeft } from 'lucide-react';
+import { Users, UserPlus, MessageCircle, Search, Filter, Star, MapPin, Briefcase, ArrowLeft, Send, Clock, UserCheck } from 'lucide-react';
 import './Network.css';
 import { useAuth } from '../../../context/AuthContext';
 import { useAcceptRequest, useGetAllConnections, useGetAllPendingRequests, useGetAllUsersInUserDashboard } from '../../../api/hooks';
@@ -212,25 +212,29 @@ const Network = ({ onBack }) => {
               className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
               onClick={() => setActiveTab('connections')}
             >
-              Connections
+              <Users size={18} />
+              <span>Connections</span>
             </button>
             <button
               className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
               onClick={() => setActiveTab('find-doctors')}
             >
-              Find Doctors
+              <Search size={18} />
+              <span>Find Doctors</span>
             </button>
             <button
               className={`network-tab ${activeTab === 'pendingRequests' ? 'active' : ''}`}
               onClick={() => setActiveTab('pendingRequests')}
             >
-              Pending Requests
+              <Send size={18} />
+              <span>Pending Requests</span>
             </button>
             <button
               className={`network-tab ${activeTab === 'requestReceived' ? 'active' : ''}`}
               onClick={() => setActiveTab('requestReceived')}
             >
-              Request Received
+              <Clock size={18} />
+              <span>Request Received</span>
             </button>
           </div>
 
