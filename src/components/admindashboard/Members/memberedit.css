@@ -90,6 +90,46 @@
   display: block;
 }
 
+/* Profile Back Button */
+.profile-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(177, 18, 38, 0.2);
+  min-height: 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.profile-back-btn.sidebar-top-left {
+  position: fixed;
+    top: 85px;
+    left: 280px;
+  z-index: 10001;
+  margin-bottom: 0;
+}
+
+.profile-back-btn:hover {
+  background: linear-gradient(135deg, #8b0000 0%, #660000 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(177, 18, 38, 0.3);
+}
+
+.profile-back-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(177, 18, 38, 0.2);
+}
+
 /* Profile Page Top Right Button */
 .profile-page-top-right {
   position: fixed;

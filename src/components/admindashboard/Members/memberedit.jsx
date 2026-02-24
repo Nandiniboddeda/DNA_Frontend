@@ -366,8 +366,9 @@ const Profile = ({ onMenuClick, onBack, member ,fromAdmin=false}) => {
         />
       ) : (
         <>
+          {/* Back Button - Top Left of Sidebar */}
           {onBack && (
-            <button className="profile-back-btn" onClick={onBack}>
+            <button className="profile-back-btn sidebar-top-left" onClick={onBack}>
               <ArrowLeft size={20} />
               Back
             </button>
@@ -552,6 +553,229 @@ const Profile = ({ onMenuClick, onBack, member ,fromAdmin=false}) => {
                       className={errors.totalExperience ? 'error' : ''}
                     />
                     {errors.totalExperience && <span className="error-message">{errors.totalExperience}</span>}
+                  </div>
+                </div>
+              </div>
+
+              <div id="work-experience" className="card">
+                <h3 className="section-title">
+                  <Briefcase size={20} />
+                  Work Experience
+                </h3>
+                <div className="experience-list">
+                  {profileData.workExperience.map((exp) => (
+                    <div key={exp.id} className="experience-item">
+                      <div className="experience-header">
+                        <button
+                          className="remove-btn"
+                          onClick={() => removeWorkExperience(exp.id)}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                      <div className="form-grid">
+                        <div className="form-group">
+                          <label>Hospital Name</label>
+                          <input
+                            type="text"
+                            value={exp.hospital}
+                            onChange={(e) => updateWorkExperience(exp.id, 'hospital', e.target.value)}
+                            placeholder="Hospital Name"
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>From</label>
+                          <input
+                            type="month"
+                            value={exp.duration?.from || ''}
+                            min="1950-01"
+                            max="2030-12"
+                            onChange={(e) => updateWorkExperience(exp.id, 'duration', { ...(exp.duration || {}), from: e.target.value })}
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>To</label>
+                          <input
+                            type="month"
+                            value={exp.duration?.to || ''}
+                            min="1950-01"
+                            max="2030-12"
+                            onChange={(e) => updateWorkExperience(exp.id, 'duration', { ...(exp.duration || {}), to: e.target.value })}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <button className="add-btn" onClick={addWorkExperience}>
+                  <Plus size={16} />
+                  Add Experience
+                </button>
+              </div>
+
+              <div id="education" className="card">
+                <h3 className="section-title">
+                  <GraduationCap size={20} />
+                  Education Details
+                </h3>
+                <div className="education-list">
+                  {profileData.education.map((edu) => (
+                    <div key={edu.id} className="education-item">
+                      <div className="education-header">
+                        <button
+                          className="remove-btn"
+                          onClick={() => removeEducation(edu.id)}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                      <div className="form-grid">
+                        <div className="form-group">
+                          <label>Degree Name</label>
+                          <input
+                            type="text"
+                            value={edu.degree}
+                            onChange={(e) => updateEducation(edu.id, 'degree', e.target.value)}
+                            placeholder="MBBS, MD, etc."
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>University Name</label>
+                          <input
+                            type="text"
+                            value={edu.university}
+                            onChange={(e) => updateEducation(edu.id, 'university', e.target.value)}
+                            placeholder="University Name"
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>Year of Completion</label>
+                          <input
+                            type="number"
+                            value={edu.year}
+                            onChange={(e) => updateEducation(edu.id, 'year', e.target.value)}
+                            placeholder="2020"
+                            min="1950"
+                            max={new Date().getFullYear()}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <button className="add-btn" onClick={addEducation}>
+                  <Plus size={16} />
+                  Add Education
+                </button>
+              </div>
+
+              <div id="achievements" className="card">
+                <h3 className="section-title">
+                  <Award size={20} />
+                  Achievements & Awards
+                </h3>
+                <div className="achievements-list">
+                  {profileData.achievements.map((ach) => (
+                    <div key={ach.id} className="achievement-item">
+                      <div className="achievement-header">
+                        <button
+                          className="remove-btn"
+                          onClick={() => removeAchievement(ach.id)}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                      <div className="form-grid">
+                        <div className="form-group">
+                          <label>Award / Achievement Name</label>
+                          <input
+                            type="text"
+                            value={ach.name}
+                            onChange={(e) => updateAchievement(ach.id, 'name', e.target.value)}
+                            placeholder="Best Doctor Award"
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>Organization</label>
+                          <input
+                            type="text"
+                            value={ach.organization}
+                            onChange={(e) => updateAchievement(ach.id, 'organization', e.target.value)}
+                            placeholder="Medical Association"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <button className="add-btn" onClick={addAchievement}>
+                  <Plus size={16} />
+                  Add Achievement
+                </button>
+              </div>
+
+              <div id="media-upload" className="card">
+                <h3 className="section-title">
+                  <Video size={20} />
+                  Media Upload
+                </h3>
+
+                <div className="videos-section">
+                  <h4>Videos</h4>
+                  {profileData.videos.map((video) => (
+                    <div key={video.id} className="video-item">
+                      <input
+                        type="url"
+                        value={video.url}
+                        onChange={(e) => updateVideo(video.id, e.target.value)}
+                        placeholder="https://youtube.com/watch?v=..."
+                      />
+                      <button
+                        className="remove-btn"
+                        onClick={() => removeVideo(video.id)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
+                  <button className="add-btn" onClick={addVideo}>
+                    <Plus size={16} />
+                    Add Video
+                  </button>
+                </div>
+
+                <div className="award-images-section">
+                  <h4>Gallery</h4>
+                  <button
+                    className="upload-btn"
+                    onClick={() => awardImagesRef.current?.click()}
+                  >
+                    <Upload size={16} />
+                    Upload Gallery Images
+                  </button>
+                  <input
+                    ref={awardImagesRef}
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleAwardImagesUpload}
+                    className="hidden"
+                  />
+                  <div className="image-gallery">
+                    {profileData.mediaImages.map((file, index) => (
+                      <div key={index} className="image-item">
+                        <img
+                          src={file.url ? file.url : URL.createObjectURL(file)}
+                          alt={`Gallery ${index + 1}`}
+                        />
+                        <button
+                          className="image-remove-btn"
+                          onClick={() => removeAwardImage(index)}
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
