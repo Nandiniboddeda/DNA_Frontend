@@ -1,180 +1,186 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createEvent,
-     deleteEvent,
-      fetchEvents,
-      getAllEvents,
-      updateEvent,
-     getAllUsersInUserDashboard, 
-     deleteUserInAdmin,
-     getAllUsers,
-     blockUserInAdmin,
-      adminLogin, 
-      getHomePageData, 
-      getAllRoles,
-      addRole,
-      deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
-      paymentDetails,
-      getPaymentUsers,
-      getAllUsersByAdmin,
-      createUser,
-      deleteUser,
-      updateRole,
-      getMemberHomePageData,
-      updateUser,
-      updateMemberRole,
-      paymentVerified,
-      paymentMail,
-      getUserDetails,
-      updateMemberFromAdmin,
-      getFindDoctors,
-      getViewProfile} from "./routes";
+import {
+    createEvent,
+    deleteEvent,
+    fetchEvents,
+    getAllEvents,
+    updateEvent,
+    getAllUsersInUserDashboard,
+    deleteUserInAdmin,
+    getAllUsers,
+    blockUserInAdmin,
+    adminLogin,
+    getHomePageData,
+    getAllRoles,
+    addRole,
+    deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
+    paymentDetails,
+    getPaymentUsers,
+    getAllUsersByAdmin,
+    createUser,
+    deleteUser,
+    updateRole,
+    getMemberHomePageData,
+    updateUser,
+    updateMemberRole,
+    paymentVerified,
+    paymentMail,
+    getUserDetails,
+    updateMemberFromAdmin,
+    getFindDoctors,
+    getViewProfile,
+    getUserProfile,
+    userLogin,
+    updateProfileApi
+} from "./routes";
 import { toast } from "react-toastify";
+import axiosInstance from "../axiosInstance";
 
 
 
 
-export function useAdminLogin(){
-    const queryClient=useQueryClient()
+export function useAdminLogin() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(loginData)=>adminLogin(loginData),
-        onSuccess:(response)=>{
-             localStorage.setItem("token", response.token);
+        mutationFn: (loginData) => adminLogin(loginData),
+        onSuccess: (response) => {
+            localStorage.setItem("token", response.token);
             console.log("admin login response :- ", response);
         },
-        onError:(err)=>{
-            console.log("Error in Admin Login",err)
+        onError: (err) => {
+            console.log("Error in Admin Login", err)
             toast.error(err?.response?.data?.message)
         }
     })
 }
 
-export function useFetchHomePageData(){
+export function useFetchHomePageData() {
     return useQuery({
-        queryFn:()=>getHomePageData(),
-        refetchOnWindowFocus:false,
-        onSuccess:(res)=>{
-            console.log("Fetched Home Page Data",res)
+        queryFn: () => getHomePageData(),
+        refetchOnWindowFocus: false,
+        onSuccess: (res) => {
+            console.log("Fetched Home Page Data", res)
         },
-        onError:(err)=>{
-            console.log("Error in Home Page Data",err)
+        onError: (err) => {
+            console.log("Error in Home Page Data", err)
         }
     })
 }
 
-export function useFetchMemberHomePageData(){
+export function useFetchMemberHomePageData() {
     return useQuery({
-        queryFn:()=>getMemberHomePageData(),
-        refetchOnWindowFocus:false,
-        onSuccess:(res)=>{
-            console.log("Fetched member Home Page Data",res)
+        queryFn: () => getMemberHomePageData(),
+        refetchOnWindowFocus: false,
+        onSuccess: (res) => {
+            console.log("Fetched member Home Page Data", res)
         },
-        onError:(err)=>{
-            console.log("Error in member Home Page Data",err)
+        onError: (err) => {
+            console.log("Error in member Home Page Data", err)
         }
     })
 }
 
-export function useFetchEvents(){
+export function useFetchEvents() {
     return useQuery(
         {
-            queryKey:["fetchEvents"],
-            queryFn:()=>fetchEvents(),
-            refetchOnWindowFocus:false
+            queryKey: ["fetchEvents"],
+            queryFn: () => fetchEvents(),
+            refetchOnWindowFocus: false
         }
     )
 }
 
-export function useCreateEvent(){
-    const queryClient=useQueryClient()
+export function useCreateEvent() {
+    const queryClient = useQueryClient()
     return useMutation({
-        queryKey:["createEvent"],
-        mutationFn:(body)=>createEvent(body),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["fetchEvents"]})
+        queryKey: ["createEvent"],
+        mutationFn: (body) => createEvent(body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["fetchEvents"] })
         }
     })
 }
 
-export function useDeleteEvent(){
-    const queryClient=useQueryClient()
+export function useDeleteEvent() {
+    const queryClient = useQueryClient()
     return useMutation({
-        queryKey:["deleteEvent"],
-        mutationFn:(eventId)=>deleteEvent(eventId),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["fetchEvents"]})
+        queryKey: ["deleteEvent"],
+        mutationFn: (eventId) => deleteEvent(eventId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["fetchEvents"] })
         }
     })
 }
 
-export function useUpdateEvent(){
-    const queryClient=useQueryClient()
+export function useUpdateEvent() {
+    const queryClient = useQueryClient()
     return useMutation({
-        queryKey:["updateEvent"],
-        mutationFn:({eventId,body})=>updateEvent(eventId,body),
-        onSuccess:()=>{
-             queryClient.invalidateQueries({queryKey:["fetchEvents"]})
+        queryKey: ["updateEvent"],
+        mutationFn: ({ eventId, body }) => updateEvent(eventId, body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["fetchEvents"] })
         }
     })
 }
 
-export function useGetAllEvents(){
+export function useGetAllEvents() {
     return useQuery({
-        queryKey:[],
-        queryFn:()=>getAllEvents(),
-        refetchOnWindowFocus:false
+        queryKey: [],
+        queryFn: () => getAllEvents(),
+        refetchOnWindowFocus: false
     })
 }
 
 
-export function useFetchAllRoles(){
+export function useFetchAllRoles() {
     return useQuery({
-        queryKey:["roles"],
-        queryFn:()=>getAllRoles(),
-        refetchOnWindowFocus:false
+        queryKey: ["roles"],
+        queryFn: () => getAllRoles(),
+        refetchOnWindowFocus: false
 
     })
 }
 
 
 //get all users in user dashboard
-export function useGetAllUsersInUserDashboard(){
+export function useGetAllUsersInUserDashboard() {
     return useQuery({
-        queryKey:["getAllUsersInUserDashboard"],
-        queryFn: ()=>getAllUsersInUserDashboard(),
+        queryKey: ["getAllUsersInUserDashboard"],
+        queryFn: () => getAllUsersInUserDashboard(),
         refetchOnWindowFocus: false
     })
 }
 
 
 //delete the user in admin hook
-export function useDeleteUserInAdmin(){
-    const queryClient=useQueryClient()
+export function useDeleteUserInAdmin() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn: (userId)=> deleteUserInAdmin(userId),
-        onSuccess: async() =>{
+        mutationFn: (userId) => deleteUserInAdmin(userId),
+        onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: ["adminUsers"] });
         }
     })
 }
 
 //getAll users in Admin dashboard hook
-export function useAdminUsersData (){
+export function useAdminUsersData() {
     return useQuery({
-        queryKey:["adminUsers"],
-        queryFn: ()=> getAllUsers(),
+        queryKey: ["adminUsers"],
+        queryFn: () => getAllUsers(),
         refetchOnWindowFocus: false
     })
 }
 
 
 //bloack the user in admin hook
-export function useBlockUserInAdmin(){
+export function useBlockUserInAdmin() {
     const queryClient = useQueryClient();
 
     return useMutation({
         queryKey: ["blockUserInAdmin"],
-        mutationFn: (userId) =>blockUserInAdmin(userId),
-        onSuccess:()=>{
+        mutationFn: (userId) => blockUserInAdmin(userId),
+        onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["adminUsers"] });
         }
     })
@@ -201,41 +207,41 @@ export function useSendRequest() {
 //     })
 // }
 
-export function useCreateRole(){
-    const queryClient=useQueryClient()
+export function useCreateRole() {
+    const queryClient = useQueryClient()
     return useMutation(
-        {   
-            mutationFn:(body)=>addRole(body),
-            onSuccess:()=>{
+        {
+            mutationFn: (body) => addRole(body),
+            onSuccess: () => {
                 queryClient.invalidateQueries(["fetchRoles"])
             },
-            onError:(err)=>{
-                console.log("Error in useCreateRole",err)
+            onError: (err) => {
+                console.log("Error in useCreateRole", err)
             }
 
         }
     )
 }
 
-export function useUpdateRole(){
-    const queryClient=useQueryClient()
+export function useUpdateRole() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:({roleId,body})=>updateRole(roleId,body),
-        onSuccess:()=>{
-                queryClient.invalidateQueries(["fetchRoles"])
-            },
+        mutationFn: ({ roleId, body }) => updateRole(roleId, body),
+        onSuccess: () => {
+            queryClient.invalidateQueries(["fetchRoles"])
+        },
     })
 }
 
 
 
-export function useDeleteRole(){
-    const queryClient=useQueryClient()
+export function useDeleteRole() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(roleId)=>deleteRole(roleId),
-        onSuccess:()=>{
-                queryClient.invalidateQueries(["fetchRoles"])
-            },
+        mutationFn: (roleId) => deleteRole(roleId),
+        onSuccess: () => {
+            queryClient.invalidateQueries(["fetchRoles"])
+        },
     })
 }
 
@@ -255,7 +261,7 @@ export function useAcceptRequest() {
 
     return useMutation({
         mutationFn: ({ requestId, status }) =>
-        acceptRequest(requestId, { status }),
+            acceptRequest(requestId, { status }),
 
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
@@ -274,138 +280,252 @@ export function useGetAllConnections() {
     })
 }
 
-export function useGetAllUsersByAdmin(){
+export function useGetAllUsersByAdmin() {
     return useQuery({
-        queryKey:["getAllUsersByAdmin"],
-        queryFn:()=>getAllUsersByAdmin(),
-        refetchOnWindowFocus:false
+        queryKey: ["getAllUsersByAdmin"],
+        queryFn: () => getAllUsersByAdmin(),
+        refetchOnWindowFocus: false
     })
 }
 
-export function useCreateUser(){
-    const queryClient=useQueryClient()
+export function useCreateUser() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(body)=>createUser(body),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        mutationFn: (body) => createUser(body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getAllUsersByAdmin"] })
         }
     })
 }
 
-export function useDeleteUser(){
-    const queryClient=useQueryClient()
+export function useDeleteUser() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(userId)=>deleteUser(userId),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+        mutationFn: (userId) => deleteUser(userId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getAllUsersByAdmin"] })
         }
     })
 }
 
-export function useUpdateUser(){
-        const queryClient=useQueryClient()
-     return useMutation({
-        mutationFn:(body)=>updateUser(body),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["getAllUsersByAdmin"]})
+export function useUpdateUser() {
+    const queryClient = useQueryClient()
+    return useMutation({
+        mutationFn: (body) => updateUser(body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getAllUsersByAdmin"] })
         }
     })
 }
 
-export function useUpdateMemberRole(){
-    const queryClient=useQueryClient()
+export function useUpdateMemberRole() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:({id,roleId})=>updateMemberRole(id,roleId),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["adminUsers"]})
+        mutationFn: ({ id, roleId }) => updateMemberRole(id, roleId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["adminUsers"] })
         }
     })
 }
 
-export function useUpdateMemberFromAdmin(){
-    const queryClient=useQueryClient()
+export function useUpdateMemberFromAdmin() {
+    const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(memberData)=>updateMemberFromAdmin(memberData),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({queryKey:["adminUsers"]})
+        mutationFn: (memberData) => updateMemberFromAdmin(memberData),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["adminUsers"] })
         }
     })
 }
 
 
 // payment details update hook
-export function useUpdatePaymentDetails(){
+export function useUpdatePaymentDetails() {
     const queryClient = useQueryClient();
     return useMutation({
         queryKey: "paymentDetails",
-        mutationFn: ({userId, body})=> paymentDetails(userId, body),
-        onSuccess: ()=>{
-            queryClient.invalidateQueries({ queryKey: ["paymentDetails"]})
+        mutationFn: ({ userId, body }) => paymentDetails(userId, body),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["paymentDetails"] })
         }
     })
 }
 
 //get all payment users
-export function useGetPaymentUsers (){
+export function useGetPaymentUsers() {
     return useQuery({
         queryKey: ["getPaymentUsers"],
-        queryFn: ()=> getPaymentUsers(),
+        queryFn: () => getPaymentUsers(),
         refetchOnWindowFocus: false
     })
 }
 
 //put payment verify
-export function usePaymentVerified(){
+export function usePaymentVerified() {
     const queryClient = useQueryClient();
     return useMutation({
         queryKey: ["paymentVerified"],
-        mutationFn: ({userId})=> paymentVerified(userId),
-        onSuccess: ()=>{
-            queryClient.invalidateQueries({queryKey: ["getPaymentUsers"]}),
-            queryClient.invalidateQueries({queryKey: ["paymentVerified"]})
+        mutationFn: ({ userId }) => paymentVerified(userId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPaymentUsers"] }),
+                queryClient.invalidateQueries({ queryKey: ["paymentVerified"] })
         }
     })
 }
 
 //put payment check mail
-export function usePaymentMail(){
+export function usePaymentMail() {
     const queryClient = useQueryClient();
     return useMutation({
         queryKey: ["paymentMail"],
-        mutationFn: (userId)=> paymentMail(userId),
-        onSuccess: ()=>{
-            queryClient.invalidateQueries({queryKey: ["getPaymentUsers"]}),
-            queryClient.invalidateQueries({queryKey: ["paymentMail"]})
+        mutationFn: (userId) => paymentMail(userId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getPaymentUsers"] }),
+                queryClient.invalidateQueries({ queryKey: ["paymentMail"] })
         }
     })
 }
 
 //get the user details without register hook
-export function useGetUserDetails(email){
+export function useGetUserDetails(email) {
     return useQuery({
-        queryKey:["getUserDetails", email],
-        queryFn: ()=> getUserDetails(email),
-        enabled: false, 
-        refetchOnWindowFocus:false
+        queryKey: ["getUserDetails", email],
+        queryFn: () => getUserDetails(email),
+        enabled: false,
+        refetchOnWindowFocus: false
     })
 }
 
 //get findDoctor hook
-export function useGetFindDoctor(){
+export function useGetFindDoctor() {
     return useQuery({
-        queryKey:["getFindDoctors"],
-        queryFn: ()=> getFindDoctors(),
+        queryKey: ["getFindDoctors"],
+        queryFn: () => getFindDoctors(),
         refetchOnWindowFocus: false
     })
 }
 
 //get viewprofile hook
-export function useGetViewProfile(userId){
-    console.log("useGetViewProfile----useGetViewProfile",userId)
+export function useGetViewProfile(userId) {
+    console.log("useGetViewProfile----useGetViewProfile", userId)
     return useQuery({
         queryKey: ["getViewProfile", userId],
-        queryFn: ()=> getViewProfile(userId),
+        queryFn: () => getViewProfile(userId),
         enabled: !!userId,
         refetchOnWindowFocus: false
+    })
+}
+
+//get user profile
+export function useGetUserprofile(userId) {
+    return useQuery({
+        queryKey: ["getUserProfile", userId],
+        queryFn: () => getUserProfile(userId),
+        enabled: !!userId,
+        refetchOnWindowFocus: false
+    })
+}
+
+//post user Login
+export function useLogin(setUser, setToken, setAuthUser) {
+    return useMutation({
+        mutationFn: (credential) => userLogin(credential),
+
+        onSuccess: (data) => {
+            if (data.success) {
+                const backendUser = data.userData;
+
+                // Set token
+                setAuthUser(backendUser);
+                setToken(data.token);
+                axiosInstance.defaults.headers.common["Authorization"] =
+                    `Bearer ${data.token}`;
+                localStorage.setItem("token", data.token);
+
+                // Transform backend user data
+                const userData = {
+                    ...backendUser,
+                    token: data.token,
+                    phone: backendUser?.phoneNo || "",
+                    professionalSummary: backendUser?.bio || "",
+                    profileImage: backendUser?.profilepic || null,
+                    professionalTitle:
+                        backendUser?.profile?.professionalHeadline || "",
+                    keySkills: backendUser?.profile?.skills || [],
+                    workingHospital:
+                        backendUser?.profile?.experience?.hospital || "",
+                    yearsOfExperience:
+                        backendUser?.profile?.experience?.duration || "",
+                    interests:
+                        backendUser?.profile?.professionalInterests || [],
+                    achievements:
+                        backendUser?.profile?.achievements || [],
+                    education: backendUser?.profile?.education
+                        ? [{
+                            degree: backendUser.profile.education.degree,
+                            institution: backendUser.profile.education.university,
+                            year: backendUser.profile.education.year,
+                            id: Date.now()
+                        }]
+                        : [],
+                    certifications: backendUser?.profile?.certifications
+                        ? [{
+                            name: backendUser.profile.certifications.name,
+                            organization:
+                                backendUser.profile.certifications.issuingOrganization,
+                            validUntil:
+                                backendUser.profile.certifications.validUntil,
+                            id: Date.now()
+                        }]
+                        : [],
+                    experience: backendUser?.profile?.experience
+                        ? [{
+                            hospitalName:
+                                backendUser.profile.experience.hospital,
+                            duration:
+                                backendUser.profile.experience.duration,
+                            years:
+                                backendUser.profile.experience.duration,
+                            description:
+                                backendUser.profile.experience.description,
+                            jobTitle:
+                                backendUser.profile.experience.jobTitle,
+                            id: Date.now()
+                        }]
+                        : []
+                };
+
+                setUser(userData);
+                localStorage.setItem("user", JSON.stringify(userData));
+
+                toast.success("Login successful! Welcome back.");
+            } else {
+                toast.error(data.message || "Login failed");
+            }
+        },
+
+        onError: (error) => {
+            toast.error(
+                error?.message || "Login failed. Please check your credentials."
+            );
+        }
+    })
+}
+
+
+//update profile hook
+export function useUpdateProfile() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: (formData) => updateProfileApi(formData),
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ["getUserProfile"] }),
+                queryClient.invalidateQueries({ queryKey: ["getViewProfile"] })
+        },
+        onError: (error) => {
+            toast.error(error?.message || "Profile update failed");
+        }
     })
 }

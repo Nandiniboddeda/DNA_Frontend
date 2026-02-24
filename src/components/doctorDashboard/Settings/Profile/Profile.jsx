@@ -551,90 +551,58 @@ const Profile = ({ onMenuClick, onBack }) => {
     }
   };
 
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  console.log(" Save Profile clicked");
 
-    e.preventDefault();
+  if (!validateForm()) {
+    console.log(" Validation failed", errors);
+    return;
+  }
 
-
-
-    console.log("🚀 Save Profile clicked");
-
-
-
-    if (!validateForm()) {
-
-      console.log(" Validation failed");
-
-      return;
-
-    }
-
-
-
+  setIsSubmitting(true); 
+  
+  try {
     const formData = new FormData();
 
-
-
-    // Basic info
-
     formData.append("fullName", profileData.fullName);
-
     formData.append("email", profileData.email);
-
-    formData.append("phoneNo", profileData.phone);
-
-    formData.append("bio", profileData.bio);
-
+    formData.append("phoneNo", profileData.phone?.toString());
+    formData.append("bio", profileData.bio || '');
     formData.append("designation", profileData.designation);
-
-    formData.append("yearsOfExperience", profileData.totalExperience);
-
-    formData.append("introVideo", profileData.introVideo);
-
-
-    // Profile image
+    formData.append("yearsOfExperience", profileData.totalExperience || '');
+    formData.append("introVideo", profileData.introVideo || '');
+    formData.append("hospitalName", profileData.hospitalName || '');
 
     if (fileInputRef.current?.files[0]) {
-
       formData.append("profilepic", fileInputRef.current.files[0]);
-
     }
 
-
-
-    // Complex data → stringify
-
     formData.append("experience", JSON.stringify(profileData.workExperience));
-
     formData.append("education", JSON.stringify(profileData.education));
-
     formData.append("achievements", JSON.stringify(profileData.achievements));
 
-    // videos
     profileData.videos.forEach(video => {
-      formData.append("mediaUpload", JSON.stringify({
-        type: "video",
-        url: video.url
-      }));
+      if (video.url) { 
+        formData.append("mediaUpload", JSON.stringify({ type: "video", url: video.url }));
+      }
     });
 
-    // gallery images
     profileData.mediaImages.forEach(file => {
-      formData.append("mediaUploadImages", file);
+      if (file instanceof File) { 
+        formData.append("mediaUploadImages", file);
+      }
     });
 
-
-
-
-
-
-    console.log("FormData built, calling AuthContext");
-
-
-
+    console.log(" FormData built, calling updateProfile");
     await updateProfile(formData);
-
-  };
+    
+  } catch (err) {
+    console.error("❌ Submit error:", err); // ← catches silent crashes
+  } finally {
+    setIsSubmitting(false); // ← ADD THIS
+  }
+};
 
 
 
