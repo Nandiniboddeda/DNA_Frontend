@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import axiosInstance from '../axiosInstance';
+import { useLogin, useUpdateProfile } from '../api/hooks';
 
 
 const AuthContext = createContext();
@@ -18,17 +19,34 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [authUser, setAuthUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [upcomingEvents,setUpcomingEvents]=useState([])
-  const [pastEvents,setPastEvents]=useState([])
-  const [currentEvents,setCurrentEvents]=useState([])
-  const [access,setAccess]=useState([])
-  const [fromrequest, setfromrequest]=useState(null);
+  const [upcomingEvents, setUpcomingEvents] = useState([])
+  const [pastEvents, setPastEvents] = useState([])
+  const [currentEvents, setCurrentEvents] = useState([])
+  const [access, setAccess] = useState([])
+  const [fromrequest, setfromrequest] = useState(null);
+  const loginMutation = useLogin(setUser, setToken, setAuthUser);
+  const login = async (credentials) => {
+    await loginMutation.mutateAsync(credentials);
+  };
+  const updateProfileMutation = useUpdateProfile();
   // Check for existing user data in localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
+    const storedToken = localStorage.getItem('token');
+
     if (storedUser) {
-      setUser(JSON.parse(storedUser));
+      const parsedUser = JSON.parse(storedUser);
+      setUser(parsedUser);
+      setAuthUser(parsedUser);
     }
+
+    if (storedToken) {
+      setToken(storedToken);
+      axiosInstance.defaults.headers.common["Authorization"] =
+        `Bearer ${storedToken}`;
+
+    }
+
     setIsLoading(false);
   }, []);
 
@@ -49,7 +67,6 @@ export const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       console.error("checkAuth error:", error.response?.data || error.message);
-      toast.error(error.message);
     }
   }
 
@@ -64,75 +81,75 @@ export const AuthProvider = ({ children }) => {
   //   initAuth();
   // }, []);
 
-  const login = async (credentials) => {
-    console.log('Login function called with:', credentials);
-    try {
-      const response = await axiosInstance.post(`/api/auth/userLogin`, {
-        email: credentials.email,
-        password: credentials.password
-      }); 
+  // const login = async (credentials) => {
+  //   console.log('Login function called with:', credentials);
+  //   try {
+  //     const response = await axiosInstance.post(`/api/auth/userLogin`, {
+  //       email: credentials.email,
+  //       password: credentials.password
+  //     }); 
 
-      console.log('Login response:', response.data);
+  //     console.log('Login response:', response.data);
 
-      if (response.data.success) {
-        // Set token and authUser for compatibility
-        setAuthUser(response.data.userData);
-        setToken(response.data.token);
-        axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${response.data.token}`;
-        localStorage.setItem("token", response.data.token);
+  //     if (response.data.success) {
+  //       // Set token and authUser for compatibility
+  //       setAuthUser(response.data.userData);
+  //       setToken(response.data.token);
+  //       axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${response.data.token}`;
+  //       localStorage.setItem("token", response.data.token);
 
-        // Transform backend user data to frontend format
-        const backendUser = response.data.userData;
-        const userData = {
-          ...backendUser,
-          token: response.data.token,
-          // Map backend fields to frontend expected fields
-          phone: backendUser?.phoneNo || '',
-          professionalSummary: backendUser?.bio || '',
-          profileImage: backendUser?.profilepic || null,
-          professionalTitle: backendUser?.profile?.professionalHeadline || '',
-          keySkills: backendUser?.profile?.skills || [],
-          workingHospital: backendUser?.profile?.experience?.hospital || '',
-          yearsOfExperience: backendUser?.profile?.experience?.duration || '',
-          interests: backendUser?.profile?.professionalInterests || [],
-          achievements: backendUser?.profile?.achievements || [],
-          // Transform nested objects to arrays for frontend
-          education: backendUser?.profile?.education ? [{
-            degree: backendUser?.profile.education.degree,
-            institution: backendUser?.profile.education.university,
-            year: backendUser?.profile.education.year,
-            id: Date.now()
-          }] : [],
-          certifications: backendUser?.profile?.certifications ? [{
-            name: backendUser?.profile.certifications.name,
-            organization: backendUser?.profile.certifications.issuingOrganization,
-            validUntil: backendUser?.profile.certifications.validUntil,
-            id: Date.now()
-          }] : [],
-          experience: backendUser?.profile?.experience ? [{
-            hospitalName: backendUser?.profile.experience.hospital,
-            duration: backendUser?.profile.experience.duration,
-            years: backendUser?.profile.experience.duration,
-            description: backendUser?.profile.experience.description,
-            jobTitle: backendUser?.profile.experience.jobTitle,
-            id: Date.now()
-          }] : []
-        };
+  //       // Transform backend user data to frontend format
+  //       const backendUser = response.data.userData;
+  //       const userData = {
+  //         ...backendUser,
+  //         token: response.data.token,
+  //         // Map backend fields to frontend expected fields
+  //         phone: backendUser?.phoneNo || '',
+  //         professionalSummary: backendUser?.bio || '',
+  //         profileImage: backendUser?.profilepic || null,
+  //         professionalTitle: backendUser?.profile?.professionalHeadline || '',
+  //         keySkills: backendUser?.profile?.skills || [],
+  //         workingHospital: backendUser?.profile?.experience?.hospital || '',
+  //         yearsOfExperience: backendUser?.profile?.experience?.duration || '',
+  //         interests: backendUser?.profile?.professionalInterests || [],
+  //         achievements: backendUser?.profile?.achievements || [],
+  //         // Transform nested objects to arrays for frontend
+  //         education: backendUser?.profile?.education ? [{
+  //           degree: backendUser?.profile.education.degree,
+  //           institution: backendUser?.profile.education.university,
+  //           year: backendUser?.profile.education.year,
+  //           id: Date.now()
+  //         }] : [],
+  //         certifications: backendUser?.profile?.certifications ? [{
+  //           name: backendUser?.profile.certifications.name,
+  //           organization: backendUser?.profile.certifications.issuingOrganization,
+  //           validUntil: backendUser?.profile.certifications.validUntil,
+  //           id: Date.now()
+  //         }] : [],
+  //         experience: backendUser?.profile?.experience ? [{
+  //           hospitalName: backendUser?.profile.experience.hospital,
+  //           duration: backendUser?.profile.experience.duration,
+  //           years: backendUser?.profile.experience.duration,
+  //           description: backendUser?.profile.experience.description,
+  //           jobTitle: backendUser?.profile.experience.jobTitle,
+  //           id: Date.now()
+  //         }] : []
+  //       };
 
-        console.log('Setting user data:', userData);
-        setUser(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
-        toast.success('Login successful! Welcome back.');
-        return userData;
-      } else {
-        throw new Error(response.data.message || 'Login failed');
-      }
-    } catch (error) {
-      console.error('Login error:', error);
-      toast.error(error.response?.data?.message || 'Login failed. Please check your credentials.');
-      throw new Error(error.response?.data?.message || 'Login failed. Please check your credentials.');
-    }
-  };
+  //       console.log('Setting user data:', userData);
+  //       setUser(userData);
+  //       localStorage.setItem('user', JSON.stringify(userData));
+  //       toast.success('Login successful! Welcome back.');
+  //       return userData;
+  //     } else {
+  //       throw new Error(response.data.message || 'Login failed');
+  //     }
+  //   } catch (error) {
+  //     console.error('Login error:', error);
+  //     toast.error(error.response?.data?.message || 'Login failed. Please check your credentials.');
+  //     throw new Error(error.response?.data?.message || 'Login failed. Please check your credentials.');
+  //   }
+  // };
 
   const register = async (userData) => {
     console.log('Register function called with:', userData);
@@ -342,34 +359,71 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Update profile function for FormData (for Profile component)
+  // // Update profile function for FormData (for Profile component)
+  // const updateProfile = async (formData) => {
+  //   try {
+  //     console.log('Sending profile update request...');
+
+  //     const token = localStorage.getItem("token");
+  //     const config = {
+  //       headers: {
+  //         'Authorization': `Bearer ${token}`
+  //       }
+  //     };
+
+  //     console.log('Request config:', config);
+  //     console.log('FormData contents:');
+  //     for (let [key, value] of formData.entries()) {
+  //       console.log(`${key}:`, value instanceof File ? `File: ${value.name} (${value.size} bytes)` : value);
+  //     }
+
+  //     const { data } = await axiosInstance.put(
+  //       `/api/user/update-profile`,
+  //       formData,
+  //       config
+  //     );
+
+
+  //     console.log('Response data:', data);
+
+  //     if (data?.success && data?.user) {
+  //       const updatedUser = {
+  //         ...data.user,
+  //         token: token,
+  //         phone: data.user.phoneNo || '',
+  //         professionalSummary: data.user.bio || '',
+  //         profileImage: data.user.profilepic || null,
+  //         hospitalName: data.user.hospitalName || '',
+  //         professionalTitle: data.user.profile?.professionalHeadline || '',
+  //         keySkills: data.user.profile?.skills || [],
+  //         workingHospital: data.user.profile?.experience?.hospital || '',
+  //         yearsOfExperience: data.user.profile?.experience?.duration || '',
+  //         interests: data.user.profile?.professionalInterests || [],
+  //         achievements: data.user.profile?.achievements || []
+  //       };
+
+  //       setAuthUser(updatedUser);        //  updates profile page
+  //       setUser(updatedUser);            //  updates dashboard
+  //       localStorage.setItem('user', JSON.stringify(updatedUser));
+
+  //       toast.success("Profile Updated successfully");
+  //     }
+  //     else {
+  //       toast.error(data.message || "Profile update failed");
+  //     }
+  //   } catch (error) {
+  //     console.error('Profile update error:', error);
+  //     const errorMessage = error.response?.data?.message || error.message || "Error updating profile";
+  //     toast.error(errorMessage);
+  //   }
+  // };
   const updateProfile = async (formData) => {
     try {
-      console.log('Sending profile update request...');
-
-      const token = localStorage.getItem("token");
-      const config = {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      };
-
-      console.log('Request config:', config);
-      console.log('FormData contents:');
-      for (let [key, value] of formData.entries()) {
-        console.log(`${key}:`, value instanceof File ? `File: ${value.name} (${value.size} bytes)` : value);
-      }
-
-      const { data } = await axiosInstance.put(
-        `/api/user/update-profile`,
-        formData,
-        config
-      );
-
-
-      console.log('Response data:', data);
+      const data = await updateProfileMutation.mutateAsync(formData);
 
       if (data?.success && data?.user) {
+        const token = localStorage.getItem("token");
+
         const updatedUser = {
           ...data.user,
           token: token,
@@ -385,19 +439,16 @@ export const AuthProvider = ({ children }) => {
           achievements: data.user.profile?.achievements || []
         };
 
-        setAuthUser(updatedUser);        //  updates profile page
-        setUser(updatedUser);            //  updates dashboard
-        localStorage.setItem('user', JSON.stringify(updatedUser));
+        setAuthUser(updatedUser);
+        setUser(updatedUser);
+        localStorage.setItem("user", JSON.stringify(updatedUser));
 
-        toast.success("Profile Updated successfully");
-      }
-      else {
-        toast.error(data.message || "Profile update failed");
+        toast.success("Profile Updated Successfully");
+      } else {
+        toast.error(data?.message || "Profile update failed");
       }
     } catch (error) {
-      console.error('Profile update error:', error);
-      const errorMessage = error.response?.data?.message || error.message || "Error updating profile";
-      toast.error(errorMessage);
+      toast.error(error?.message || "Error updating profile");
     }
   };
 

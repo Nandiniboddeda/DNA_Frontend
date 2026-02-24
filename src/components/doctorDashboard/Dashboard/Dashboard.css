@@ -93,25 +93,25 @@
 }
 
 .dashboard-header-left {
-  flex: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
 }
 
 .dashboard-title {
-  font-size: 24px;
-  font-weight: 700;  
-  margin-bottom: 4px;
+  text-align: left !important;
 }
 
 .dashboard-subtitle {
-  font-size: 14px;
-  color: #868686;
+  text-align: left !important;
 }
 
 .dashboard-header-right {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 0px;
 }
 
 .dashboard-content {
