@@ -4,126 +4,128 @@ import { toast } from "react-toastify";
 
 
 
-export async function adminLogin(loginData){
-   try{
-    console.log("loginData in adminLogin",loginData)
-     const res=await axiosInstance.post("/api/auth/adminLogin", loginData);
-     toast.success("Login Successfull")
-     return res.data;
+export async function adminLogin(loginData) {
+    try {
+        console.log("loginData in adminLogin", loginData)
+        const res = await axiosInstance.post("/api/auth/adminLogin", loginData);
+        toast.success("Login Successfull")
+        return res.data;
     }
-    catch(err){
+    catch (err) {
         toast.error("Error in Login")
-        console.log("Error in Login",err)
+        console.log("Error in Login", err)
         return err;
     }
 }
 
-export async function getHomePageData(){
-   try{ 
-    const res=await axiosInstance.get("/api/admin/getHomePageData")
-    return res.data;
+export async function getHomePageData() {
+    try {
+        const res = await axiosInstance.get("/api/admin/getHomePageData")
+        return res.data;
     }
-    catch(err){
+    catch (err) {
 
-        console.log("Error in getHomePageData",err)
+        console.log("Error in getHomePageData", err)
         return err;
     }
-}   
+}
 
-export async function getMemberHomePageData(){
-    try{ 
-    const res=await axiosInstance.get("/api/user/homePageData")
-    return res.data;
+export async function getMemberHomePageData() {
+    try {
+        const res = await axiosInstance.get("/api/user/homePageData")
+        return res.data;
     }
-    catch(err){
+    catch (err) {
 
-        console.log("Error in getMemberHomePageData",err)
+        console.log("Error in getMemberHomePageData", err)
         return err;
     }
-}   
+}
 
-export async function createEvent(body){
-    try{
+export async function createEvent(body) {
+    try {
 
-        const res=await axiosInstance.post("/api/admin/createEvent",body,
-        { headers: {
+        const res = await axiosInstance.post("/api/admin/createEvent", body,
+            {
+                headers: {
                     "Content-Type": "multipart/form-data",
-        },})
+                },
+            })
 
-        console.log("Event Created Succesfully",res.data)
+        console.log("Event Created Succesfully", res.data)
         toast.success("Event Created Successfully")
         return res.data;
     }
-    catch(err){
+    catch (err) {
         toast.error("Failed To Create Event")
-        console.log("Failed to create Event",err)
+        console.log("Failed to create Event", err)
         return err;
     }
 
 }
 
-export async function fetchEvents(){
-        try{
-            const response=await axiosInstance.get("/api/admin/getEvents")
+export async function fetchEvents() {
+    try {
+        const response = await axiosInstance.get("/api/admin/getEvents")
         return response.data
     }
-        catch(err){
-            console.log("Error in etching events",err)
+    catch (err) {
+        console.log("Error in etching events", err)
         return err
     }
 }
 
 
-export async function deleteEvent(eventId){
-    try{
-        const res=await axiosInstance.delete(`/api/admin/deleteEvent/${eventId}`)
+export async function deleteEvent(eventId) {
+    try {
+        const res = await axiosInstance.delete(`/api/admin/deleteEvent/${eventId}`)
 
-        console.log("Event Deleted Succesfully",res.data)
+        console.log("Event Deleted Succesfully", res.data)
         toast.success("Event Deleted Successfully")
         return res.data
-  }
-    catch(err){
+    }
+    catch (err) {
         toast.error("Failed To Delete the Event")
-        console.log("Failed to Delete the Event",err)
+        console.log("Failed to Delete the Event", err)
         return err;
     }
 }
 
 
 
-export async function updateEvent(eventId,body){
-    console.log("id",eventId,{body})
+export async function updateEvent(eventId, body) {
+    console.log("id", eventId, { body })
     try {
-    const res = await axiosInstance.put(`/api/admin/updateEvent/${eventId}`, body,{
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-    console.log("Event Updated Successfully", res.data);
-    toast.success("Event Updated Successfully");   
-    return res.data; 
-  } catch (err) {
-    toast.error("Failed To update the Event");
-    console.log("Failed to update the Event", err);
-    return err;
-  }
+        const res = await axiosInstance.put(`/api/admin/updateEvent/${eventId}`, body, {
+            headers: {
+                "Content-Type": "multipart/form-data",
+            },
+        });
+        console.log("Event Updated Successfully", res.data);
+        toast.success("Event Updated Successfully");
+        return res.data;
+    } catch (err) {
+        toast.error("Failed To update the Event");
+        console.log("Failed to update the Event", err);
+        return err;
+    }
 }
 
 
-export async function getAllEvents(){
-    try{
-        const res=await axiosInstance.get("/api/user/getAllEvents")
+export async function getAllEvents() {
+    try {
+        const res = await axiosInstance.get("/api/user/getAllEvents")
         return res.data
     }
-    catch(err){
+    catch (err) {
         toast.err("Failed to fetch Events")
-        console.log("Failed to fetch Events",err.message)
+        console.log("Failed to fetch Events", err.message)
         return err
     }
 }
 
 //get all users route in user dashboard
-export async function getAllUsersInUserDashboard(){
+export async function getAllUsersInUserDashboard() {
     try {
         const res = await axiosInstance.get("/api/user/userscount");
         return res.data
@@ -135,7 +137,7 @@ export async function getAllUsersInUserDashboard(){
 }
 
 //delete the user in admin  route call
-export async function deleteUserInAdmin (userId) {
+export async function deleteUserInAdmin(userId) {
     try {
         const res = await axiosInstance.delete(`/api/admin/deleteUser/${userId}`)
 
@@ -150,7 +152,7 @@ export async function deleteUserInAdmin (userId) {
 }
 
 //get all users in admin dashboard route call
-export async function getAllUsers(){
+export async function getAllUsers() {
     try {
         const res = await axiosInstance.get(`/api/admin/users`)
         return res.data
@@ -161,29 +163,29 @@ export async function getAllUsers(){
     }
 }
 
-export async function getAllRoles(){
-    try{
-        const res=await axiosInstance.get("/api/admin/getRoles")
+export async function getAllRoles() {
+    try {
+        const res = await axiosInstance.get("/api/admin/getRoles")
         return res
     }
-    catch(err){
-        console.log("Error in getRoles",err)
+    catch (err) {
+        console.log("Error in getRoles", err)
         return err;
     }
 }
 
 //admin can block the user route call
-export async function blockUserInAdmin(userId){
+export async function blockUserInAdmin(userId) {
     try {
         const res = await axiosInstance.put(`/api/admin/blockUser/${userId}`)
         console.log("User blocked successfully", res.data);
 
         const updatedStatus = res.data.status;
 
-        if(updatedStatus === "blocked"){
+        if (updatedStatus === "blocked") {
             toast.success("User blocked successfully...");
         }
-        else{
+        else {
             toast.success("User unblocked successfully...");
         }
         return res.data
@@ -244,7 +246,7 @@ export async function getAllConnections() {
 }
 
 //post payment details update call
-export async function paymentDetails(userId, body){
+export async function paymentDetails(userId, body) {
     try {
         const res = await axiosInstance.post(`/api/auth/payment/${userId}`, body);
         console.log("payment data", res.data);
@@ -257,9 +259,9 @@ export async function paymentDetails(userId, body){
 }
 
 //get payment details admin call
-export async function getPaymentUsers(){
+export async function getPaymentUsers() {
     try {
-        const res= await axiosInstance.get("/api/admin/payment")
+        const res = await axiosInstance.get("/api/admin/payment")
         return res.data;
     } catch (error) {
         console.log("failed to fetch get payment data");
@@ -270,116 +272,116 @@ export async function getPaymentUsers(){
 
 
 
-export async function addRole(body){
-    try{
-       const response=await axiosInstance.post("/api/admin/addRole",body)
-                toast.success("Role Created Successfully")
+export async function addRole(body) {
+    try {
+        const response = await axiosInstance.post("/api/admin/addRole", body)
+        toast.success("Role Created Successfully")
 
-       return response?.data
+        return response?.data
     }
-    catch(error){
-        console.log("Error in addRole routes",error)
-                        toast.error("Role Creation Failed! Please try Again")
+    catch (error) {
+        console.log("Error in addRole routes", error)
+        toast.error("Role Creation Failed! Please try Again")
 
         return error
     }
 }
 
-export async function updateRole(roleId,body){
-    try{
-        const res=await axiosInstance.put(`/api/admin/updateRole/${roleId}`,body)
+export async function updateRole(roleId, body) {
+    try {
+        const res = await axiosInstance.put(`/api/admin/updateRole/${roleId}`, body)
         toast.success("Role Updated Successfully")
         return res.data;
     }
-    catch(error){
-        console.error("error in updateRole",error)
+    catch (error) {
+        console.error("error in updateRole", error)
         toast.error("Role Update Failed")
         return error
     }
 }
 
-export async function deleteRole(roleId){
-    try{
-        const response=await axiosInstance.delete(`/api/admin/deleteRole/${roleId}`)
+export async function deleteRole(roleId) {
+    try {
+        const response = await axiosInstance.delete(`/api/admin/deleteRole/${roleId}`)
         toast.success("Role Deleted Successfully")
-       return response?.data
+        return response?.data
     }
-    catch(error){
-        console.log("Error in deleteRole routes",error)
+    catch (error) {
+        console.log("Error in deleteRole routes", error)
         // toast.error("Role Creation Failed! Please try Again")
 
         return error
     }
 }
 
-export async function getAllUsersByAdmin(){
-    try{
-       const res=await axiosInstance.get("/api/admin/getAllUsersByAdmin")
-       return res.data;
+export async function getAllUsersByAdmin() {
+    try {
+        const res = await axiosInstance.get("/api/admin/getAllUsersByAdmin")
+        return res.data;
     }
-    catch(error){
-        console.log("Error in getAllUSersByAdmin",error)
+    catch (error) {
+        console.log("Error in getAllUSersByAdmin", error)
         return error;
     }
 }
 
-export async function createUser(body){
-    try{
-       const res=await axiosInstance.post("/api/admin/addUser",body)
-       return res.data;
+export async function createUser(body) {
+    try {
+        const res = await axiosInstance.post("/api/admin/addUser", body)
+        return res.data;
     }
-    catch(error){
-        console.log("Error in createUser",error)
+    catch (error) {
+        console.log("Error in createUser", error)
         return error;
     }
 }
 
-export async function updateUser(body){
-    try{
-       const res=await axiosInstance.put("/api/admin/updateUser",body)
-       toast.success("User data Updated Successfully")
-       return res.data;
+export async function updateUser(body) {
+    try {
+        const res = await axiosInstance.put("/api/admin/updateUser", body)
+        toast.success("User data Updated Successfully")
+        return res.data;
     }
-    catch(error){
-        console.log("Error in updateUser",error)
+    catch (error) {
+        console.log("Error in updateUser", error)
         return error;
     }
 }
 
-export async function updateMemberRole(id,roleId){
-    try{
-        console.log({id,roleId})
-       const res=await axiosInstance.patch("/api/admin/updateMemberRole",{id,roleId})
-       toast.success("User Role Updated!")
-       return res.data;
+export async function updateMemberRole(id, roleId) {
+    try {
+        console.log({ id, roleId })
+        const res = await axiosInstance.patch("/api/admin/updateMemberRole", { id, roleId })
+        toast.success("User Role Updated!")
+        return res.data;
     }
-    catch(error){
-        console.log("Error in updateMemberRole",error)
+    catch (error) {
+        console.log("Error in updateMemberRole", error)
         return error;
     }
 }
 
-export async function updateMemberFromAdmin(memberData){
-    try{
-        const res=await axiosInstance.put(`/api/admin/update-profile`,memberData);
+export async function updateMemberFromAdmin(memberData) {
+    try {
+        const res = await axiosInstance.put(`/api/admin/update-profile`, memberData);
         toast.success("Member Update Successfull")
         return res.data;
     }
-    catch(error){
-        console.log("Error in updateMemberFromAdmin",error)
+    catch (error) {
+        console.log("Error in updateMemberFromAdmin", error)
         return error;
     }
 }
 
-export async function deleteUser(userId){
-    try{
-        
-       const res=await axiosInstance.delete(`/api/admin/deleteUser/${userId}`)
-       toast.success("User Deleted Successfully")
-       return res.data;
+export async function deleteUser(userId) {
+    try {
+
+        const res = await axiosInstance.delete(`/api/admin/deleteUser/${userId}`)
+        toast.success("User Deleted Successfully")
+        return res.data;
     }
-    catch(error){
-        console.log("Error in deleteUser",error)
+    catch (error) {
+        console.log("Error in deleteUser", error)
         return error;
     }
 }
@@ -427,7 +429,7 @@ export async function getUserDetails(email) {
 }
 
 //get findDoctors list call
-export async function getFindDoctors(){
+export async function getFindDoctors() {
     try {
         const res = await axiosInstance.get("/api/user/finddoctor");
         return res.data
@@ -436,12 +438,53 @@ export async function getFindDoctors(){
     }
 }
 
-//get viewprofile details call
-export async function getViewProfile(userId){
+//get call network related viewprofile details call
+export async function getViewProfile(userId) {
     try {
         const res = await axiosInstance.get(`/api/user/viewprofile/${userId}`)
         return res.data
     } catch (error) {
         console.log("get view doctors call faild..!")
+    }
+}
+
+//get user profile call
+export async function getUserProfile(userId) {
+    try {
+        const res = await axiosInstance.get(`/api/user/getviewprofile/${userId}`)
+        return res.data
+    } catch (error) {
+        console.log("get user profile details ...!")
+    }
+}
+
+//user login api call
+export async function userLogin(loginData) {
+    try {
+        const res = await axiosInstance.post("/api/auth/userLogin", loginData);
+        return res.data;
+    } catch (error) {
+        throw error.response?.data || error;
+    }
+}
+
+//update profile with formdata
+export async function updateProfileApi(formData) {
+    try {
+        const token = localStorage.getItem("token");
+        const res = await axiosInstance.put(
+            "/api/user/update-profile",
+            formData,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "multipart/form-data",
+                },
+            }
+        );
+        return res.data;
+
+    } catch (error) {
+        throw error.response?.data || error;
     }
 }
