@@ -91,17 +91,20 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
   useEffect(() => {
     console.log("Pending Requests1:", pendingData);
     const userId = JSON.parse(localStorage.getItem("user"))?._id;
-
+    const sent = [];
+    const received = [];
     pendingData?.data.forEach(data => {
       const idsArr = data._id.split("_._")
       if (String(idsArr[0]) === String(userId)) {
-        setPendingRequests(prev => [...prev, data])
+        sent.push(data);
       }
       else if (String(idsArr[1]) === String(userId)) {
-        setReceivedRequests(prev => [...prev, data])
+        received.push(data);
       }
     })
 
+    setPendingRequests(sent);
+    setReceivedRequests(received)
     console.log("User ID from localStorage:", userId);
   }, [pendingData])
 
@@ -137,6 +140,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
         return (
           <Connections
             getConnections={getConnections?.getConnections}
+            onProfileView={handleProfileView}
           />
         )
       case 'find-doctors':

@@ -176,7 +176,7 @@ const AdminDashboard = () => {
                 <header className={`dashboard-header ${isAnyModalOpen ? 'modal-open' : ''}`}>
                     {console.log('Header className:', `dashboard-header ${isAnyModalOpen ? 'modal-open' : ''}`)}
                     <div className="dashboard-header-content">
-                        <div className="dashboard-header-left">
+                        <div className="dashboard-header-lefts">
                             <h1 className="dashboard-title text-black">{activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}</h1>
                             <div className="dna-profile-container">
                                 <button className="dna-profile-btn" title="Profile" onClick={handleProfileClick}>
