@@ -22,6 +22,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
   const [ profileImage, setProfileImage] = useState('');
 
   // Check if user data exists
+   const authUser = data?.data;
   if (!authUser) {
     return (
       <div className="view-profile-container">
@@ -35,7 +36,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
       </div>
     );
   }
-  const authUser = data?.data;
+ 
   console.log("datacoming", authUser);
   // Real profile data from authUser
   const profileData = {
@@ -134,12 +135,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
     { id: 'gallery', label: 'Gallery', icon: Image }
   ];
 
-  useEffect(() => {
-    if (authUser?.profilepic) {
-      // cache-busting so browser loads new image
-      setProfileImage(`${authUser.profilepic}?t=${Date.now()}`);
-    }
-  }, [authUser?.profilepic]);
+  
 
   // Removed automatic scroll detection - only manual scroll on click
 
@@ -197,6 +193,13 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
     const match = url.match(regExp);
     return (match && match[2].length === 11) ? match[2] : null;
   };
+
+  // useEffect(() => {
+  
+  //     // cache-busting so browser loads new image
+  //     setProfileImage(`${authUser.profilepic}?t=${Date.now()}`);
+    
+  // }, [authUser]);
 
   return (
     <div className="view-profile-container">
@@ -269,8 +272,8 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
               <div className="profile-header-row">
                 <div className="sidebar-header">
                   <div className="profile-image-container">
-                    {profileImage ? (
-                      <img src={profileImage}
+                    {profileData?.profileImage ? (
+                      <img src={profileData?.profileImage}
                         alt="Profile" className="profile-image" />
                     ) : (
                       <div className="profile-image-placeholder">
