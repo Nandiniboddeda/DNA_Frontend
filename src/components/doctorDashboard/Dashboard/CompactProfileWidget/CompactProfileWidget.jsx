@@ -7,24 +7,21 @@ const CompactProfileWidget = ({ onMenuClick }) => {
   const { user } = useContext(AuthContext);
 
   const calculateProfileCompletion = () => {
-    if (!user) return { percentage: 0, filledFields: 0, totalFields: 15 };
+    if (!user) return { percentage: 0, filledFields: 0, totalFields: 12 };
 
     const fields = [
       user.fullName,
       user.email,
       user.phone,
-      user.professionalSummary,
-      user.designation,
-      user.workingHospital,
-      user.yearsOfExperience,
-      user.professionalTitle,
+      user.bio, // Changed from professionalSummary
+      user.designation, // Changed from professionalTitle
+      user.hospitalName, // Changed from workingHospital
+      user.profile?.yearsOfExperience, // Changed from yearsOfExperience
       user.profileImage,
-      user.keySkills?.length > 0,
-      user.experience?.length > 0,
-      user.education?.length > 0,
-      user.interests?.length > 0,
-      user.achievements?.length > 0,
-      user.certifications?.length > 0
+      user.profile?.experience?.length > 0, // Changed from experience
+      user.profile?.education?.length > 0, // Changed from education
+      user.profile?.achievements?.length > 0, // Changed from achievements
+      user.profile?.mediaUpload?.length > 0 // Added media upload as certifications equivalent
     ];
 
     const filledFields = fields.filter(field => field && field !== '').length;
@@ -37,14 +34,14 @@ const CompactProfileWidget = ({ onMenuClick }) => {
   const { percentage, filledFields, totalFields } = calculateProfileCompletion();
 
   const getCompletionColor = () => {
-    if (percentage === 100) return '#10b981';
-    if (percentage >= 75) return '#3b82f6';
-    if (percentage >= 50) return '#8b5cf6';
+    if (percentage === 100) return '#22c55e'; // Brighter green for 100%
+    if (percentage >= 75) return '#f0c02fff';
+    if (percentage >= 50) return '#ed1c0dff';
     return '#f59e0b';
   };
 
-  return (
-    <div className="compact-profile-widget">
+  return ( 
+    <div className="compact-profile-widget stats-card"> 
       <h3 className="profile-widget-title">Update profile status</h3>
       <div className="widget-header">
         <button className="profile-section" onClick={() => onMenuClick('Settings > Edit Profile')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left' }}>

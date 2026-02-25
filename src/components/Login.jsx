@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import DNA_logo_copy from '../assets/DNA logo copy.jpg-Photoroom.png';
 import './Login.css';
 import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Login = ({ onClose, onRegister, onLoginSuccess }) => {
-    const { forgotPassword, verifyOTP, resetPassword } = useAuth();
+    const {login, forgotPassword, verifyOTP, resetPassword } = useAuth();
     const [loginData, setLoginData] = useState({
         email: '',
         password: ''
@@ -27,6 +28,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
     const [showForgotPassword, setShowForgotPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate();
 
     const handleLoginInputChange = (e) => {
         const { name, value } = e.target;
@@ -142,7 +144,9 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
         if (validateLogin()) {
             setIsLoading(true);
             try {
-                await onLoginSuccess(loginData, 'login');
+                console.log("Submitting login:", loginData);
+                await login(loginData, 'login');
+                navigate("/dashboard");
             } catch (error) {
                 setLoginErrors({
                     general: 'Invalid email or password. Please check your credentials.'

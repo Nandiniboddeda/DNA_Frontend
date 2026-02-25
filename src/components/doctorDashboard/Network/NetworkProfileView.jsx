@@ -24,7 +24,7 @@ const NetworkProfileView = ({ user1, onClose }) => {
   const [requestStatus, setRequestStatus] = useState('none');
 
   // Connection status from API response
-  const connectionStatus = user?.connectionStatus || null; // "accepted", "pending", or null
+  const connectionStatus = user?.connectionStatus || user1?.connectionStatus || null; // "accepted", "pending", or null
   const isConnected = connectionStatus === 'accepted';
 
   // Use the shared sendRequest hook from FindDoctors component
@@ -284,16 +284,6 @@ const NetworkProfileView = ({ user1, onClose }) => {
                 </div>
               )}
 
-              {/* Request Button */}
-              <div className="network-request-button-container">
-                <button
-                  className={`network-profile-request-btn ${requestStatus === 'pending' ? 'pending' : requestStatus === 'accepted' ? 'message' : ''}`}
-                  onClick={handleSendRequest}
-                >
-                  {requestStatus === 'none' ? 'Send Request' :
-                    requestStatus === 'pending' ? 'Pending' : 'Message'}
-                </button>
-              </div>
             </div>
           </div>
 

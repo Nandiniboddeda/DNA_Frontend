@@ -66,7 +66,7 @@ const DashboardOverview = (props) => {
                 </div>
             </div>
 
-            <div className="dna-overview-recent-activity">
+            {/* <div className="dna-overview-recent-activity">
                 <div className="dna-overview-activity-header">
                     <h3>Recent Activity</h3>
                     <button className="dna-overview-view-all-btn">View All</button>
@@ -101,7 +101,7 @@ const DashboardOverview = (props) => {
                         <span className="dna-overview-activity-status pending">Pending</span>
                     </li>
                 </ul>
-            </div>
+            </div> */}
         </div>
     );
 };

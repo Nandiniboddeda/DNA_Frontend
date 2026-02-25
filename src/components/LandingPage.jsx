@@ -1,16 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import backgroundImage from '../assets/123456.jpg';
-import dnaLogo from '../assets/DNA logo copy.jpg-Photoroom.png';
-import { 
-  Users, 
-  Stethoscope, 
-  Network, 
-  Shield, 
-  TrendingUp, 
-  Award, 
-  BookOpen, 
-  Video, 
-  MessageCircle, 
+import dnaLogo from '../assets/dnalogo.png';
+import navbarBackground from '../assets/navbar_background.png';
+import heroBackground from '../assets/bg.jpg.jpeg';
+import bannerShape from '../assets/banner_background_shape.png';
+import womenImage from '../assets/Women.png';
+import menImage from '../assets/men.png';
+import {
+  Users,
+  Stethoscope,
+  Network,
+  Shield,
+  TrendingUp,
+  Award,
+  BookOpen,
+  Video,
+  MessageCircle,
   Calendar,
   CheckCircle,
   ArrowRight,
@@ -49,60 +53,81 @@ const LandingPage = () => {
   const [showRegisterForm, setShowRegisterForm] = useState(false);
   const [showLoginForm, setShowLoginForm] = useState(false);
 
-      const { user, login, register } = useAuth();
-      
-      const navigate=useNavigate()
+  const { user, login, register } = useAuth();
 
-      const [searchParams,setSearchParams]=useSearchParams()
+  const navigate = useNavigate()
 
-  
-      const handleLogin = () => {
-          setShowLoginForm(true);
-      };
-  
-      const handleRegister = () => {
-          setShowRegisterForm(true);
-      };
-  
-      const handleCloseRegister = () => {
-          setShowRegisterForm(false);
-      };
-  
-      const handleCloseLogin = () => {
-          setShowLoginForm(false);
-      };
+  const [searchParams, setSearchParams] = useSearchParams()
 
 
-    const handleLoginSuccess = async (credentials, action = 'login') => {
-        console.log('handleLoginSuccess called with:', credentials, action);
-        try {
-            if (action === 'register') {
-                console.log('Calling register function...');
-                await register(credentials);
-                // Don't automatically log in after registration
-                // Just show the login page
-            } else {
-                console.log('Calling login function...');
-                await login(credentials);
-                handleCloseLogin();
-                handleCloseRegister();
-                navigate("/dashboard")
-            }
-            
-        } catch (error) {
-            console.error('Login/Registration error:', error);
-            // Error is handled by the AuthContext with toast notifications
-            // Re-throw error so Register component can handle it properly
-            throw error;
-        }
-    };
+  const handleLogin = () => {
+    setShowLoginForm(true);
+  };
+
+  const handleRegister = () => {
+    setShowRegisterForm(true);
+  };
+
+  const handleCloseRegister = () => {
+    setShowRegisterForm(false);
+  };
+
+  const handleCloseLogin = () => {
+    setShowLoginForm(false);
+  };
+
+
+  const handleLoginSuccess = async (credentials, action = 'login') => {
+    console.log('handleLoginSuccess called with:', credentials, action);
+    try {
+      if (action === 'register') {
+        console.log('Calling register function...');
+        await register(credentials);
+        // Don't automatically log in after registration
+        // Just show the login page
+      } else {
+        console.log('Calling login function...');
+        await login(credentials);
+        handleCloseLogin();
+        handleCloseRegister();
+        navigate("/dashboard")
+      }
+
+    } catch (error) {
+      console.error('Login/Registration error:', error);
+      // Error is handled by the AuthContext with toast notifications
+      // Re-throw error so Register component can handle it properly
+      throw error;
+    }
+  };
   const [scrollY, setScrollY] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+
+  const words = ['Connect', 'Collaborate', 'Elevate'];
+  const images = [womenImage, menImage];
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Image rotation effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    }, 3000); // Change image every 3 seconds
+    return () => clearInterval(interval);
+  }, []);
+
+  // Word scrolling effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentWordIndex((prev) => (prev + 1) % words.length);
+    }, 2000); // Change word every 2 seconds
+    return () => clearInterval(interval);
   }, []);
 
   const stats = [
@@ -219,7 +244,7 @@ const LandingPage = () => {
   return (
     <div className="dna-landing">
       {/* Animated Background */}
-      <div className="background-animation">
+      {/* <div className="background-animation">
         <div className="floating-medical-icons">
           {[Stethoscope, Heart, Activity, Shield, Users].map((Icon, index) => (
             <div key={index} className="floating-icon" style={{ '--delay': `${index * 0.5}s` }}>
@@ -227,7 +252,7 @@ const LandingPage = () => {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
 
       {/* Navigation Header */}
       <header className={`navbar ${scrollY > 50 ? 'scrolled' : ''}`}>
@@ -236,9 +261,9 @@ const LandingPage = () => {
             <div className="logo">
               <img src={dnaLogo} alt="DNA Logo" className="logo-image" />
             </div>
-            <span className="brand-tagline">Doctors Network Alliance</span>
+            {/* <span className="brand-tagline">Doctors Network Alliance</span> */}
           </div>
-          
+
           <nav className={`nav-menu ${isMenuOpen ? 'open' : ''}`}>
             <a href="#features" className="nav-link">Features</a>
             <a href="#plans" className="nav-link">Membership</a>
@@ -260,101 +285,69 @@ const LandingPage = () => {
           </button>
         </div>
       </header>
-
-      {/* Hero Section */}
+      {/* ===== Hero Section ===== */}
       <section className="hero">
+        <div className="hero-background">
+          <img
+            src={heroBackground}
+            alt="Hero Background"
+            className="hero-bg-image"
+          />
+
+          <div className="hero-overlay"></div>
+
+          <div className="hero-banner-shape">
+            <img
+              src={bannerShape}
+              alt="Banner Shape"
+              className="banner-shape-image"
+            />
+          </div>
+        </div>
+
         <div className="hero-content">
-          <div className="hero-text">
-            <div className="hero-badge">
-              <Shield size={16} />
-              <span>Trusted by 10,000+ Medical Professionals</span>
-            </div>
-            
-            <h1 className="hero-title">
-              Transform Healthcare Through
-              <span className="gradient-text"> Trusted Collaboration</span>
-            </h1>
-            
-            <p className="hero-subtitle">
-              Join the exclusive network where verified doctors connect, collaborate, 
-              and advance medicine together through structured chapters and secure referrals.
-            </p>
-            
-            <div className="hero-actions">
-              <button className="btn btn-primary btn-large" onClick={handleRegister}>
-                Start Your Journey
-                <ArrowRight size={20} />
-              </button>
-              <button className="btn btn-outline btn-large">
-                <Play size={20} />
-                Watch Demo
-              </button>
+
+          {/* LEFT CONTENT */}
+          <div className="hero-left-content">
+            <div className="hero-main-title">
+              <h1>A Globally Trusted</h1>
+              <h1>Healthcare Alliance</h1>
             </div>
 
-            <div className="hero-stats">
-              {stats.slice(0, 3).map((stat, index) => (
-                <div key={index} className="stat-item">
-                  <div className="stat-number">{stat.number}</div>
-                  <div className="stat-label">{stat.label}</div>
-                </div>
+            <div className="hero-scrolling-text">
+              <span>Let's</span>
+              <div className="scrolling-words">
+                {words.map((word, index) => (
+                  <span
+                    key={index}
+                    className={`scrolling-word ${index === currentWordIndex ? "active" : ""
+                      }`}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT IMAGE SLIDER */}
+          <div className="hero-right-content">
+            <div className="image-slider">
+              {images.map((image, index) => (
+                <img
+                  key={index}
+                  src={image}
+                  alt={`Hero ${index}`}
+                  className={`hero-slide-image ${index === currentImageIndex ? "active" : ""
+                    }`}
+                />
               ))}
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-image-container">
-              <div className="hero-image-overlay"></div>
-              <img 
-                src={backgroundImage} 
-                alt="Professional doctors gathering at medical conference"
-                className="hero-image"
-              />
-              <div className="hero-image-content">
-                <div className="hero-image-badge">
-                  <Users size={20} />
-                  <span>Join 10,000+ Doctors</span>
-                </div>
-                <div className="hero-image-stats">
-                  <div className="image-stat">
-                    <span className="stat-number">500+</span>
-                    <span className="stat-label">Chapters</span>
-                  </div>
-                  <div className="image-stat">
-                    <span className="stat-number">50K+</span>
-                    <span className="stat-label">Connections</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
-
-      {/* Trust Indicators */}
-      <section className="trust-section">
-        <div className="trust-container">
-          <div className="trust-logos">
-            <div className="trust-item">
-              <Shield size={24} />
-              <span>HIPAA Compliant</span>
-            </div>
-            <div className="trust-item">
-              <Award size={24} />
-              <span>Medical Board Verified</span>
-            </div>
-            <div className="trust-item">
-              <Globe size={24} />
-              <span>Global Network</span>
-            </div>
-            <div className="trust-item">
-              <Clock size={24} />
-              <span>24/7 Support</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
+ {/* Features Section */}
       <section id="features" className="features-section">
         <div className="container">
           <div className="section-header">

@@ -2,9 +2,13 @@ import React, { useState, useEffect, useRef, useContext } from 'react';
 import { User, Briefcase, GraduationCap, Award, Video, Image, Home, Mail, Phone, MapPin, Calendar, Download, Play, FileText, X, ChevronRight, ArrowLeft, Clock, ThumbsUp, MessageCircle, Share2, Linkedin, Twitter, Globe, CheckCircle, Users, TrendingUp, BookOpen, Target, Award as Trophy, Edit } from 'lucide-react';
 import './ViewProfile.css';
 import { AuthContext } from '../../../../context/AuthContext';
+import { useGetUserprofile } from '../../../../api/hooks';
 
 const ViewProfile = ({ onMenuClick, onBack }) => {
-  const { authUser } = useContext(AuthContext);
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+  const userId = storedUser?._id;
+  console.log("User ID:", userId);
+  const { data, isLoading} = useGetUserprofile(userId);
   const [activeSection, setActiveSection] = useState('overview');
   const [selectedImage, setSelectedImage] = useState(null);
   const [isLiked, setIsLiked] = useState(false);
@@ -31,7 +35,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
       </div>
     );
   }
-
+  const authUser = data?.data;
   console.log("datacoming", authUser);
   // Real profile data from authUser
   const profileData = {
