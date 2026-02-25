@@ -45,7 +45,14 @@ import './LandingPage.css';
 import { useAuth } from '../context/AuthContext';
 import Login from './Login';
 import Register from './Register';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import Antigravity from '../helpers/Antigravity';
+import ServiceCards from './ServiceCards';
+import AboutSection from './AboutSection';
+import ConsultingLanding from '../consulting-section';
+import { LandingHeader } from './subLandingPages/LandingHeader';
+
+
 
 const LandingPage = () => {
 
@@ -60,46 +67,7 @@ const LandingPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
 
 
-  const handleLogin = () => {
-    setShowLoginForm(true);
-  };
-
-  const handleRegister = () => {
-    setShowRegisterForm(true);
-  };
-
-  const handleCloseRegister = () => {
-    setShowRegisterForm(false);
-  };
-
-  const handleCloseLogin = () => {
-    setShowLoginForm(false);
-  };
-
-
-  const handleLoginSuccess = async (credentials, action = 'login') => {
-    console.log('handleLoginSuccess called with:', credentials, action);
-    try {
-      if (action === 'register') {
-        console.log('Calling register function...');
-        await register(credentials);
-        // Don't automatically log in after registration
-        // Just show the login page
-      } else {
-        console.log('Calling login function...');
-        await login(credentials);
-        handleCloseLogin();
-        handleCloseRegister();
-        navigate("/dashboard")
-      }
-
-    } catch (error) {
-      console.error('Login/Registration error:', error);
-      // Error is handled by the AuthContext with toast notifications
-      // Re-throw error so Register component can handle it properly
-      throw error;
-    }
-  };
+ 
   const [scrollY, setScrollY] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -108,11 +76,48 @@ const LandingPage = () => {
   const words = ['Connect', 'Collaborate', 'Elevate'];
   const images = [womenImage, menImage];
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+const handleLogin = () => {
+          setShowLoginForm(true);
+        };
+      
+        const handleRegister = () => {
+          setShowRegisterForm(true);
+        };
+      
+        const handleCloseRegister = () => {
+          setShowRegisterForm(false);
+        };
+      
+        const handleCloseLogin = () => {
+          setShowLoginForm(false);
+        };
+      
+      
+        const handleLoginSuccess = async (credentials, action = 'login') => {
+          console.log('handleLoginSuccess called with:', credentials, action);
+          try {
+            if (action === 'register') {
+              console.log('Calling register function...');
+              await register(credentials);
+              // Don't automatically log in after registration
+              // Just show the login page
+            } else {
+              console.log('Calling login function...');
+              await login(credentials);
+              handleCloseLogin();
+              handleCloseRegister();
+              navigate("/dashboard")
+            }
+      
+          } catch (error) {
+            console.error('Login/Registration error:', error);
+            // Error is handled by the AuthContext with toast notifications
+            // Re-throw error so Register component can handle it properly
+            throw error;
+          }
+        };
+        
+
 
   // Image rotation effect
   useEffect(() => {
@@ -241,6 +246,17 @@ const LandingPage = () => {
     { name: 'Emergency Medicine', icon: Ambulance }
   ];
 
+  
+
+  return(
+
+    <main >
+      
+      <LandingHeader />
+      <ConsultingLanding />
+          </main>
+  )
+
   return (
     <div className="dna-landing">
       {/* Animated Background */}
@@ -287,6 +303,25 @@ const LandingPage = () => {
       </header>
       {/* ===== Hero Section ===== */}
       <section className="hero">
+        <div style={{ width: '100%', height: '400px', position: 'relative' }}>
+  <Antigravity
+    count={300}
+    magnetRadius={6}
+    ringRadius={7}
+    waveSpeed={0.4}
+    waveAmplitude={1}
+    particleSize={1.5}
+    lerpSpeed={0.05}
+    color="#ff2929"
+    autoAnimate
+    particleVariance={1}
+    rotationSpeed={0}
+    depthFactor={1}
+    pulseSpeed={3}
+    particleShape="capsule"
+    fieldStrength={10}
+/>
+</div>
         <div className="hero-background">
           <img
             src={heroBackground}
@@ -347,6 +382,7 @@ const LandingPage = () => {
 
         </div>
       </section>
+      <AboutSection />
  {/* Features Section */}
       <section id="features" className="features-section">
         <div className="container">
@@ -428,6 +464,8 @@ const LandingPage = () => {
           </div>
         </div>
       </section>
+
+      <ServiceCards />
 
       {/* Membership Plans */}
       <section id="plans" className="pricing-section">
