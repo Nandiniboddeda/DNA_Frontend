@@ -1,7 +1,7 @@
 import { Users, UserPlus, MessageCircle, ArrowLeft } from "lucide-react";
 import './Network.css';
 
-const Connections = ({ getConnections, onBack }) => {
+const Connections = ({ getConnections, onBack, onMessage }) => {
 
 
     return (
@@ -12,7 +12,6 @@ const Connections = ({ getConnections, onBack }) => {
                     Back
                 </button>
             )}
-            <h2>Connections</h2>
             <div className="network-grid">
             {getConnections?.map((connection) => {
 
@@ -55,7 +54,8 @@ const Connections = ({ getConnections, onBack }) => {
                         </div>
                         <div className="network-actions">
                         <button
-                            className="network-btn message"                        >
+                            className="network-btn message"
+                            onClick={onMessage}                        >
                             Message
                         </button>
                     </div>

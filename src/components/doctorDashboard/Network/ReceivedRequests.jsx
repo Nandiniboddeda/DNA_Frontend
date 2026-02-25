@@ -24,7 +24,8 @@ const ReceivedRequests = ({
   }
 
   return (
-    <div className="received-requests-container">
+    <>
+      <div className="received-requests-container">
       {onBack && (
         <button className="received-requests-back-btn" onClick={onBack}>
           <ArrowLeft size={20} />
@@ -32,6 +33,7 @@ const ReceivedRequests = ({
         </button>
       )}
       <h2>Received Requests</h2>
+      <div className="network-grid">
       {receivedRequests.map((connection) => (
         <div key={connection._id} className="network-card">
 
@@ -62,7 +64,7 @@ const ReceivedRequests = ({
             </button>
 
             <button
-              className="network-btn message"
+              className="network-btn pending"
               onClick={() => onIgnore(connection._id)}
             >
               Ignore
@@ -71,7 +73,9 @@ const ReceivedRequests = ({
 
         </div>
       ))}
-    </div>
+      </div>
+      </div>
+      </>
   );
 };
 
