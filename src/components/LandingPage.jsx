@@ -46,7 +46,6 @@ import { useAuth } from '../context/AuthContext';
 import Login from './Login';
 import Register from './Register';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import Antigravity from '../helpers/Antigravity';
 import ServiceCards from './ServiceCards';
 import AboutSection from './AboutSection';
 import ConsultingLanding from '../consulting-section';
@@ -303,25 +302,7 @@ const handleLogin = () => {
       </header>
       {/* ===== Hero Section ===== */}
       <section className="hero">
-        <div style={{ width: '100%', height: '400px', position: 'relative' }}>
-  <Antigravity
-    count={300}
-    magnetRadius={6}
-    ringRadius={7}
-    waveSpeed={0.4}
-    waveAmplitude={1}
-    particleSize={1.5}
-    lerpSpeed={0.05}
-    color="#ff2929"
-    autoAnimate
-    particleVariance={1}
-    rotationSpeed={0}
-    depthFactor={1}
-    pulseSpeed={3}
-    particleShape="capsule"
-    fieldStrength={10}
-/>
-</div>
+
         <div className="hero-background">
           <img
             src={heroBackground}
