@@ -8,6 +8,8 @@ function AxiosInterceptor({children}){
     const[authErr,setAuthErr]=useState(false)
     const[adminErr,setAdminErr]=useState(false)
     const[userErr,setUserErr]=useState(false)
+    const location=window.location
+    console.log("locationnonnn",location)
 
     const navigate=useNavigate()
 
@@ -50,7 +52,14 @@ function AxiosInterceptor({children}){
         else if(adminErr){
             navigate("/landing")
         }
-        else navigate(-1)
+        else {
+            if(location.pathname.includes("admin")){
+                navigate("/admin")
+            }
+            else{
+                navigate("/landing")
+            }
+        }
         setAuthErr(false)
         setAdminErr(false)
         setUserErr(false)
@@ -59,7 +68,7 @@ function AxiosInterceptor({children}){
     return(
         <>
             {
-              authErr&&(  
+              (location.pathname!=="/landing")||(location.pathname!=="/admin/login")&&authErr&&(  
                 <div className="unauth-div">
                     <div className="unauth-popup">
                         <p>You are Unauthorised please login</p>

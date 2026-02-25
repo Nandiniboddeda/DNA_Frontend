@@ -1,11 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Users, Stethoscope, UserCircle, Activity, DollarSign, TrendingUp } from 'lucide-react';
 import './DashboardOverview.css';
 import useAdminUsers from '../../../hooks/AdminHook';
+import { useFetchHomePageData } from '../../../api/hooks';
+import { socket } from '../../../socket';
+import { useAuth } from '../../../context/AuthContext';
 
 const DashboardOverview = (props) => {
 
+        const [activeUsers,setActiveUsers]=useState(0)
+        const{access,setAccess}=useAuth()
+
+
     // const {users, loading} = useAdminUsers();
+        const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
 
     const [stats] = useState({
         totalUsers: 1247,
@@ -15,6 +23,26 @@ const DashboardOverview = (props) => {
         totalRevenue: 45890,
         monthlyRevenue: 12450
     });
+      useEffect(()=>{
+           socket.on("user-count",(res)=>{
+            console.log("coutttttt",res)
+            setActiveUsers(res?.count)
+        })
+    
+        return()=>{
+            socket.off("user-count")
+        }
+        
+       },[socket])
+
+        useEffect(()=>{
+        if(homePageData){
+            setAccess(homePageData?.data?.accessList)
+        }
+    },[homePageData])
+
+
+
 
     return (
         <div className="dna-overview-content">
@@ -25,7 +53,7 @@ const DashboardOverview = (props) => {
                     <div className="dna-overview-stat-info">
                         <h3>Total Users</h3>
                         <span className="dna-overview-stat-number">
-                            {props?.isFetchLoading ? "Loading..." : props?.usersCount}
+                            {isFetchLoading ? "Loading..." : homePageData?.data?.usersCount}
                         </span>
                     </div>
                 </div>
@@ -33,14 +61,14 @@ const DashboardOverview = (props) => {
                     <div className="dna-overview-stat-icon" style={{background: 'rgba(16, 185, 129, 0.1)'}}><UserCircle size={24} style={{color: '#10b981'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Active Users</h3>
-                        <span className="dna-overview-stat-number">{props.activeUsers.toLocaleString()}</span>
+                        <span className="dna-overview-stat-number">{activeUsers?.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">
                     <div className="dna-overview-stat-icon" style={{background: 'rgba(139, 92, 246, 0.1)'}}><Stethoscope size={24} style={{color: '#8b5cf6'}} /></div>
                     <div className="dna-overview-stat-info">
                         <h3>Total Doctors</h3>
-                        <span className="dna-overview-stat-number"> {props.isFetchLoading ? "Loading..." : props.membersCount}</span>
+                        <span className="dna-overview-stat-number"> {isFetchLoading ? "Loading..." : homePageData?.data?.membersCount}</span>
                     </div>
                 </div>
                 <div className="dna-overview-stat-card">

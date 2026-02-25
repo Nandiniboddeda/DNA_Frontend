@@ -15,11 +15,19 @@ import {
 } from 'lucide-react';
 import './EventDetail.css';
 import { googleMapsLink, handleEventTrailerUrl } from '../../helpers/eventHelpers';
+import { useDeleteEventRegistration, useRegisterEvent } from '../../api/hooks';
 
 const EventDetail = ({ event }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   console.log("event in eventDetailsss",event)
+
+
+  const{mutate:createRegistration,isPending:isRegisterLoading}=useRegisterEvent()
+  const{mutate:deleteRegistration,isPending:isDeleteLoading}=useDeleteEventRegistration()
+
+
+
   // If no event data is provided, show error
   useEffect(() => {
     if (!event) {
@@ -62,7 +70,11 @@ const EventDetail = ({ event }) => {
 
   const handleRegister = () => {
     // Implement registration logic
-    alert('Registration feature coming soon!');
+    const payload={
+      eventId:event._id,
+      organiserId:event.organisedBy
+    }
+    createRegistration(payload)
   };
 
   if (loading) {
@@ -235,10 +247,14 @@ const EventDetail = ({ event }) => {
               <Users size={20} />
               <span>{event.noOfAttendees} Attendees</span>
             </div>
+            {event.isRegistered?<button className="register-btn">
+              <Ticket size={20} />
+              Already Registered
+            </button>:
             <button onClick={handleRegister} className="register-btn">
               <Ticket size={20} />
-              Register Now
-            </button>
+              {isRegisterLoading?"Loading...":"Register Now"}
+            </button>}
           </div>
 
           {/* Quick Info */}

@@ -3,14 +3,22 @@ import { Calendar, Clock, Users, MapPin, Filter, Search, ArrowLeft, X } from 'lu
 import './EventsPage.css';
 import EventCard from '../../eventCard/EventCard';
 import EventDetail from '../../eventCard/EventDetail';
+import { useAuth } from '../../../context/AuthContext';
+import { useSearchParams } from 'react-router-dom';
+import { eventsFieldNameMapping } from '../../../helpers/models';
 
-export const EventsPage = ({ eventType, events, onBack }) => {
+export const EventsPage = ({onBack }) => {
+
+
+   const { upcomingEvents,currentEvents,pastEvents } = useAuth()
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
-  const [filteredEvents,setFilteredEvents]=useState(events)
+  const[eventType,setEventType]=useState(null)
+  const [filteredEvents,setFilteredEvents]=useState([])
   const [selectedEvent, setSelectedEvent] = useState(null);
-console.log("Events in Events page",events)
+
+  const[searchParams,setSearchParams]=useSearchParams();
 
   const getEventTypeColor = (type) => {
     const colors = {
@@ -54,6 +62,19 @@ console.log("Events in Events page",events)
   // )},[upcomingEvents])
 
 
+  useEffect(()=>{
+      if(eventType==="currentEvents") setFilteredEvents(currentEvents)
+      if(eventType==="pastEvents") setFilteredEvents(pastEvents)
+      if(eventType==="upcomingEvents") setFilteredEvents(upcomingEvents)
+  },[eventType])
+
+  useEffect(()=>{
+    setEventType(searchParams.get("eventsType"))
+  },[searchParams])
+
+  console.log("filterddd eventsss",eventType,filteredEvents,{currentEvents},{upcomingEvents})
+
+
   return (
     <div className="events-container">
       {onBack && (
@@ -63,8 +84,8 @@ console.log("Events in Events page",events)
         </button>
       )}
       <div className="events-header">
-        <h1>{eventType}</h1>
-        <p>Manage and view your {eventType} and appointments</p>
+        <h1>{eventsFieldNameMapping[eventType]}</h1>
+        <p>Manage and view your {eventsFieldNameMapping[eventType]} and appointments</p>
       </div>
 
       <div className="events-controls">

@@ -9,53 +9,14 @@
 }
 
 /* Doctor Dashboard Container and Sidebar Styles */
-.dashboard-container {
-  min-height: 100vh;
-  background: #FFFFFF;
-  display: flex;
-}
 
-.dashboard-sidebar {
-  width: 256px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  height: 100vh;
-  background: #FFFFFF;
-  border-right: 1px solid #E5E5E5;
-  box-shadow: 4px 0 6px -1px rgba(0, 0, 0, 0.1);
-  z-index: 40;
-}
-
-.dashboard-sidebar-header {
-  padding: 16px;
-  border-bottom: 1px solid #E5E5E5;
-}
-
-.dashboard-logo-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.dna-logo-img {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
-
-.dashboard-logo-text {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #1F2937;
-}
-
-.dashboard-main {
-  flex: 1;
-  margin-left: 256px;
-  display: flex;
-  flex-direction: column;
-}
+    .dashboard-main {
+    margin-left: 20vw;
+    margin-top: 80px;
+    width: 80vw;
+    display: flex;
+    flex-direction: column;
+    }
 
 /* Doctor Dashboard Header Styles */
 .dashboard-header {
@@ -110,7 +71,9 @@
 }
 
 .dashboard-content {
-  flex: 1;
+  /* flex: 1; */
+  /* margin-left: 20vw; */
+  width: 80vw;
   padding: 24px;
   background: #F9FAFB;
   position: relative;

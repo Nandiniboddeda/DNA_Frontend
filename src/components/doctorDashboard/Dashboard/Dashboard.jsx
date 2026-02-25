@@ -13,7 +13,6 @@ import Notifications from '../Settings/Notifications/Notifications';
 import Security from '../Settings/Security/Security';
 import CompactProfileWidget from './CompactProfileWidget/CompactProfileWidget';
 import { FileText, Menu, X, Users, Calendar, User, Settings as SettingsIcon, Loader } from 'lucide-react';
-import './Dashboard.css';
 import { useFetchMemberHomePageData, useGetAllEvents, useGetAllUsersInUserDashboard } from '../../../api/hooks';
 import { useContext } from 'react';
 import { useAuth } from '../../../context/AuthContext';
@@ -26,6 +25,7 @@ import { EventsPage } from '../Events/EventsPage';
 import useUserHook from '../../../hooks/UserHook';
 import { welcomeMessages } from '../../../helpers/models';
 import { socket } from '../../../socket';
+import './Dashboard.css';
 
 
 const Dashboard = () => {
@@ -47,9 +47,6 @@ const Dashboard = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
 
   useEffect(() => {
 
@@ -134,57 +131,8 @@ const Dashboard = () => {
  
 
   return (
-    <div className="dashboard-container">
-      {/* Mobile Menu Toggle */}
-      <button
-        className="mobile-menu-toggle"
-        onClick={toggleMobileMenu}
-        aria-label="Toggle menu"
-      >
-        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Sidebar Navigation */}
-      <div className={`dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
-        <div className="dashboard-sidebar-header">
-          <div className="dashboard-logo-container">
-            <DNALogo size={42} />
-            <span className="dashboard-logo-text">Doctors Network Alliance</span>
-          </div>
-        </div>
-        <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="mobile-menu-overlay"
-          onClick={toggleMobileMenu}
-        />
-      )}
-
-      {/* Main Content Area */}
-      <div className="dashboard-main">
-        {/* Top Header */}
-        <header className="dashboard-header">
-          <div className="dashboard-header-content">
-            <div className="dashboard-header-left">
-              <h1 className="dashboard-title">{activeMenuItem}
-              </h1>              
-              <p className="dashboard-subtitle">
-                {welcomeMessages[welMsgType]}
-              </p>
-            </div>
-
-            <div className="dashboard-header-right">
-              <NotificationIcon />
-              <ProfileIcon onMenuClick={handleMenuClick} />
-            </div>
-          </div>
-        </header>
-
-        {/* Dashboard Content */}
-        <main className="dashboard-content">
+     
+        <main>
           {activeMenuItem === 'Dashboard' && (
             <div className="dashboard-section">
               {/* Stats Grid */}
@@ -267,7 +215,7 @@ const Dashboard = () => {
             </div>
           )}
 
-          {activeMenuItem === 'Events' && <Events onMenuClick={handleMenuClick} />}
+          {/* {activeMenuItem === 'Events' && <Events onMenuClick={handleMenuClick} />}
           {activeMenuItem === 'Events > Upcoming' && <EventsPage eventType={"Upcoming"} events={upcomingEvents} />}
           {activeMenuItem === 'Events > Past Events' && <EventsPage eventType={"Past"} events={pastEvents} />}
           {activeMenuItem === 'Events > Current Events' && <EventsPage eventType={"Current"} events={currentEvents} />}
@@ -295,10 +243,9 @@ const Dashboard = () => {
                 <h2 className="dashboard-empty-title">{activeMenuItem}</h2>
                 <p className="dashboard-empty-text">This section is under development. Check back soon!</p>
               </div>
-            )}
+            )} */}
         </main>
-      </div>
-    </div>
+    
   );
 };
 

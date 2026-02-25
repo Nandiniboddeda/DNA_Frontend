@@ -1,38 +1,37 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-    createEvent,
-    deleteEvent,
-    fetchEvents,
-    getAllEvents,
-    updateEvent,
-    getAllUsersInUserDashboard,
-    deleteUserInAdmin,
-    getAllUsers,
-    blockUserInAdmin,
-    adminLogin,
-    getHomePageData,
-    getAllRoles,
-    addRole,
-    deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
-    paymentDetails,
-    getPaymentUsers,
-    getAllUsersByAdmin,
-    createUser,
-    deleteUser,
-    updateRole,
-    getMemberHomePageData,
-    updateUser,
-    updateMemberRole,
-    paymentVerified,
-    paymentMail,
-    getUserDetails,
-    updateMemberFromAdmin,
-    getFindDoctors,
-    getViewProfile,
-    getUserProfile,
-    userLogin,
-    updateProfileApi
-} from "./routes";
+import { createEvent,
+     deleteEvent,
+      fetchEvents,
+      getAllEvents,
+      updateEvent,
+     getAllUsersInUserDashboard, 
+     deleteUserInAdmin,
+     getAllUsers,
+     blockUserInAdmin,
+      adminLogin, 
+      getHomePageData, 
+      getAllRoles,
+      addRole,
+      deleteRole, sendRequest, getPendingRequests, acceptRequest, getAllConnections,
+      paymentDetails,
+      getPaymentUsers,
+      getAllUsersByAdmin,
+      createUser,
+      deleteUser,
+      updateRole,
+      getMemberHomePageData,
+      updateUser,
+      updateMemberRole,
+      paymentVerified,
+      paymentMail,
+      getUserDetails,
+      updateMemberFromAdmin,
+      getFindDoctors,
+      getViewProfile,
+      registerEvent,
+      deRegisterEvent, userLogin,    getUserProfile,
+
+    updateProfileApi} from "./routes";
 import { toast } from "react-toastify";
 import axiosInstance from "../axiosInstance";
 
@@ -69,10 +68,11 @@ export function useFetchHomePageData() {
 
 export function useFetchMemberHomePageData() {
     return useQuery({
-        queryFn: () => getMemberHomePageData(),
-        refetchOnWindowFocus: false,
-        onSuccess: (res) => {
-            console.log("Fetched member Home Page Data", res)
+        queryKey:["membersHomePageData"],
+        queryFn:()=>getMemberHomePageData(),
+        refetchOnWindowFocus:false,
+        onSuccess:(res)=>{
+            console.log("Fetched member Home Page Data",res)
         },
         onError: (err) => {
             console.log("Error in member Home Page Data", err)
@@ -101,8 +101,10 @@ export function useCreateEvent() {
     })
 }
 
-export function useDeleteEvent() {
-    const queryClient = useQueryClient()
+
+
+export function useDeleteEvent(){
+    const queryClient=useQueryClient()
     return useMutation({
         queryKey: ["deleteEvent"],
         mutationFn: (eventId) => deleteEvent(eventId),
@@ -112,8 +114,31 @@ export function useDeleteEvent() {
     })
 }
 
-export function useUpdateEvent() {
-    const queryClient = useQueryClient()
+
+export function useRegisterEvent(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        queryKey:["registerEvent"],
+        mutationFn:(body)=>registerEvent(body),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["membersHomePageData"]})
+        }
+    })
+}
+
+export function useDeleteEventRegistration(){
+    const queryClient=useQueryClient()
+    return useMutation({
+        queryKey:["deleteEventRegistartion"],
+        mutationFn:(body)=>deRegisterEvent(body),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:["membersHomePageData"]})
+        }
+    })
+}
+
+export function useUpdateEvent(){
+    const queryClient=useQueryClient()
     return useMutation({
         queryKey: ["updateEvent"],
         mutationFn: ({ eventId, body }) => updateEvent(eventId, body),

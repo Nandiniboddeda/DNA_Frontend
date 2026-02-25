@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import './NavigationMenu.css';
 import { hasAccess } from '../../../helpers/checkAccess';
+import { Link } from 'react-router-dom';
 
 const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   const [submenuPosition, setSubmenuPosition] = useState(null);
@@ -19,42 +20,46 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       icon: LayoutDashboard,
       badge: null,
       subItems: [],
-      accessName:"*"
+      accessName:"*",
+      path:"/dashboard"
     },
     {
       name: 'Events',
       icon: Calendar,
       badge: null,
       subItems: [
-        { name: 'Past Events', badge: null },
-        { name: 'Current Events', badge: null },
-        { name: 'Upcoming', badge: null },
+        { name: 'Past Events', badge: null,path:"/eventsPage?eventsType=pastEvents" },
+        { name: 'Current Events', badge: null,path:"/eventsPage?eventsType=currentEvents" },
+        { name: 'Upcoming', badge: null,path:"/eventsPage?eventsType=upcomingEvents" },
       ],
-      accessName:"events:read"
+      accessName:"events:read",
+      path:"/events"
     },
     {
       name: 'Network',
       icon: Users,
       badge: null,
       subItems: [
-        { name: 'Connections', badge: null },
-        { name: 'Find Doctors', badge: null },
-        { name: 'Pending Requests', badge: null },
-        { name: 'Request Received', badge: null },
+        { name: 'Connections', badge: null ,path:"/network?initialValue=connections"},
+        { name: 'Find Doctors', badge: null ,path:"/network?initialValue=find-doctors"},
+        { name: 'Pending Requests', badge: null,path:"/network?initialValue=pendingRequests" },
+        { name: 'Request Received', badge: null ,path:"/network?initialValue=requestRecieved"},
       ]   ,
-      accessName:"network:read"
+      accessName:"network:read",
+      path:"/network"
     },
     {
       name: 'Settings',
       icon: Settings,
       badge: null,
       subItems: [
-        { name: 'Profile', badge: null },
-        { name: 'Privacy', badge: null },
-        { name: 'Notifications', badge: null },
-        { name: 'Security', badge: null }
+        { name: 'Profile', badge: null ,path:"/profile"},
+        { name: 'Privacy', badge: null ,path:"/privacy"},
+        { name: 'Notifications', badge: null,path:"/notifications" },
+        { name: 'Security', badge: null,path:"/security" }
       ],
-      accessName:"settings:read"
+      accessName:"settings:read",
+      path:"/settings"
     }
   ];
 
@@ -104,31 +109,35 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
             
             return (
               <li key={item.name} onMouseEnter={(e) => handleMenuItemHover(e, item.name)} onMouseLeave={handleMouseLeave}>
-                {hasAccess(item?.accessName)&&<button
-                  onClick={() => onItemClick(item.name)}
-                  className={`navigation-main-item ${
-                    isActive(item.name) ? 'active' : ''
-                  } bg-transparent border-0 font-medium py-2 px-3 rounded-lg transition-all duration-300  hover:bg-opacity-10 hover:shadow-lg hover:shadow-white/10 hover:scale-105 active:scale-95 flex items-center justify-between w-full text-left`}
-                >
-                  <div className="navigation-item-content flex items-center gap-3">
-                    <Icon className="navigation-item-icon w-5 h-5  transition-colors duration-300" />
-                    <span className="navigation-item-text text-sm ">{item.name}</span>
-                  </div>
-                  
-                  <div className="navigation-item-right flex items-center gap-2">
-                    {item.badge && (
-                      <span className="navigation-badge bg-red-500 bg-opacity-20  text-xs px-2 py-1 rounded-full border border-red-500 border-opacity-30">
-                        {item.badge}
-                      </span>
-                    )}
+                {hasAccess(item?.accessName)&&
+                <Link to={item?.path}>
+                  <button
+                    onClick={() => onItemClick(item.name)}
+                    className={`navigation-main-item ${
+                      isActive(item.name) ? 'active' : ''
+                    } bg-transparent border-0 font-medium py-2 px-3 rounded-lg transition-all duration-300  hover:bg-opacity-10 hover:shadow-lg hover:shadow-white/10 hover:scale-105 active:scale-95 flex items-center justify-between w-full text-left`}
+                  >
+                    <div className="navigation-item-content flex items-center gap-3">
+                      <Icon className="navigation-item-icon w-5 h-5  transition-colors duration-300" />
+                      <span className="navigation-item-text text-sm ">{item.name}</span>
+                    </div>
                     
-                    {hasSubItems && (
-                      <ChevronDown 
-                        className={`navigation-chevron w-4 h-4  transition-all duration-300 hover:text-red-400`} 
-                      />
-                    )}
-                  </div>
-                </button>}
+                    <div className="navigation-item-right flex items-center gap-2">
+                      {item.badge && (
+                        <span className="navigation-badge bg-red-500 bg-opacity-20  text-xs px-2 py-1 rounded-full border border-red-500 border-opacity-30">
+                          {item.badge}
+                        </span>
+                      )}
+                      
+                      {hasSubItems && (
+                        <ChevronDown 
+                          className={`navigation-chevron w-4 h-4  transition-all duration-300 hover:text-red-400`} 
+                        />
+                      )}
+                    </div>
+                  </button>
+                </Link>
+                }
                 
                 {hasSubItems && hoveredItem === item.name && (
                   <ul 
@@ -146,19 +155,21 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                   >
                     {item.subItems.map((subItem) => (
                       <li key={subItem.name}>
-                        <button
-                          onClick={() => handleItemClick(subItem.name, true, item.name)}
-                          className={`navigation-submenu-item ${
-                            isActive(subItem.name, true, item.name) ? 'active' : ''
-                          }`}
-                        >
-                          <span className="navigation-submenu-text">{subItem.name}</span>
-                          {subItem.badge && (
-                            <span className="navigation-submenu-badge bg-red-500 bg-opacity-20 text-xs px-2 py-1 rounded-full border border-red-500 border-opacity-30">
-                              {subItem.badge}
-                            </span>
-                          )}
-                        </button>
+                        <Link to={subItem?.path}>
+                          <button
+                            onClick={() => handleItemClick(subItem.name, true, item.name)}
+                            className={`navigation-submenu-item ${
+                              isActive(subItem.name, true, item.name) ? 'active' : ''
+                            }`}
+                          >
+                            <span className="navigation-submenu-text">{subItem.name}</span>
+                            {subItem.badge && (
+                              <span className="navigation-submenu-badge bg-red-500 bg-opacity-20 text-xs px-2 py-1 rounded-full border border-red-500 border-opacity-30">
+                                {subItem.badge}
+                              </span>
+                            )}
+                          </button>
+                        </Link>
                       </li>
                     ))}
                   </ul>

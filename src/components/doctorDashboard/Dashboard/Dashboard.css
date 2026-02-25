@@ -38,12 +38,12 @@
 }
 
 .dashboard-sidebar {
-  width: 256px;
+  width: 10vw;
   position: fixed;
   left: 0;
   top: 0;
   height: 100vh;
-  background: #FFFFFF;
+  background: #da2a2a;
   border-right: 1px solid #E5E5E5;
   box-shadow: 4px 0 6px -1px rgba(0, 0, 0, 0.1);
   z-index: 40;
@@ -76,49 +76,14 @@
   overflow: hidden;
 }
 
-.dashboard-header {
-  background: #FFFFFF;
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
-  border-bottom: 1px solid #E5E5E5;
-  position: sticky;
-  top: 0;
-  z-index: 30;
-}
 
-.dashboard-header-content {
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.dashboard-header-left {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  text-align: left !important;
-}
-
-.dashboard-title {
-  text-align: left !important;
-}
-
-.dashboard-subtitle {
-  text-align: left !important;
-}
-
-.dashboard-header-right {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 0px;
-}
 
 .dashboard-content {
   padding: 24px;
   flex: 1;
   background: #FFFFFF;
-  height: calc(100vh - 80px);
+  height: calc(100vh - 100px);
+  margin-top: 20px;
   overflow-y: auto;
   position: relative;
 }
