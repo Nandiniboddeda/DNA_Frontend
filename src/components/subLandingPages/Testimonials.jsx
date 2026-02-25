@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-// import './testimonials.css';
+import './Testimonials.css';
 import { LandingHeader } from './LandingHeader';
 import LandingHero from './LandingHero';
 // ── 5 doctor section images — replaced with Unsplash URLs (800×600 crop) ──────

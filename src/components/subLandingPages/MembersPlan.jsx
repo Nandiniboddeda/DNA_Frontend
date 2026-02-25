@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle, Target } from 'lucide-react';
-import './membersPlan.css';
+import './MembersPlan.css';
 import { LandingHeader } from './LandingHeader';
 import Footer from '../../consulting-section/components/Footer';
 import LandingHero from './LandingHero';

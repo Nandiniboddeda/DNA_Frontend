@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import './features.css';
+import './Features.css';
 import Footer from '../../consulting-section/components/Footer';
 import { LandingHeader } from './LandingHeader';
 import LandingHero from './LandingHero';
