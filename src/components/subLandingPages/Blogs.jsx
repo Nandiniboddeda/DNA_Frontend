@@ -1,6 +1,6 @@
 import React from 'react';
 import { Clock } from 'lucide-react';
-import './blogs.css';
+import './Blogs.css';
 import { LandingHeader } from './LandingHeader';
 import Footer from '../../consulting-section/components/Footer';
 
