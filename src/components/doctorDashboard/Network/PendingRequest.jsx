@@ -6,8 +6,10 @@ const PendingRequest = ({
     isLoading,
     onAccept,
     onIgnore,
-    onBack
+    onBack,
+    onMessage
 }) => {
+
     console.log("Pending Requests in Component:", pendingRequests);
     if (isLoading) {
         return <div className="network-loading">Loading...</div>;
@@ -23,7 +25,8 @@ const PendingRequest = ({
     }
 
     return (
-        <div className="pending-requests-container">
+        <>
+            <div className="pending-requests-container">
             {onBack && (
                 <button className="pending-requests-back-btn" onClick={onBack}>
                     <ArrowLeft size={20} />
@@ -31,6 +34,7 @@ const PendingRequest = ({
                 </button>
             )}
             <h2>Pending Requests</h2>
+            <div className="network-grid">
             {pendingRequests.map((connection) => (
                 <div key={connection._id} className="network-card">
 
@@ -60,14 +64,17 @@ const PendingRequest = ({
                         
 
                         <button
-                            className="network-btn message"                        >
+                            className="network-btn message"
+                            onClick={onMessage}                        >
                             Message
                         </button>
                     </div>
 
                 </div>
             ))}
-        </div>
+            </div>
+            </div>
+        </>
     );
 };
 

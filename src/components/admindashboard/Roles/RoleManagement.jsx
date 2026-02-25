@@ -174,7 +174,7 @@ const RoleManagement = ({ onBack }) => {
                                 <div className="role-permissions">
                                     <h4>Permissions:</h4>
                                     <div className="permissions-list">
-                                        {role.access.map(permId => {
+                                        {role.access.slice(0, 4).map(permId => {
                                             const permission = availablePermissions.find(p => p.id === permId);
                                             return  (
                                                 <span key={permId} className="permission-tag">
@@ -182,6 +182,14 @@ const RoleManagement = ({ onBack }) => {
                                                 </span>
                                             );
                                         })}
+                                        {role.access.length > 4 && (
+                                            <button 
+                                                className="view-more-btn"
+                                                onClick={() => openEditModal(role)}
+                                            >
+                                                +{role.access.length - 4} More
+                                            </button>
+                                        )}
                                     </div>
                                 </div>
                             </div>

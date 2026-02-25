@@ -3,7 +3,7 @@ import './Network.css';
 import { useState } from "react";
 import { useGetViewProfile } from "../../../api/hooks";
 
-const Connections = ({ getConnections, onBack, onProfileView }) => {
+const Connections = ({ getConnections, onBack, onMessage, onProfileView }) => {
 
     const [selectedUserId, setSelectedUserId] = useState("");
     const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
@@ -32,7 +32,6 @@ const Connections = ({ getConnections, onBack, onProfileView }) => {
                     Back
                 </button>
             )}
-            <h2>Connections</h2>
             <div className="network-grid">
                 {getConnections?.map((connection) => {
 
@@ -66,30 +65,22 @@ const Connections = ({ getConnections, onBack, onProfileView }) => {
                                     )}
                                 </div>
 
-                                <div className="network-user-info">
-                                    <h3>{fullName}</h3>
-                                    <p className="network-designation">
-                                        {designation}
-                                    </p>
-                                </div>
-                                <div className="network-card-actions">
-                                    <button
-                                        className="network-btn view-profile"
-                                        onClick={() => handleViewProfile(connection)}
-                                    >
-                                        View Profile
-                                    </button>
-                                </div>
-                            </div>
-                            <div className="network-actions">
-                                <button
-                                    className="network-btn message"                        >
-                                    Message
-                                </button>
+                            <div className="network-user-info">
+                                <h3>{fullName}</h3>
+                                <p className="network-designation">
+                                    {designation}
+                                </p>
                             </div>
                         </div>
-                    );
-                })}
+                        <div className="network-actions">
+                        <button
+                            className="network-btn message"                        >
+                            Message
+                        </button>
+                    </div>
+                    </div>
+                );
+            })}
             </div>
         </div>
     );

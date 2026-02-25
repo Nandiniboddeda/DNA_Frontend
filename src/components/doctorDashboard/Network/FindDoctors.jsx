@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react";
 import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
 
-const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
+const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage }) => {
 
     console.log("FindDoctors component received findDoctors:", findDoctors);
     console.log("FindDoctors component received onProfileView:", onProfileView);
@@ -101,7 +101,7 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack }) => {
               Connect
             </button>
 
-              <button className="network-btn message">
+              <button className="network-btn message" onClick={onMessage}>
                 <MessageCircle />
                 Message
               </button>

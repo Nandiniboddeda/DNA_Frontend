@@ -8,6 +8,7 @@ import Connections from './Connections';
 import PendingRequest from './PendingRequest';
 import ReceivedRequests from './ReceivedRequests';
 import NetworkProfileView from './NetworkProfileView';
+import ComingSoonPopup from './ComingSoonPopup';
 
 const Network = ({ onBack, initialTab = 'connections' }) => {
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -17,6 +18,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
   const [pendingRequests, setPendingRequests] = useState([]);
   const [showProfile, setShowProfile] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [showComingSoon, setShowComingSoon] = useState(false);
   const { data: users, isLoading: isFetchLoading } = useGetFindDoctor();
   const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
@@ -88,6 +90,10 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
     setSelectedUser(null);
   };
 
+  const handleMessage = () => {
+    setShowComingSoon(true);
+  };
+
   useEffect(() => {
     console.log("Pending Requests1:", pendingData);
     const userId = JSON.parse(localStorage.getItem("user"))?._id;
@@ -151,6 +157,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
             authUser={authUser}
             isLoading={isFetchLoading}
             onProfileView={handleProfileView}
+            onMessage={handleMessage}
           />
         )
       case 'pendingRequests':
@@ -160,6 +167,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
             isLoading={isPendingLoading}
             onAccept={handleAccept}
             onIgnore={handleIgnore}
+            onMessage={handleMessage}
           />
         )
       case 'requestReceived':
@@ -246,6 +254,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
           </div>
         </div>
       )}
+      <ComingSoonPopup isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </div>
   );
 };
