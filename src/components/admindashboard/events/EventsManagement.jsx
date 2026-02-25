@@ -15,15 +15,16 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
     const[selectedEvent,setSelectedEvent]=useState(null)
     const[isViewingEvent,setIsViewingEvent]=useState(false)
     const[hasModalOpen, setHasModalOpen] = useState(false)
+    const[showDeleteConfirm, setShowDeleteConfirm] = useState(null)
 
     // Track modal state for opacity effect
     useEffect(() => {
-        setHasModalOpen(showCreateModal || isViewingEvent);
+        setHasModalOpen(showCreateModal || isViewingEvent || showDeleteConfirm);
         if (onModalStateChange) {
-            onModalStateChange(showCreateModal || isViewingEvent);
+            onModalStateChange(showCreateModal || isViewingEvent || showDeleteConfirm);
         }
-        console.log('Modal state changed:', { showCreateModal, isViewingEvent, hasModalOpen: showCreateModal || isViewingEvent });
-    }, [showCreateModal, isViewingEvent, onModalStateChange]);
+        console.log('Modal state changed:', { showCreateModal, isViewingEvent, hasModalOpen: showCreateModal || isViewingEvent || showDeleteConfirm });
+    }, [showCreateModal, isViewingEvent, showDeleteConfirm, onModalStateChange]);
 
 
 
@@ -57,13 +58,16 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
     };
 
     const handleEventDelete = (eventId) => {
-        const confirmDelete = window.confirm('Are you sure you want to delete this event?');
-        setDeleteEventId(eventId)
-        if (confirmDelete) {
-            // setEvents(events.filter(event => event.id !== eventId));
-            // alert('Event deleted successfully!');
-            deleteEvent(eventId)
-        }
+        setShowDeleteConfirm(eventId);
+    };
+
+    const handleConfirmDelete = () => {
+        deleteEvent(showDeleteConfirm);
+        setShowDeleteConfirm(null);
+    };
+
+    const handleCancelDelete = () => {
+        setShowDeleteConfirm(null);
     };
 
     const handleUpdateEvent=async(newEvent)=>{
@@ -128,6 +132,34 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
                         isDeleteLoading={isDeleteLoading}
                         deleteEventId={deleteEventId}
                     />
+                </div>
+            )}
+
+            {/* Delete Confirmation Modal */}
+            {showDeleteConfirm && (
+                <div className="dna-events-confirm-overlay">
+                    <div className="dna-events-confirm-modal">
+                        <div className="dna-events-confirm-content">
+                            <h3>Delete Event</h3>
+                            <p>Are you sure you want to delete this event?</p>
+
+                            <div className="dna-events-confirm-actions">
+                                <button
+                                    className="dna-events-confirm-btn dna-events-confirm-yes"
+                                    onClick={handleConfirmDelete}
+                                >
+                                    Yes
+                                </button>
+
+                                <button
+                                    className="dna-events-confirm-btn dna-events-confirm-no"
+                                    onClick={handleCancelDelete}
+                                >
+                                    No
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>

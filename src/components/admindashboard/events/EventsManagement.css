@@ -53,6 +53,84 @@
     margin: 0;
 }
 
+/* Confirmation Modal */
+.dna-events-confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    padding: 20px;
+}
+
+.dna-events-confirm-modal {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+    animation: slideUp 0.4s ease;
+    position: relative;
+}
+
+.dna-events-confirm-content h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.dna-events-confirm-content p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.dna-events-confirm-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.dna-events-confirm-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.dna-events-confirm-yes {
+    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+    color: white;
+}
+
+.dna-events-confirm-yes:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(177, 18, 38, 0.3);
+}
+
+.dna-events-confirm-no {
+    background: #6c757d;
+    color: white;
+}
+
+.dna-events-confirm-no:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .dna-events-page-header {
@@ -68,5 +146,101 @@
     
     .dna-events-header-right {
         width: 100%;
+    }
+
+    /* Responsive Modal Styles */
+    .dna-events-confirm-overlay {
+        padding: 15px;
+    }
+    
+    .dna-events-confirm-modal {
+        width: 95%;
+        max-width: 350px;
+        padding: 1.5rem;
+        margin: 0;
+    }
+    
+    .dna-events-confirm-content h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .dna-events-confirm-content p {
+        font-size: 0.9rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.4;
+    }
+    
+    .dna-events-confirm-actions {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: stretch;
+    }
+    
+    .dna-events-confirm-btn {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        order: 2;
+    }
+    
+    .dna-events-confirm-yes {
+        order: 1;
+        background: #dc2626;
+    }
+    
+    .dna-events-confirm-no {
+        order: 3;
+    }
+}
+
+@media (max-width: 480px) {
+    .dna-events-confirm-overlay {
+        padding: 10px;
+    }
+    
+    .dna-events-confirm-modal {
+        width: 98%;
+        max-width: 300px;
+        padding: 1rem;
+        border-radius: 8px;
+    }
+    
+    .dna-events-confirm-content h3 {
+        font-size: 1rem;
+        margin-bottom: 0.6rem;
+    }
+    
+    .dna-events-confirm-content p {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+    
+    .dna-events-confirm-btn {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.85rem;
+        border-radius: 6px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
     }
 }
