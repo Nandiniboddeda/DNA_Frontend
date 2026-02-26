@@ -18,10 +18,22 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
   const [activeTab, setActiveTab] = useState('about');
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const sidebarRef = useRef(null);
   const [ profileImage, setProfileImage] = useState('');
 
-  // Check if user data exists
+  // Detect screen size changes
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const showSection = (sectionId) => {
+    return isMobile || activeSection === sectionId;
+  };
    const authUser = data?.data;
   if (!authUser) {
     return (
@@ -266,7 +278,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
           </div>
         </div>
         {/* Overview Section */}
-        {activeSection === 'overview' && (
+        {showSection('overview') && (
           <section id="overview" className="content-section">
             <div className="section-header">
               <div className="profile-header-row">
@@ -359,7 +371,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
         )}
 
         {/* About Section */}
-        {activeSection === 'about' && (
+        {showSection('about') && (
           <section id="about" className="content-section">
             <div className="section-header">
               <User size={32} />
@@ -408,7 +420,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
         )}
 
         {/* Experience Section */}
-        {activeSection === 'experience' && (
+        {showSection('experience') && (
           <section id="experience" className="content-section">
             <div className="section-header">
               <Briefcase size={32} />
@@ -442,7 +454,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
         )}
 
         {/* Education Section */}
-        {activeSection === 'education' && (
+        {showSection('education') && (
           <section id="education" className="content-section">
             <div className="section-header">
               <GraduationCap size={32} />
@@ -475,7 +487,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
         )}
 
         {/* Achievements Section */}
-        {activeSection === 'achievements' && (
+        {showSection('achievements') && (
           <section id="achievements" className="content-section">
             <div className="section-header">
               <Award size={32} />
@@ -507,7 +519,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
         )}
 
         {/* Videos Section */}
-        {activeSection === 'videos' && (
+        {showSection('videos') && (
           <section id="videos" className="content-section">
             <div className="section-header">
               <Video size={32} />
@@ -553,7 +565,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
         )}
 
         {/* Gallery Section */}
-        {activeSection === 'gallery' && (
+        {showSection('gallery') && (
           <section id="gallery" className="content-section">
             <div className="section-header">
               <Image size={32} />

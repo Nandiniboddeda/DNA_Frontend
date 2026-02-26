@@ -156,12 +156,10 @@ const Dashboard = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="mobile-menu-overlay"
-          onClick={toggleMobileMenu}
-        />
-      )}
+      <div
+        className={`mobile-menu-overlay ${isMobileMenuOpen ? 'active' : ''}`}
+        onClick={toggleMobileMenu}
+      />
 
       {/* Main Content Area */}
       <div className="dashboard-main">

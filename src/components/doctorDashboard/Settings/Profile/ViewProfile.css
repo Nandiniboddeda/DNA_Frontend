@@ -1261,11 +1261,13 @@
 
 .main-content {
   flex: 1;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: #f8fafc;
   max-width: 65%;
   margin: 0 auto;
   margin-right: 127px;
+  height: calc(100vh - 200px);
 }
 
 /* Main Content Only - No Sidebar */
@@ -2475,227 +2477,402 @@
 /* Responsive Design */
 
 @media (max-width: 1024px) {
-
   .view-profile-container {
-
     flex-direction: column;
-
   }
-
-
 
   .sidebar {
-
     width: 100%;
-
     height: auto;
-
     position: relative;
-
     border-right: none;
-
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
   }
-
-
 
   .main-content {
-
     padding: 2rem;
-
   }
-
-
 
   .overview-grid,
-
   .education-grid,
-
   .achievements-grid,
-
   .videos-grid {
-
     grid-template-columns: 1fr;
-
   }
-
 }
-
-
 
 @media (max-width: 768px) {
-
-  .profile-header-row {
-
+  .view-profile-container {
     flex-direction: column;
-
-    gap: 2rem;
-
+    overflow-y: auto;
   }
-
-
-
-  .sidebar-header {
-
-    flex-direction: column;
-
-    text-align: center;
-
-    gap: 1rem;
-
-  }
-
-
-
-  .intro-video-container {
-
-    max-width: 100%;
-
-  }
-
-
-
-  .video-player {
-
-    max-width: 300px;
-
-  }
-
-
-
-  .video-iframe,
-
-  .video-element {
-
-    height: 280px;
-
-  }
-
-
-
-  .main-content {
-
-    padding: 1.5rem;
-
-  }
-
-
-
-  .overview-grid {
-
-    grid-template-columns: repeat(2, 1fr);
-
-  }
-
-
-
-  .section-title {
-
-    font-size: 2rem;
-
-  }
-
-
-
-  .overview-card {
-
-    padding: 1.5rem;
-
-  }
-
-
-
-  .gallery-grid {
-
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-
-  }
-
-
-
-  .timeline {
-
-    padding-left: 1rem;
-
-  }
-
-
-
-  .timeline-item {
-
-    padding-left: 1.5rem;
-
-  }
-
-}
-
-
-
-@media (max-width: 480px) {
 
   .sidebar {
-
-    padding: 1.5rem;
-
+    display: none !important;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: none;
+    position: absolute;
   }
-
-
 
   .main-content {
-
-    padding: 1rem;
-
+    padding: 1.5rem;
+    max-width: 100%;
+    margin: 0;
+    margin-right: 0;
+    height: auto;
+    overflow-y: auto;
+    position: relative;
   }
 
+  .profile-actions-top-right {
+    position: static;
+    max-width: 100%;
+    width: 100%;
+    margin: 0 0 1.5rem 0;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: flex-start;
+    z-index: 100;
+  }
 
+  .profile-actions-top-right .edit-profile-button,
+  .profile-actions-top-right .like-button,
+  .profile-actions-top-right .share-button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .content-section:last-child {
+    border-bottom: none;
+  }
+
+  .profile-header-row {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .sidebar-header {
+    max-width: 100%;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .profile-image-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .intro-video-container {
+    max-width: 100%;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .video-player {
+    max-width: 100%;
+  }
+
+  .video-iframe {
+    height: 200px !important;
+  }
+
+  .video-element {
+    height: 200px;
+  }
 
   .section-title {
-
-    font-size: 1.75rem;
-
+    font-size: 1.8rem;
   }
 
-
+  .overview-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 
   .overview-card {
-
-    flex-direction: column;
-
-    text-align: center;
-
-    gap: 1rem;
-
+    padding: 1rem;
   }
 
-
-
-  .education-card,
-
-  .achievement-card {
-
-    flex-direction: column;
-
-    text-align: center;
-
+  .education-grid {
+    grid-template-columns: 1fr;
   }
 
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
 
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
 
   .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
 
+  .gallery-item {
+    height: 180px;
+  }
+
+  .timeline {
+    padding-left: 1rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 1rem;
+  }
+
+  .timeline-content {
+    padding: 1rem;
+  }
+
+  .section-header {
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header:first-child {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 1rem;
+  }
+
+  .profile-actions-top-right {
+    flex-direction: row;
+    width: 100%;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .profile-actions-top-right .edit-profile-button,
+  .profile-actions-top-right .like-button,
+  .profile-actions-top-right .share-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .doctor-view-name {
+    font-size: 1.3rem;
+  }
+
+  .doctor-view-designation {
+    font-size: 1.1rem;
+  }
+
+  .content-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .overview-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .education-card,
+  .achievement-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .gallery-grid {
     grid-template-columns: 1fr;
-
   }
 
+  .gallery-item {
+    height: 200px;
+  }
+}
 
-
-  .interests-container {
-
-    justify-content: center;
-
+@media (max-width: 480px) {
+  .sidebar {
+    display: none !important;
   }
 
+  .main-content {
+    padding: 1rem;
+    height: auto;
+  }
+
+  .profile-actions-top-right {
+    flex-direction: row;
+    width: 100%;
+    gap: 6px;
+    margin-bottom: 1rem;
+    justify-content: flex-start;
+  }
+
+  .profile-actions-top-right .edit-profile-button,
+  .profile-actions-top-right .like-button,
+  .profile-actions-top-right .share-button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .profile-actions-top-right .edit-profile-button span,
+  .profile-actions-top-right .like-button span,
+  .profile-actions-top-right .share-button span {
+    display: none;
+  }
+
+  .sidebar-header {
+    padding: 1.5rem;
+  }
+
+  .profile-image-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .doctor-view-name {
+    font-size: 1.1rem;
+  }
+
+  .doctor-view-designation {
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .section-header {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-header svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .overview-card {
+    padding: 0.75rem;
+  }
+
+  .content-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .education-grid {
+    gap: 0.75rem;
+  }
+
+  .achievements-grid {
+    gap: 0.75rem;
+  }
+
+  .videos-grid {
+    gap: 1rem;
+  }
+
+  .video-iframe-container {
+    height: 180px !important;
+  }
+
+  .video-element-container {
+    height: 180px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .gallery-item {
+    height: 150px;
+  }
+
+  .video-player {
+    border-radius: 8px;
+  }
+
+  .video-iframe {
+    height: 180px !important;
+    border-radius: 8px;
+  }
+
+  .video-element {
+    height: 180px;
+    border-radius: 8px;
+  }
+
+  .timeline-content {
+    padding: 0.75rem;
+  }
+
+  .timeline-header h3 {
+    font-size: 1rem;
+  }
+
+  .timeline-hospital {
+    font-size: 0.9rem;
+  }
+
+  .specialties-grid,
+  .languages-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .specialty-card,
+  .language-card {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .availability-schedule {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .schedule-item {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .tab-navigation {
+    gap: 0.25rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .tab-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .tab-content {
+    min-height: auto;
+  }
 }
 
 

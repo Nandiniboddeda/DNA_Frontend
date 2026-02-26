@@ -1,0 +1,399 @@
+.navbar {
+  position: fixed;
+  top: 0px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  /* background: url(/src/assets/navbar_background.png) center / contain no-repeat; */
+  height: 98px;
+  width: 100%;
+  max-width: 100%;
+  transition: var(--transition-normal);
+}
+
+.navbar.scrolled {
+  height: 70px;
+  background-size: contain;
+  box-shadow: var(--shadow-md);
+  background-color: white;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 40px;
+  padding: 16px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  transition: var(--transition-normal);
+}
+
+.navbar.scrolled .nav-container {
+  gap: 20px;
+  padding: 8px 20px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: -40px;
+  transition: var(--transition-normal);
+}
+
+.navbar.scrolled .logo {
+  margin-top: -28px;
+}
+
+.logo-icon {
+  color: var(--primary-red);
+}
+
+.logo-image {
+  height: 160px;
+  width: auto;
+  object-fit: contain;
+  margin-top: 10px;
+  transition: var(--transition-normal);
+}
+
+.navbar.scrolled .logo-image {
+  height: 100px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.brand-tagline {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ef4444, #000000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-left: 8px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+  margin-top: -40px;
+  transition: var(--transition-normal);
+}
+
+.navbar.scrolled .nav-menu {
+  gap: 20px;
+  margin-top: -28px;
+}
+
+.nav-link {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 20px;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.navbar.scrolled .nav-link {
+  font-size: 16px;
+}
+
+.nav-link:hover {
+  color: var(--primary-red);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-red);
+  transition: var(--transition-fast);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+  margin-top: -40px;
+  margin-right: 125px;
+  font-size: small;
+  transition: var(--transition-normal);
+}
+
+.navbar.scrolled .nav-actions {
+  margin-top: -28px;
+  margin-right: 85px;
+}
+
+.navbar.scrolled .nav-actions .btn {
+  padding: 8px 16px;
+  font-size:medium;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  /* background-color: #ef4444; */
+}
+
+.hamburger span {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  transition: var(--transition-normal);
+  display: block;
+  margin: 0 auto;
+}
+
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.hamburger span:nth-child(3) { bottom: 0; }
+
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+.hero-text {
+  animation: slideInLeft 0.8s ease;
+}
+
+
+/* Mobile-only Login/Join buttons (hidden on desktop) */
+.nav-actions-mobile {
+  display: none;
+}
+
+/* ─── LARGE DESKTOP (max 1200px) ─── */
+@media (max-width: 1200px) {
+  .nav-container {
+    gap: 24px;
+  }
+
+  .nav-menu {
+    gap: 20px;
+  }
+
+  .nav-actions {
+    margin-right: 60px;
+  }
+
+  .navbar.scrolled .nav-actions {
+    margin-right: 40px;
+  }
+}
+
+
+/* ─── TABLET LANDSCAPE (max 1024px) ─── */
+@media (max-width: 1024px) {
+  .nav-menu {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 16px;
+  }
+
+  .navbar.scrolled .nav-link {
+    font-size: 14px;
+  }
+
+  .nav-actions {
+    margin-right: 20px;
+  }
+
+  .navbar.scrolled .nav-actions {
+    margin-right: 10px;
+  }
+
+  .logo-image {
+    height: 100px;
+    margin-left: 40px;
+  }
+
+  .navbar.scrolled .logo-image {
+    height: 85px;
+  }
+}
+
+
+/* ─── TABLET PORTRAIT (max 768px) ─── */
+@media (max-width: 768px) {
+  .navbar {
+    height: 70px;
+    background-size: cover;
+  }
+
+  .navbar.scrolled {
+    height: 60px;
+  }
+
+  .nav-container {
+    gap: 0;
+    padding: 0 16px;
+    height: 100%;
+  }
+
+  /* Logo adjustments */
+  .logo {
+    margin-top: 0;
+  }
+
+  .navbar.scrolled .logo {
+    margin-top: 0;
+  }
+
+  .logo-image {
+    height: 70px;
+    margin-top: 0;
+  }
+
+  .navbar.scrolled .logo-image {
+    height: 60px;
+  }
+
+  /* Hide desktop nav links */
+  .nav-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0;
+    margin-left: 0;
+    padding: 12px 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+  }
+
+  .navbar.scrolled .nav-menu {
+    top: 60px;
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-link {
+    font-size: 16px;
+    padding: 14px 24px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .nav-link:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link:hover {
+    background: #fef2f2;
+    color: var(--primary-red);
+    padding-left: 30px;
+  }
+
+  /* Hide desktop action buttons */
+  .nav-actions {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 20px;
+    margin-top: 0;
+    padding-right: 20px;
+
+  }
+
+  /* Show Login/Join in mobile menu */
+  .nav-actions-mobile {
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px 8px;
+    justify-content: center;
+  }
+
+  /* Add Login/Join buttons at bottom of mobile menu */
+  .nav-menu.open::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: #e5e7eb;
+    margin: 8px 0;
+  }
+}
+
+
+/* ─── MOBILE (max 480px) ─── */
+@media (max-width: 480px) {
+  .navbar {
+    height: 62px;
+  }
+
+  .navbar.scrolled {
+    height: 54px;
+  }
+
+  .nav-container {
+    padding: 0 12px;
+  }
+
+  .logo-image {
+    height: 58px;
+  }
+
+  .navbar.scrolled .logo-image {
+    height: 50px;
+  }
+
+  .nav-menu {
+    top: 62px;
+  }
+
+  .navbar.scrolled .nav-menu {
+    top: 54px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+    padding: 12px 20px;
+  }
+}

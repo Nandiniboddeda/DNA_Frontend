@@ -636,10 +636,10 @@
     max-width: none;
   }
   
-  .network-tabs {
+  /* .network-tabs {
     flex-direction: column;
     gap: 4px;
-  }
+  } */
   
   .network-tab {
     padding: 12px 16px;

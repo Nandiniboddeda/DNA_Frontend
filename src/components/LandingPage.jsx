@@ -63,7 +63,6 @@ const LandingPage = () => {
 
   const navigate = useNavigate()
 
-  const [searchParams, setSearchParams] = useSearchParams()
 
 
  
@@ -250,10 +249,9 @@ const handleLogin = () => {
   return(
 
     <main >
-      
       <LandingHeader />
       <ConsultingLanding />
-          </main>
+    </main>
   )
 
   return (
