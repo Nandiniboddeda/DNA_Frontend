@@ -31,7 +31,8 @@ import { createEvent,
       registerEvent,
       deRegisterEvent, userLogin,    getUserProfile,
 
-    updateProfileApi} from "./routes";
+    updateProfileApi,
+    getProfileDetails} from "./routes";
 import { toast } from "react-toastify";
 import axiosInstance from "../axiosInstance";
 
@@ -420,6 +421,18 @@ export function useGetUserDetails(email) {
         refetchOnWindowFocus: false
     })
 }
+
+//get viewprofile hook
+export function useGetProfileDetails(userName) {
+    console.log("useGetViewProfile----useGetViewProfile", userName)
+    return useQuery({
+        queryKey: ["getViewProfile", userName],
+        queryFn: () => getProfileDetails(userName),
+        enabled: !!userName,
+        refetchOnWindowFocus: false
+    })
+}
+
 
 //get findDoctor hook
 export function useGetFindDoctor() {

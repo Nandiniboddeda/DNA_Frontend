@@ -472,6 +472,16 @@ export async function getViewProfile(userId) {
     }
 }
 
+//get call network related viewprofile details call for seperate page
+export async function getProfileDetails(userName) {
+    try {
+        const res = await axiosInstance.get(`/api/auth/viewProfileDetails?userName=${userName}`)
+        return res.data
+    } catch (error) {
+        console.log("get view doctors call faild..!")
+    }
+}
+
 //get user profile call
 export async function getUserProfile(userId) {
     try {

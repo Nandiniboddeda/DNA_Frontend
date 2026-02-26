@@ -34,6 +34,14 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
 
 
   
+ const [windowSize, setWindowSize] = useState({
+    width: undefined,
+    height: undefined,
+  });
+
+
+
+  
   const { data: users, isLoading: isFetchLoading } = useGetFindDoctor();
   const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
@@ -129,6 +137,22 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
     console.log("User ID from localStorage:", userId);
   }, [pendingData])
 
+
+  useEffect(() => {
+    function handleResize() {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+
+    window.addEventListener("resize", handleResize);
+    handleResize(); // Initial call
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+
+  
 
   useEffect(() => {
     function handleResize() {
