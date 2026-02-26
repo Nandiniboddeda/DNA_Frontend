@@ -1,0 +1,86 @@
+/* ═══════════════════════════════════════════
+   ViewProfileSkeleton.css
+   Import this alongside ViewProfilePopUp.css
+═══════════════════════════════════════════ */
+
+/* ── Shimmer keyframe ── */
+@keyframes sk-shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+/* ── Base bone ── */
+.sk-bone {
+  background: linear-gradient(
+    90deg,
+    #ede8e8 25%,
+    #f7f0f0 50%,
+    #ede8e8 75%
+  );
+  background-size: 1200px 100%;
+  animation: sk-shimmer 1.6s infinite linear;
+  border-radius: 4px;
+  display: block;
+}
+
+/* ── Sidebar specific ── */
+.sk-sidebar {
+  pointer-events: none;
+}
+
+.sk-logo {
+  width: 100px;
+  height: 52px;
+  border-radius: 6px;
+}
+
+.sk-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sk-edit-btn {
+  margin: 16px 16px 24px;
+  height: 42px;
+  border-radius: 8px;
+}
+
+/* ── Override bone colors inside dark sidebar ── */
+.vp-sidebar .sk-bone {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,.06) 25%,
+    rgba(255,255,255,.12) 50%,
+    rgba(255,255,255,.06) 75%
+  );
+  background-size: 600px 100%;
+  animation: sk-shimmer 1.6s infinite linear;
+}
+
+/* ── Hero layout stays intact ── */
+.sk-hero {
+  pointer-events: none;
+  min-height: 480px;
+}
+
+/* ── Stats band ── */
+.vp-stats-band {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--border);
+  background: var(--wh);
+}
+
+.vp-stat-cell {
+  border-right: 1px solid var(--border);
+}
+.vp-stat-cell:last-child {
+  border-right: none;
+}
+
+/* ── Fade-in on real content replacing skeleton ── */
+.vp-skeleton {
+  animation: none;
+}
