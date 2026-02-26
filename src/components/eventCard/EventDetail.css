@@ -135,6 +135,7 @@
   border-radius: 20px;
   padding: 30px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
 }
 
 .event-detail-sidebar {
@@ -499,66 +500,123 @@
 }
 
 /* Responsive Design */
+@media (max-width: 1200px) {
+  .event-detail-content {
+    gap: 25px;
+    padding: 0 15px 30px;
+  }
+  
+  .event-detail-main {
+    padding: 25px;
+  }
+}
+
 @media (max-width: 1024px) {
   .event-detail-content {
     grid-template-columns: 1fr;
     gap: 20px;
+    margin: -40px auto 0;
   }
   
   .event-detail-sidebar {
     order: -1;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    display: grid;
   }
   
   .event-title {
     font-size: 2rem;
   }
+  
+  .video-container iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
-
+  
 @media (max-width: 768px) {
   .event-detail-header {
-    height: 300px;
+    height: 250px;
+  }
+  
+  .event-detail-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 0 10px 30px;
+    margin: -30px auto 0;
   }
   
   .event-detail-main {
     padding: 20px;
+    border-radius: 15px;
+  }
+  
+  .event-detail-sidebar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    order: 0;
   }
   
   .event-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  
+  .event-description-section h2,
+  .event-media-section h2,
+  .venue-details h2,
+  .guests-section h2,
+  .organizer-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
   }
   
   .event-meta {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+  }
+  
+  .meta-item {
+    font-size: 0.9rem;
+  }
+  
+  .event-description {
+    font-size: 1rem;
+    line-height: 1.5;
   }
   
   .guests-list {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
   
   .stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
+  }
+  
+  .stat-number {
+    font-size: 1.3rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
   }
   
   .banner-overlay {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-  }
-}
-
-@media (max-width: 480px) {
-  .event-detail-header {
-    height: 200px;
-  }
-  
-  .event-detail-main {
     padding: 15px;
   }
   
-  .event-title {
-    font-size: 1.3rem;
+  .video-container iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   
   .organizer-card {
@@ -568,6 +626,258 @@
   
   .venue-info {
     flex-direction: column;
+  }
+  
+  .registration-card {
+    padding: 18px;
+  }
+  
+  .price-info {
+    margin-bottom: 12px;
+  }
+  
+  .register-btn {
+    padding: 12px;
+    font-size: 1rem;
+  }
+  
+  .quick-info-card,
+  .stats-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-detail-header {
+    height: 200px;
+  }
+  
+  .event-detail-container {
+    min-height: auto;
+  }
+  
+  .event-detail-content {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 8px 20px;
+    margin: -25px auto 0;
+  }
+  
+  .event-detail-main {
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  .event-detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .event-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  
+  .event-description-section,
+  .event-media-section,
+  .venue-section,
+  .guests-section,
+  .organizer-section {
+    margin-bottom: 25px;
+  }
+  
+  .event-description-section h2,
+  .event-media-section h2,
+  .venue-details h2,
+  .guests-section h2,
+  .organizer-section h2 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  
+  .event-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .meta-item {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  
+  .event-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+  
+  .map-btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    width: 100%;
+  }
+  
+  .guest-card {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .guest-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .guest-info h4 {
+    font-size: 0.95rem;
+  }
+  
+  .guest-info p {
+    font-size: 0.85rem;
+  }
+  
+  .organizer-card {
+    flex-direction: column;
     text-align: center;
+    padding: 15px;
+    gap: 12px;
+  }
+  
+  .organizer-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .organizer-info h3 {
+    font-size: 1.1rem;
+  }
+  
+  .organizer-info p {
+    font-size: 0.85rem;
+  }
+  
+  .venue-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .venue-icon {
+    display: none;
+  }
+  
+  .venue-info h3 {
+    font-size: 1.1rem;
+  }
+  
+  .venue-info p {
+    font-size: 0.9rem;
+  }
+  
+  /* Registration Card */
+  .registration-card {
+    padding: 15px;
+    border-radius: 12px;
+  }
+  
+  .price {
+    font-size: 1.6rem;
+  }
+  
+  .price-info,
+  .attendee-info {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  
+  .register-btn {
+    padding: 12px;
+    font-size: 0.95rem;
+    gap: 8px;
+    border-radius: 8px;
+  }
+  
+  .register-btn:hover {
+    transform: translateY(-1px);
+  }
+  
+  /* Quick Info Card */
+  .quick-info-card,
+  .stats-card {
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .quick-info-card h3,
+  .stats-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  
+  .info-item {
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+  
+  .info-item svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  /* Stats Grid */
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  
+  .stat-item {
+    gap: 4px;
+  }
+  
+  .stat-number {
+    font-size: 1.2rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+  }
+  
+  /* Media */
+  .video-container,
+  .banner-container {
+    margin-bottom: 15px;
+  }
+  
+  .video-container h3,
+  .banner-container h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  
+  .event-video,
+  .event-banner-detail {
+    max-height: 250px;
+    border-radius: 8px;
+  }
+  
+  .video-container iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 250px;
+    border-radius: 8px;
+  }
+  
+  .banner-overlay {
+    padding: 12px;
+  }
+  
+  .action-btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
   }
 }
