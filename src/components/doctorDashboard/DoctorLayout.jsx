@@ -30,23 +30,11 @@ export function DoctorLayout(){
     setIsMobileMenuOpen(false);
   };
       
-  // useEffect(()=>{
-  //       setAccess(homePageData?.data?.accesses)
-  //       // setHomePageData
-
-  // },[homePageData])
 
     return(
        
         <div className="dashboard-container">
-            {/* Mobile Menu Toggle */}
-            <button
-                    className="mobile-menu-toggle"
-                    onClick={toggleMobileMenu}
-                    aria-label="Toggle menu"
-                  >
-                    {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+
 
             {/* Sidebar Navigation */}
                   <div className={`dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
@@ -71,7 +59,7 @@ export function DoctorLayout(){
             {/* Main Content Area */}
             <div className="dashboard-main">
                 {/* Top Header */}
-                <DoctorHeader />
+                <DoctorHeader toggleMobileMenu={toggleMobileMenu} isMobileMenuOpen={isMobileMenuOpen}/>
                 <main className="dashboard-content">
                     <Outlet />
                 </main>

@@ -31,17 +31,6 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
     height: undefined,
   });
 
-
-
-  
- const [windowSize, setWindowSize] = useState({
-    width: undefined,
-    height: undefined,
-  });
-
-
-
-  
   const { data: users, isLoading: isFetchLoading } = useGetFindDoctor();
   const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
@@ -170,7 +159,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
 
   
   useEffect(()=>{
-    setActiveTab(searchParams.get("initialValue"));
+    setActiveTab(searchParams.get("initialValue")||initialTab);
   },[searchParams])
 
   console.log("activeeeTabsss",activeTab)

@@ -9,11 +9,18 @@ import {
 import './NavigationMenu.css';
 import { hasAccess } from '../../../helpers/checkAccess';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext';
+import { LoaderIcon } from '../../icons/Loader';
 
 const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   const [submenuPosition, setSubmenuPosition] = useState(null);
   const [hoveredItem, setHoveredItem] = useState(null);
   const hoverTimeoutRef = useRef(null);
+
+  const{isHomePageLoading}=useAuth()
+
+
+
   const menuItems = [
     {
       name: 'Dashboard',
@@ -46,7 +53,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         { name: 'Request Received', badge: null ,path:"/network?initialValue=requestRecieved"},
       ]   ,
       accessName:"network:read",
-      path:"/network"
+      path:"/network?initialValue=find-doctors"
     },
     {
       name: 'Settings',
@@ -178,11 +185,14 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
             );
           })}
         </ul>
+                              {isHomePageLoading&&<LoaderIcon />}
+
       </div>
+
       
       <div className="navigation-footer">
         <div className="navigation-footer-text">
-          © 2024 Doctors Dashboard
+          © 2026 Doctors Dashboard
         </div>
       </div>
     </nav>

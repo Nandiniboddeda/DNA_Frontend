@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axiosInstance from "../axiosInstance";
 import { useNavigate } from "react-router-dom";
 import "./axiosIntercepter.css"
@@ -13,37 +13,56 @@ function AxiosInterceptor({children}){
 
     const navigate=useNavigate()
 
-    axiosInstance.interceptors.response.use(
-        (response) => response,
-        (error) => {
-            console.error("Error in res", error.response);
-            
-            toast.error(error?.response?.data?.message||"Something Went Wrong! Please try Reloading")
-            
-            if (error.response && error.response.status === 401&& error.response.data.message!=="Invalid credentials") {
-                console.error("Unauthorized access. Redirecting to login.");
-                // navigate("/landing")
-                setAuthErr(true)
-            }
-            if (error.response && error.response.status === 403&& error.response.data.message==="Invalid Token") {
-                console.error("Unauthorized access. Redirecting to login.");
-                // navigate("/landing")
-                setAuthErr(true)
-            }
-            if(error.response && error.response.status === 404 && error.response.data.message==="Admin not found."){
-                console.error("Admin Not Found. Redirecting to login.");
-                // navigate("/landing")
-                setAdminErr(true)
-            }
-            if(error.response && error.response.status === 404 && error.response.data.message==="User not found."){
-                console.error("User Not Found. Redirecting to login.");
-                // navigate("/landing")
-                setUserErr(true)
-            }
-            
-            return Promise.reject(error);
+    useEffect(() => {
+    const interceptor = axiosInstance.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        console.error("Error in res", error.response);
+
+        toast.error(
+          error?.response?.data?.message ||
+            "Something Went Wrong! Please try Reloading"
+        );
+
+        if (
+          error.response &&
+          error.response.status === 401 &&
+          error.response.data.message !== "Invalid credentials."
+        ) {
+          setAuthErr(true);
         }
-    )
+
+        if (
+          error.response &&
+          error.response.status === 403 &&
+          error.response.data.message === "Invalid Token"
+        ) {
+          setAuthErr(true);
+        }
+
+        if (
+          error.response &&
+          error.response.status === 404 &&
+          error.response.data.message === "Admin not found."
+        ) {
+          setAdminErr(true);
+        }
+
+        if (
+          error.response &&
+          error.response.status === 404 &&
+          error.response.data.message === "User not found."
+        ) {
+          setUserErr(true);
+        }
+
+        return Promise.reject(error);
+      }
+    );
+    return () => {
+      axiosInstance.interceptors.response.eject(interceptor);
+    };
+  }, []);
 
     function handleClick(){
         if(userErr){
@@ -64,24 +83,15 @@ function AxiosInterceptor({children}){
         setAdminErr(false)
         setUserErr(false)
     }
+    console.log({authErr})
 
     return(
         <>
             {
-              (location.pathname!=="/landing")||(location.pathname!=="/admin/login")&&authErr&&(  
+              authErr&&(location.pathname!=="/landing")||(location.pathname!=="/admin/login")&&authErr&&(  
                 <div className="unauth-div">
                     <div className="unauth-popup">
                         <p>You are Unauthorised please login</p>
-                        <button onClick={()=>handleClick()}>OK</button>
-                    </div>
-                </div>
-                )
-            }
-            {
-              adminErr&&(  
-                <div className="unauth-div">
-                    <div className="unauth-popup">
-                        <p>You are Not an admin! Please login as user</p>
                         <button onClick={()=>handleClick()}>OK</button>
                     </div>
                 </div>

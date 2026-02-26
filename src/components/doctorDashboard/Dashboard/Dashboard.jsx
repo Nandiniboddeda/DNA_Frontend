@@ -26,12 +26,13 @@ import useUserHook from '../../../hooks/UserHook';
 import { welcomeMessages } from '../../../helpers/models';
 import { socket } from '../../../socket';
 import './Dashboard.css';
+import DashboardSkeleton from './DashboardSkeleton';
 
 
 const Dashboard = () => {
 
   const { upcomingEvents, setUpcomingEvents, currentEvents,
-    setCurrentEvents, pastEvents, setPastEvents,setAccess } = useAuth()
+    setCurrentEvents, pastEvents, setPastEvents,setAccess,homePageData,setHomePageData ,isHomePageLoading} = useAuth()
 
 
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
@@ -39,7 +40,6 @@ const Dashboard = () => {
   const [welMsgType, setWelMsgType] = useState(null)
 
 
-  const{data:homePageData,isPending:isHomePageLoading}=useFetchMemberHomePageData()
   console.log("homePageData", homePageData)
 
   const handleMenuClick = (item) => {
@@ -127,6 +127,11 @@ const Dashboard = () => {
   //       setActiveUsers(res?.count)
   //   })
     
+
+
+  if(isHomePageLoading){
+    return <DashboardSkeleton />
+  }
  
  
 
@@ -249,4 +254,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Dashboard; 

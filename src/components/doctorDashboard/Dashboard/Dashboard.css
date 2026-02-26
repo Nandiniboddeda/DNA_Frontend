@@ -30,7 +30,6 @@
   flex-shrink: 0;
   width: 36px; /* Fixed width */
   height: 36px; /* Fixed height */
-  display: flex;
   align-items: center;
   justify-content: center;
 }
@@ -758,6 +757,7 @@
     padding: 16px;
     height: calc(100vh - 72px);
     overflow-x: hidden;
+    width: 100vw !important;
   }
 
   /* Stats grid: 2 columns on mobile */
@@ -823,6 +823,7 @@
   .dashboard-logo-text {
     font-size: 13px;
   }
+
 }
 
 /* =============================================

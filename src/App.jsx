@@ -78,9 +78,10 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/events" element={<Events />}/>
                 <Route path="/eventsPage" element={<EventsPage />}/>
-                <Route path="/network" element={<Network initialTab="connections"/>} />
+                <Route path="/network" element={<Network initialTab="find-doctors"/>} />
                 <Route path="/settings" element={<Settings/>} />
                 <Route path="/profile" element={<ViewProfile/>} />
+                <Route path="/edit-profile" element={<Profile/>} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/security" element={<Security />} />
