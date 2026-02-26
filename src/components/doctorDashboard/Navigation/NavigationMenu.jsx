@@ -136,11 +136,11 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                         </span>
                       )}
                       
-                      {hasSubItems && (
+                      {/* {hasSubItems && (
                         <ChevronDown 
                           className={`navigation-chevron w-4 h-4  transition-all duration-300 hover:text-red-400`} 
                         />
-                      )}
+                      )} */}
                     </div>
                   </button>
                 </Link>
