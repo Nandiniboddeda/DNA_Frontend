@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
+import networkImage from "../../assets/medical-doctors-network-connected-illustration-design-over-white-34425785.webp"
+
 // const CARDS = [
 //   {
 //     id: 1,
@@ -45,7 +47,8 @@ const CARDS=[
       // icon: Stethoscope,
       title: 'Verified Medical Network',
       description: 'Connect with authenticated medical professionals across all specialties and regions',
-      img: 'https://plus.unsplash.com/premium_photo-1683842190248-5530320b8cab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8dmVyaWZpZWR8ZW58MHx8MHx8fDA%3D'
+      // img: 'https://plus.unsplash.com/premium_photo-1683842190248-5530320b8cab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8dmVyaWZpZWR8ZW58MHx8MHx8fDA%3D'
+      img:networkImage
     },
     {id:2,
       // icon: Users,
@@ -263,12 +266,12 @@ export default function ServiceCards({ useReveal }) {
           {/* fade masks on left / right edges */}
           <div style={{
             position: "absolute", left: 0, top: 0, bottom: 0,
-            width: 40, background: "linear-gradient(to right,#f7f5f5,transparent)",
+            width: 40, 
             zIndex: 20, pointerEvents: "none",
           }}/>
           <div style={{
             position: "absolute", right: 0, top: 0, bottom: 0,
-            width: 40, background: "linear-gradient(to left,#f7f5f5,transparent)",
+            width: 40,
             zIndex: 20, pointerEvents: "none",
           }}/>
 
@@ -340,9 +343,9 @@ export default function ServiceCards({ useReveal }) {
                     position: "absolute",
                     left: 10, right: 10,
                     bottom: isHov ? 10 : 0,
-                    top: isHov ? "8%" : "54%",
+                    top: isHov ? "30%" : "56%",
                     background: "linear-gradient(135deg,rgba(165,0,0,0.7) 0%,rgba(18,0,0,0.96) 100%)",
-                    borderRadius: 11,
+                    borderRadius: 20,
                     overflow: "hidden",
                     transition: "top 0.5s cubic-bezier(0.34,1.1,0.64,1), bottom 0.4s ease",
                   }}>
@@ -371,7 +374,7 @@ export default function ServiceCards({ useReveal }) {
                         lineHeight: 1.65, fontWeight: 300,
                       }}>{card.description}</p>
 
-                      <button
+                      {/* <button
                         style={{
                           width: 42, height: 42, borderRadius: "50%",
                           border: "1.5px solid rgba(255,255,255,0.38)",
@@ -382,7 +385,7 @@ export default function ServiceCards({ useReveal }) {
                         }}
                         onMouseEnter={(e) => { e.currentTarget.style.background="rgba(255,255,255,0.16)"; e.currentTarget.style.transform="scale(1.1)"; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background="transparent"; e.currentTarget.style.transform="scale(1)"; }}
-                      >›</button>
+                      >›</button> */}
                     </div>
                   </div>
                 </div>

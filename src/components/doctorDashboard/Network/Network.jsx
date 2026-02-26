@@ -26,6 +26,14 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
   const[searchParams,setSearchParams]=useSearchParams();
 
 
+ const [windowSize, setWindowSize] = useState({
+    width: undefined,
+    height: undefined,
+  });
+
+
+
+  
   const { data: users, isLoading: isFetchLoading } = useGetFindDoctor();
   const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
@@ -121,6 +129,22 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
     console.log("User ID from localStorage:", userId);
   }, [pendingData])
 
+
+  useEffect(() => {
+    function handleResize() {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+
+    window.addEventListener("resize", handleResize);
+    handleResize(); // Initial call
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+
+  
   useEffect(()=>{
     setActiveTab(searchParams.get("initialValue"));
   },[searchParams])
@@ -236,28 +260,28 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
               onClick={() => setSearchParams({initialValue:'connections'})}
             >
               <Users size={18} />
-              <span>Connections</span>
+              {windowSize?.width>=500&&<span>Connections</span>}
             </button>
             <button
               className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'find-doctors'})}
             >
               <Search size={18} />
-              <span>Find Doctors</span>
+              {windowSize?.width>=500&&<span>Find Doctors</span>}
             </button>
             <button
               className={`network-tab ${activeTab === 'pendingRequests' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'pendingRequests'})}
             >
               <Send size={18} />
-              <span>Pending Requests</span>
+              {windowSize?.width>=500&&<span>Pending Requests</span>}
             </button>
             <button
               className={`network-tab ${activeTab === 'requestReceived' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'requestReceived'})}
             >
               <Clock size={18} />
-              <span>Request Received</span>
+              {windowSize?.width>=500&&<span>Request Received</span>}
             </button>
           </div>
 
