@@ -117,9 +117,33 @@ export async function getAllEvents() {
         const res = await axiosInstance.get("/api/user/getAllEvents")
         return res.data
     }
-    catch (err) {
-        toast.err("Failed to fetch Events")
-        console.log("Failed to fetch Events", err.message)
+    catch(err){
+        // toast.err("Failed to fetch Events")
+        console.log("Failed to fetch Events",err.message)
+        return err
+    }
+}
+
+export async function registerEvent(body){
+    try{
+        const res=await axiosInstance.post("/api/user/registerEvent",body)
+        toast.success("Event Registration Successfull");
+        return res.data;
+    }
+    catch(error){
+        console.log("Failed to register for Events",err.message)
+        return err
+    }
+}
+
+export async function deRegisterEvent(body){
+    try{
+        const res=await axiosInstance.delete("/api/user/deletRegisterEvent",body)
+        toast.success("Event De Registration Successfull");
+        return res.data;
+    }
+    catch(error){
+        console.log("Failed to register for Events",err.message)
         return err
     }
 }

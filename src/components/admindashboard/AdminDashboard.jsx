@@ -13,24 +13,22 @@ import { useFetchHomePageData } from '../../api/hooks';
 import { useAuth } from '../../context/AuthContext';
 import { hasAccess } from '../../helpers/checkAccess';
 import { socket } from '../../socket';
+import { AdminSideBar } from './AdminSideBar';
+import { AdminHeader } from './AdminHeader';
+import { Outlet } from 'react-router-dom';
 
 const AdminDashboard = () => {
 
-    const{access,setAccess}=useAuth()
 
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
-    const [activeUsers,setActiveUsers]=useState(0)
     // const{refetchUsers}=useAdminUsers()
     const [profileClicked, setProfileClicked] = useState(false);
     
     // Track if any modal is open
     const [isAnyModalOpen, setIsAnyModalOpen] = useState(false);
 
-    const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
-
-    console.log("Home page Data",homePageData,access) 
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊',accessName:"*" },
         { id: 'users', label: 'Users', icon: '👥',accessName:"users:read" },
@@ -57,23 +55,7 @@ const AdminDashboard = () => {
         }
     };
 
-    const handleLogout = () => {
-        const confirmLogout = window.confirm('Are you sure you want to logout?');
-        if (confirmLogout) {
-            window.location.href = '/admin';
-        }
-    };
-
-    const handleProfileClick = () => {
-        setProfileClicked(!profileClicked);
-        setShowLogout(!profileClicked);
-    };
-
-    const handleLogoutClick = () => {
-        handleLogout();
-        setProfileClicked(false);
-        setShowLogout(false);
-    };
+   
 
     const handleModalStateChange = (isModalOpen) => {
         console.log('AdminDashboard received modal state:', isModalOpen);
@@ -110,13 +92,6 @@ const AdminDashboard = () => {
         }
     };
 
-    useEffect(()=>{
-        if(homePageData){
-            setAccess(homePageData?.data?.accessList)
-        }
-    },[homePageData])
-
-
       useEffect(() => {
     function onConnect(err) {
     //   setIsConnected(true);
@@ -144,66 +119,20 @@ const AdminDashboard = () => {
   }, []);
 
  
-   
+ 
 
     return (
         <div className="dashboard-container">
             {/* Sidebar Navigation */}
-            <div className="dashboard-sidebar">
-                <div className="dashboard-sidebar-header">
-                    <div className="dashboard-logo-container">
-                        <img src={dnaLogo} alt="DNA Network Logo" className="dna-logo-img" />
-                        <span className="dashboard-logo-text">Doctors Network Alliance</span>
-                    </div>
-                </div>
-                <nav className="dna-sidebar-nav">
-                    {menuItems.map(item => (
-                        hasAccess(item?.accessName)&&(<button
-                            key={item.id}
-                            className={`dna-nav-item ${activeSection === item.id ? 'active' : ''}`}
-                            onClick={() => handleSectionChange(item.id)}
-                        >
-                            <span className="dna-nav-icon">{item.icon}</span>
-                            <span className="dna-nav-label">{item.label}</span>
-                        </button>)
-                    ))}
-                </nav>
-            </div>
-
+            <AdminSideBar />
             {/* Main Content Area */}
-            <div className="dashboard-main">
+            <div className="dashboard-main"> 
                 {/* Top Header */}
-                <header className={`dashboard-header ${isAnyModalOpen ? 'modal-open' : ''}`}>
-                    {console.log('Header className:', `dashboard-header ${isAnyModalOpen ? 'modal-open' : ''}`)}
-                    <div className="dashboard-header-content">
-                        <div className="dashboard-header-lefts">
-                            <h1 className="dashboard-title text-black">{activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}</h1>
-                            <div className="dna-profile-container">
-                                <button className="dna-profile-btn" title="Profile" onClick={handleProfileClick}>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="12" cy="7" r="4"></circle>
-                                    </svg>
-                                </button>
-                                {(showLogout || profileClicked) && (
-                                    <button 
-                                        className="dna-logout-btn-hover"
-                                        onClick={handleLogoutClick}
-                                    >
-                                        Logout
-                                    </button>
-                                )}
-                            </div>
-                        </div>
-                        <div className="dashboard-header-right">
-                        </div>
-                    </div>
-                </header>
-
+                <AdminHeader activeSection={"DashBoard"}/>
                 {/* Dashboard Content */}
-                <main className="dashboard-content">
-                    {renderContent()}
-                </main>
+                <div className="dashboard-content">
+                    <Outlet />
+                </div>
             </div>
         </div>
     );

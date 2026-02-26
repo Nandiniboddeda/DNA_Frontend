@@ -4,6 +4,7 @@ import './ViewProfile.css';
 import { AuthContext } from '../../../../context/AuthContext';
 import { useGetUserprofile } from '../../../../api/hooks';
 import { LoaderIcon } from '../../../icons/Loader';
+import { Link } from 'react-router-dom';
 
 const ViewProfile = ({ onMenuClick, onBack }) => {
   const storedUser = JSON.parse(localStorage.getItem("user"));
@@ -260,10 +261,12 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
       <main className="main-content">
         {/* Profile Actions - Top Right */}
         <div className="profile-actions-top-right">
-          <button className="edit-profile-button" onClick={handleEditProfile}>
-            <Edit size={20} />
+           <Link to="/edit-profile">
+            <button className="edit-profile-button" onClick={handleEditProfile}>
+              <Edit size={20} />
             <span>Edit Profile</span>
-          </button>
+            </button>
+          </Link>
           <button className={`like-button ${isLiked ? 'liked' : ''}`} onClick={handleLike}>
             <ThumbsUp size={20} />
             <span>{likeCount}</span>

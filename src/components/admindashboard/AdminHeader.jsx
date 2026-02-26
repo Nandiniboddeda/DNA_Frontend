@@ -1,23 +1,37 @@
 import { useState } from "react";
+import "./AdminHeader.css"
 
+export function AdminHeader({activeSection}){
 
-export function AdminHeader(){
-
-    const [activeSection, setActiveSection] = useState('dashboard');
+    // const [activeSection, setActiveSection] = useState('dashboard');
 const [profileClicked, setProfileClicked] = useState(false);
     const [showLogout, setShowLogout] = useState(false);
 
-        const handleProfileClick = () => {
+    
+
+    const handleLogout = () => {
+        const confirmLogout = window.confirm('Are you sure you want to logout?');
+        if (confirmLogout) {
+            window.location.href = '/admin/login';
+        }
+    };
+
+    const handleProfileClick = () => {
         setProfileClicked(!profileClicked);
         setShowLogout(!profileClicked);
     };
 
+    const handleLogoutClick = () => {
+        handleLogout();
+        setProfileClicked(false);
+        setShowLogout(false);
+    };
 
     return(
         <header className="dashboard-header">
                     <div className="dashboard-header-content">
                         <div className="dashboard-header-left">
-                            <h1 className="dashboard-title text-black">{activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}</h1>
+                            <h1 className="dashboard-title text-black"></h1>
                             <div className="dna-profile-container">
                                 <button className="dna-profile-btn" title="Profile" onClick={handleProfileClick}>
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

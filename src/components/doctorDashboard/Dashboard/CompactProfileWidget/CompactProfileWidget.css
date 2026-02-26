@@ -177,8 +177,9 @@
     height: 50px;
   }
   
-  .profile-name {
-    font-size: 0.9rem;
+ .profile-info .profile-name {
+    font-size: 1rem;
+    display: block;
   }
   
   .profile-designation {
@@ -200,7 +201,7 @@
 
 /* Profile Widget Title Styles */
 .profile-widget-title {
-  font-size: 1.125rem;
+  font-size: 1rem !important;
   font-weight: 600;
   color: #1f2937;
   margin: 0 0 1.25rem 0;

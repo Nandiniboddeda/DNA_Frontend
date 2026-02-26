@@ -24,6 +24,18 @@ import Testimonials from './components/subLandingPages/Testimonials';
 import About from './consulting-section/components/About';
 import AboutPage from './components/subLandingPages/About';
 import Blogs from './components/subLandingPages/Blogs';
+import DashboardOverview from './components/admindashboard/Overview/DashboardOverview';
+import { DoctorLayout } from './components/doctorDashboard/DoctorLayout';
+import Events from './components/doctorDashboard/Events/Events';
+import Network from './components/doctorDashboard/Network/Network';
+
+import Settings from './components/doctorDashboard/Settings/Settings';
+import ViewProfile from './components/doctorDashboard/Settings/Profile/ViewProfile';
+import Profile from './components/doctorDashboard/Settings/Profile/Profile';
+import Notifications from './components/doctorDashboard/Settings/Notifications/Notifications';
+import Security from './components/doctorDashboard/Settings/Security/Security';
+import Privacy from './components/doctorDashboard/Settings/Privacy/Privacy';
+import { EventsPage } from './components/doctorDashboard/Events/EventsPage';
 
 function App() {
    
@@ -55,21 +67,41 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
         <Routes>
             <Route path='/' element={<Navigate to="/landing" replace/>}/>
             <Route path='/landing' element={<LandingPage/>}/>
-            <Route path='/about' element={<AboutPage />} />
+             <Route path='/about' element={<AboutPage />} />
             <Route path='/memberShip' element={<Members />} />
             <Route path='/features' element={<Features />} />
             <Route path='/testimonials' element={<Testimonials />} />
             <Route path='/blogs' element={<Blogs />} />
             
-            <Route path="/dashboard" element={<Dashboard />} />
 
-            <Route path="/admin" element={<AdminAuth />} />
-            <Route path="/admin/dashboard" element={<AdminDashboard />} />
-            <Route path="/admin/users" element={<UsersManagement />} />
-            <Route path="/admin/rolemanagement" element={<RoleManagement />} />
-            <Route path="/admin/members" element={<MembersManagement />} />
-            <Route path="/admin/events" element={<EventsManagement />} />
-            <Route path="/admin/settings" element={<SettingsManagement />} />
+            <Route element={<DoctorLayout />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/events" element={<Events />}/>
+                <Route path="/eventsPage" element={<EventsPage />}/>
+                <Route path="/network" element={<Network initialTab="find-doctors"/>} />
+                <Route path="/settings" element={<Settings/>} />
+                <Route path="/profile" element={<ViewProfile/>} />
+                <Route path="/edit-profile" element={<Profile/>} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/notifications" element={<Notifications />} />
+                <Route path="/security" element={<Security />} />
+                
+                
+
+            </Route>
+            
+
+            <Route path="/admin/login" element={<AdminAuth />} />
+
+            <Route path="/admin" element={<AdminDashboard />}>
+            <Route index  element={<Navigate to="/admin/login" replace />} />
+            <Route path="dashboard" element={<DashboardOverview />} />
+            <Route path="users" element={<UsersManagement />} />
+            <Route path="rolemanagement" element={<RoleManagement />} />
+            <Route path="members" element={<MembersManagement />} />
+            <Route path="events" element={<EventsManagement />} />
+            <Route path="settings" element={<SettingsManagement />} />
+            </Route>
 
 
             
