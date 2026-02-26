@@ -1,0 +1,174 @@
+/* ============================================================
+   consulting-section/tokens.css
+   Drop this import into your global CSS or index.css:
+   @import './consulting-section/tokens.css';
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  /* ── Brand palette (red → black) ── */
+  --c-primary:       #e00;           /* vivid red */
+  --c-primary-dark:  #b00000;        /* deep red  */
+  --c-primary-light: #ff4444;        /* bright red hover */
+  --c-accent:        #ff2222;
+
+  /* Gradients */
+  --c-grad:          linear-gradient(135deg, #ff0000 0%, #000000 100%);
+  --c-grad-rev:      linear-gradient(135deg, #000000 0%, #ff0000 100%);
+  --c-grad-subtle:   linear-gradient(135deg, rgba(255,0,0,0.12) 0%, rgba(0,0,0,0.04) 100%);
+
+  /* Neutrals */
+  --c-black:   #0a0a0a;
+  --c-dark:    #111111;
+  --c-dark-2:  #1a1a1a;
+  --c-dark-3:  #222222;
+  --c-white:   #ffffff;
+  --c-gray:    #f5f5f5;
+  --c-muted:   #888888;
+  --c-border:  rgba(255, 0, 0, 0.18);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body:    'Lato', sans-serif;
+
+  /* Spacing / radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 50px;
+
+  /* Shadows */
+  --shadow-red:   0 12px 40px rgba(220, 0, 0, 0.28);
+  --shadow-dark:  0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-card:  0 8px 30px rgba(0, 0, 0, 0.25);
+
+  /* Transition */
+  --ease: cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+/* ── Global resets scoped inside the landing wrapper ── */
+.cs-root *, .cs-root *::before, .cs-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+}
+
+.cs-root {
+  font-family: var(--font-body);
+  color: var(--c-dark);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+.cs-root img { max-width: 100%; display: block; }
+.cs-root a   { text-decoration: none; color: inherit; }
+.cs-root button { cursor: pointer; font-family: var(--font-body); border: none; outline: none; }
+
+/* ── Shared layout ── */
+.cs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.cs-section {
+  padding: 100px 0;
+}
+
+/* ── Shared typography ── */
+.cs-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  margin-bottom: 10px;
+}
+
+.cs-label--light { color: #ff8888; }
+
+.cs-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--c-black);
+  margin-bottom: 18px;
+}
+
+.cs-heading--light { color: var(--c-white); }
+
+/* ── Shared buttons ── */
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+  border: none;
+  color: white;
+}
+
+.cs-btn--primary {
+  background: var(--c-grad);
+  color: #fff;
+  box-shadow: var(--shadow-red);
+}
+
+.cs-btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(220,0,0,0.4);
+}
+
+.cs-btn--outline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+
+.cs-btn--outline:hover {
+  background: rgba(255,0,0,0.15);
+  border-color: var(--c-primary);
+  transform: translateY(-2px);
+}
+
+/* ── Scroll reveal ── */
+.cs-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.cs-reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.cs-reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.cs-reveal.cs-in, .cs-reveal-left.cs-in, .cs-reveal-right.cs-in {
+  opacity: 1;
+  transform: none;
+}
+
+.cs-d1 { transition-delay: 0.1s; }
+.cs-d2 { transition-delay: 0.2s; }
+.cs-d3 { transition-delay: 0.3s; }
+.cs-d4 { transition-delay: 0.4s; }
+.cs-d5 { transition-delay: 0.5s; }
+
+

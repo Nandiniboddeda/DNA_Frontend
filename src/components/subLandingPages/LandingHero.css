@@ -1,0 +1,101 @@
+/* ══════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  overflow: hidden;
+  padding-top: 50px;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+}
+
+.blob-a {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(224, 35, 35, 0.55), transparent 70%);
+  top: -120px;
+  left: -80px;
+  animation: blobMove 9s ease-in-out infinite alternate;
+}
+
+.blob-b {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(160, 10, 10, 0.40), transparent 70%);
+  bottom: -100px;
+  right: -60px;
+  animation: blobMove 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes blobMove {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(24px, 16px) scale(1.10); }
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.hero-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  margin-bottom: -15px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.breadcrumb a {
+  transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.breadcrumb .sep {
+  color: var(--red);
+  font-size: 20px;
+}
+
+.breadcrumb .cur {
+  color: var(--white);
+}

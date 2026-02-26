@@ -18,6 +18,12 @@ import RoleManagement from './components/admindashboard/Roles/RoleManagement';
 import MembersManagement from './components/admindashboard/Members/MembersManagement';
 import EventsManagement from './components/admindashboard/events/EventsManagement';
 import SettingsManagement from './components/admindashboard/Settings/SettingsManagement';
+import Members from './components/subLandingPages/MembersPlan';
+import Features from './components/subLandingPages/Features';
+import Testimonials from './components/subLandingPages/Testimonials';
+import About from './consulting-section/components/About';
+import AboutPage from './components/subLandingPages/About';
+import Blogs from './components/subLandingPages/Blogs';
 import DashboardOverview from './components/admindashboard/Overview/DashboardOverview';
 import { DoctorLayout } from './components/doctorDashboard/DoctorLayout';
 import Events from './components/doctorDashboard/Events/Events';
@@ -61,6 +67,12 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
         <Routes>
             <Route path='/' element={<Navigate to="/landing" replace/>}/>
             <Route path='/landing' element={<LandingPage/>}/>
+             <Route path='/about' element={<AboutPage />} />
+            <Route path='/memberShip' element={<Members />} />
+            <Route path='/features' element={<Features />} />
+            <Route path='/testimonials' element={<Testimonials />} />
+            <Route path='/blogs' element={<Blogs />} />
+            
 
             <Route element={<DoctorLayout />}>
                 <Route path="/dashboard" element={<Dashboard />} />
