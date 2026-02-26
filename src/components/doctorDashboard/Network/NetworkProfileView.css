@@ -6455,7 +6455,7 @@
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
-
+}
 /* Network No Data Found Styles */
 .network-no-data-found {
   display: flex;
@@ -6504,7 +6504,7 @@
   color: #1f2937;
   margin: 0 0 0.5rem 0;
 }
-}
+
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -6535,7 +6535,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
-
+}
 /* Network No Data Found Styles */
 .network-no-data-found {
   display: flex;
@@ -6587,7 +6587,7 @@
   color: #1f2937;
   margin: 0 0 0.5rem 0;
 }
-}
+
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -6618,7 +6618,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
-
+}
 /* Network No Data Found Styles */
 .network-no-data-found {
   display: flex;
@@ -6670,7 +6670,7 @@
   color: #1f2937;
   margin: 0 0 0.5rem 0;
 }
-}
+
 
 /* Network No Data Found Styles */
 .network-no-data-found {

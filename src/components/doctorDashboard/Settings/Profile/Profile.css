@@ -725,7 +725,7 @@ form-group {
   }
 }
 
-/* Responsive Design */
+/* Responsive Design *//* Responsive Design */
 @media (max-width: 1024px) {
   .profile-page-wrapper {
     flex-direction: column;
@@ -753,124 +753,153 @@ form-group {
 }
 
 @media (max-width: 768px) {
+  /* Sidebar: horizontal scrollable nav */
+  .profile-page-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    border-right: none;
+    border-bottom: 2px solid #dc2626;
+    padding: 1rem;
+    box-shadow: none;
+    overflow-y: visible;
+    overflow-x: auto;
+    z-index: auto;
+  }
+
+  .profile-page-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .profile-page-nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.8rem;
+  }
+
+  /* Reset desktop-only margins */
+  .profile-main-area {
+    margin-left: 0 !important;
+  }
+
+  .profile-page-top-right {
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: auto;
+    margin: 0.75rem 1rem;
+    text-align: right;
+  }
+
   .profile-container {
+    max-width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
     padding: 1rem;
   }
-  
+
   .profile-header-section {
     flex-direction: column;
     text-align: center;
     gap: 1rem;
   }
-  
+
   .profile-title {
     font-size: 2rem;
   }
-  
+
   .form-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .card {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
-  
+
   .image-gallery {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
-  
+
   .video-item {
     flex-direction: column;
   }
-  
+
   .interests-input {
     flex-direction: column;
+  }
+
+  .save-section {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .save-btn,
+  .view-profile-btn {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
 @media (max-width: 480px) {
-  .profile-container {
-    padding: 0.5rem;
+  .profile-page-wrapper {
+    flex-direction: column;
+    padding-top: 0;
   }
-  
+
+  .profile-page-sidebar {
+    padding: 0.75rem;
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    left: auto !important;
+    top: auto !important;
+    height: auto !important;
+    z-index: auto;
+  }
+
+  .profile-page-nav-item {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .profile-container {
+    padding: 0.75rem;
+  }
+
   .card {
     padding: 1rem;
+    border-radius: 0.75rem;
   }
-  
+
   .profile-header-section {
-    padding: 1.5rem;
+    padding: 1rem;
   }
-  
+
   .doctor-name {
     font-size: 1.5rem;
   }
-  
+
+  .profile-title {
+    font-size: 1.75rem;
+  }
+
   .image-gallery {
     grid-template-columns: repeat(2, 1fr);
   }
-}
 
-/* Focus and Accessibility */
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* Print Styles */
-@media print {
-  .profile-container {
-    background: white;
+  .profile-page-view-btn {
+    padding: 0.625rem 1rem;
+    font-size: 0.8rem;
   }
-  
-  .add-btn,
-  .upload-btn,
-  .remove-btn,
-  .save-btn,
-  .profile-edit-image-upload-btn,
-  .image-remove-btn {
-    display: none;
+
+  .section-title {
+    font-size: 1.1rem;
   }
-  
-  .card {
-    box-shadow: none;
-    border: 1px solid #e2e8f0;
-    break-inside: avoid;
-  }
-}
-
-/* Intro Video Section */
-.intro-video-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.intro-video-section label {
-  font-weight: 600;
-  color: #374151;
-  font-size: 0.875rem;
-}
-
-.intro-video-input {
-  padding: 0.75rem 1rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  transition: all 0.3s ease;
-  background: #f9fafb;
-}
-
-.intro-video-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-  background: white;
-}
-
-.input-hint {
-  color: #6b7280;
-  font-size: 0.75rem;
-  margin-top: 0.25rem;
 }
