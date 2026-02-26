@@ -274,7 +274,7 @@ const Dashboard = () => {
           {activeMenuItem === 'Network > Find Doctors' && <Network initialTab="find-doctors" />}
           {activeMenuItem === 'Network > Pending Requests' && <Network initialTab="pendingRequests" />}
           {activeMenuItem === 'Network > Request Received' && <Network initialTab="requestReceived" />}
-          {activeMenuItem === 'Settings' && <Settings />}
+          {activeMenuItem === 'Settings' && <Settings onMenuClick={handleMenuClick}  />}
           {activeMenuItem === 'Settings > Profile' && <ViewProfile onMenuClick={handleMenuClick} />}
           {activeMenuItem === 'Settings > Edit Profile' && <Profile onMenuClick={handleMenuClick} />}
           {activeMenuItem === 'Settings > View Profile' && <ViewProfile onMenuClick={handleMenuClick} />}
