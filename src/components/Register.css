@@ -33,7 +33,17 @@
 }
 
 .popup-header {
-    background: linear-gradient(45deg, #ffffff, #ffffff);
+    background: linear-gradient(45deg, #dc2626, #000000);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.register-header {
+    background: linear-gradient(45deg, #dc2626, #000000) !important;
     color: white;
     padding: 20px 30px;
     border-radius: 20px 20px 0 0;
@@ -44,7 +54,14 @@
 
 .popup-header h2 {
     margin: 0;
-    font-size: 1.5em;
+    font-size: 1.8em;
+    color: #ffffff !important;
+}
+
+.register-header h2 {
+    margin: 0;
+    font-size: 1.8em;
+    color: #ffffff !important;
 }
 h2 {
     font-size: 1.5rem;

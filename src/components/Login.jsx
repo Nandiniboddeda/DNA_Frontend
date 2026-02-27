@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import DNA_logo_copy from '../assets/DNA logo copy.jpg-Photoroom.png';
+import DNA_logo_copy from '../assets/dnalogo12.png';
 import './Login.css';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
