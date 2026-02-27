@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { Users, ArrowLeft } from "lucide-react";
+import { LoaderIcon } from "../../icons/Loader";
 import './Network.css';
 
 const ReceivedRequests = ({
@@ -9,6 +10,17 @@ const ReceivedRequests = ({
   onIgnore,
   onBack
 }) => {
+  const [processingRequestId, setProcessingRequestId] = useState("");
+
+  const handleAccept = (requestId) => {
+    setProcessingRequestId(requestId);
+    onAccept(requestId);
+  };
+
+  const handleIgnore = (requestId) => {
+    setProcessingRequestId(requestId);
+    onIgnore(requestId);
+  };
 
   if (isLoading) {
     return <div className="network-loading">Loading...</div>;
@@ -58,16 +70,26 @@ const ReceivedRequests = ({
           <div className="network-actions">
             <button
               className="network-btn connect"
-              onClick={() => onAccept(connection._id)}
+              onClick={() => handleAccept(connection._id)}
+              disabled={processingRequestId === connection._id}
             >
-              Accept
+              {processingRequestId === connection._id ? (
+                <LoaderIcon />
+              ) : (
+                "Accept"
+              )}
             </button>
 
             <button
               className="network-btn pending"
-              onClick={() => onIgnore(connection._id)}
+              onClick={() => handleIgnore(connection._id)}
+              disabled={processingRequestId === connection._id}
             >
-              Ignore
+              {processingRequestId === connection._id ? (
+                <LoaderIcon />
+              ) : (
+                "Ignore"
+              )}
             </button>
           </div>
 

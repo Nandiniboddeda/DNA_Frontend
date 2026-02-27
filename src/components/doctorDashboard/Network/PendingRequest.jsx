@@ -7,19 +7,33 @@ const PendingRequest = ({
     onAccept,
     onIgnore,
     onBack,
-    onMessage
+    onMessage,
+    searchTerm
 }) => {
 
     console.log("Pending Requests in Component:", pendingRequests);
+    
+    // Filter pending requests based on search term
+    const filteredRequests = pendingRequests?.filter((request) => {
+        const fullName = request?.receiverFullName || "";
+        const designation = request?.receiverDesignation || "";
+        const searchLower = (searchTerm || "").toLowerCase();
+        
+        return fullName.toLowerCase().includes(searchLower) || 
+               designation.toLowerCase().includes(searchLower);
+    }) || [];
+    
     if (isLoading) {
         return <div className="network-loading">Loading...</div>;
     }
 
-    if (!pendingRequests.length) {
+    if (!filteredRequests.length) {
         return (
-            <div className="network-empty">
-                <Users className="empty-icon" />
-                <h3>No Pending Requests</h3>
+            <div className="pending-requests-container">
+                <div className="network-empty">
+                    <Users className="empty-icon" />
+                    <h3>No Pending Requests</h3>
+                </div>
             </div>
         );
     }
@@ -27,15 +41,9 @@ const PendingRequest = ({
     return (
         <>
             <div className="pending-requests-container">
-            {onBack && (
-                <button className="pending-requests-back-btn" onClick={onBack}>
-                    <ArrowLeft size={20} />
-                    Back
-                </button>
-            )}
             <h2>Pending Requests</h2>
             <div className="network-grid">
-            {pendingRequests.map((connection) => (
+            {filteredRequests.map((connection) => (
                 <div key={connection._id} className="network-card">
 
                     <div className="network-card-header">
@@ -65,7 +73,7 @@ const PendingRequest = ({
 
                         <button
                             className="network-btn message"
-                            onClick={onMessage}                        >
+                            onClick={() => onMessage && onMessage(connection)}                        >
                             Message
                         </button>
                     </div>

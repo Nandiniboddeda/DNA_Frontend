@@ -3,7 +3,7 @@ import './Network.css';
 import { useState } from "react";
 import { useGetViewProfile } from "../../../api/hooks";
 
-const Connections = ({ getConnections, onBack, onMessage, onProfileView }) => {
+const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileView }) => {
 
     const [selectedUserId, setSelectedUserId] = useState("");
     const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
@@ -24,16 +24,37 @@ const Connections = ({ getConnections, onBack, onMessage, onProfileView }) => {
             connectionStatus: 'accepted' // Already connected — skip lock screen
         });
     };
+
+    // Filter connections based on search term
+    const filteredConnections = getConnections?.filter((connection) => {
+        const myUserId = JSON.parse(localStorage.getItem("user"))?._id;
+        const [firstId, secondId] = connection._id.split("_._");
+        const isFirstUser = firstId === myUserId;
+        
+        const fullName = isFirstUser
+            ? connection.receiverFullName
+            : connection.senderFullName;
+
+        return fullName?.toLowerCase().includes(searchTerm?.toLowerCase() || "");
+    }) || [];
+
+    if (filteredConnections.length === 0 && searchTerm) {
+        return (
+            <div className="network-connections-container">
+                <div className="network-empty">
+                    <Users className="empty-icon" />
+                    <h3>No connections found</h3>
+                    <p>Try searching different Names</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="network-connections-container">
-            {onBack && (
-                <button className="network-connections-back-btn" onClick={onBack}>
-                    <ArrowLeft size={20} />
-                    Back
-                </button>
-            )}
+            
             <div className="network-grid">
-                {getConnections?.map((connection) => {
+                {filteredConnections.map((connection) => {
 
                     const myUserId = JSON.parse(localStorage.getItem("user"))?._id;
 
@@ -70,12 +91,14 @@ const Connections = ({ getConnections, onBack, onMessage, onProfileView }) => {
                                 <p className="network-designation">
                                     {designation}
                                 </p>
+                                
                             </div>
-
+                            
                             <div className="network-card-actions">
                                 <button 
                                     className="network-btn message"
-                                    onClick={() => onMessage(connection)}
+
+                            onClick={() => onMessage && onMessage(connection)}
                                 >
                                     <MessageCircle />
                                 </button>

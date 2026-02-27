@@ -105,9 +105,8 @@
 .network-tab {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px 20px;
+  gap: 8px;
+  padding: 14px 20px;
   background: transparent;
   border: none;
   color: #6b7280;
@@ -118,38 +117,26 @@
   border-radius: 8px;
   white-space: nowrap;
   flex: 1;
-  text-align: center;
+  justify-content: center;
   min-width: 0;
 }
 
 .network-tab:hover {
   color: #374151;
-  background: transparent;
-}
-
-.network-tab:hover svg {
-  text-decoration: underline;
-  text-decoration-color: #374151;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+ background: #f9fafb;
 }
 
 .network-tab.active {
-  color: #FF0000;
+  color: #3b82f6;
   background: #eff6ff;
   box-shadow: 0 1px 2px rgba(59, 130, 246, 0.1);
   font-weight: 600;
 }
 
-.network-tab.active svg {
-  color: #FF0000;
-}
 
 .network-tab svg {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin: 0 auto;
+
 }
 
 .network-tab span {
@@ -391,7 +378,7 @@
 }
 
 .network-btn.connect {
-  background: linear-gradient(135deg, #ff0000 0%, #000000 130%);
+    background: linear-gradient(135deg, #ff0000 0%, #000000 130%);
     color: #FFFFFF;
     border-left: 4px solid #FF0000;
 }
@@ -419,7 +406,7 @@
 .network-btn.pending {
   background-color: #fef3c7;
   color: #92400e;
-  cursor: not-allowed;
+
 }
 
 .network-btn.view-profile {
@@ -715,7 +702,9 @@
   .network-btn.message {
     padding: 6px 12px;
   }
-  
+  .network-btn.message{
+    margin-right: 9px;
+  }
   .network-header {
     margin-bottom: 24px;
   }
@@ -754,4 +743,11 @@
     padding: 8px 16px;
     font-size: 13px;
   }
+
+  .network-tab svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+}
 }
