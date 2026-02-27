@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import { AuthContext } from "../../../../context/AuthContext";
 import { User, TrendingUp } from 'lucide-react';
 import './CompactProfileWidget.css';
+import { Link } from 'react-router-dom';
 
 const CompactProfileWidget = ({ onMenuClick }) => {
   const { user } = useContext(AuthContext);
@@ -43,48 +44,52 @@ const CompactProfileWidget = ({ onMenuClick }) => {
   return ( 
     <div className="compact-profile-widget stats-card"> 
       <h3 className="profile-widget-title">Update profile status</h3>
-      <div className="widget-header">
-        <button className="profile-section" onClick={() => onMenuClick('Settings > Edit Profile')} style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left' }}>
-          <div className="profile-avatar">
-            {user?.profileImage ? (
-              <img src={user.profileImage} alt="Profile" className="avatar-image" />
-            ) : (
-              <div className="avatar-placeholder">
-                <User size={20} />
+      <div className='main-widget-body'>
+        <div className="widget-header">
+        <Link to="/edit-profile">
+          <button className="profile-section" style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left' }}>
+            <div className="profile-avatar">
+              {user?.profileImage ? (
+                <img src={user.profileImage} alt="Profile" className="avatar-image" />
+              ) : (
+                <div className="avatar-placeholder">
+                  <User size={20} />
+                </div>
+              )}
+              <div className="avatar-progress" style={{ 
+                background: `conic-gradient(${getCompletionColor()} ${percentage * 3.6}deg, #e5e7eb 0deg)` 
+              }}></div>
+            </div>
+            
+            <div className="profile-info">
+              <div className="profile-name">
+                {user?.fullName || 'Your Name'}
               </div>
-            )}
-            <div className="avatar-progress" style={{ 
-              background: `conic-gradient(${getCompletionColor()} ${percentage * 3.6}deg, #e5e7eb 0deg)` 
-            }}></div>
-          </div>
+              <div className="profile-designation">
+                {user?.designation || 'Add your designation'}
+              </div>
+            </div>
+          </button>
+        </Link>
           
-          <div className="profile-info">
-            <div className="profile-name">
-              {user?.fullName || 'Your Name'}
-            </div>
-            <div className="profile-designation">
-              {user?.designation || 'Add your designation'}
-            </div>
-          </div>
-        </button>
+        </div>
         
-      </div>
-      
-      <div className="progress-section">
-        <div className="completion-info">
-          <div className="percentage-badge" style={{ backgroundColor: getCompletionColor() }}>
-            {percentage}%
+        <div className="progress-section">
+          <div className="completion-info">
+            <div className="percentage-badge" style={{ backgroundColor: getCompletionColor() }}>
+              {percentage}%
+            </div>
           </div>
-        </div>
-        <div className="progress-bar">
-          <div 
-            className="progress-fill" 
-            style={{ 
-              width: `${percentage}%`,
-              backgroundColor: getCompletionColor()
-            }}
-          ></div>
-        </div>
+          <div className="progress-bar">
+            <div 
+              className="progress-fill" 
+              style={{ 
+                width: `${percentage}%`,
+                backgroundColor: getCompletionColor()
+              }}
+            ></div>
+          </div>
+          </div>
       </div>
     </div>
   );

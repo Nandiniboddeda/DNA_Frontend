@@ -195,6 +195,8 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("token");
     axiosInstance.defaults.headers.common["Authorization"] = null;
     toast.success("Logged out successfully.");
+    // ot.toast('', 'Logged out Successfull', { variant: 'success' ,placement: 'top-left '})       
+
   };
 
   //forgetpassword

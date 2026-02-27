@@ -6,6 +6,9 @@ import "./DoctorHeader.css"
 import { useAuth } from "../../context/AuthContext";
 import { useFetchMemberHomePageData } from "../../api/hooks";
 import { Menu, X } from "lucide-react";
+import DNALogo from "../../assets/dnalogo.png";
+import { Link } from "react-router-dom";
+import useWindowSize from "../../helpers/windowSize";
 
 export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
 
@@ -62,18 +65,20 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
 
     return(
         <header className="dashboard-header">
+          
                       {/* Mobile Menu Toggle */}
-            <button
+            {/* <button
                     className="mobile-menu-toggle"
                     onClick={toggleMobileMenu}
                     aria-label="Toggle menu"
                     style={{left:isMobileMenuOpen?"270px":"10px"}}
                   >
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>   
+            </button>    */}
           <div className="dashboard-header-content">
             <div className="dashboard-header-left">
-              <h1 className="dashboard-title text-black">{getPageName()}</h1>              
+             {useWindowSize().width>768? <h1 className="dashboard-title text-black">{getPageName()}</h1>              
+              :<Link to="/dashboard"><img src={DNALogo} className="dna-logo"></img></Link>}
               <p className="dashboard-subtitle">
                 {welcomeMessages[welMsgType]}
               </p>

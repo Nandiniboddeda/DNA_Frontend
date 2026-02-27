@@ -100,7 +100,10 @@ export const EventsPage = ({onBack }) => {
           />
         </div>
         
-        
+        {/* <button className="back-to-events-btn" onClick={handleCloseDetail}>
+                <ArrowLeft size={20} />
+                Back to {eventsFieldNameMapping[eventType]}
+              </button> */}
       </div>
 
       <div className="events-content">
@@ -109,7 +112,7 @@ export const EventsPage = ({onBack }) => {
             <div className="inline-header">
               <button className="back-to-events-btn" onClick={handleCloseDetail}>
                 <ArrowLeft size={20} />
-                Back to {eventType}
+                Back to {eventsFieldNameMapping[eventType]}
               </button>
               <h2>{selectedEvent.eventName}</h2>
             </div>

@@ -5,6 +5,7 @@
   position: fixed;
   top: 0;
   height: 100px;
+  max-height: 110px;
   z-index: 30;
   left: 19vw;
   width: 81vw;
@@ -23,7 +24,7 @@
   flex-direction: column !important;
   align-items: flex-start !important;
   text-align: left !important;
-    margin-left: 20px;
+  margin-left: 20px;
 
 }
 
@@ -57,11 +58,43 @@
     justify-content: center;
   }
 
-  .dashboard-title{
-    margin-left: 20px;
+  .dashboard-header-content{
+      display: flex;
+      padding: 0;
+      justify-content: space-between;
+      /* background-color: aqua; */
   }
 
-  .dashboard-header-right{
-    gap: 0px;
-  }
+  .dna-logo{
+  
+  /* margin-top: 10px; */
+  /* background-color: red; */
+  padding-top:0px ;
+  /* height: 20vh; */
+  aspect-ratio: 3/2; /* keep square */
+  max-width: 27vw;
+  margin-bottom: -20px;
+}
+
+.dashboard-subtitle{
+  display: none;
+    /* background-color: aqua; */
+    /* height: 300px; */
+}
+
+.dashboard-header-left{
+  position: absolute;
+  /* background-color: antiquewhite; */
+}
+
+.dashboard-title{
+  margin-left: 20px;
+}
+
+.dashboard-header-right{
+  margin-left: auto;
+  gap: 0px;
+  /* background-color: aquamarine; */
+  margin-top: 23px;
+}
 }

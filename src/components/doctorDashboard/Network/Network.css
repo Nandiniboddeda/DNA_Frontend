@@ -52,6 +52,7 @@
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.2s ease;
+  background-color: white;
 }
 
 .network-search-input:focus {

@@ -33,6 +33,7 @@ export async function getHomePageData() {
 export async function getMemberHomePageData() {
     try {
         const res = await axiosInstance.get("/api/user/homePageData")
+        // ot.toast('Home Page Data Fetch SuccessFull', 'All good', { variant: 'success' ,placement: 'top-right'})       
         return res.data;
     }
     catch (err) {
@@ -128,6 +129,8 @@ export async function registerEvent(body){
     try{
         const res=await axiosInstance.post("/api/user/registerEvent",body)
         toast.success("Event Registration Successfull");
+        // ot.toast('', 'Event Registration Successfull', { variant: 'success' ,placement: 'top-right'})       
+
         return res.data;
     }
     catch(error){
@@ -225,8 +228,12 @@ export async function sendRequest(body) {
         const res = await axiosInstance.post("/api/connections/send", body);
         console.log("Connection request sent successfully", res.data);
         toast.success("Connection request sent successfully...");
+    // ot.toast('', 'Connection request sent successfully', { variant: 'success' ,placement: 'top-right'})       
+
     } catch (error) {
-        toast.error("Failed to send connection request");
+        // toast.error("Failed to send connection request");
+            // ot.toast('', 'Failed to send connection request', { variant:"danger",placement: 'top-right'})       
+
         console.log("Failed to send connection request", error);
     }
 }

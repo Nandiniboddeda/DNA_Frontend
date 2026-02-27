@@ -38,12 +38,12 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
         <Users className="empty-icon" />
         <h3>No doctors found</h3>
         <p>Try searching different keywords</p>
-        <button 
+        {/* <button 
           onClick={() => alert("TEST BUTTON CLICKED!")}
           style={{background: 'red', color: 'white', padding: '10px', margin: '10px'}}
         >
           TEST BUTTON
-        </button>
+        </button> */}
       </div>
     );
   }

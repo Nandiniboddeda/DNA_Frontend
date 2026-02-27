@@ -5,6 +5,9 @@ import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileT
 import './Profile.css';
 
 import { AuthContext } from '../../../../context/AuthContext';
+import { Link } from 'react-router-dom';
+import MiniProfileDrawer from '../../../../reusableComponents/MiniDrawer';
+import useWindowSize from '../../../../helpers/windowSize';
 
 // Profile page section navigation items
 const profileSections = [
@@ -617,7 +620,7 @@ const handleSubmit = async (e) => {
         </button>
       )}
       {/* Profile Page Sidebar */}
-      <aside className="profile-page-sidebar" ref={sidebarRef}>
+      {useWindowSize().width>768&&<aside className="profile-page-sidebar" ref={sidebarRef}>
         <nav className="profile-page-nav">
           <h3 className="profile-page-nav-title">Profile Sections</h3>
           {profileSections.map((section) => {
@@ -635,18 +638,30 @@ const handleSubmit = async (e) => {
           })}
         </nav>
       </aside>
+}
+      {/* <div style={{ marginLeft: 80, padding: "40px" }}>
+        <section id="personal-info">Personal Info Content</section>
+        <section id="professional-info">Professional Info</section>
+        <section id="work-experience">Work Experience</section>
+        <section id="education">Education</section>
+        <section id="achievements">Achievements</section>
+        <section id="media-upload">Media Upload</section>
+      </div> */}
+
 
       {/* Main Content Area */}
       <div className="profile-main-area">
         {/* Top Right View Profile Button */}
         <div className="profile-page-top-right">
-          <button 
-            className="profile-page-view-btn"
-            onClick={() => onMenuClick('Settings > View Profile')}
-          >
-            <Eye size={16} />
-            View Profile
-          </button>
+          <Link to="/profile">
+            <button 
+              className="profile-page-view-btn"
+              onClick={() => onMenuClick('Settings > View Profile')}
+            >
+              <Eye size={16} />
+              View Profile
+            </button>
+          </Link>
         </div>
 
         {/* Original Profile Content */}
