@@ -18,3 +18,9 @@ export const modulesFieldNameMapping={
     "Settings":"settings",
     "Network":"network"
 }
+
+export const eventsFieldNameMapping={
+    "pastEvents":"Past Events",
+    "presentEvents":"Present Events",
+    "upcomingEvents":"Upcoming Events"
+}

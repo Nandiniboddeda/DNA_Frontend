@@ -8,6 +8,7 @@ import Connections from './Connections';
 import PendingRequest from './PendingRequest';
 import ReceivedRequests from './ReceivedRequests';
 import NetworkProfileView from './NetworkProfileView';
+import { useSearchParams } from 'react-router-dom';
 import ComingSoonPopup from './ComingSoonPopup';
 
 const Network = ({ onBack, initialTab = 'connections' }) => {
@@ -19,14 +20,17 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
   const [showProfile, setShowProfile] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
+
+
+
+  const[searchParams,setSearchParams]=useSearchParams();
+
+
  const [windowSize, setWindowSize] = useState({
     width: undefined,
     height: undefined,
   });
 
-
-
-  
   const { data: users, isLoading: isFetchLoading } = useGetFindDoctor();
   const { authUser, _id } = useAuth();
   const { data: getConnections } = useGetAllConnections();
@@ -139,6 +143,27 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
 
   
 
+  useEffect(() => {
+    function handleResize() {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+
+    window.addEventListener("resize", handleResize);
+    handleResize(); // Initial call
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+
+  
+  useEffect(()=>{
+    setActiveTab(searchParams.get("initialValue")||initialTab);
+  },[searchParams])
+
+  console.log("activeeeTabsss",activeTab)
+
   const renderMessages = () => (
     <div className="messages-list">
       {messages.map((message) => (
@@ -204,8 +229,8 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
           />
         );
 
-      default:
-        return renderConnections();
+      // default:
+      //   return renderConnections();
     }
   };
 
@@ -245,28 +270,28 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
           <div className="network-tabs">
             <button
               className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
-              onClick={() => setActiveTab('connections')}
+              onClick={() => setSearchParams({initialValue:'connections'})}
             >
               <Users size={18} />
               {windowSize?.width>=500&&<span>Connections</span>}
             </button>
             <button
               className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
-              onClick={() => setActiveTab('find-doctors')}
+              onClick={() => setSearchParams({initialValue:'find-doctors'})}
             >
               <Search size={18} />
               {windowSize?.width>=500&&<span>Find Doctors</span>}
             </button>
             <button
               className={`network-tab ${activeTab === 'pendingRequests' ? 'active' : ''}`}
-              onClick={() => setActiveTab('pendingRequests')}
+              onClick={() => setSearchParams({initialValue:'pendingRequests'})}
             >
               <Send size={18} />
               {windowSize?.width>=500&&<span>Pending Requests</span>}
             </button>
             <button
               className={`network-tab ${activeTab === 'requestReceived' ? 'active' : ''}`}
-              onClick={() => setActiveTab('requestReceived')}
+              onClick={() => setSearchParams({initialValue:'requestReceived'})}
             >
               <Clock size={18} />
               {windowSize?.width>=500&&<span>Request Received</span>}

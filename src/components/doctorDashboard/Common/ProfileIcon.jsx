@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { User, LogOut, Eye, Settings } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import './ProfileIcon.css';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const ProfileIcon = ({ onMenuClick }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,9 +28,9 @@ const ProfileIcon = ({ onMenuClick }) => {
   };
 
   const handleEditProfile = () => {
-    if (onMenuClick) {
-      onMenuClick('Settings > Profile');
-    }
+    // if (onMenuClick) {
+    //   onMenuClick('Settings > Profile');
+    // }
     setIsOpen(false);
   };
 
@@ -86,7 +86,7 @@ const ProfileIcon = ({ onMenuClick }) => {
             className="profile-dropdown-item"
           >
             <Eye className="profile-dropdown-item-icon" />
-            <span>View Profile</span>
+            <Link to="/profile"><span>View Profile</span></Link>
           </button>
           
                  

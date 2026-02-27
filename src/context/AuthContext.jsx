@@ -24,6 +24,12 @@ export const AuthProvider = ({ children }) => {
   const [currentEvents, setCurrentEvents] = useState([])
   const [access, setAccess] = useState([])
   const [fromrequest, setfromrequest] = useState(null);
+  const [activeMenuItem, setActiveMenuItem] = useState("Dashboard");
+  const[homePageData,setHomePageData]=useState(null)
+  const[isHomePageLoading,setIsHomePageLoading]=useState(false)
+
+
+
   const loginMutation = useLogin(setUser, setToken, setAuthUser);
   const login = async (credentials) => {
     await loginMutation.mutateAsync(credentials);
@@ -475,7 +481,13 @@ export const AuthProvider = ({ children }) => {
     access,
     setAccess,
     fromrequest,
-    setfromrequest
+    setfromrequest,
+    activeMenuItem,
+    setActiveMenuItem,
+    homePageData,
+    setHomePageData,
+    isHomePageLoading,
+    setIsHomePageLoading,
   };
 
   return (

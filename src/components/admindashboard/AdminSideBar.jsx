@@ -1,12 +1,12 @@
 
 import { useState } from 'react';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import "./AdminSideBar.css"
 
+export function AdminSideBar({activeSection}){
+        const location=useLocation();
 
-export function AdminSideBar(){
-    
-        const [activeSection, setActiveSection] = useState('dashboard');
     
     const menuItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '📊' ,path:"/admin/dashboard"},
@@ -16,6 +16,7 @@ export function AdminSideBar(){
         { id: 'events', label: 'Events', icon: '📅' ,path:"/admin/events"},
         { id: 'settings', label: 'Settings', icon: '⚙️',path:"/admin/settings" }
     ];
+    console.log({activeSection})
 
     return(
          <div className="dashboard-sidebar">
@@ -30,7 +31,7 @@ export function AdminSideBar(){
                         <Link to={item?.path}>
                             <button
                                 key={item.id}
-                                className={`dna-nav-item ${activeSection === item.id ? 'active' : ''}`}
+                                className={`dna-nav-item ${location.pathname === item.path ? 'active' : ''}`}
                             >
                                 <span className="dna-nav-icon">{item.icon}</span>
                                 <span className="dna-nav-label">{item.label}</span>

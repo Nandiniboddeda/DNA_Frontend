@@ -84,9 +84,9 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                         </tr>
                     </thead>
                     {
-                        !hasAccess("events:read")&&
+                        !hasAccess("events:read")&&!isEventsLoading&&
                         <tr>
-                                <td colSpan="7" style={{ textAlign: 'center' }}>
+                                <td colSpan="8" style={{ textAlign: 'center' }}>
                                     <span>You dont have access to view this</span>
                                 </td>   
                             </tr>
@@ -106,7 +106,7 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                                 </td> 
                                   
                             </tr>:<tbody>
-                        {filteredEvents&&filteredEvents?.length>0&&filteredEvents?.map((event,index) => (
+                        {hasAccess("events:read")&&filteredEvents&&filteredEvents?.length>0&&filteredEvents?.map((event,index) => (
                             <tr key={event?.id}>
                                 <td>{index+1}</td>
                                 <td>{event?.eventName}</td>

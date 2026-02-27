@@ -1,0 +1,89 @@
+import { useEffect, useState } from "react";
+import { welcomeMessages } from "../../helpers/models";
+import NotificationIcon from "./Common/NotificationIcon";
+import ProfileIcon from "./Common/ProfileIcon";
+import "./DoctorHeader.css"
+import { useAuth } from "../../context/AuthContext";
+import { useFetchMemberHomePageData } from "../../api/hooks";
+import { Menu, X } from "lucide-react";
+
+export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
+
+
+      const [welMsgType, setWelMsgType] = useState(null)
+
+      const{activeMenuItem,setActiveMenuItem,setHomePageData,setAccess,setIsHomePageLoading}=useAuth()
+
+      const{data:userHomeData,isPending}=useFetchMemberHomePageData()
+
+      const handleMenuClick = (item) => {
+    setActiveMenuItem(item);
+    setIsMobileMenuOpen(false);
+  };
+    
+    useEffect(()=>{
+        const now = new Date().toLocaleTimeString("en-In", {
+        
+              hour: "2-digit",
+              // minute:"2-digit",
+              hour12: false
+        
+            });
+            console.log("nowwwwwwww", now)
+            if (4 <= now && now < 12) {
+              setWelMsgType("morning")
+            }
+            else if (12 <= now && now < 16) {
+              setWelMsgType("afternoon")
+            }
+            else if (16 <= now && now < 19) {
+              setWelMsgType("evening")
+            }
+            else {
+              setWelMsgType("night")
+            }
+    },[])
+
+
+    useEffect(()=>{
+      console.log({userHomeData})
+      setHomePageData(userHomeData)
+      setAccess(userHomeData?.data?.accesses)
+      setIsHomePageLoading(isPending)
+    },[userHomeData])
+
+    
+  function getPageName(){
+          const location=window.location;
+          console.log({location})
+          const pathname=location.pathname
+          return pathname.slice(1,2).toLocaleUpperCase()+pathname.slice(2,pathname.length)
+  }
+
+    return(
+        <header className="dashboard-header">
+                      {/* Mobile Menu Toggle */}
+            <button
+                    className="mobile-menu-toggle"
+                    onClick={toggleMobileMenu}
+                    aria-label="Toggle menu"
+                    style={{left:isMobileMenuOpen?"270px":"10px"}}
+                  >
+                    {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>   
+          <div className="dashboard-header-content">
+            <div className="dashboard-header-left">
+              <h1 className="dashboard-title text-black">{getPageName()}</h1>              
+              <p className="dashboard-subtitle">
+                {welcomeMessages[welMsgType]}
+              </p>
+            </div>
+
+            <div className="dashboard-header-right">
+              <NotificationIcon />
+              <ProfileIcon onMenuClick={handleMenuClick} />
+            </div>
+          </div>
+        </header>
+    )
+}

@@ -1,0 +1,145 @@
+/* ═══════════════════════════════════════
+   DashboardSkeleton.css
+   Import alongside Dashboard.css
+═══════════════════════════════════════ */
+
+/* ── Shimmer animation ── */
+@keyframes ds-shimmer {
+  0%   { background-position: -700px 0; }
+  100% { background-position:  700px 0; }
+}
+
+/* ── Base bone ── */
+.ds-bone {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 1400px 100%;
+  animation: ds-shimmer 1.6s infinite linear;
+  border-radius: 4px;
+}
+
+/* ── Helper: flex row ── */
+.ds-row {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Profile widget extra sizing ── */
+.ds-profile-widget {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Event carousel row inside panel ── */
+.ds-event-panel {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 16px;
+  gap: 16px;
+}
+
+.ds-carousel-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+/* ── Individual event card skeleton ── */
+.ds-event-card-sk {
+  flex: 1;
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E5E5E5;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 220px;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — TABLET (≤1024px)
+══════════════════════════════ */
+@media (max-width: 1024px) {
+  .ds-carousel-row {
+    flex-direction: column;
+  }
+
+  .ds-event-card-sk {
+    height: 180px;
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE (≤768px)
+══════════════════════════════ */
+@media (max-width: 768px) {
+  /* Stats grid: profile full-width, cards 2-col */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .stats-grid > .ds-profile-widget {
+    grid-column: 1 / -1;
+  }
+
+  /* Slightly shorter bones on mobile */
+  .ds-profile-widget {
+    padding: 18px;
+  }
+
+  /* Event panels stack */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ds-event-panel {
+    padding: 12px;
+    flex-direction: column;
+  }
+
+  .ds-carousel-row {
+    flex-direction: column;
+  }
+
+  .ds-event-card-sk {
+    height: 160px;
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤480px)
+══════════════════════════════════ */
+@media (max-width: 480px) {
+  /* Single column for all stats */
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stats-grid > .ds-profile-widget {
+    grid-column: 1;
+  }
+
+  .ds-event-card-sk {
+    height: 140px;
+  }
+
+  /* Reduce bone sizes slightly */
+  .ds-profile-widget .ds-bone:first-child {
+    width: 130px !important;
+  }
+}

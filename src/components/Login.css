@@ -151,7 +151,7 @@
 .login-popup-form-inner {
     width: 100%;
     max-width: 380px;
-    padding-bottom: 20px;
+    /* padding-bottom: 20px; */
 }
 
 .login-input-group {
@@ -539,6 +539,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+    margin-top: 12px;
 }
 
 .back-to-login-btn:hover {
@@ -575,17 +576,131 @@
     }
 }
 
-/* Responsive Design */
+/* ===================== MOBILE RESPONSIVE ===================== */
 @media (max-width: 768px) {
+
+    /* Main popup */
     .login-popup-form {
-        width: 95%;
-        margin: 20px;
+        width: 90vw;
+        height: 88vh;
+        border-radius: 0;
+        margin: 0;
+        border-radius: 10px;
+        overflow-y: hidden;
     }
-    
+
+    .login-submit-btn{
+        margin-bottom: 0;
+    }
+
+    .new-user-link{
+        margin-top: 0;
+        padding-top: 0px;
+    }
+
+
+    /* Header */
+    .login-popup-header {
+        padding: 40px 20px 16px 20px;
+    }
+
+    .login-popup-logo img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .login-popup-title h2 {
+        font-size: 1.1em;
+    }
+
+    .login-popup-title p {
+        font-size: 0.78em;
+    }
+
+    .input-wrapper {
+    width: 390px;
+}
+    /* Switch to single column — hide left panel, show only form */
     .login-popup-content {
-        padding: 1.5rem;
+        grid-template-columns: 1fr;
+        max-height: none;
+        overflow: visible;
     }
+
+    .login-popup-left {
+        display: none; /* Hide the decorative left panel on mobile */
+    }
+
     .login-popup-right {
-        padding: 20px;
+        padding: 24px 20px;
+        align-items: flex-start;
+        overflow-y: visible;
+    }
+
+    /* Make form fill width */
+    .login-popup-form-inner {
+        max-width: 100%;
+        width: 100%;
+        padding-bottom: 30px;
+    }
+
+    /* Fix hardcoded input widths */
+    .login-popup-form-inner input {
+        
+        box-sizing: border-box;
+        padding: 14px 44px 14px 44px;
+    }
+
+    /* Password toggle button — keep inside input */
+    .login-password-toggle-btn {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .login-password-toggle-btn:hover {
+        transform: translateY(-50%);
+    }
+
+    /* Forgot password modal */
+    .forgot-password-form {
+        width: 95%;
+        max-width: 100%;
+        border-radius: 16px;
+    }
+
+    .forgot-password-header {
+        padding: 18px 20px;
+    }
+
+    .forgot-password-content {
+        padding: 24px 20px;
+    }
+
+    .forgot-password-form-inner input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .login-options {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .login-popup-title h2 {
+        font-size: 0.95em;
+    }
+    .input-wrapper {
+    
+    width: 390px;
+}
+    .login-popup-right {
+        padding: 20px 16px;
+    }
+
+    .login-popup-form-inner input {
+        font-size: 0.9em;
+        padding: 13px 40px 13px 42px;
     }
 }

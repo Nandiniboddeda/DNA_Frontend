@@ -3,12 +3,14 @@ import { User, Briefcase, GraduationCap, Award, Video, Image, Home, Mail, Phone,
 import './ViewProfile.css';
 import { AuthContext } from '../../../../context/AuthContext';
 import { useGetUserprofile } from '../../../../api/hooks';
+import { LoaderIcon } from '../../../icons/Loader';
+import { Link } from 'react-router-dom';
 
 const ViewProfile = ({ onMenuClick, onBack }) => {
   const storedUser = JSON.parse(localStorage.getItem("user"));
   const userId = storedUser?._id;
   console.log("User ID:", userId);
-  const { data, isLoading} = useGetUserprofile(userId);
+  const { data, isLoading } = useGetUserprofile(userId);
   const [activeSection, setActiveSection] = useState('overview');
   const [selectedImage, setSelectedImage] = useState(null);
   const [isLiked, setIsLiked] = useState(false);
@@ -20,8 +22,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const sidebarRef = useRef(null);
-  const [ profileImage, setProfileImage] = useState('');
-
+  const [profileImage, setProfileImage] = useState('');
   // Detect screen size changes
   useEffect(() => {
     const handleResize = () => {
@@ -34,7 +35,21 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
   const showSection = (sectionId) => {
     return isMobile || activeSection === sectionId;
   };
-   const authUser = data?.data;
+  // Check if user data exists or is loading
+  const authUser = data?.data;
+  if (isLoading) {
+    return (
+      <div className="view-profile-container">
+        <div className="loader-container">
+          <div className="profile-loader">
+            <LoaderIcon />
+            <p>Loading profile data...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!authUser) {
     return (
       <div className="view-profile-container">
@@ -48,7 +63,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
       </div>
     );
   }
- 
+
   console.log("datacoming", authUser);
   // Real profile data from authUser
   const profileData = {
@@ -147,7 +162,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
     { id: 'gallery', label: 'Gallery', icon: Image }
   ];
 
-  
+
 
   // Removed automatic scroll detection - only manual scroll on click
 
@@ -207,10 +222,10 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
   };
 
   // useEffect(() => {
-  
+
   //     // cache-busting so browser loads new image
   //     setProfileImage(`${authUser.profilepic}?t=${Date.now()}`);
-    
+
   // }, [authUser]);
 
   return (
@@ -246,10 +261,12 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
       <main className="main-content">
         {/* Profile Actions - Top Right */}
         <div className="profile-actions-top-right">
-          <button className="edit-profile-button" onClick={handleEditProfile}>
-            <Edit size={20} />
+           <Link to="/edit-profile">
+            <button className="edit-profile-button" onClick={handleEditProfile}>
+              <Edit size={20} />
             <span>Edit Profile</span>
-          </button>
+            </button>
+          </Link>
           <button className={`like-button ${isLiked ? 'liked' : ''}`} onClick={handleLike}>
             <ThumbsUp size={20} />
             <span>{likeCount}</span>
@@ -612,7 +629,7 @@ const ViewProfile = ({ onMenuClick, onBack }) => {
           </div>
         </div>
       )}
-    {/* Custom Centered Alert Modal */}
+      {/* Custom Centered Alert Modal */}
       {showAlert && (
         <div className="custom-alert-overlay">
           <div className="custom-alert-modal">
