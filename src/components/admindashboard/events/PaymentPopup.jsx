@@ -123,6 +123,17 @@ function PaymentPanel({ onSubmit }) {
       </div>
 
       <div className="paymentsection">
+      {/* QR Code */}
+      <div className="qr-code-section">
+        <div className="section-label">Scan QR Code for Payment</div>
+        <div className="qr-code-container">
+          <div className="qr-code-placeholder">
+            <div className="qr-icon">📱</div>
+            <div className="qr-text">QR Code</div>
+          </div>
+        </div>
+      </div>
+
       {/* Upload screenshot */}
       <div className="section-label">Upload Payment Screenshot</div>
       <div
