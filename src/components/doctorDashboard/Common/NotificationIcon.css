@@ -56,8 +56,8 @@
   position: absolute;
   right: 0;
   top: 100%;
-  margin-top: 8px;
-  width: 384px;
+  margin-top: 30px;
+  width: 200px !important;
   background: var(--white);
   border-radius: 8px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
@@ -278,7 +278,7 @@
 /* Responsive styles */
 @media (max-width: 640px) {
   .notification-dropdown {
-    width: calc(100vw - 32px);
-    right: -8px;
+    width: calc(100vw - 100px) !important;
+    right: -95px;
   }
 }
