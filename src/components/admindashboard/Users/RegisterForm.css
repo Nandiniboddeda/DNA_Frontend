@@ -31,14 +31,14 @@
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     animation: slideIn 0.3s ease;
-    padding: 0 10px;
+    padding: 0 0px;
   }
 
   .popup-form::-webkit-scrollbar { width: 5px; }
   .popup-form::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 3px; }
 
   .popup-header {
-    background: linear-gradient(45deg, #ffffff, #ffffff);
+    background: linear-gradient(45deg, #ee0b0b, #0f0000);
     color: #000000;
     padding: 22px 30px;
     border-radius: 20px 20px 0 0;
@@ -62,9 +62,8 @@
 
   .popup-header h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     font-weight: 700;
-    font-family: 'Syne', sans-serif;
     color: #090000;
   }
 
