@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 24px;  
   gap: 16px;
 }
 
@@ -104,8 +104,9 @@
 .network-tab {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 20px;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 20px;
   background: transparent;
   border: none;
   color: #6b7280;
@@ -116,24 +117,38 @@
   border-radius: 8px;
   white-space: nowrap;
   flex: 1;
-  justify-content: center;
+  text-align: center;
   min-width: 0;
 }
 
 .network-tab:hover {
   color: #374151;
-  background: #f9fafb;
+  background: transparent;
+}
+
+.network-tab:hover svg {
+  text-decoration: underline;
+  text-decoration-color: #374151;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .network-tab.active {
-  color: #3b82f6;
+  color: #FF0000;
   background: #eff6ff;
   box-shadow: 0 1px 2px rgba(59, 130, 246, 0.1);
   font-weight: 600;
 }
 
+.network-tab.active svg {
+  color: #FF0000;
+}
+
 .network-tab svg {
   flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
 }
 
 .network-tab span {
@@ -227,6 +242,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 345px !important;
 }
 
 .network-card:hover {
@@ -248,7 +264,7 @@
 .network-card-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   padding-bottom: 16px;
   border-bottom: 1px solid #f3f4f6;
 }
@@ -387,6 +403,12 @@
   background-color: #f3f4f6;
   color: #374151;
   border: 1px solid #d1d5db;
+  padding: 8px;
+  min-width: auto;
+}
+
+.network-btn.message span {
+  display: none;
 }
 
 .network-btn.message:hover {
@@ -657,22 +679,40 @@
   }
   
   .network-card-header {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
     gap: 12px;
   }
   
+  .network-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .network-avatar-icon {
+    width: 25px;
+    height: 25px;
+  }
+  
   .network-user-info {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
   }
   
   .network-card-actions {
-    width: 100%;
+    flex-shrink: 0;
   }
   
   .network-btn.view-profile {
-    width: 100%;
+    width: auto;
     justify-content: center;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .network-btn.connect,
+  .network-btn.message {
+    padding: 6px 12px;
   }
   
   .network-header {
