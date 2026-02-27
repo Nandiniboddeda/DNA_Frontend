@@ -36,6 +36,10 @@ import Notifications from './components/doctorDashboard/Settings/Notifications/N
 import Security from './components/doctorDashboard/Settings/Security/Security';
 import Privacy from './components/doctorDashboard/Settings/Privacy/Privacy';
 import { EventsPage } from './components/doctorDashboard/Events/EventsPage';
+import ViewProfilePopUp from './components/doctorDashboard/Settings/Profile/ViewProfilePopUp';
+import '@knadh/oat/oat.min.css';
+import '@knadh/oat/oat.min.js';
+
 
 function App() {
    
@@ -65,13 +69,16 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
 
     return (
         <Routes>
-            <Route path='/' element={<Navigate to="/landing" replace/>}/>
+            {/* <Route path='/' element={<Navigate to="/landing" replace/>}/> */}
             <Route path='/landing' element={<LandingPage/>}/>
+             <Route path='/login' element={<Login />} />
+             <Route path='/register' element={<Register />} />
              <Route path='/about' element={<AboutPage />} />
             <Route path='/memberShip' element={<Members />} />
             <Route path='/features' element={<Features />} />
             <Route path='/testimonials' element={<Testimonials />} />
             <Route path='/blogs' element={<Blogs />} />
+            <Route path='/viewProfile' element={<ViewProfilePopUp />} />
             
 
             <Route element={<DoctorLayout />}>

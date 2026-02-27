@@ -185,8 +185,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
             );
           })}
         </ul>
-                              {isHomePageLoading&&<LoaderIcon />}
-
+          {isHomePageLoading&&<LoaderIcon />}
       </div>
 
       

@@ -5,5 +5,12 @@ import { GiMedicines } from "react-icons/gi";
 import { IoIosAddCircleOutline } from "react-icons/io";
 
 export function LoaderIcon(){
-    return <Loader2 className='dna-loader'/>
+    return (
+        <div class="hstack" style={{gap: "var(--space-8)"}}>
+            {/* <div aria-busy="true" data-spinner="small"></div> */}
+            {/* <div aria-busy="true"></div> */}
+            <div aria-busy="true" data-spinner="large"></div>
+            {/* <button aria-busy="true" data-spinner="small" disabled>Loading</button> */}
+        </div>
+    )
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Shield, Bell, Lock, ArrowLeft, X } from 'lucide-react';
 import './Settings.css';
+import { Link } from 'react-router-dom';
 
 const Settings = ({ onBack,onMenuClick }) => {
   const [showPopup, setShowPopup] = useState(false);
@@ -12,9 +13,7 @@ const Settings = ({ onBack,onMenuClick }) => {
   const handleProfileCardClick = () => {
     if (onMenuClick) {
       onMenuClick('Settings > Profile');
-    } else {
-      setShowPopup(true);
-    }
+    } 
   };
   const handleClosePopup = (e) => {
     if (e) e.stopPropagation();
@@ -35,10 +34,13 @@ const Settings = ({ onBack,onMenuClick }) => {
 
       <div className="settings-content">
         <div className="settings-info">
-          <div className="info-card" onClick={handleProfileCardClick}>
-            <User className="info-icon" />
-            <h3>Profile</h3>
-          </div> 
+          
+          <Link to="/profile">
+              <div className="info-card" onClick={handleProfileCardClick}>
+                <User className="info-icon" />
+                <h3>Profile</h3>
+              </div> 
+          </Link>
           
           <div className="info-card" onClick={handleCardClick}>
             <Shield className="info-icon" />

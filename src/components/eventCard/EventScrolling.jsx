@@ -129,11 +129,11 @@ export default function EventCarousel({ events, autoScrollInterval = 7000 }) {
           </svg>
         </button>
 
-        <div className="carousel-indicators">
+        {/* <div className="carousel-indicators">
           <span className="carousel-indicator-text">
             {currentIndex + 1} / {events.length}
           </span>
-        </div>
+        </div> */}
       </div>
     </div>
   );
