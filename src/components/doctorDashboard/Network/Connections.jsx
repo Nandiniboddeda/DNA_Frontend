@@ -71,13 +71,16 @@ const Connections = ({ getConnections, onBack, onMessage, onProfileView }) => {
                                     {designation}
                                 </p>
                             </div>
+
+                            <div className="network-card-actions">
+                                <button 
+                                    className="network-btn message"
+                                    onClick={() => onMessage(connection)}
+                                >
+                                    <MessageCircle />
+                                </button>
+                            </div>
                         </div>
-                        <div className="network-actions">
-                        <button
-                            className="network-btn message"                        >
-                            Message
-                        </button>
-                    </div>
                     </div>
                 );
             })}
