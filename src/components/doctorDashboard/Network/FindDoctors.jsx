@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react";
 import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
+import { LoaderIcon } from "../../icons/Loader";
 
 const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage }) => {
 
@@ -10,10 +11,19 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
 
     const {mutate: sendRequest } = useSendRequest();
     const [selectedUserId, setSelectedUserId] = useState("");
+    const [connectingUserId, setConnectingUserId] = useState("");
     const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
 
   const handleConnect = (receiverId) => {
-        sendRequest({receiverId})
+        setConnectingUserId(receiverId);
+        sendRequest({receiverId}, {
+          onSuccess: () => {
+            setConnectingUserId("");
+          },
+          onError: () => {
+            setConnectingUserId("");
+          }
+        })
   }
 
     const handleViewProfile = (user) => {
@@ -96,9 +106,17 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
 
           <div className="network-actions">
             <button className="network-btn connect"
-              onClick={() => handleConnect(connection._id)}>
-              <UserPlus />
-              Connect
+              onClick={() => handleConnect(connection._id)}
+              disabled={connectingUserId === connection._id}
+            >
+              {connectingUserId === connection._id ? (
+                <LoaderIcon />
+              ) : (
+                <>
+                  <UserPlus />
+                  Connect
+                </>
+              )}
             </button>
 
               <button className="network-btn message" onClick={onMessage}>
