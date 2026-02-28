@@ -39,6 +39,7 @@ import { EventsPage } from './components/doctorDashboard/Events/EventsPage';
 import ViewProfilePopUp from './components/doctorDashboard/Settings/Profile/ViewProfilePopUp';
 import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
+import ProfileView from './components/doctorDashboard/Settings/Profile/newProfile';
 
 
 function App() {
@@ -78,7 +79,7 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
             <Route path='/features' element={<Features />} />
             <Route path='/testimonials' element={<Testimonials />} />
             <Route path='/blogs' element={<Blogs />} />
-            <Route path='/viewProfile' element={<ViewProfilePopUp />} />
+            <Route path='/profileView' element={<ProfileView />} />
             
 
             <Route element={<DoctorLayout />}>
@@ -87,7 +88,7 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
                 <Route path="/eventsPage" element={<EventsPage />}/>
                 <Route path="/network" element={<Network initialTab="find-doctors"/>} />
                 <Route path="/settings" element={<Settings/>} />
-                <Route path="/profile" element={<ViewProfile/>} />
+                <Route path="/profile" element={<ProfileView/>} />
                 <Route path="/edit-profile" element={<Profile/>} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/notifications" element={<Notifications />} />
