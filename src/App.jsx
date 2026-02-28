@@ -39,7 +39,7 @@ import { EventsPage } from './components/doctorDashboard/Events/EventsPage';
 import ViewProfilePopUp from './components/doctorDashboard/Settings/Profile/ViewProfilePopUp';
 import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
-import ProfileView from './components/doctorDashboard/Settings/Profile/newProfile';
+import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
 
 
 function App() {
