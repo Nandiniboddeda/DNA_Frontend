@@ -38,13 +38,12 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
         return fullName?.toLowerCase().includes(searchTerm?.toLowerCase() || "");
     }) || [];
 
-    if (filteredConnections.length === 0 && searchTerm) {
+    if (!filteredConnections.length) {
         return (
             <div className="network-connections-container">
                 <div className="network-empty">
                     <Users className="empty-icon" />
                     <h3>No connections found</h3>
-                    <p>Try searching different Names</p>
                 </div>
             </div>
         );
