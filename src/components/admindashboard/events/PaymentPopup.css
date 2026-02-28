@@ -481,7 +481,7 @@ body {
   color: black;
 
   margin-bottom: 4px;
-
+  margin-left: 275px !important
 }
 
 
@@ -1924,15 +1924,25 @@ body {
 
   .upload-area {
 
-    padding: 25px 20px;
+    padding: 16px 20px;
 
-    min-height: 130px;
+    min-height: 80px;
 
     border-radius: 14px;
 
     border: 2px dashed #c8c8c8;
 
     background: linear-gradient(135deg, #fdfdfd 0%, #f5f5f5 100%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 20px;
+
+    text-align: right;
 
   }
 
@@ -1956,9 +1966,11 @@ body {
 
     font-size: 16px;
 
-    margin-bottom: 14px;
+    margin-bottom: 0px;
 
     font-weight: 600;
+
+    color: #333333;
 
   }
 
@@ -1966,11 +1978,11 @@ body {
 
   .upload-icon-wrap {
 
-    width: 55px;
+    width: 48px;
 
-    height: 55px;
+    height: 48px;
 
-    border-radius: 50%;
+    border-radius: 12px;
 
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
 
@@ -1980,11 +1992,33 @@ body {
 
     justify-content: center;
 
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 
-    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+    margin-right: 0px;
+
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
 
     position: relative;
+
+    flex-shrink: 0;
+
+  }
+
+
+
+  .upload-icon-wrap svg {
+
+    width: 20px;
+
+    height: 20px;
+
+  }
+
+
+
+  .upload-hint {
+
+    display: none;
 
   }
 
@@ -2277,15 +2311,25 @@ body {
 
   .upload-area {
 
-    padding: 28px 22px;
+    padding: 18px 24px;
 
-    min-height: 140px;
+    min-height: 90px;
 
     border-radius: 13px;
 
     border: 2px dashed #b8b8b8;
 
     background: linear-gradient(135deg, #fcfcfc 0%, #f0f0f0 100%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 24px;
+
+    text-align: right;
 
   }
 
@@ -2307,11 +2351,13 @@ body {
 
   .upload-title {
 
-    font-size: 17px;
+    font-size: 18px;
 
-    margin-bottom: 16px;
+    margin-bottom: 0px;
 
     font-weight: 600;
+
+    color: #333333;
 
   }
 
@@ -2319,11 +2365,11 @@ body {
 
   .upload-icon-wrap {
 
-    width: 60px;
+    width: 52px;
 
-    height: 60px;
+    height: 52px;
 
-    border-radius: 50%;
+    border-radius: 12px;
 
     background: linear-gradient(135deg, #4338ca 0%, #9333ea 100%);
 
@@ -2333,11 +2379,33 @@ body {
 
     justify-content: center;
 
-    margin-bottom: 22px;
+    margin-bottom: 0px;
 
-    box-shadow: 0 8px 22px rgba(67, 56, 202, 0.35);
+    margin-right: 0px;
+
+    box-shadow: 0 6px 16px rgba(67, 56, 202, 0.3);
 
     position: relative;
+
+    flex-shrink: 0;
+
+  }
+
+
+
+  .upload-icon-wrap svg {
+
+    width: 22px;
+
+    height: 22px;
+
+  }
+
+
+
+  .upload-hint {
+
+    display: none;
 
   }
 
@@ -2596,4 +2664,293 @@ screen and (min-resolution: 192dpi) {
 
   }
 
+}
+
+/* ── SCREENSHOT UPLOAD COMPONENT ── */
+
+.screenshot-upload-zone {
+  width: 100%;
+  padding: 32px 20px;
+  border: 2px dashed #d1d5db;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+.screenshot-upload-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 150%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.screenshot-upload-zone:hover,
+.screenshot-upload-zone.screenshot-upload-zone--dragging {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+.screenshot-upload-zone:hover::before,
+.screenshot-upload-zone.screenshot-upload-zone--dragging::before {
+  opacity: 1;
+}
+
+.screenshot-upload-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.screenshot-upload-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+  animation: screenshotIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes screenshotIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.screenshot-upload-zone:hover .screenshot-upload-icon,
+.screenshot-upload-zone.screenshot-upload-zone--dragging .screenshot-upload-icon {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+}
+
+.screenshot-upload-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+}
+
+.screenshot-upload-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1f2937;
+  margin-bottom: 8px;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.screenshot-upload-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.screenshot-upload-zone:hover .screenshot-upload-title,
+.screenshot-upload-zone.screenshot-upload-zone--dragging .screenshot-upload-title {
+  color: #1d4ed8;
+}
+
+.screenshot-upload-zone:hover .screenshot-upload-subtitle,
+.screenshot-upload-zone.screenshot-upload-zone--dragging .screenshot-upload-subtitle {
+  color: #3b82f6;
+}
+
+.screenshot-upload-success {
+  font-weight: 600;
+  font-size: 16px;
+  color: #059669;
+  margin-bottom: 12px;
+  font-family: 'DM Sans', sans-serif;
+  animation: screenshotSuccessFade 0.5s ease;
+}
+
+@keyframes screenshotSuccessFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screenshot-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #374151;
+  padding: 12px 16px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  animation: screenshotPreviewSlide 0.4s ease;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@keyframes screenshotPreviewSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screenshot-preview-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.screenshot-preview-name {
+  font-weight: 500;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1f2937;
+}
+
+.screenshot-preview-size {
+  color: #6b7280;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+/* Mobile responsive styles for screenshot upload */
+@media screen and (max-width: 480px) {
+  .screenshot-upload-zone {
+    padding: 20px 16px;
+    min-height: 80px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    text-align: left;
+  }
+  
+  .screenshot-upload-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  
+  .screenshot-upload-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .screenshot-upload-content {
+    flex: 1;
+  }
+  
+  .screenshot-upload-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  
+  .screenshot-upload-subtitle {
+    font-size: 12px;
+  }
+  
+  .screenshot-preview {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 10px 12px;
+  }
+  
+  .screenshot-preview-name {
+    max-width: 150px;
+  }
+}
+
+/* Tablet responsive styles for screenshot upload */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .screenshot-upload-zone {
+    padding: 28px 18px;
+    min-height: 140px;
+  }
+  
+  .screenshot-upload-icon {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .screenshot-upload-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .screenshot-upload-title {
+    font-size: 15px;
+  }
+  
+  .screenshot-upload-subtitle {
+    font-size: 13px;
+  }
+  
+  .screenshot-preview-name {
+    max-width: 180px;
+  }
+}
+
+/* High DPI display adjustments */
+@media screen and (-webkit-min-device-pixel-ratio: 2),
+screen and (min-resolution: 192dpi) {
+  .screenshot-upload-zone {
+    border-width: 1px;
+  }
+}
+
+/* Reduced motion preferences */
+@media screen and (prefers-reduced-motion: reduce) {
+  .screenshot-upload-icon {
+    animation: none;
+  }
+  
+  .screenshot-upload-success,
+  .screenshot-preview {
+    animation: none;
+  }
+  
+  .screenshot-upload-zone {
+    transition: none;
+  }
+  
+  .screenshot-upload-zone:hover,
+  .screenshot-upload-zone.screenshot-upload-zone--dragging {
+    transform: none;
+  }
 }

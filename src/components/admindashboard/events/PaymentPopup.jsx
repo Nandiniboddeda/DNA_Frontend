@@ -138,38 +138,41 @@ function PaymentPanel({ onSubmit }) {
       {/* Upload screenshot */}
       <div className="section-label">Upload Payment Screenshot</div>
       <div
-        className={`upload-area ${dragOver ? "drag-over" : ""}`}
+        className={`screenshot-upload-zone ${dragOver ? "screenshot-upload-zone--dragging" : ""}`}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
       >
-        <input type="file" accept="image/*" onChange={handleFile} ref={fileRef} />
-        <div className="upload-icon-wrap">
+        <input type="file" accept="image/*" onChange={handleFile} ref={fileRef} className="screenshot-upload-input" />
+        <div className="screenshot-upload-icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M17 8L12 3L7 8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M12 3V15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M17 8L12 3L7 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M12 3V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
         {!file ? (
           <>
-            <div className="upload-title">Drop The Screenshot</div>
+            <div className="screenshot-upload-content">
+              <div className="screenshot-upload-title">Drop your payment screenshot here</div>
+            </div>
           </>
         ) : (
           <>
-            <div className="upload-title" style={{ color: "var(--accent2)" }}>
-              ✓ Screenshot uploaded
+            <div className="screenshot-upload-success">
+              ✓ Screenshot uploaded successfully
             </div>
-            <div className="preview-thumb">
-              <span>📎</span>
-              <span className="filename">{file.name}</span>
-              <span style={{ color: "var(--muted)" }}>
+            <div className="screenshot-preview">
+              <span className="screenshot-preview-icon">📎</span>
+              <span className="screenshot-preview-name">{file.name}</span>
+              <span className="screenshot-preview-size">
                 ({(file.size / 1024).toFixed(1)} KB)
               </span>
             </div>
           </>
         )}
       </div>
+      
 
       {/* Payment ID input */}
       <div className="field-wrap">

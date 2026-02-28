@@ -385,7 +385,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             )}
                             <div className="login-input-group">
                                 <label>Email Address</label>
-                                <div className="input-wrapper">
+                                <div className="input-wrapper-login">
                                     <span className="input-icon">📧</span>
                                     <input
                                         type="email"
@@ -401,7 +401,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             
                             <div className="login-input-group">
                                 <label>Password</label>
-                                <div className="input-wrapper">
+                                <div className="input-wrapper-login">
                                     <span className="input-icon">🔒</span>
                                     <input
                                         type={showPassword ? "text" : "password"}
