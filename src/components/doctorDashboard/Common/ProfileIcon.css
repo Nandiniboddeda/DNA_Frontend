@@ -20,11 +20,11 @@
 }
 
 .profile-avatar {
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--gray-medium);
+  border: 2px solidi var(--gray-medum);
 }
 
 .profile-avatar-placeholder {
@@ -145,5 +145,27 @@
   
   .profile-dropdown {
     width: 200px;
+    max-width: calc(100vw - 16px);
+  }
+  
+
+  
+  .profile-dropdown-name {
+    font-size: 13px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+  }
+  
+  .profile-dropdown-email {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
   }
 }

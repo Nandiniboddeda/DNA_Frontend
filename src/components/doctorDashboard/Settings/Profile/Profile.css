@@ -753,6 +753,12 @@ form-group {
 }
 
 @media (max-width: 768px) {
+
+
+   .profile-page-wrapper {
+    padding-bottom: 20px;
+
+   }
   /* Sidebar: horizontal scrollable nav */
   .profile-page-sidebar {
     width: 100%;

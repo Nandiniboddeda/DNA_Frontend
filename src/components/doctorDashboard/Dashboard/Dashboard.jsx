@@ -140,7 +140,7 @@ const Dashboard = () => {
               <div className="stats-grid">
                 <CompactProfileWidget onMenuClick={handleMenuClick} />
 
-                <div className="stats-card">
+                <div className="stats-card info-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Doctors</div>
@@ -158,7 +158,7 @@ const Dashboard = () => {
                   </div>
                 </div>
 
-                <div className="stats-card">
+                <div className="stats-card  info-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Total Events</div>
@@ -174,7 +174,7 @@ const Dashboard = () => {
                   </div>
                 </div>
 
-                <div className="stats-card">
+                <div className="stats-card  info-card">
                   <div className="stats-card-content">
                     <div className="stats-card-info">
                       <div className="stats-card-title">Pending Requests</div>

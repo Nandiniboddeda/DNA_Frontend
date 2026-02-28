@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { useFetchMemberHomePageData } from "../../api/hooks";
 import { useAuth } from "../../context/AuthContext";
 import '../doctorDashboard/Dashboard/Dashboard.css'
+import BottomNav from "../../reusableComponents/MobileNavBar";
+import useWindowSize from "../../helpers/windowSize";
 
 export function DoctorLayout(){
 
@@ -16,6 +18,8 @@ export function DoctorLayout(){
 
       const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
       const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
+
+      const windowSize=useWindowSize()
     
         const toggleMobileMenu = () => {
           setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -37,7 +41,7 @@ export function DoctorLayout(){
 
 
             {/* Sidebar Navigation */}
-                  <div className={`dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
+                  {windowSize?.width>786?<div className={`dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
                     <div className="dashboard-sidebar-header">
                       <div className="dashboard-logo-container">
                         <DNALogo size={42} />
@@ -45,8 +49,8 @@ export function DoctorLayout(){
                       </div>
                     </div>
                     <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
-                  </div>
-            
+                  </div>:<BottomNav />}
+          
                   {/* Mobile Menu Overlay */}
                   {isMobileMenuOpen && (
                     <div

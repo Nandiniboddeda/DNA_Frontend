@@ -150,12 +150,13 @@
 
 .login-popup-form-inner {
     width: 100%;
-    max-width: 380px;
+    /* max-width: 380px; */
     /* padding-bottom: 20px; */
 }
 
 .login-input-group {
     margin-bottom: 24px;
+    width: 100%;
 }
 
 .login-input-group label {
@@ -171,6 +172,7 @@
 }
 .input-wrapper {
     position: relative;
+    width: 100% !important;
 }
 
 .input-wrapper .input-icon {
@@ -184,7 +186,7 @@
 }
 
 .login-popup-form-inner input {
-    width: 380px;
+    width: 100%;
     padding: 16px 16px 16px 48px;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
@@ -581,8 +583,8 @@
 
     /* Main popup */
     .login-popup-form {
-        width: 90vw;
-        height: 88vh;
+        width: 97vw;
+        min-height: 60vh;
         border-radius: 0;
         margin: 0;
         border-radius: 10px;

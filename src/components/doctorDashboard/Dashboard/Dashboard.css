@@ -54,6 +54,7 @@
   min-height: 100vh;
   background: #FFFFFF;
   display: flex;
+   padding-bottom: 20px;
 }
 
 .dashboard-sidebar {
@@ -115,7 +116,7 @@
   flex: 1;
   background: #FFFFFF;
   height: calc(100vh - 100px);
-  margin-top: 20px;
+  margin-top: 60px;
   overflow-y: auto;
   position: relative;
 }
@@ -141,7 +142,7 @@
 /* Stats Cards */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-bottom: 24px;
   width: 100%;
@@ -155,6 +156,7 @@
   padding: 24px;
   transition: all 0.2s ease;
   min-width: 0;
+  width: 100%;
 }
 
 .stats-card:hover {
@@ -628,7 +630,7 @@
    ============================================= */
 @media (max-width: 1024px) {
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 
@@ -760,33 +762,45 @@
     width: 100vw !important;
   }
 
-  /* Stats grid: 2 columns on mobile */
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
     gap: 12px;
-    width: 100%;
   }
 
-  /* CompactProfileWidget spans full width */
-  .stats-grid > *:first-child {
-    grid-column: 1 / -1;
+  .stats-grid > :first-child {
+    grid-column: 1 / -1 !important;
   }
 
   .stats-card {
-    padding: 14px;
+    padding: 10px;
+    min-width: 0;
+
+  }
+
+  /* Stack content vertically on info cards so they fit in 1/3 width */
+  .info-card .stats-card-content {
+    position: relative;
+    display: flex;
+    /* flex-direction: column; */
+    align-items: flex-start;
+    gap: 3px;
+    /* background-color: #4B5563; */
+  }
+
+  .info-card .stats-card-icon {
+    display: none;
+    position: absolute;
+    height: 30px;
+    width: 30px;
   }
 
   .stats-card-value {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .stats-card-title {
-    font-size: 12px;
-  }
-
-  .stats-card-icon {
-    width: 40px;
-    height: 40px;
+    font-size: 11px;
   }
 
   /* Dashboard grid: single column */
@@ -852,10 +866,6 @@
     max-width: 160px;
   }
 
-  .dashboard-subtitle {
-    display: none;
-  }
-
   .dashboard-header-right {
     gap: 8px;
   }
@@ -865,28 +875,39 @@
     overflow-x: hidden;
   }
 
-  /* Stack all stats to single column on very small screens */
+  /* First card full width, next 3 side by side */
   .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px;
     width: 100%;
   }
 
   .stats-grid > *:first-child {
-    grid-column: 1;
+    grid-column: 1 / -1 !important;
   }
 
   .stats-card {
-    padding: 12px;
+    padding: 8px;
   }
 
   .stats-card-value {
-    font-size: 22px;
+    font-size: 18px;
+  }
+
+  .stats-card-title {
+    font-size: 10px;
   }
 
   .stats-card-icon {
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
+    display: none;
+  }
+
+  .info-card .stats-card-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
   .dashboard-card {

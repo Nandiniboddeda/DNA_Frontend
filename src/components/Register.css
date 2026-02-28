@@ -1,16 +1,17 @@
 /* Registration Popup Styles */
 .popup-overlay {
-    position: fixed;
+    position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    left: 0 !important;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
     background: rgba(0, 0, 0, 0.8);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 2000;
-    padding: 60px;
+    /* padding: 60px; */
     box-sizing: border-box;
 }
 
@@ -19,7 +20,7 @@
     border-radius: 20px;
     width: 85%;
     max-width: 500px;
-    max-height: 75vh;
+    height: 90vh;
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     margin: 0 auto;
@@ -307,7 +308,8 @@ h2 {
 /* Responsive Design */
 @media (max-width: 768px) {
     .popup-overlay {
-        padding: 40px;
+        width: 97vw;
+        min-height: 60vh;
     }
     
     .popup-form {

@@ -45,23 +45,24 @@
   justify-content: space-between;
   padding: 8px 12px;
   border-radius: 8px;
-  background: transparent;
-  border: none;
+  background: #F3F4F6;
+  border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: left;
+  color: #000000;
 }
 
 .navigation-main-item:hover {
   background: linear-gradient(135deg, #ff0000 0%, #000000 100%);
   color: #FFFFFF;
-  border-left: 4px solid #FF0000;
+  border: 1px solid #ff0000;
 }
 
 .navigation-main-item.active {
   background: linear-gradient(135deg, #ff0000 0%, #000000 100%);
   color: #FFFFFF;
-  border-left: 4px solid #FF0000;
+  border: 1px solid #ff0000;
 }
 
 .navigation-item-content {
@@ -76,15 +77,8 @@
   transition: color 0.2s ease;
 }
 
-.navigation-main-item.active {
-  background: linear-gradient(135deg, #ff0000 0%, #000000 130%);
-  color: #FFFFFF;
-  border-left: 4px solid #FF0000;
-}
-
-
 .navigation-main-item:not(.active) .navigation-item-icon {
-  color: #5c0000;
+  color: #DC2626;
 }
 
 .navigation-item-text {
@@ -171,8 +165,8 @@
   justify-content: space-between;
   padding: 10px 12px;
   border-radius: 0;
-  background: transparent;
-  border: none;
+  background: #F3F4F6;
+  border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: left;
@@ -189,13 +183,15 @@
 }
 
 .navigation-submenu-item:hover {
-  background: linear-gradient(135deg, #ff0000 0%, #000000 130%);
+  background: linear-gradient(135deg, #DC2626 0%, #000000 100%);
   color: #FFFFFF;
+  border: 1px solid #DC2626;
 }
 
 .navigation-submenu-item.active {
-  background: linear-gradient(135deg, #ff0000 0%, #000000 130%);
+  background: linear-gradient(135deg, #DC2626 0%, #000000 100%);
   color: #FFFFFF;
+  border: 1px solid #DC2626;
 }
 
 .navigation-submenu-text {
