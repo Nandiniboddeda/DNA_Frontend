@@ -216,7 +216,7 @@
 
 .login-password-toggle-btn {
     position: absolute;
-    right: -160px;
+    right: -123px;
     top: 50%;
     transform: translateY(-50%);
     background: none;
@@ -329,12 +329,19 @@
     font-size: 0.9em;
     font-weight: 500;
     animation: fadeInUp 0.9s ease-out;
+    touch-action: manipulation;
 }
 
 .new-user-link p {
     color: #6b7280;
     font-size: 0.9em;
     margin: 0;
+    line-height: 1.4;
+}
+
+.new-user-link .btn-logins {
+    margin-top: 8px;
+    display: inline-block;
 }
 
 .btn-logins {
@@ -345,8 +352,14 @@
     cursor: pointer;
     transition: color 0.3s ease;
     text-decoration: none;
-    padding: 4px 8px;
+    padding: 8px 12px;
     border-radius: 4px;
+    font-size: 0.9em;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-block;
 }
 
 .btn-logins:hover {
@@ -488,7 +501,7 @@
 }
 
 .forgot-password-form-inner input {
-    width: 390px;
+    width: 100%;
     padding: 15px 15px 15px 45px;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
@@ -620,7 +633,7 @@
     }
 
     .input-wrapper {
-    width: 390px;
+    width: 100%;
 }
     /* Switch to single column — hide left panel, show only form */
     .login-popup-content {
@@ -648,7 +661,7 @@
 
     /* Fix hardcoded input widths */
     .login-popup-form-inner input {
-        
+        width: 100%;
         box-sizing: border-box;
         padding: 14px 44px 14px 44px;
     }
@@ -665,17 +678,17 @@
 
     /* Forgot password modal */
     .forgot-password-form {
-        width: 95%;
-        max-width: 100%;
+        width: 90vw;
+        max-width: 350px;
         border-radius: 16px;
     }
 
     .forgot-password-header {
-        padding: 18px 20px;
+        padding: 15px 20px;
     }
 
     .forgot-password-content {
-        padding: 24px 20px;
+        padding: 20px 20px;
     }
 
     .forgot-password-form-inner input {
@@ -687,6 +700,18 @@
         flex-wrap: wrap;
         gap: 10px;
     }
+
+    /* Mobile-specific button improvements */
+    .btn-logins {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .new-user-link {
+        touch-action: manipulation;
+    }
 }
 
 @media (max-width: 400px) {
@@ -694,8 +719,7 @@
         font-size: 0.95em;
     }
     .input-wrapper {
-    
-    width: 390px;
+    width: 100%;
 }
     .login-popup-right {
         padding: 20px 16px;
@@ -704,5 +728,46 @@
     .login-popup-form-inner input {
         font-size: 0.9em;
         padding: 13px 40px 13px 42px;
+    }
+}
+
+/* Tablet Devices (481px - 768px) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    /* Forgot password popup adjustments for tablet */
+    .forgot-password-form {
+        width: 80vw;
+        max-width: 400px;
+        border-radius: 16px;
+    }
+    
+    .forgot-password-header {
+        padding: 18px 22px;
+    }
+    
+    .forgot-password-content {
+        padding: 25px 22px;
+    }
+    
+    .forgot-password-form-inner input {
+        width: 100%;
+        padding: 14px 16px 14px 46px;
+        font-size: 0.95em;
+        box-sizing: border-box;
+    }
+    
+    .forgot-input-group label {
+        font-size: 0.9em;
+        margin-bottom: 8px;
+    }
+    
+    .reset-password-btn {
+        padding: 14px 24px;
+        font-size: 0.95em;
+    }
+    
+    .back-to-login-btn {
+        padding: 12px 18px;
+        font-size: 0.85em;
+        margin-top: 12px;
     }
 }

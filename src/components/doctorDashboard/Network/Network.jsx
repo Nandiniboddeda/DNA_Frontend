@@ -158,7 +158,10 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
         return (
           <Connections
             getConnections={getConnections?.getConnections}
+            searchTerm={searchTerm}
             onProfileView={handleProfileView}
+            onBack={() => setActiveTab('connections')}
+            onMessage={handleMessage}
           />
         )
       case 'find-doctors':
@@ -180,6 +183,8 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
             onAccept={handleAccept}
             onIgnore={handleIgnore}
             onMessage={handleMessage}
+            onBack={() => setActiveTab('connections')}
+            searchTerm={searchTerm}
           />
         )
       case 'requestReceived':

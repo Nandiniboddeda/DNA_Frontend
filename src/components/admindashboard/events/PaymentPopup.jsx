@@ -127,10 +127,11 @@ function PaymentPanel({ onSubmit }) {
       <div className="qr-code-section">
         <div className="section-label">Scan QR Code for Payment</div>
         <div className="qr-code-container">
-          <div className="qr-code-placeholder">
-            <div className="qr-icon">📱</div>
-            <div className="qr-text">QR Code</div>
-          </div>
+          <img 
+            src="/src/assets/qr-code.jpeg" 
+            alt="Payment QR Code"
+            className="qr-code-image"
+          />
         </div>
       </div>
 
@@ -143,11 +144,16 @@ function PaymentPanel({ onSubmit }) {
         onDrop={handleDrop}
       >
         <input type="file" accept="image/*" onChange={handleFile} ref={fileRef} />
-        <div className="upload-icon-wrap">📤</div>
+        <div className="upload-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M17 8L12 3L7 8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M12 3V15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
         {!file ? (
           <>
-            <div className="upload-title">Drop screenshot here</div>
-            <div className="upload-hint">or click to browse · PNG, JPG, WEBP</div>
+            <div className="upload-title">Drop The Screenshot</div>
           </>
         ) : (
           <>
