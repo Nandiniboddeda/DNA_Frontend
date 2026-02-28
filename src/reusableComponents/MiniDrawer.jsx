@@ -6,59 +6,43 @@ import {
   ListItem,
   ListItemButton,
   ListItemIcon,
-  ListItemText,
-  IconButton,
-  Divider,
 } from "@mui/material";
-import { ChevronLeft, ChevronRight } from "@mui/icons-material";
+import { scrollToSection } from "../helpers/scrollToSection";
 
-const HEADER_HEIGHT = 100;
-const FOOTER_HEIGHT = 50;
-const drawerWidth = 100; // smaller width
+const drawerWidth = 60;
 
-const DrawerStyled = styled(Drawer, {
-  shouldForwardProp: (prop) => prop !== "open",
-})(({ theme, open }) => ({
-  width: open ? drawerWidth : 60,
+const DrawerStyled = styled(Drawer)(({ theme }) => ({
+  width: drawerWidth,
   flexShrink: 0,
   whiteSpace: "nowrap",
-  padding:10,
-
   "& .MuiDrawer-paper": {
-    width: open ? drawerWidth : 60,
-    top: HEADER_HEIGHT,                    // 👈 below header
-    height: `calc(100vh - ${HEADER_HEIGHT + FOOTER_HEIGHT}px)`, // 👈 between header & footer
+    width: drawerWidth,
+    position: "fixed",
+    top: "94px",
+    left: "20vw",
+    height: "calc(100vh - 94px)",
+    display: "flex",               // 👈 important
+    flexDirection: "column",       // 👈 important
     overflowX: "hidden",
-    transition: theme.transitions.create("width", {
-      duration: 300,
-    }),
+    boxSizing: "border-box",
+    borderRight: "1px solid rgba(0,0,0,0.1)",
+    backgroundColor: "#fff",
   },
 }));
 
-export default function MiniProfileDrawer({ sections }) {
-  const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(sections[0].id);
+export default function MiniProfileDrawer({
+  sections,
+  bottomSections,   // ✅ fixed prop name
+  scrollContainerRef,
+}) {
+  const [activeSection, setActiveSection] = useState(sections[0]?.id);
 
-  // 🔥 Smooth Scroll
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-
-    if (element) {
-      const yOffset = -80; // adjust for header height
-      const y =
-        element.getBoundingClientRect().top +
-        window.pageYOffset +
-        yOffset;
-
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setActiveSection(sectionId);
-    }
-  };
-
-  // 🔥 Auto Highlight On Scroll
   useEffect(() => {
+    const container = scrollContainerRef?.current;
+    if (!container) return;
+
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 120;
+      const scrollPosition = container.scrollTop + 120;
 
       sections.forEach((section) => {
         const element = document.getElementById(section.id);
@@ -73,33 +57,31 @@ export default function MiniProfileDrawer({ sections }) {
       });
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [sections]);
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [sections, scrollContainerRef]);
 
   return (
-    <DrawerStyled variant="permanent" open={open}>
-      <div style={{ display: "flex", justifyContent: "flex-end", padding: 0 }}>
-        <IconButton onClick={() => setOpen(!open)}>
-          {open ? <ChevronLeft /> : <ChevronRight />}
-        </IconButton>
-      </div>
-
-      <Divider />
-
-      <List>
+    <DrawerStyled variant="permanent">
+      
+      <List sx={{ pt: 2 }}>
         {sections.map((section) => {
           const Icon = section.icon;
-
           return (
-            <ListItem key={section.id} disablePadding>
+            <ListItem key={section.id} disablePadding sx={{ display: "block" }}>
               <ListItemButton
-                onClick={() => scrollToSection(section.id)}
+                onClick={() =>
+                  scrollToSection(
+                    section.id,
+                    scrollContainerRef,
+                    setActiveSection
+                  )
+                }
                 selected={activeSection === section.id}
                 sx={{
-                  justifyContent: open ? "initial" : "center",
+                  justifyContent: "center",
                   px: 0,
-                  width:"auto",
+                  py: "12px",
                   "&.Mui-selected": {
                     backgroundColor: "rgba(255,0,0,0.1)",
                     color: "red",
@@ -109,25 +91,51 @@ export default function MiniProfileDrawer({ sections }) {
                   },
                 }}
               >
-                <ListItemIcon
-                  sx={{
-                    minWidth: 0,
-                    mr: open ? 2 : "auto",
-                    justifyContent: "center",
-                  }}
-                >
+                <ListItemIcon sx={{ minWidth: 0, justifyContent: "center" }}>
                   <Icon size={20} />
                 </ListItemIcon>
-
-                <ListItemText
-                  primary={section.label}
-                  sx={{ opacity: open ? 1 : 0 }}
-                />
               </ListItemButton>
             </ListItem>
           );
         })}
       </List>
+
+      {bottomSections && (
+        <List sx={{ mt: "auto", pb: 2 }}>
+          {bottomSections.map((section) => {
+            const Icon = section.icon;
+            return (
+              <ListItem key={section.id} disablePadding sx={{ display: "block" }}>
+                <ListItemButton
+                  onClick={() => {
+                    if (section.path?.startsWith("#")) {
+                      scrollToSection(
+                        section.id,
+                        scrollContainerRef,
+                        setActiveSection
+                      );
+                    } else if (section.path) {
+                      window.location.href = section.path;
+                    }
+                  }}
+                  sx={{
+                    justifyContent: "center",
+                    px: 0,
+                    py: "12px",
+                    "&:hover": {
+                      backgroundColor: "rgba(0,0,0,0.05)",
+                    },
+                  }}
+                >
+                  <ListItemIcon sx={{ minWidth: 0, justifyContent: "center" }}>
+                    <Icon size={20} />
+                  </ListItemIcon>
+                </ListItemButton>
+              </ListItem>
+            );
+          })}
+        </List>
+      )}
     </DrawerStyled>
   );
 }

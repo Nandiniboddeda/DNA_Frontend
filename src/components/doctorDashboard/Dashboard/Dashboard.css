@@ -119,6 +119,8 @@
   margin-top: 60px;
   overflow-y: auto;
   position: relative;
+  padding-bottom: 100px !important;
+  
 }
 
 .dashboard-content::before {
@@ -166,8 +168,9 @@
 
 .stats-card-content {
   display: flex;
-  align-items: center;
+  align-items: center !important;
   justify-content: space-between;
+  text-align: center;
 }
 
 .stats-card-info {

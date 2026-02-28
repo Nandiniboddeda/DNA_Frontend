@@ -11,6 +11,7 @@ import { hasAccess } from '../../../helpers/checkAccess';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import { LoaderIcon } from '../../icons/Loader';
+import NavigationSkeleton from './NavigationSkeleton';
 
 const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   const [submenuPosition, setSubmenuPosition] = useState(null);
@@ -104,6 +105,10 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
     return activeItem === itemName;
   };
 
+  if(isHomePageLoading){
+    return <NavigationSkeleton />
+  }
+
   return (
     <nav className="navigation-menu">
       <div className="navigation-content">
@@ -185,7 +190,6 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
             );
           })}
         </ul>
-          {isHomePageLoading&&<LoaderIcon />}
       </div>
 
       

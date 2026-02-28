@@ -1,0 +1,506 @@
+
+import MiniProfileDrawer from "../../../../reusableComponents/MiniDrawer"
+import "./NewProfile.css"
+import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft, User2Icon, ChevronLeft, ChevronRight, Maximize2, Edit2, Share2, Image } from 'lucide-react';
+import { BiImages, BiLike } from "react-icons/bi";
+import { BiSolidVideos } from "react-icons/bi";
+import { handleEventTrailerUrl } from "../../../../helpers/eventHelpers";
+import { profileData } from "../../../../helpers/models";
+import { useRef, useState, useEffect } from "react";
+import { DoctorHeader } from "../../DoctorHeader";
+import { scrollToSection } from "../../../../helpers/scrollToSection";
+import { useGetUserprofile } from "../../../../api/hooks";
+import { LoaderIcon } from "../../../icons/Loader";
+import { FaTrophy } from "react-icons/fa";
+import { MdHourglassEmpty } from "react-icons/md";
+
+import { RiBookShelfLine } from "react-icons/ri";
+import useWindowSize from "../../../../helpers/windowSize";
+import YouTube from "react-youtube";
+import { DesktopVideoCarousel } from "./DesktopVideoCaro";
+
+
+
+
+function ProfileView(){
+
+    const[isYoutubeLoading,setIsYoutubeLoading]=useState(true)
+    const[currentVideoIndex, setCurrentVideoIndex] = useState(0);
+    const[isCarouselAutoPlay, setIsCarouselAutoPlay] = useState(true);
+    const[isFullscreen, setIsFullscreen] = useState(false);
+    const videoCarouselRef = useRef(null);
+    
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+  const userId = storedUser?._id;
+
+    const windowSize=useWindowSize()
+
+    const scrollContainerRef = useRef(null);
+
+
+      const { data, isLoading } = useGetUserprofile(userId);
+      const authUser = data?.data;
+
+    const profileSections = [
+        { id: 'personal-info', label: 'Personal Information', icon: User,path:"#hero" },
+        // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
+        { id: 'work-experience', label: 'Work Experience', icon: Briefcase ,path:"#work-experience" },
+        { id: 'education', label: 'Education Details', icon: GraduationCap,path:"#education"  },
+        { id: 'achievements', label: 'Achievements & Awards', icon: Award ,path:"#achievements" },
+        { id: 'media-upload', label: 'Media', icon: Video ,path:"#media" },
+        { id: 'gallery', label: 'Gallery', icon: Image ,path:"#gallery" }
+        ];
+
+     const bottomSections = [
+        { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"/edit-profile" },
+        // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
+        { id: 'like', label: 'Like', icon: BiLike ,path:"" },
+        { id: 'share', label: 'Share', icon: Share2,path:""  },
+          ];
+
+const profileData = {
+    profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
+    fullName: authUser?.fullName || 'Dr. Name',
+    designation: authUser?.designation || 'Doctor',
+    // hospitalName: authUser?.profile?.experience?.[0]?.hospital || 'Hospital Name',
+    email: authUser?.email || 'email@example.com',
+    phone: authUser?.phoneNo || '+1 (555) 123-4567',
+    bio: authUser?.bio || 'Doctor biography will be displayed here.',
+    hospitalName: authUser?.hospitalName || '',
+    introVideo: authUser?.profile?.introVideo || 'https://www.youtube.com/watch?v=9XFXPFjNZEc&pp=ygUIaGk5IDIwMjI%3D',
+    totalExperience: authUser?.profile?.yearsOfExperience || 0,
+    workExperience: authUser?.profile?.experience ? authUser.profile.experience.map(exp => ({
+      id: exp._id || Date.now(),
+      hospital: exp.hospital || '',
+      duration: { from: exp.from || '', to: exp.to || '' },
+      role: authUser?.designation || 'Doctor'
+    })) : [],
+    //- Education: map over the array properly
+    education: authUser?.profile?.education?.length
+      ? authUser.profile.education.map((edu, index) => ({
+        id: edu._id || index,
+        degree: edu.degree || '',
+        university: edu.university || '',
+        year: edu.year || ''
+      }))
+      : [],
+
+    // Achievements: map over the array properly
+    achievements: authUser?.profile?.achievements?.length
+      ? authUser.profile.achievements.map((ach, index) => ({
+        id: ach._id || index,
+        name: ach.achievementsName || '',
+        organization: ach.issuingOrganization || '',
+        image: ach.achievementsImages || ''
+      }))
+      : [],
+    videos: authUser?.profile?.mediaUpload
+      ? authUser.profile.mediaUpload
+        .filter(item => item.type === "video")
+        .map(video => ({
+          id: video._id,
+          title: "Video Content",
+          url: video.url
+        }))
+      : [],
+
+    files: [], // Files are not stored in backend
+    gallery: authUser?.profile?.mediaUpload
+      ? authUser.profile.mediaUpload
+        .filter(item => item.type === "image")
+        .map(img => ({
+          id: img._id,
+          url: img.url,
+          caption: "Gallery Image"
+        }))
+      : [],
+    // Enhanced profile data with defaults
+    stats: {
+      patientsTreated: 0,
+      surgeriesPerformed: 0,
+      researchPapers: 0,
+      awardsWon: authUser?.profile?.achievements ? 1 : 0,
+      yearsActive: authUser?.profile?.yearsOfExperience || 0,
+      satisfactionRate: 0
+    },
+    socialLinks: {
+      linkedin: '',
+      twitter: '',
+      website: ''
+    },
+    availability: {
+      monday: '9:00 AM - 5:00 PM',
+      tuesday: '9:00 AM - 5:00 PM',
+      wednesday: '9:00 AM - 3:00 PM',
+      thursday: '9:00 AM - 5:00 PM',
+      friday: '9:00 AM - 2:00 PM',
+      saturday: 'Closed',
+      sunday: 'Closed'
+    },
+    specialties: [authUser?.designation || 'General Practice'],
+    languages: ['English'],
+    certifications: [],
+    publications: [],
+    testimonials: []
+  };
+
+  // Auto-scroll carousel effect
+  useEffect(() => {
+    if (!isCarouselAutoPlay || profileData?.videos?.length <= 1 || isFullscreen) return;
+    
+    const interval = setInterval(() => {
+      setCurrentVideoIndex((prevIndex) => 
+        (prevIndex + 1) % profileData.videos.length
+      );
+    }, 5000); // Change video every 5 seconds
+    
+    return () => clearInterval(interval);
+  }, [isCarouselAutoPlay, profileData?.videos?.length, isFullscreen]);
+
+  // Carousel navigation functions
+  const handlePrevVideo = () => {
+    setCurrentVideoIndex((prevIndex) => 
+      prevIndex === 0 ? profileData.videos.length - 1 : prevIndex - 1
+    );
+    setIsCarouselAutoPlay(false);
+  };
+
+  const handleNextVideo = () => {
+    setCurrentVideoIndex((prevIndex) => 
+      (prevIndex + 1) % profileData.videos.length
+    );
+    setIsCarouselAutoPlay(false);
+  };
+
+  const handleFullscreen = () => {
+    if (videoCarouselRef.current) {
+      if (!document.fullscreenElement) {
+        videoCarouselRef.current.requestFullscreen().catch(err => {
+          console.error(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+        setIsFullscreen(true);
+      } else {
+        document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    }
+  };
+
+        if (isLoading) {
+            return (
+              <div className="view-profile-container">
+                <div className="loader-container">
+                  <div className="profile-loader">
+                    <LoaderIcon />
+                    <p>Loading profile data...</p>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+    const youtubeOpts={
+         width:"100%",
+        height:"100%",
+        title:"YouTube video player",
+        frameBorder:"0",
+        allow:"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+        referrerPolicy:"strict-origin-when-cross-origin",
+        
+    }
+
+    const getYouTubeId = (url = '') => {
+  const m = url.match(/(?:youtu\.be\/|v\/|embed\/|watch\?v=|&v=)([^#&?]{11})/);
+  return m ? m[1] : null;
+};
+
+const onReady=()=>{
+    setIsYoutubeLoading(false)
+    console.log("in onReadyyyyy")
+}
+    console.log("in onyyy",isYoutubeLoading)
+
+
+
+    return(
+        <div className="profile-main-container" ref={scrollContainerRef}>
+            {windowSize.width>786&&<MiniProfileDrawer sections={profileSections} bottomSections={bottomSections} scrollContainerRef={scrollContainerRef}/>}
+            <div className="profile-background"></div>
+            <section id="personal-info" className="profile-hero sub-container">
+                <div className="profile-img">
+                    <img src={profileData.profileImage}></img>
+                </div>
+                <div className="profile-intro">
+                    {/* <div>
+                        <p>Introduction Video</p>
+                    </div> */}
+                    {/* <iframe
+                        width="100%"
+                        height="100%"
+                        src={handleEventTrailerUrl(profileData?.introVideo)}
+                        title="YouTube video player"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen>
+                    </iframe> */}
+                    {isYoutubeLoading&&<div className="profile-youtube-loader"><LoaderIcon /></div>}
+                    {!isYoutubeLoading&&<YouTube videoId={getYouTubeId(profileData?.introVideo)} opts={youtubeOpts} onReady={onReady} className="youtube-container" />}
+                </div>
+                {windowSize.width>786&&<div className="profile-more sub-container">
+                    <div 
+                    className="more"
+                    onClick={()=>scrollToSection("media-upload",scrollContainerRef)}
+                    >
+                        <BiImages />
+                        <p>{profileData.gallery.length} Photos</p>
+                    </div>
+                    <div 
+                    className="more"
+                    onClick={()=>scrollToSection("gallery",scrollContainerRef)}
+                    >
+                        <BiSolidVideos />
+                        <p>{profileData.videos.length} Videos</p>
+                    </div>
+                </div>}
+            </section>
+            <section   className="profile-about sub-container" >
+                <div className="profile-bio">
+                    <div className="profile-sub-headings">
+                        <h3>About</h3>
+                    </div>
+                    <p>{profileData.bio}</p>
+                </div>
+                <div className="profile-details">
+                    <article className="card">
+                        <header>
+                            <h3>Name</h3>
+                        </header>
+                        <p>{profileData?.fullName}</p>
+                    </article>
+                    <article className="card">
+                        <header>
+                            <h3>Email</h3>
+                        </header>
+                        <p>{profileData?.email}</p>
+                    </article>
+                    <article className="card">
+                        <header>
+                            <h3>Phone No</h3>
+                        </header>
+                        <p>{profileData?.phone}</p>
+                    </article>
+                </div>
+            </section>
+            <section id="work-experience"  className="profile-experience sub-container">
+                <div  className="profile-sub-headings">
+                    <h3>Experience</h3>
+                </div>
+                {
+                    profileData?.workExperience?.length>0?(profileData?.workExperience?.map((data)=>(
+                        <article className="card" key={data?.id}>
+                            <Briefcase style={{color:"red"}}/>
+                            <div>
+                                <header>
+                                    <h4>{data?.hospital}</h4>
+                                    <p className="">{data?.role}</p>
+                                </header>
+                                <p className="badge warning"><span>{data.duration.from} - {data.duration.to}</span> </p>
+                            </div>
+                        </article>
+                    ))) : <div className="no-data-found">
+                        <div className="no-data-icon">
+                            <MdHourglassEmpty  size={64} />
+                        </div>
+                        <h2>No Data Found</h2>
+                    </div>
+                }
+                {/* <p>{profileData}</p> */}
+            </section>
+            <section id="education" className="profile-education sub-container">
+                <div className="profile-sub-headings">
+                    <h3>Education</h3>
+                </div>
+                {
+                   profileData?.education?.length>0?( profileData?.education?.map((data) => (
+                        <article className="card" key={data?.id}>
+                            <GraduationCap style={{height:"2rem",width:"2rem",color:"red"}}/>
+                            <div>
+                                <header>
+                                    <h4>{data?.university}</h4>
+                                    <p className="">{data?.degree}</p>
+                                </header>
+                                <p className="badge warning">{data.year} </p>
+                            </div>
+                        </article>
+                   ))) : <div className="no-data-found">
+                        <div className="no-data-icon">
+                            <MdHourglassEmpty  size={64} />
+                        </div>
+                        <h2>No Data Found</h2>
+                    </div>
+                }
+                {/* <p>{profileData}</p> */}
+            </section>
+            <section id="achievements"  className="profile-achievements sub-container">
+                <div className="profile-sub-headings">
+                    <h3>Achievements</h3>
+                </div>
+                {
+                   profileData?.achievements?.length>0?( profileData?.achievements?.map((data) => (
+                        <article className="card" key={data?.id}>
+                            <Award style={{color:"red",height:"2rem",width:"2rem"}} />
+                            <header>
+                                <h4>{data?.organization}</h4>
+                                <p className="">{data?.name}</p>
+                            </header>
+                            {/* <p className="badge warning">{data.year} </p> */}
+                        </article>
+                   ))) : <div className="no-data-found">
+                        <div className="no-data-icon">
+                            <MdHourglassEmpty  size={64} />
+                        </div>
+                        <h2>No Data Found</h2>
+                    </div>
+                }
+                {/* <p>{profileData}</p> */}
+            </section>
+            <section id="media-upload"  className="profile-videos sub-container">
+                 <div className="profile-sub-headings">
+                    <h3>Videos</h3>
+                </div>
+                <div className="videos-container">
+                    {/* Desktop View - Original Layout */}
+                    {windowSize.width > 768 && (   
+                        profileData?.videos?.length>0?
+                        <DesktopVideoCarousel videos={profileData?.videos || []} getYouTubeId={getYouTubeId} onReady={onReady} />
+                       :<div className="no-data-found">
+                        <div className="no-data-icon">
+                          <MdHourglassEmpty  size={64} />
+                        </div>
+                        <h2>No Videos Found</h2>
+                      </div>
+            
+                )}
+                {windowSize.width <= 768 && (
+                  <div className="carousel-container">
+                    {
+                    profileData?.videos?.length>0?(
+                      <div className="carousel-wrapper" ref={videoCarouselRef}>
+                        <div className="carousel-main">
+                          <YouTube 
+                            videoId={getYouTubeId(profileData.videos[currentVideoIndex]?.url)} 
+                            opts={{
+                              width:"100%",
+                              height:"100%",
+                              title:"YouTube video player",
+                              frameBorder:"0",
+                              allow:"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+                              referrerPolicy:"strict-origin-when-cross-origin",
+                            }} 
+                            onReady={onReady} 
+                            className="carousel-video"
+                          />
+                          
+                          {/* Previous Button */}
+                          {profileData.videos.length > 1 && (
+                            <button 
+                              className="carousel-btn carousel-btn-prev"
+                              onClick={handlePrevVideo}
+                              onMouseEnter={() => setIsCarouselAutoPlay(false)}
+                              onMouseLeave={() => setIsCarouselAutoPlay(true)}
+                              title="Previous video"
+                            >
+                              <ChevronLeft size={32} />
+                            </button>
+                          )}
+
+                          {/* Next Button */}
+                          {profileData.videos.length > 1 && (
+                            <button 
+                              className="carousel-btn carousel-btn-next"
+                              onClick={handleNextVideo}
+                              onMouseEnter={() => setIsCarouselAutoPlay(false)}
+                              onMouseLeave={() => setIsCarouselAutoPlay(true)}
+                              title="Next video"
+                            >
+                              <ChevronRight size={32} />
+                            </button>
+                          )}
+
+                          {/* Fullscreen Button */}
+                          <button 
+                            className="carousel-btn carousel-btn-fullscreen"
+                            onClick={handleFullscreen}
+                            onMouseEnter={() => setIsCarouselAutoPlay(false)}
+                            onMouseLeave={() => setIsCarouselAutoPlay(true)}
+                            title="Fullscreen"
+                          >
+                            <Maximize2 size={24} />
+                          </button>
+                        </div>
+
+                        {/* Carousel Indicators/Dots */}
+                        {profileData.videos.length > 1 && (
+                          <div className="carousel-indicators">
+                            {profileData.videos.map((_, index) => (
+                              <div
+                                key={index}
+                                className={`indicator-dot ${index === currentVideoIndex ? 'active' : ''}`}
+                                onClick={() => {
+                                  setCurrentVideoIndex(index);
+                                  setIsCarouselAutoPlay(false);
+                                }}
+                              />
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Video Counter */}
+                        <div className="carousel-counter">
+                          {currentVideoIndex + 1} / {profileData.videos.length}
+                        </div>
+                      </div>
+                    ):(
+                      <div className="no-data-found">
+                        <div className="no-data-icon">
+                          <MdHourglassEmpty  size={64} />
+                        </div>
+                        <h2>No Data Found</h2>
+                      </div>
+                    )}
+                  </div>
+                )}
+            </div>
+                
+            </section>
+            <section id="gallery" className="profile-gallery sub-container">
+                 <div className="profile-sub-headings">
+                    <h3>Gallery</h3>
+                </div>
+                    <div className="container img-grid">
+                        {
+                            profileData?.gallery?.length>0?(profileData.gallery.map(file => (
+                                <img
+                                    src={file.url ? file.url : URL.createObjectURL(file)}
+                                    alt={`Gallery ${1 + 1}`}
+                                    className="col-4 "
+                                />
+                            ))):
+            <div className="no-data-found">
+                <div className="no-data-icon">
+                  <MdHourglassEmpty  size={64} />
+                </div>
+                <h2>No Images Found</h2>
+              </div>
+                        }
+                    </div>
+                
+            </section>
+
+        </div>
+    )
+}
+
+
+export default ProfileView
