@@ -26,21 +26,8 @@ const Profile = ({ onMenuClick, onBack }) => {
   const { updateProfile, authUser } = useContext(AuthContext);
   const [activeSection, setActiveSection] = useState('personal-info');
   const sidebarRef = useRef(null);
-
-  // Check if user data exists
-  if (!authUser) {
-    return (
-      <div className="view-profile-container">
-        <div className="no-data-found">
-          <div className="no-data-icon">
-            <User size={64} />
-          </div>
-          <h2>No Profile Data Found</h2>
-          <p>Please complete your profile information to see your details here.</p>
-        </div>
-      </div>
-    );
-  }
+  const windowSize=useWindowSize()
+  
 
   const [profileData, setProfileData] = useState({
 
@@ -607,7 +594,20 @@ const handleSubmit = async (e) => {
   }
 };
 
-
+// Check if user data exists
+  if (!authUser) {
+    return (
+      <div className="view-profile-container">
+        <div className="no-data-found">
+          <div className="no-data-icon">
+            <User size={64} />
+          </div>
+          <h2>No Profile Data Found</h2>
+          <p>Please complete your profile information to see your details here.</p>
+        </div>
+      </div>
+    );
+  }
 
 
 
@@ -620,7 +620,7 @@ const handleSubmit = async (e) => {
         </button>
       )}
       {/* Profile Page Sidebar */}
-      {useWindowSize().width>768&&<aside className="profile-page-sidebar" ref={sidebarRef}>
+      {windowSize.width>768&&<aside className="profile-page-sidebar" ref={sidebarRef}>
         <nav className="profile-page-nav">
           <h3 className="profile-page-nav-title">Profile Sections</h3>
           {profileSections.map((section) => {
