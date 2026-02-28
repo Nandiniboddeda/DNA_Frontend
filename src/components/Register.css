@@ -135,6 +135,10 @@ h2 {
     width: 230px;
 }
 
+.input-wrapper input {
+    width: 230px !important;
+}
+
 .form-group input::placeholder {
     color: #666666;
 }
@@ -152,7 +156,7 @@ h2 {
 
 .input-wrapper {
     position: relative;
-    width:215px;
+    width: 230px;
 }
 
 .password-toggle-btn {
@@ -327,6 +331,19 @@ h2 {
     .registration-form {
         padding: 20px;
     }
+    
+    /* Fix input widths for tablet */
+    .form-group input {
+        width: 100% !important;
+    }
+    
+    .input-wrapper {
+        width: 100% !important;
+    }
+    
+    .input-wrapper input {
+        width: 100% !important;
+    }
 }
 
 @media (max-width: 480px) {
@@ -354,6 +371,19 @@ h2 {
     
     .registration-form {
         padding: 15px;
+    }
+    
+    /* Fix input widths for mobile */
+    .form-group input {
+        width: 100% !important;
+    }
+    
+    .input-wrapper {
+        width: 100% !important;
+    }
+    
+    .input-wrapper input {
+        width: 100% !important;
     }
 }
 
@@ -383,5 +413,18 @@ h2 {
     
     .registration-form {
         padding: 12px;
+    }
+    
+    /* Fix input widths for small mobile */
+    .form-group input {
+        width: 100% !important;
+    }
+    
+    .input-wrapper {
+        width: 100% !important;
+    }
+    
+    .input-wrapper input {
+        width: 100% !important;
     }
 }
