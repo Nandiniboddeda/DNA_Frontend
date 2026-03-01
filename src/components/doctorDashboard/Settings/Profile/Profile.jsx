@@ -566,9 +566,14 @@ const handleSubmit = async (e) => {
     formData.append("yearsOfExperience", profileData.totalExperience || '');
     formData.append("introVideo", profileData.introVideo || '');
     formData.append("hospitalName", profileData.hospitalName || '');
-    formData.append("profilepic", dataURLtoBlob(profileData.profileImage));
-    
-
+    // Handle profile image - only append if it exists and is a data URL
+    if (profileData.profileImage && profileData.profileImage.startsWith('data:')) {
+      try {
+        formData.append("profilepic", dataURLtoBlob(profileData.profileImage));
+      } catch (error) {
+        console.error('Error processing profile image:', error);
+      }
+    }
     formData.append("experience", JSON.stringify(profileData.workExperience));
     formData.append("education", JSON.stringify(profileData.education));
     formData.append("achievements", JSON.stringify(profileData.achievements));
@@ -582,16 +587,24 @@ const handleSubmit = async (e) => {
     profileData.mediaImages.forEach(file => {
       if (file instanceof File) { 
         formData.append("mediaUploadImages", file);
+      } else if(file.url){
+        formData.append("existingImages", file.url);
       }
     });
 
     console.log(" FormData built, calling updateProfile");
-    await updateProfile(formData);
+    const result = await updateProfile(formData);
+    
+    // Handle success response
+    if (result?.success) {
+      setSubmitMessage('Profile updated successfully!');
+    }
     
   } catch (err) {
-    console.error("❌ Submit error:", err); // ← catches silent crashes
+    console.error("❌ Submit error:", err);
+    setSubmitMessage(err?.response?.data?.message || err?.message || 'Error saving profile');
   } finally {
-    setIsSubmitting(false); // ← ADD THIS
+    setIsSubmitting(false); 
   }
 };
 

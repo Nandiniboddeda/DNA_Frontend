@@ -3,6 +3,7 @@ import DNA_logo_copy from '../assets/dnalogo12.png';
 import './Login.css';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const Login = ({ onClose, onRegister, onLoginSuccess }) => {
     const {login, forgotPassword, verifyOTP, resetPassword } = useAuth();
@@ -357,7 +358,9 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             <p>Transforming Healthcare Collaboration</p>
                         </div>
                     </div>
-                    <button className="login-close-btn" onClick={handleCloseLogin}>×</button>
+                    <a href="https://dev.dna.mba/"> 
+                        <button className="login-close-btn" onClick={handleCloseLogin}>×</button>
+                    </a>
                 </div>
                 <div className="login-popup-content">
                     <div className="login-popup-left">
@@ -436,7 +439,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             </button>
                             
                             <div className="new-user-link">
-                                <p>New to Doctors Alliance Network? <button className="btn-logins" onClick={() => { handleCloseLogin(); onRegister(); }}>Register Here</button></p>
+                                <p>New to Doctors Alliance Network?<Link to="/register"> <button className="btn-logins" >Register Here</button></Link></p>
                                 
                             </div>
                         </form>

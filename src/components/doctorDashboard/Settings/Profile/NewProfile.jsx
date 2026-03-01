@@ -31,7 +31,7 @@ function ProfileView({fromNetwork=false}){
     const[isFullscreen, setIsFullscreen] = useState(false);
     const videoCarouselRef = useRef(null);
 
-    const[searchParams,setSearchParams]=useSearchParams
+    const[searchParams,setSearchParams]=useSearchParams();
     
     const storedUser = JSON.parse(localStorage.getItem("user"));
   const userId = searchParams.get("userId")??storedUser?._id;
