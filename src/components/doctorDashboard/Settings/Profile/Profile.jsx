@@ -8,6 +8,8 @@ import { AuthContext } from '../../../../context/AuthContext';
 import { Link } from 'react-router-dom';
 import MiniProfileDrawer from '../../../../reusableComponents/MiniDrawer';
 import useWindowSize from '../../../../helpers/windowSize';
+import ProfilePhotoCropper, { dataURLtoBlob } from './ProfilePhotoCropper';
+import { Modal } from '@mui/material';
 
 // Profile page section navigation items
 const profileSections = [
@@ -25,6 +27,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
   const { updateProfile, authUser } = useContext(AuthContext);
   const [activeSection, setActiveSection] = useState('personal-info');
+  const[profilePhoto,setProfilePhoto]=useState(false)
   const sidebarRef = useRef(null);
   const windowSize=useWindowSize()
   
@@ -563,10 +566,8 @@ const handleSubmit = async (e) => {
     formData.append("yearsOfExperience", profileData.totalExperience || '');
     formData.append("introVideo", profileData.introVideo || '');
     formData.append("hospitalName", profileData.hospitalName || '');
-
-    if (fileInputRef.current?.files[0]) {
-      formData.append("profilepic", fileInputRef.current.files[0]);
-    }
+    formData.append("profilepic", dataURLtoBlob(profileData.profileImage));
+    
 
     formData.append("experience", JSON.stringify(profileData.workExperience));
     formData.append("education", JSON.stringify(profileData.education));
@@ -701,7 +702,7 @@ const handleSubmit = async (e) => {
 
               className="profile-edit-image-upload-btn"
 
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => setProfilePhoto(true)}
 
             >
 
@@ -1440,6 +1441,29 @@ const handleSubmit = async (e) => {
 
         </div>
       </div>
+
+      <Modal 
+      open={profilePhoto}
+      onClose={()=>setProfilePhoto(false)}
+      className='h-full w-full flex items-center justify-center'>{
+       <ProfilePhotoCropper
+          onCropComplete={(dataUrl, blob) => {
+            // dataUrl → for preview
+            // blob → for server upload via FormData
+            console.log("cropCompletee",{dataUrl,blob})
+            // fileInputRef.current.files[0]=dataUrl
+            setProfilePhoto(false)
+            setProfileData(prev => ({
+
+          ...prev,
+
+          profileImage: dataUrl
+
+        }));
+
+          }}
+        />
+      }</Modal>
     </div>
 
   );

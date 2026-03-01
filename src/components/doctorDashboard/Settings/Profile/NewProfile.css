@@ -43,6 +43,8 @@
     display: flex;
     gap: 8px;
     height: 50vh;
+    /* background-color: #4e0000; */
+    /* overflow: hidden; */
 }
 
 .profile-img{
@@ -680,6 +682,7 @@
 .carousel-container {
     display: flex !important;
     height: 100%;
+    aspect-ratio:16/9 ;
 
 }
 

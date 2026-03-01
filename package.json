@@ -17,6 +17,7 @@
     "@mui/icons-material": "^7.3.8",
     "@mui/material": "^7.3.8",
     "@react-navigation/bottom-tabs": "^7.15.2",
+    "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.90.20",
     "axios": "^1.13.4",
     "bcryptjs": "^3.0.3",
@@ -33,11 +34,13 @@
     "react-dom": "^19.2.0",
     "react-hot-toast": "^2.5.2",
     "react-icons": "^5.5.0",
+    "react-image-crop": "^11.0.10",
     "react-router-dom": "^7.5.0",
     "react-toastify": "^11.0.5",
     "react-youtube": "^10.1.0",
     "reactjs-bottom-navigation": "^2.2.1",
-    "socket.io-client": "^4.8.3"
+    "socket.io-client": "^4.8.3",
+    "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
