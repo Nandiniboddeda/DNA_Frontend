@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './Register.css';
 import PaymentPopup from './admindashboard/events/PaymentPopup';
 import { useAuth } from '../context/AuthContext';
+import { Link } from 'react-router-dom';
 
 const Register = ({ onClose, onLogin, onLoginSuccess }) => {
     const { setfromrequest } = useAuth();
@@ -136,7 +137,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                 <div className="popup-form">
                     <div className="popup-header register-header">
                         <h2>Register with Doctors Alliance Network</h2>
-                        <button className="close-btn" onClick={handleCloseForm}>×</button>
+                        <a href="https://dev.dna.mba/"> <button className="close-btn">×</button> </ a>
                     </div>
                     <form onSubmit={handleSubmit} className="registration-form">
                         <div className="form-row">
@@ -249,7 +250,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                             </button>
                         </div>
                         <div className="login-link">
-                            <p>Already registered user? <button className="btn-logins" onClick={() => { handleCloseForm(); onLogin(); }}>Login</button></p>
+                            <p>Already registered user? <Link to="/login"><button className="btn-logins" >Login</button></Link></p>
                             <p className="payment-link-text">You already registered? <button className="btn-logins btn-payment-link" onClick={() => { setfromrequest(true); setShowPaymentPopup(true); }}>Open Payment</button></p>
                         </div>
                     </form>
