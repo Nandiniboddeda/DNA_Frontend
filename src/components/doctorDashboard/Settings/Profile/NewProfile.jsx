@@ -230,7 +230,7 @@ const onReady=()=>{
                 <div className="profile-img">
                     <img src={profileData.profileImage}></img>
                 </div>
-                <div className="profile-intro">
+                <div className="profile-intro h-full">
                     {/* <div>
                         <p>Introduction Video</p>
                     </div> */}
@@ -244,8 +244,8 @@ const onReady=()=>{
                         referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen>
                     </iframe> */}
-                    {isYoutubeLoading&&<div className="profile-youtube-loader"><LoaderIcon /></div>}
-                    {!isYoutubeLoading&&<YouTube videoId={getYouTubeId(profileData?.introVideo)} opts={youtubeOpts} onReady={onReady} className="youtube-container" />}
+                    {isYoutubeLoading&&<div className="flex justify-center items-center h-full"><LoaderIcon /></div>}
+                    {!isYoutubeLoading&&<YouTube videoId={getYouTubeId(profileData?.introVideo)} opts={youtubeOpts} onReady={onReady} className="youtube-container h-full" />}
                 </div>
                 {windowSize.width>786&&<div className="profile-more sub-container">
                     <div 

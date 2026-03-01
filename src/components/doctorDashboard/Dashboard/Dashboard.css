@@ -71,18 +71,6 @@
   transition: all 0.3s ease;
 }
 
-@media (max-width: 768px) {
-  .dashboard-sidebar {
-    transform: translateX(-100%);
-    left: -256px;
-  }
-  
-  .dashboard-sidebar.open {
-    transform: translateX(0);
-    left: 0;
-  }
-}
-
 .dashboard-sidebar-header {
   padding: 16px;
   border-bottom: 1px solid #E5E5E5;
@@ -119,7 +107,6 @@
   margin-top: 60px;
   overflow-y: auto;
   position: relative;
-  padding-bottom: 100px !important;
   
 }
 
@@ -558,6 +545,16 @@
    EXTRA MOBILE FIXES - Ensure sidebar is completely hidden
    ============================================= */
 @media (max-width: 768px) {
+
+   .dashboard-sidebar {
+    transform: translateX(-100%);
+    left: -256px;
+  }
+  
+  .dashboard-sidebar.open {
+    transform: translateX(0);
+    left: 0;
+  }
   .dashboard-sidebar:not(.open) {
     visibility: hidden !important;
     opacity: 0 !important;
@@ -763,6 +760,8 @@
     height: calc(100vh - 72px);
     overflow-x: hidden;
     width: 100vw !important;
+    padding-bottom: 100px !important;
+
   }
 
   .stats-grid {
