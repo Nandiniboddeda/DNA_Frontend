@@ -18,20 +18,23 @@ import { RiBookShelfLine } from "react-icons/ri";
 import useWindowSize from "../../../../helpers/windowSize";
 import YouTube from "react-youtube";
 import { DesktopVideoCarousel } from "./DesktopVideoCaro";
+import { Link, useSearchParams } from "react-router-dom";
 
 
 
 
-function ProfileView(){
+function ProfileView({fromNetwork=false}){
 
     const[isYoutubeLoading,setIsYoutubeLoading]=useState(true)
     const[currentVideoIndex, setCurrentVideoIndex] = useState(0);
     const[isCarouselAutoPlay, setIsCarouselAutoPlay] = useState(true);
     const[isFullscreen, setIsFullscreen] = useState(false);
     const videoCarouselRef = useRef(null);
+
+    const[searchParams,setSearchParams]=useSearchParams
     
     const storedUser = JSON.parse(localStorage.getItem("user"));
-  const userId = storedUser?._id;
+  const userId = searchParams.get("userId")??storedUser?._id;
 
     const windowSize=useWindowSize()
 
@@ -51,12 +54,23 @@ function ProfileView(){
         { id: 'gallery', label: 'Gallery', icon: Image ,path:"#gallery" }
         ];
 
-     const bottomSections = [
+    const bottomSectionForOthers=[
+       { id: 'like', label: 'Like', icon: BiLike ,path:"" },
+        { id: 'share', label: 'Share', icon: Share2,path:""  }
+    ]
+
+    const bottomSectionForSelf=[
         { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"/edit-profile" },
         // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
-        { id: 'like', label: 'Like', icon: BiLike ,path:"" },
         { id: 'share', label: 'Share', icon: Share2,path:""  },
-          ];
+    ]
+
+    //  const bottomSections = [
+    //     { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"/edit-profile" },
+    //     // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
+    //     { id: 'like', label: 'Like', icon: BiLike ,path:"" },
+    //     { id: 'share', label: 'Share', icon: Share2,path:""  },
+    //       ];
 
 const profileData = {
     profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
@@ -224,7 +238,8 @@ const onReady=()=>{
 
     return(
         <div className="profile-main-container" ref={scrollContainerRef}>
-            {windowSize.width>786&&<MiniProfileDrawer sections={profileSections} bottomSections={bottomSections} scrollContainerRef={scrollContainerRef}/>}
+            {windowSize.width<786&&!fromNetwork&&<Link to="/edit-profile"><button className="w-[20vw] bg-[#ff0000]! text-white! ml-[70vw]! py-1!">Edit Profile</button></Link>}
+            {windowSize.width>786&&<MiniProfileDrawer sections={profileSections} bottomSections={fromNetwork?bottomSectionForOthers:bottomSectionForSelf} scrollContainerRef={scrollContainerRef}/>}
             <div className="profile-background"></div>
             <section id="personal-info" className="profile-hero sub-container">
                 <div className="profile-img">
@@ -308,11 +323,11 @@ const onReady=()=>{
                                 <p className="badge warning"><span>{data.duration.from} - {data.duration.to}</span> </p>
                             </div>
                         </article>
-                    ))) : <div className="no-data-found">
-                        <div className="no-data-icon">
-                            <MdHourglassEmpty  size={64} />
+                    ))) : <div className="no-data-found w-full flex justify-center items-center">
+                        <div className="no-data-icon w-full flex! justify-center! items-center text-center">
+                            <MdHourglassEmpty  size={64} className=""/>
                         </div>
-                        <h2>No Data Found</h2>
+                        <h2>No Experince</h2>
                     </div>
                 }
                 {/* <p>{profileData}</p> */}
@@ -365,7 +380,7 @@ const onReady=()=>{
                 }
                 {/* <p>{profileData}</p> */}
             </section>
-            <section id="media-upload"  className="profile-videos sub-container">
+            <section id="media-upload"  className="">
                  <div className="profile-sub-headings">
                     <h3>Videos</h3>
                 </div>
