@@ -40,6 +40,7 @@ import ViewProfilePopUp from './components/doctorDashboard/Settings/Profile/View
 import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
 import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
+import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
 
 
 function App() {
@@ -108,6 +109,7 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
             <Route path="rolemanagement" element={<RoleManagement />} />
             <Route path="members" element={<MembersManagement />} />
             <Route path="events" element={<EventsManagement />} />
+            <Route path="payments" element={<PaymentManagement />} />
             <Route path="settings" element={<SettingsManagement />} />
             </Route>
 
