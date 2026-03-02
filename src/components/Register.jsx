@@ -242,9 +242,11 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                     
 
                         <div className="form-actions">
-                            <button type="button" className="btn-cancel" onClick={handleCloseForm}>
-                                Cancel
-                            </button>
+                            <a href='https://dev.dna.mba/'>
+                                <button type="button" className="btn-cancel" onClick={handleCloseForm}>
+                                    Cancel
+                                </button>
+                            </a>
                             <button type="submit" className="btn-submit" disabled={isLoading}>
                                 {isLoading ? 'Registering...' : 'Register'}
                             </button>

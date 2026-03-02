@@ -1,9 +1,9 @@
-import { Users, UserPlus, MessageCircle, ArrowLeft } from "lucide-react";
+import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react";
 import './Network.css';
 import { useState } from "react";
 import { useGetViewProfile } from "../../../api/hooks";
 
-const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileView }) => {
+const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileView, isLoading }) => {
 
     const [selectedUserId, setSelectedUserId] = useState("");
     const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
@@ -21,16 +21,25 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
             fullName: otherUserFullName,
             profilePic: otherUserPic,
             designation: otherUserDesignation,
-            connectionStatus: 'accepted' // Already connected — skip lock screen
+            connectionStatus: 'accepted'
         });
     };
+    if (isLoading) {
+        return (
+            <div className="network-loading">
+                <div className="loading-spinner">
+                    <Loader2 className="animate-spin" size={40} />
+                </div>
+            </div>
+        )
+    }
 
     // Filter connections based on search term
     const filteredConnections = getConnections?.filter((connection) => {
         const myUserId = JSON.parse(localStorage.getItem("user"))?._id;
         const [firstId, secondId] = connection._id.split("_._");
         const isFirstUser = firstId === myUserId;
-        
+
         const fullName = isFirstUser
             ? connection.receiverFullName
             : connection.senderFullName;
@@ -51,7 +60,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
 
     return (
         <div className="network-connections-container">
-            
+
             <div className="network-grid">
                 {filteredConnections.map((connection) => {
 
@@ -85,27 +94,35 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
                                     )}
                                 </div>
 
-                            <div className="network-user-info">
-                                <h3>{fullName}</h3>
-                                <p className="network-designation">
-                                    {designation}
-                                </p>
-                                
-                            </div>
-                            
-                            <div className="network-card-actions">
-                                <button 
-                                    className="network-btn message"
+                                <div className="network-user-info">
+                                    <h3>{fullName}</h3>
+                                    <p className="network-designation">
+                                        {designation}
+                                    </p>
 
-                            onClick={() => onMessage && onMessage(connection)}
+                                </div>
+
+                                <div className="network-card-actions">
+                                    <button
+                                        className="network-btn message"
+
+                                        onClick={() => onMessage && onMessage(connection)}
+                                    >
+                                        <MessageCircle />
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="network-card-actions">
+                                <button
+                                className="network-btn view-profile w-[100%]"
+                                onClick={() => handleViewProfile(connection)}
                                 >
-                                    <MessageCircle />
+                                View Profile
                                 </button>
                             </div>
                         </div>
-                    </div>
-                );
-            })}
+                    );
+                })}
             </div>
         </div>
     );
