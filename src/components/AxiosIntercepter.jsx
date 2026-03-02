@@ -10,6 +10,7 @@ function AxiosInterceptor({children}){
     const[userErr,setUserErr]=useState(false)
     const location=window.location
     console.log("locationnonnn",location)
+    console.log("AxiosInterceptor Mounted");
 
     const navigate=useNavigate()
 
@@ -26,8 +27,7 @@ function AxiosInterceptor({children}){
 
         if (
           error.response &&
-          error.response.status === 401 &&
-          error.response.data.message !== "Invalid credentials."
+          error.response.status === 401
         ) {
           setAuthErr(true);
         }
@@ -37,7 +37,7 @@ function AxiosInterceptor({children}){
           error.response.status === 403 &&
           error.response.data.message === "Invalid Token"
         ) {
-          setAuthErr(true);
+           setAuthErr(true);
         }
 
         if (

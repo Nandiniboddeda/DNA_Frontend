@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react";
 import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
 import { LoaderIcon } from "../../icons/Loader";
+import { Link } from "react-router-dom";
 
 const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage, isLoading }) => {
 
@@ -100,15 +101,15 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
                 </p>
               </div>
 
-              <div className="network-card-actions">
-                <button
-                  className="network-btn view-profile"
-                  onClick={() => handleViewProfile(connection)}
-                >
-                  View Profile
-                </button>
-              </div>
+            <div className="network-card-actions">
+              <Link to={`/profile?userId=${connection?._id}&fromNetwork=${true}`}><button 
+                className="network-btn view-profile"
+                // onClick={() => handleViewProfile(connection)}
+              >
+                View Profile
+              </button></Link>
             </div>
+          </div>
 
             {/* EXACT SAME EMPTY BODY LIKE YOUR CODE */}
             <div className="network-card-body">

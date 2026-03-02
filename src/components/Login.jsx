@@ -348,12 +348,12 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
 
     
     return (
-        <div className="login-popup-overlay">
-            <div className="login-popup-form">
+        <div className="login-popup-overlay ">
+            <div className="login-popup-form h-[50vh]! lg:h-[90vh]!">
                 <div className="login-popup-header">
                     <div className="login-popup-logo">
                         <img src={DNA_logo_copy} alt="Doctors Alliance Network" />
-                        <div className="login-popup-title">
+                        <div className="login-popup-title ">
                             <h2>Doctors Alliance Network</h2>
                             <p>Transforming Healthcare Collaboration</p>
                         </div>
@@ -379,23 +379,23 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             </div>
                         </div>
                     </div>
-                    <div className="login-popup-right">
+                    <div className="login-popup-right overflow-scroll pt-1!">
                         <form onSubmit={handleLoginSubmit} className="login-popup-form-inner">
                             {loginErrors.general && (
                                 <div className="general-error">
                                     {loginErrors.general}
                                 </div>
                             )}
-                            <div className="login-input-group">
+                            <div className="login-input-group ">
                                 <label>Email Address</label>
-                                <div className="input-wrapper-login">
+                                <div className="input-wrapper-login w-full!">
                                     <span className="input-icon">📧</span>
                                     <input
                                         type="email"
                                         name="email"
                                         value={loginData.email}
                                         onChange={handleLoginInputChange}
-                                        className={loginErrors.email ? 'error' : ''}
+                                        className={`w-[100%]! ${loginErrors.email ? 'error' : ''}`}
                                         placeholder="Enter your email"
                                     />
                                 </div>
@@ -404,14 +404,14 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             
                             <div className="login-input-group">
                                 <label>Password</label>
-                                <div className="input-wrapper-login">
+                                <div className="input-wrapper-login w-full!">
                                     <span className="input-icon">🔒</span>
                                     <input
                                         type={showPassword ? "text" : "password"}
                                         name="password"
                                         value={loginData.password}
                                         onChange={handleLoginInputChange}
-                                        className={loginErrors.password ? 'error' : ''}
+                                        className={`w-[90%] ${loginErrors.password ? 'error' : ''}`}
                                         placeholder="Enter your password"
                                     />
                                     <button 
