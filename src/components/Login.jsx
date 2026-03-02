@@ -426,11 +426,11 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
                             </div>
                             
                             <div className="login-options">
-                                <label className="checkbox-label">
+                                {/* <label className="checkbox-label">
                                     <input type="checkbox" />
                                     <span className="checkmark"></span>
                                     Remember me
-                                </label>
+                                </label> */}
                                 <a href="#" className="forgot-link" onClick={(e) => { e.preventDefault(); handleForgotPassword(); }}>Forgot Password?</a>
                             </div>
                             

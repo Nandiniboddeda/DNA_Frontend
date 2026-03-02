@@ -6,7 +6,7 @@ import { IoIosAddCircleOutline } from "react-icons/io";
 
 export function LoaderIcon(){
     return (
-        <div class="hstack" style={{gap: "var(--space-8)"}}>
+        <div className="hstack" style={{gap: "var(--space-8)"}}>
             {/* <div aria-busy="true" data-spinner="small"></div> */}
             {/* <div aria-busy="true"></div> */}
             <div aria-busy="true" data-spinner="large"></div>

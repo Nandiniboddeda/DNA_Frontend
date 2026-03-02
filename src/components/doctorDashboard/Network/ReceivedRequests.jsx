@@ -25,9 +25,7 @@ const ReceivedRequests = ({
   if (isLoading) {
     return (
       <div className="network-loading">
-        <div className="loading-spinner">
-          <LoaderIcon className="animate-spin" size={40} />
-        </div>
+        <LoaderIcon />
       </div>
     )
   }

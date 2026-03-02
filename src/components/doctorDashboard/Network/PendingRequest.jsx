@@ -1,5 +1,6 @@
 import React from "react";
 import { Users, ArrowLeft, Loader2 } from "lucide-react";
+import { LoaderIcon } from "../../icons/Loader";
 
 const PendingRequest = ({
     pendingRequests,
@@ -15,9 +16,7 @@ const PendingRequest = ({
     if(isLoading){
         return(
             <div className="network-loading">
-                <div className="loading-spinner">
-                    <Loader2 className="animate-spin" size={40} />
-                </div>
+               <LoaderIcon />
             </div>
         )
     }
