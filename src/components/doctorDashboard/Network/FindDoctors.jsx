@@ -3,7 +3,6 @@ import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react
 import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
 import { LoaderIcon } from "../../icons/Loader";
 import { Link } from "react-router-dom";
-import { ComingSoonPopUp } from "../../icons/ComingSoonPopUp";
 
 const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage, isLoading }) => {
 
@@ -152,12 +151,6 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
         ))}
       </div>
     </div>
-    
-    {/* Coming Soon Popup */}
-    {showComingSoon && (
-        <ComingSoonPopUp />
-    )}
-    </>
   );
 };
 
