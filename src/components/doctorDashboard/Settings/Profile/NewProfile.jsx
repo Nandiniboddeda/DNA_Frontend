@@ -23,7 +23,7 @@ import { Link, useSearchParams } from "react-router-dom";
 
 
 
-function ProfileView({fromNetwork=false}){
+function ProfileView(){
 
     const[isYoutubeLoading,setIsYoutubeLoading]=useState(true)
     const[currentVideoIndex, setCurrentVideoIndex] = useState(0);
@@ -31,9 +31,10 @@ function ProfileView({fromNetwork=false}){
     const[isFullscreen, setIsFullscreen] = useState(false);
     const videoCarouselRef = useRef(null);
 
-    const[searchParams,setSearchParams]=useSearchParams();
+    const[searchParams,setSearchParams]=useSearchParams()
     
     const storedUser = JSON.parse(localStorage.getItem("user"));
+    const fromNetwork=searchParams.get("fromNetwork") || false
   const userId = searchParams.get("userId")??storedUser?._id;
 
     const windowSize=useWindowSize()
@@ -398,7 +399,7 @@ const onReady=()=>{
             
                 )}
                 {windowSize.width <= 768 && (
-                  <div className="carousel-container">
+                  <div className="profile-carousel-container">
                     {
                     profileData?.videos?.length>0?(
                       <div className="carousel-wrapper" ref={videoCarouselRef}>

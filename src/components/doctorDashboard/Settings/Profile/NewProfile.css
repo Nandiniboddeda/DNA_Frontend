@@ -245,7 +245,7 @@
 
 /* ---------------------------------------------------galleryyy and carousel-video-section------------------------------------------------------------------------------------- */
 
-.carousel-container {
+.profile-carousel-container {
     height: 100%;
     width: 100%;
     display: none;
@@ -679,7 +679,7 @@
 }
 
 /* Mobile carousel styles */
-.carousel-container {
+.profile-carousel-container {
     display: flex !important;
     height: 100%;
     aspect-ratio:16/9 ;
