@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Users, ArrowLeft } from "lucide-react";
+import { Users, ArrowLeft, Loader2 } from "lucide-react";
 import { LoaderIcon } from "../../icons/Loader";
 import './Network.css';
 
@@ -23,7 +23,13 @@ const ReceivedRequests = ({
   };
 
   if (isLoading) {
-    return <div className="network-loading">Loading...</div>;
+    return (
+      <div className="network-loading">
+        <div className="loading-spinner">
+          <LoaderIcon className="animate-spin" size={40} />
+        </div>
+      </div>
+    )
   }
 
   if (!receivedRequests.length) {
@@ -38,66 +44,66 @@ const ReceivedRequests = ({
   return (
     <>
       <div className="received-requests-container">
-      {onBack && (
-        <button className="received-requests-back-btn" onClick={onBack}>
-          <ArrowLeft size={20} />
-          Back
-        </button>
-      )}
-      <h2>Received Requests</h2>
-      <div className="network-grid">
-      {receivedRequests.map((connection) => (
-        <div key={connection._id} className="network-card">
+        {onBack && (
+          <button className="received-requests-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            Back
+          </button>
+        )}
+        <h2>Received Requests</h2>
+        <div className="network-grid">
+          {receivedRequests.map((connection) => (
+            <div key={connection._id} className="network-card">
 
-          <div className="network-card-header">
-            <div className="network-avatar">
-              {connection?.senderProfilePic ? (
-                <img
-                  src={connection?.senderProfilePic}
-                  alt={connection?.senderFullName}
-                />
-              ) : (
-                <Users className="network-avatar-icon" />
-              )}
+              <div className="network-card-header">
+                <div className="network-avatar">
+                  {connection?.senderProfilePic ? (
+                    <img
+                      src={connection?.senderProfilePic}
+                      alt={connection?.senderFullName}
+                    />
+                  ) : (
+                    <Users className="network-avatar-icon" />
+                  )}
+                </div>
+
+                <div className="network-user-info">
+                  <h3>{connection?.senderFullName}</h3>
+                  <p className="network-designation">{connection.senderDesignation}</p>
+                </div>
+              </div>
+
+              <div className="network-actions">
+                <button
+                  className="network-btn connect"
+                  onClick={() => handleAccept(connection._id)}
+                  disabled={processingRequestId === connection._id}
+                >
+                  {processingRequestId === connection._id ? (
+                    <LoaderIcon />
+                  ) : (
+                    "Accept"
+                  )}
+                </button>
+
+                <button
+                  className="network-btn pending"
+                  onClick={() => handleIgnore(connection._id)}
+                  disabled={processingRequestId === connection._id}
+                >
+                  {processingRequestId === connection._id ? (
+                    <LoaderIcon />
+                  ) : (
+                    "Ignore"
+                  )}
+                </button>
+              </div>
+
             </div>
-
-            <div className="network-user-info">
-              <h3>{connection?.senderFullName}</h3>             
-              <p className="network-designation">{connection.senderDesignation}</p>
-            </div>
-          </div>
-
-          <div className="network-actions">
-            <button
-              className="network-btn connect"
-              onClick={() => handleAccept(connection._id)}
-              disabled={processingRequestId === connection._id}
-            >
-              {processingRequestId === connection._id ? (
-                <LoaderIcon />
-              ) : (
-                "Accept"
-              )}
-            </button>
-
-            <button
-              className="network-btn pending"
-              onClick={() => handleIgnore(connection._id)}
-              disabled={processingRequestId === connection._id}
-            >
-              {processingRequestId === connection._id ? (
-                <LoaderIcon />
-              ) : (
-                "Ignore"
-              )}
-            </button>
-          </div>
-
+          ))}
         </div>
-      ))}
       </div>
-      </div>
-      </>
+    </>
   );
 };
 

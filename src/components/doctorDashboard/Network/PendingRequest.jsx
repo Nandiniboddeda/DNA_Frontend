@@ -1,5 +1,5 @@
 import React from "react";
-import { Users, ArrowLeft } from "lucide-react";
+import { Users, ArrowLeft, Loader2 } from "lucide-react";
 
 const PendingRequest = ({
     pendingRequests,
@@ -12,7 +12,15 @@ const PendingRequest = ({
 }) => {
 
     console.log("Pending Requests in Component:", pendingRequests);
-    
+    if(isLoading){
+        return(
+            <div className="network-loading">
+                <div className="loading-spinner">
+                    <Loader2 className="animate-spin" size={40} />
+                </div>
+            </div>
+        )
+    }
     // Filter pending requests based on search term
     const filteredRequests = pendingRequests?.filter((request) => {
         const fullName = request?.receiverFullName || "";

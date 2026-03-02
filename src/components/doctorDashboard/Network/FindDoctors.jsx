@@ -3,38 +3,48 @@ import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react
 import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
 import { LoaderIcon } from "../../icons/Loader";
 
-const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage }) => {
+const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage, isLoading }) => {
 
-    console.log("FindDoctors component received findDoctors:", findDoctors);
-    console.log("FindDoctors component received onProfileView:", onProfileView);
-    console.log("FindDoctors component - onProfileView type:", typeof onProfileView);
+  console.log("FindDoctors component received findDoctors:", findDoctors);
+  console.log("FindDoctors component received onProfileView:", onProfileView);
+  console.log("FindDoctors component - onProfileView type:", typeof onProfileView);
 
-    const {mutate: sendRequest } = useSendRequest();
-    const [selectedUserId, setSelectedUserId] = useState("");
-    const [connectingUserId, setConnectingUserId] = useState("");
-    const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
-
-  const handleConnect = (receiverId) => {
-        setConnectingUserId(receiverId);
-        sendRequest({receiverId}, {
-          onSuccess: () => {
-            setConnectingUserId("");
-          },
-          onError: () => {
-            setConnectingUserId("");
-          }
-        })
+  if (isLoading) {
+    return (
+      <div className="network-loading">
+        <div className="loading-spinner">
+          <Loader2 className="animate-spin" size={40} />
+        </div>
+      </div>
+    );
   }
 
-    const handleViewProfile = (user) => {
-        console.log("FindDoctors handleViewProfile called with user:", user);
-        setSelectedUserId(user?._id);
-        onProfileView({
-            ...user,
-            isLoading: isProfileLoading,
-            profileData: profileData?.data
-        });
-    }
+  const {mutate: sendRequest } = useSendRequest();
+  const [selectedUserId, setSelectedUserId] = useState("");
+  const [connectingUserId, setConnectingUserId] = useState("");
+  const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
+
+  const handleConnect = (receiverId) => {
+    setConnectingUserId(receiverId);
+    sendRequest({receiverId}, {
+      onSuccess: () => {
+        setConnectingUserId("");
+      },
+      onError: () => {
+        setConnectingUserId("");
+      }
+    })
+  }
+
+  const handleViewProfile = (user) => {
+    console.log("FindDoctors handleViewProfile called with user:", user);
+    setSelectedUserId(user?._id);
+    onProfileView({
+      ...user,
+      isLoading: isProfileLoading,
+      profileData: profileData?.data
+    });
+  }
 
   const filteredDoctors = findDoctors.filter((connection) =>
     (connection.fullName || connection.name || "")
@@ -67,66 +77,78 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
         </button>
       )}
       <div className="network-grid">
-      {filteredDoctors.map((connection) => (
-        <div key={connection._id} className="network-card">
-          <div className="network-card-header">
-            <div className="network-avatar">
-              {connection.profilepic ? (
-                <img
-                  src={connection.profilepic}
-                  alt={connection.fullName || connection.name}
-                />
-              ) : (
-                <Users className="network-avatar-icon" />
-              )}
+        {filteredDoctors.map((connection) => (
+          <div key={connection._id} className="network-card">
+            <div className="network-card-header">
+              <div className="network-avatar">
+                {connection.profilepic ? (
+                  <img
+                    src={connection.profilepic}
+                    alt={connection.fullName || connection.name}
+                  />
+                ) : (
+                  <Users className="network-avatar-icon" />
+                )}
+              </div>
+
+              <div className="network-user-info">
+                <h3 className="network-name">
+                  {connection.fullName || connection.name}
+                </h3>
+                <p className="network-designation">
+                  {connection.designation || connection.specialty}
+                </p>
+              </div>
+
+              <div className="network-card-actions">
+                <button
+                  className="network-btn view-profile"
+                  onClick={() => handleViewProfile(connection)}
+                >
+                  View Profile
+                </button>
+              </div>
             </div>
 
-            <div className="network-user-info">
-              <h3 className="network-name">
-                {connection.fullName || connection.name}
-              </h3>
-              <p className="network-designation">
-                {connection.designation || connection.specialty}
-              </p>
+            {/* EXACT SAME EMPTY BODY LIKE YOUR CODE */}
+            <div className="network-card-body">
             </div>
 
-            <div className="network-card-actions">
-              <button 
-                className="network-btn view-profile"
-                onClick={() => handleViewProfile(connection)}
-              >
-                View Profile
-              </button>
-            </div>
-          </div>
-
-          {/* EXACT SAME EMPTY BODY LIKE YOUR CODE */}
-          <div className="network-card-body">
-          </div>
-
-          <div className="network-actions">
-            <button className="network-btn connect"
-              onClick={() => handleConnect(connection._id)}
-              disabled={connectingUserId === connection._id}
-            >
-              {connectingUserId === connection._id ? (
-                <LoaderIcon />
+            <div className="network-actions">
+              {connection.connectionStatus === "accepted" ? (
+                <button className="network-btn message" onClick={onMessage}>
+                  <MessageCircle />
+                  Message
+                </button>
+              ) : connection.connectionStatus === "pending" ? (
+                <button className="network-btn connect" disabled>
+                  Pending...
+                </button>
               ) : (
                 <>
-                  <UserPlus />
-                  Connect
+                  <button className="network-btn connect"
+                    onClick={() => handleConnect(connection._id)}
+                    disabled={connectingUserId === connection._id}
+                  >
+                    {connectingUserId === connection._id ? (
+                      <LoaderIcon />
+                    ) : (
+                      <>
+                        <UserPlus />
+                        Connect
+                      </>
+                    )}
+                  </button>
+                  <button className="network-btn message" onClick={onMessage}>
+                    <MessageCircle />
+                    Message
+                  </button>
                 </>
               )}
-            </button>
-
-              <button className="network-btn message" onClick={onMessage}>
-                <MessageCircle />
-                Message
-              </button>
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
     </div>
   );
 };

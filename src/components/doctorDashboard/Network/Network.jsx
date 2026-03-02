@@ -162,6 +162,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
             onProfileView={handleProfileView}
             onBack={() => setActiveTab('connections')}
             onMessage={handleMessage}
+            isLoading={isFetchLoading}
           />
         )
       case 'find-doctors':
