@@ -2,6 +2,7 @@ import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react
 import './Network.css';
 import { useState } from "react";
 import { useGetViewProfile } from "../../../api/hooks";
+import { LoaderIcon } from "../../icons/Loader";
 
 const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileView, isLoading }) => {
 
@@ -27,9 +28,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
     if (isLoading) {
         return (
             <div className="network-loading">
-                <div className="loading-spinner">
-                    <Loader2 className="animate-spin" size={40} />
-                </div>
+               <LoaderIcon />
             </div>
         )
     }

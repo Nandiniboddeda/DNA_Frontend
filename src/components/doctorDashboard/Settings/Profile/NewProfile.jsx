@@ -1,7 +1,7 @@
 
 import MiniProfileDrawer from "../../../../reusableComponents/MiniDrawer"
 import "./NewProfile.css"
-import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft, User2Icon, ChevronLeft, ChevronRight, Maximize2, Edit2, Share2, Image } from 'lucide-react';
+import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft, User2Icon, ChevronLeft, ChevronRight, Maximize2, Edit2, Share2, Image, Lock } from 'lucide-react';
 import { BiImages, BiLike } from "react-icons/bi";
 import { BiSolidVideos } from "react-icons/bi";
 import { handleEventTrailerUrl } from "../../../../helpers/eventHelpers";
@@ -18,7 +18,7 @@ import { RiBookShelfLine } from "react-icons/ri";
 import useWindowSize from "../../../../helpers/windowSize";
 import YouTube from "react-youtube";
 import { DesktopVideoCarousel } from "./DesktopVideoCaro";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 
 
 
@@ -31,11 +31,16 @@ function ProfileView(){
     const[isFullscreen, setIsFullscreen] = useState(false);
     const videoCarouselRef = useRef(null);
 
+    const {state}=useLocation()
+
     const[searchParams,setSearchParams]=useSearchParams()
     
     const storedUser = JSON.parse(localStorage.getItem("user"));
-    const fromNetwork=searchParams.get("fromNetwork") || false
-  const userId = searchParams.get("userId")??storedUser?._id;
+    const fromNetwork=state?.fromNetwork|| false
+  const userId = state?.userId??storedUser?._id;
+
+   const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
+  const isConnected = connectionStatus === 'accepted';
 
     const windowSize=useWindowSize()
 
@@ -513,6 +518,55 @@ const onReady=()=>{
                     </div>
                 
             </section>
+            {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}
+                  {!isConnected &&fromNetwork&& (
+                    <div className="network-lock-overlay">
+                      {/* Animated floating particles */}
+                      <div className="network-lock-particles">
+                        {[...Array(8)].map((_, i) => (
+                          <div key={i} className={`network-lock-particle network-lock-particle--${i + 1}`} />
+                        ))}
+                      </div>
+            
+                      <div className="network-lock-modal">
+                        {/* Animated lock icon */}
+                        <div className="network-lock-icon-wrapper">
+                          <div className="network-lock-icon-ring network-lock-icon-ring--outer" />
+                          <div className="network-lock-icon-ring network-lock-icon-ring--inner" />
+                          <div className="network-lock-icon-center">
+                            <Lock size={36} strokeWidth={2} />
+                          </div>
+                        </div>
+            
+                        <h2 className="network-lock-heading">Profile Locked</h2>
+            
+                        <p className="network-lock-subtext">
+                          {connectionStatus === 'pending'
+                            ? 'Your connection request is pending approval. Once accepted, you\'ll have full access to this profile.'
+                            : 'You are not connected with this doctor yet. Send a connection request to view their full profile.'}
+                        </p>
+            
+                        {/* Status badge */}
+                        <div className={`w ${connectionStatus === 'pending' ? 'pending' : 'not-connected'}`}>
+                          <span className="network-lock-status-dot" />
+                          {connectionStatus === 'pending' ? 'Request Pending' : 'Not Connected'}
+                        </div>
+            
+                        {/* Back to Doctors Button */}
+                        <Link to="/network?initialValue=find-doctors"><button className="network-lock-back-btn">
+                          <span className="network-lock-back-btn-icon">←</span>
+                          <span className="network-lock-back-btn-text">Back to Doctors</span>
+                        </button></Link>
+            
+                        {/* Decorative card strips below */}
+                        <div className="network-lock-preview-strips">
+                          <div className="network-lock-strip" />
+                          <div className="network-lock-strip network-lock-strip--short" />
+                          <div className="network-lock-strip network-lock-strip--medium" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
         </div>
     )

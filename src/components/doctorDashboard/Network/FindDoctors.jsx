@@ -13,9 +13,7 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
   if (isLoading) {
     return (
       <div className="network-loading">
-        <div className="loading-spinner">
-          <Loader2 className="animate-spin" size={40} />
-        </div>
+        <LoaderIcon />
       </div>
     );
   }
@@ -102,7 +100,7 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
               </div>
 
             <div className="network-card-actions">
-              <Link to={`/profile?userId=${connection?._id}&fromNetwork=${true}`}><button 
+              <Link to={`/profile`} state={{userId:connection._id,fromNetwork:true,connectionStatus:connection?.connectionStatus}}><button 
                 className="network-btn view-profile"
                 // onClick={() => handleViewProfile(connection)}
               >
