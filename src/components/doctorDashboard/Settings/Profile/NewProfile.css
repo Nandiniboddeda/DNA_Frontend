@@ -416,14 +416,12 @@
   position: absolute;
   top: 25%;
   left: 5px;
-  z-index: 999999999999;
 }
 .video-carousel-row .right {
     
   position: absolute;
   top: 25%;
   right: 5px;
-  z-index: 999999999999;
 }
 
 

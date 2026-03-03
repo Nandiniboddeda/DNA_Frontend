@@ -219,7 +219,8 @@ export function useSendRequest() {
         queryKey: ["sendRequest"],
         mutationFn: (body) => sendRequest(body),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] })
+            queryClient.invalidateQueries({ queryKey: ["getPendingRequests"] });
+            queryClient.invalidateQueries({ queryKey: ["getFindDoctors"] })
         }
     })
 }

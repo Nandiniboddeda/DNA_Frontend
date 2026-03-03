@@ -18,7 +18,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
         const otherUserDesignation = firstId === myUserId ? connection.receiverDesignation : connection.senderDesignation;
 
         onProfileView({
-            _id: otherUserId,          
+            _id: otherUserId,
             fullName: otherUserFullName,
             profilePic: otherUserPic,
             designation: otherUserDesignation,
@@ -28,7 +28,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
     if (isLoading) {
         return (
             <div className="network-loading">
-               <LoaderIcon />
+                <LoaderIcon />
             </div>
         )
     }
@@ -100,23 +100,23 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
                                     </p>
 
                                 </div>
-
                                 <div className="network-card-actions">
                                     <button
-                                        className="network-btn message"
-
-                                        onClick={() => onMessage && onMessage(connection)}
+                                        className="network-btn view-profile"
+                                        onClick={() => handleViewProfile(connection)}
                                     >
-                                        <MessageCircle />
+                                        View Profile
                                     </button>
                                 </div>
+
                             </div>
                             <div className="network-card-actions">
                                 <button
-                                className="network-btn view-profile w-[100%]"
-                                onClick={() => handleViewProfile(connection)}
+                                    className="network-btn message w-[100%]"
+
+                                    onClick={() => onMessage && onMessage(connection)}
                                 >
-                                View Profile
+                                    <MessageCircle /> Message
                                 </button>
                             </div>
                         </div>
