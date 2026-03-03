@@ -30,6 +30,7 @@ function ProfileView(){
     const[isCarouselAutoPlay, setIsCarouselAutoPlay] = useState(true);
     const[isFullscreen, setIsFullscreen] = useState(false);
     const videoCarouselRef = useRef(null);
+    const [showPopUp , setShowPopUp] = useState(false);
 
     const {state}=useLocation()
 
@@ -45,8 +46,13 @@ function ProfileView(){
     const windowSize=useWindowSize()
 
     const scrollContainerRef = useRef(null);
-
-
+    const handlePopUp = () => {
+      console.log("onclick call function")
+      setShowPopUp(true)
+    }
+    const handleClosePopup = () => {
+      setShowPopUp(false);
+    };
       const { data, isLoading } = useGetUserprofile(userId);
       const authUser = data?.data;
 
@@ -62,13 +68,13 @@ function ProfileView(){
 
     const bottomSectionForOthers=[
        { id: 'like', label: 'Like', icon: BiLike ,path:"" },
-        { id: 'share', label: 'Share', icon: Share2,path:""  }
+        { id: 'share', label: 'Share', icon: Share2, onClick: handlePopUp}
     ]
 
     const bottomSectionForSelf=[
         { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"/edit-profile" },
         // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
-        { id: 'share', label: 'Share', icon: Share2,path:""  },
+        { id: 'share', label: 'Share', icon: Share2,onClick: handlePopUp },
     ]
 
     //  const bottomSections = [
@@ -568,6 +574,17 @@ const onReady=()=>{
                     </div>
                   )}
 
+                  {showPopUp && (
+                    <div className="popup-overlay" onClick={handleClosePopup}>
+                    <div className="popup-content" onClick={(e) => e.stopPropagation()}>
+                      <button className="close-button" onClick={handleClosePopup}>
+                        <X size={20} />
+                      </button>
+                      <h2>Coming Soon</h2>
+                      <p>This feature is under development and will be available soon!</p>
+                    </div>
+                  </div>
+                  )}
         </div>
     )
 }

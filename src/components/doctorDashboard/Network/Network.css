@@ -647,7 +647,6 @@
   }
   
   .network-grid {
-    grid-template-columns: 1fr;
     gap: 16px;
   }
   
@@ -735,4 +734,10 @@
   height: 20px;
   margin: 0 auto;
 }
+}
+
+@media (min-width: 320px) and (max-width: 520px) {
+  .network-btn.view-profile {
+    width: 100%;
+  }
 }

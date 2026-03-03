@@ -108,7 +108,10 @@ export default function MiniProfileDrawer({
               <ListItem key={section.id} disablePadding sx={{ display: "block" }}>
                 <ListItemButton
                   onClick={() => {
-                    if (section.path?.startsWith("#")) {
+                    if(section.onClick){
+                      section.onClick();
+                    }
+                    else if (section.path?.startsWith("#")) {
                       scrollToSection(
                         section.id,
                         scrollContainerRef,
