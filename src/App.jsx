@@ -41,7 +41,7 @@ import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
 import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
 import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
-import ShareProfileView from './components/doctorDashboard/Settings/Profile/shareProfileView';
+import ShareProfileView from './components/doctorDashboard/Settings/Profile/ShareProfileView';
 
 
 function App() {

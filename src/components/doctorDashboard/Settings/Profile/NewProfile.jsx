@@ -45,10 +45,10 @@ function ProfileView({className="",bottomSections}){
     const windowSize=useWindowSize()
 
     const scrollContainerRef = useRef(null);
-    const handlePopUp = () => {
-      console.log("onclick call function")
-      setShowPopUp(true)
-    }
+    // const handlePopUp = () => {
+    //   console.log("onclick call function")
+    //   setShowPopUp(true)
+    // }
     const handleClosePopup = () => {
       setShowPopUp(false);
     };
