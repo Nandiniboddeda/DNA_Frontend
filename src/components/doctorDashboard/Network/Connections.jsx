@@ -3,6 +3,7 @@ import './Network.css';
 import { useState } from "react";
 import { useGetViewProfile } from "../../../api/hooks";
 import { LoaderIcon } from "../../icons/Loader";
+import { Link } from "react-router-dom";
 
 const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileView, isLoading }) => {
 
@@ -64,7 +65,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
                 {filteredConnections.map((connection) => {
 
                     const myUserId = JSON.parse(localStorage.getItem("user"))?._id;
-
+                    console.log("Connection in connectionsss",connection)
                     // Split the custom _id
                     const [firstId, secondId] = connection._id.split("_._");
 
@@ -101,12 +102,14 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
 
                                 </div>
                                 <div className="network-card-actions">
-                                    <button
-                                        className="network-btn view-profile"
-                                        onClick={() => handleViewProfile(connection)}
-                                    >
-                                        View Profile
-                                    </button>
+                                    <Link to={`/profile`} state={{userId:secondId,fromNetwork:true,connectionStatus:connection?.status}}>
+                                        <button 
+                                            className="network-btn view-profile"
+                                            // onClick={() => handleViewProfile(connection)}
+                                        >
+                                            View Profile
+                                        </button>
+                                    </Link>
                                 </div>
 
                             </div>
