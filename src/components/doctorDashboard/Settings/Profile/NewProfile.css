@@ -664,9 +664,8 @@
     /* margin-top: 10%; */
 }
 
-.profile-videos{
-    height: 50vh;
-    /* background-color: #4e0000; */
+.videos-container{
+    height: fit-content !important;
     /* margin-bottom: 20px; */
     overflow: hidden;
 }
@@ -674,8 +673,11 @@
 /* Mobile carousel styles */
 .profile-carousel-container {
     display: flex !important;
-    height: 100%;
+    height: auto;
     aspect-ratio:16/9 ;
+    width: 100%;
+        /* background-color: #4e0000 !important; */
+
 
 }
 
@@ -720,7 +722,9 @@
   .img-grid img {
     /* height: 0; */
     width: 100% !important;
-    object-fit:contain
+    object-fit:contain;
+    border-radius: 10px;
+    margin-bottom: 20px;
   }
 
   .no-data-found{
