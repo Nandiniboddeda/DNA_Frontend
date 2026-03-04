@@ -557,7 +557,7 @@ console.log({bottomSections})
                                 <img
                                     src={file.url ? file.url : URL.createObjectURL(file)}
                                     alt={`Gallery ${1 + 1}`}
-                                    className="w-[25%]!"
+                                    className=""
                                 />
                             ))):
             <div className="no-data-found">
