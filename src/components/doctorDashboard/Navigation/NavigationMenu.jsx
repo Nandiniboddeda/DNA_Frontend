@@ -20,6 +20,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
 
   const{isHomePageLoading}=useAuth()
 
+  const location=window.location
 
 
   const menuItems = [
@@ -98,11 +99,13 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
     }, 100);
   };
 
-  const isActive = (itemName, isSubItem = false, parentItem = null) => {
-    if (isSubItem && parentItem) {
-      return activeItem === `${parentItem} > ${itemName}`;
-    }
-    return activeItem === itemName;
+  const isActive = (path) => {
+    
+        const pathName=location.pathname
+        // console.log({pathName,path})
+        if(pathName==="/profile"&&path==="/settings") return true
+        if(path.includes(pathName)) return true
+        return false
   };
 
   if(isHomePageLoading){
@@ -126,7 +129,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                   <button
                     onClick={() => onItemClick(item.name)}
                     className={`navigation-main-item ${
-                      isActive(item.name) ? 'active' : ''
+                      isActive(item.path) ? 'active' : ''
                     } bg-transparent border-0 font-medium py-2 px-3 rounded-lg transition-all duration-300  hover:bg-opacity-10 hover:shadow-lg hover:shadow-white/10 hover:scale-105 active:scale-95 flex items-center justify-between w-full text-left`}
                   >
                     <div className="navigation-item-content flex items-center gap-3">

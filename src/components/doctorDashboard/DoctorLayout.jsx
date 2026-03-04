@@ -2,18 +2,18 @@ import { DoctorHeader } from "./DoctorHeader";
 import { Outlet } from "react-router-dom";
 import NavigationMenu from "./Navigation/NavigationMenu";
 import DNALogo from "./Common/DNALogo";
-import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFetchMemberHomePageData } from "../../api/hooks";
 import { useAuth } from "../../context/AuthContext";
 import '../doctorDashboard/Dashboard/Dashboard.css'
 import BottomNav from "../../reusableComponents/MobileNavBar";
 import useWindowSize from "../../helpers/windowSize";
+import classifyEvents from "../../helpers/classifyEvents";
 
 export function DoctorLayout(){
 
-     const { upcomingEvents, setUpcomingEvents, currentEvents,
-        setCurrentEvents, pastEvents, setPastEvents,setAccess } = useAuth()
+     const {  setUpcomingEvents,
+        setCurrentEvents, setPastEvents,setAccess } = useAuth()
     
 
       const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -25,7 +25,7 @@ export function DoctorLayout(){
           setIsMobileMenuOpen(!isMobileMenuOpen);
         };
 
-       const{data:homePageData,isPending:isHomePageLoading}=useFetchMemberHomePageData()
+       const{data:homePageData}=useFetchMemberHomePageData()
         console.log("homePageData", homePageData)
 
         
@@ -33,6 +33,19 @@ export function DoctorLayout(){
     setActiveMenuItem(item);
     setIsMobileMenuOpen(false);
   };
+
+  useEffect(()=>{
+    setAccess(homePageData?.data?.accesses)
+     setPastEvents([])
+    setCurrentEvents([])
+    setUpcomingEvents([])
+    const {pastEvents,currentEvents,upcomingEvents}=classifyEvents(homePageData?.data?.allEvents)
+    setPastEvents(pastEvents)
+    setCurrentEvents(currentEvents)
+    setUpcomingEvents(upcomingEvents)
+
+   
+  },[homePageData])
       
 
     return(
