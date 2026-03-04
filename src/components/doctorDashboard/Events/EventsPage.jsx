@@ -66,8 +66,15 @@ export const EventsPage = () => {
       if(eventType==="currentEvents") setFilteredEvents(currentEvents)
       if(eventType==="pastEvents") setFilteredEvents(pastEvents)
       if(eventType==="upcomingEvents") setFilteredEvents(upcomingEvents)
-  },[eventType])
+      
+  },[eventType,currentEvents,pastEvents,upcomingEvents])
 
+  useEffect(()=>{
+    if(selectedEvent){
+        setSelectedEvent((prev)=>filteredEvents.find(event=>event._id===prev._id))
+      }
+  },[filteredEvents])
+  
   useEffect(()=>{
     setEventType(searchParams.get("eventsType"))
   },[searchParams])

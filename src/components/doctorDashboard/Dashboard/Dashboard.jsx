@@ -13,17 +13,12 @@ import Notifications from '../Settings/Notifications/Notifications';
 import Security from '../Settings/Security/Security';
 import CompactProfileWidget from './CompactProfileWidget/CompactProfileWidget';
 import { FileText, Menu, X, Users, Calendar, User, Settings as SettingsIcon, Loader } from 'lucide-react';
-import { useFetchMemberHomePageData, useGetAllEvents, useGetAllUsersInUserDashboard } from '../../../api/hooks';
-import { useContext } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-import { getEventStatus } from '../../../helpers/eventHelpers';
 import EventCarousel from '../../eventCard/EventScrolling';
 import VerticalEventCard from '../../eventCard/VerticalEventCard';
 import { LuLoaderCircle } from "react-icons/lu";
 import { LoaderIcon } from '../../icons/Loader';
 import { EventsPage } from '../Events/EventsPage';
-import useUserHook from '../../../hooks/UserHook';
-import { welcomeMessages } from '../../../helpers/models';
 import { socket } from '../../../socket';
 import './Dashboard.css';
 import DashboardSkeleton from './DashboardSkeleton';
@@ -49,8 +44,6 @@ const Dashboard = () => {
 
 
   useEffect(() => {
-
-    setAccess(homePageData?.data?.accesses)
     const now = new Date().toLocaleTimeString("en-In", {
 
       hour: "2-digit",
@@ -73,25 +66,8 @@ const Dashboard = () => {
     }
     console.log("now time", now)
 
-    setPastEvents([])
-    setCurrentEvents([])
-    setUpcomingEvents([])
-    homePageData?.data?.allEvents?.length > 0 && homePageData?.data?.allEvents?.forEach(event => {
-      console.log("event in all events", event)
-      switch (getEventStatus(event.startDate)) {
-        case "Completed":
-          setPastEvents(prev => [...prev, event])
-          break;
-        case "Ongoing":
-          setCurrentEvents(prev => [...prev, event])
-          break;
-        case "Upcoming":
-          setUpcomingEvents(prev => [...prev, event])
-          break;
-      }
-    });
 
-  }, [homePageData])
+  }, [])
   console.log("eventsData in dashboard", { pastEvents, upcomingEvents, currentEvents })
 
 
@@ -104,20 +80,16 @@ const Dashboard = () => {
       // setIsConnected(false);
     }
 
-    function onFooEvent(value) {
-      // setFooEvents(previous => [...previous, value]);
-    }
+    
     
     socket.connect()
 
     socket.on('connect', onConnect);
     socket.on('disconnect', onDisconnect);
-    socket.on('foo', onFooEvent);
 
     return () => {
       socket.off('connect', onConnect);
       socket.off('disconnect', onDisconnect);
-      socket.off('foo', onFooEvent);
     };
   }, []);
 
