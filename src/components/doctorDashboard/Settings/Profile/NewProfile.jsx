@@ -45,10 +45,10 @@ function ProfileView({className="",bottomSections}){
     const windowSize=useWindowSize()
 
     const scrollContainerRef = useRef(null);
-    // const handlePopUp = () => {
-    //   console.log("onclick call function")
-    //   setShowPopUp(true)
-    // }
+    const handlePopUp = () => {
+      console.log("onclick call function")
+      setShowPopUp(true)
+    }
     const handleClosePopup = () => {
       setShowPopUp(false);
     };
@@ -66,7 +66,7 @@ function ProfileView({className="",bottomSections}){
         ];
 
     const bottomSectionForOthers=[
-       { id: 'like', label: 'Like', icon: BiLike ,path:"" },
+       { id: 'like', label: 'Like', icon: BiLike ,path:"",onClick:handlePopUp },
         { id: 'share', label: 'Share', icon: Share2,path:""}
     ]
 
@@ -273,7 +273,22 @@ console.log({bottomSections})
         <meta property="og:title" content={profileData.fullName} />
         <meta property="og:image" content={profileData.profileImage} />
       </Helmet>
-            {windowSize.width<786&&!fromNetwork&&<Link to="/edit-profile"><button className="w-[30vw] bg-linear-to-r from-[#ff0000]! to-black text-white! ml-[60vw]! py-1!"> Edit Profile</button></Link>}
+            {windowSize.width<786&&
+              <div className="flex items-center justify-end gap-1 w-full">
+                {fromNetwork?
+                <button 
+                  onClick={handlePopUp}
+                  className="w-[10vw] bg-linear-to-r from-[#ff0000]! to-black text-white! py-1!">
+                    <BiLike />
+                </button>:
+                <Link to="/edit-profile">
+                  <button className="w-[30vw] bg-linear-to-r from-[#ff0000]! to-black text-white! py-1!"> Edit Profile</button>
+                </Link>}
+                <button 
+                onClick={handleShare}
+                className="w-[10vw] bg-linear-to-r from-[#ff0000]! to-black text-white! py-1!"><Share2 /></button>
+              </div>
+            }
             {windowSize.width>786&&
             <MiniProfileDrawer 
             sections={profileSections} 

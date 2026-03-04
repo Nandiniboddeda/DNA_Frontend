@@ -10,6 +10,12 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
   console.log("FindDoctors component received onProfileView:", onProfileView);
   console.log("FindDoctors component - onProfileView type:", typeof onProfileView);
 
+  const {mutate: sendRequest } = useSendRequest();
+  const [selectedUserId, setSelectedUserId] = useState("");
+  const [connectingUserId, setConnectingUserId] = useState("");
+  const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
+
+
   if (isLoading) {
     return (
       <div className="network-loading">
@@ -18,11 +24,7 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
     );
   }
 
-  const {mutate: sendRequest } = useSendRequest();
-  const [selectedUserId, setSelectedUserId] = useState("");
-  const [connectingUserId, setConnectingUserId] = useState("");
-  const { data: profileData, isLoading: isProfileLoading } = useGetViewProfile(selectedUserId);
-
+  
   const handleConnect = (receiverId) => {
     setConnectingUserId(receiverId);
     sendRequest({receiverId}, {
