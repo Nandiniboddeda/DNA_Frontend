@@ -45,7 +45,7 @@ const StatCardSkeleton = ({ iconColor }) => (
             : '#374151',
           animationDelay: '0.2s',
         }}
-        className='none  md:block xl:block'
+        className='invisible  md:visible'
       />
     </div>
   </div>
