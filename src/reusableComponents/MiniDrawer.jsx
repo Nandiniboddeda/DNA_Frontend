@@ -11,16 +11,16 @@ import { scrollToSection } from "../helpers/scrollToSection";
 
 const drawerWidth = 60;
 
-const DrawerStyled = styled(Drawer)(({ theme }) => ({
+const DrawerStyled = styled(Drawer)(({isSharedUser}) => ({
   width: drawerWidth,
   flexShrink: 0,
   whiteSpace: "nowrap",
   "& .MuiDrawer-paper": {
     width: drawerWidth,
     position: "fixed",
-    top: "94px",
-    left: "20vw",
-    height: "calc(100vh - 94px)",
+    top: "100px",
+    left: isSharedUser?"0vw":"20vw",
+    height: "calc(100vh - 100px)",
     display: "flex",               // 👈 important
     flexDirection: "column",       // 👈 important
     overflowX: "hidden",
@@ -34,6 +34,8 @@ export default function MiniProfileDrawer({
   sections,
   bottomSections,   // ✅ fixed prop name
   scrollContainerRef,
+  handleSend,
+  isSharedUser
 }) {
   const [activeSection, setActiveSection] = useState(sections[0]?.id);
 
@@ -62,7 +64,7 @@ export default function MiniProfileDrawer({
   }, [sections, scrollContainerRef]);
 
   return (
-    <DrawerStyled variant="permanent">
+    <DrawerStyled variant="permanent" isSharedUser={isSharedUser}>
       
       <List sx={{ pt: 2 }}>
         {sections.map((section) => {
@@ -71,11 +73,14 @@ export default function MiniProfileDrawer({
             <ListItem key={section.id} disablePadding sx={{ display: "block" }}>
               <ListItemButton
                 onClick={() =>
+                {
                   scrollToSection(
                     section.id,
                     scrollContainerRef,
                     setActiveSection
                   )
+                 
+                }
                 }
                 selected={activeSection === section.id}
                 sx={{
@@ -108,6 +113,10 @@ export default function MiniProfileDrawer({
               <ListItem key={section.id} disablePadding sx={{ display: "block" }}>
                 <ListItemButton
                   onClick={() => {
+                    // console.log("e inminindrawer",e.target)
+                    if(section.id==="share"){
+                      handleSend()
+                    }
                     if(section.onClick){
                       section.onClick();
                     }
@@ -117,8 +126,10 @@ export default function MiniProfileDrawer({
                         scrollContainerRef,
                         setActiveSection
                       );
+                       
                     } else if (section.path) {
                       window.location.href = section.path;
+                      
                     }
                   }}
                   sx={{

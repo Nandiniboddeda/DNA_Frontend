@@ -134,8 +134,8 @@ export async function registerEvent(body){
         return res.data;
     }
     catch(error){
-        console.log("Failed to register for Events",err.message)
-        return err
+        console.log("Failed to register for Events",error.message)
+        return error
     }
 }
 
@@ -146,8 +146,8 @@ export async function deRegisterEvent(body){
         return res.data;
     }
     catch(error){
-        console.log("Failed to register for Events",err.message)
-        return err
+        console.log("Failed to register for Events",error.message)
+        return error
     }
 }
 
@@ -295,8 +295,9 @@ export async function getPaymentUsers() {
         const res = await axiosInstance.get("/api/admin/payment")
         return res.data;
     } catch (error) {
-        console.log("failed to fetch get payment data");
+        console.log("failed to fetch get payment data",error);
         toast.error("Failed to fetch Users payment ...!");
+        return error
     }
 }
 
@@ -426,8 +427,9 @@ export async function paymentVerified(userId) {
         toast.success("Payment verified successfully...")
         return res.data
     } catch (error) {
-        console.log("failed to payment verified data");
+        console.log("failed to payment verified data",error);
         toast.error("Failed to payment verified...!");
+        return error
     }
 }
 
@@ -439,8 +441,9 @@ export async function paymentMail(userId) {
         toast.success("Email send successfully...")
         return res.data
     } catch (error) {
-        console.log("failed to email data");
+        console.log("failed to email data",error);
         toast.error("Failed to send email...!");
+        return error
     }
 }
 
@@ -455,7 +458,8 @@ export async function getUserDetails(email) {
         );
         return res.data
     } catch (error) {
-        console.log("failed to response get users");
+        console.log("failed to response get users",error);
+        return error
     }
 }
 
@@ -465,7 +469,8 @@ export async function getFindDoctors() {
         const res = await axiosInstance.get("/api/user/finddoctor");
         return res.data
     } catch (error) {
-        console.log("get find doctors call fail..!")
+        console.log("get find doctors call fail..!",error)
+        return error
     }
 }
 
@@ -475,7 +480,8 @@ export async function getViewProfile(userId) {
         const res = await axiosInstance.get(`/api/user/viewprofile/${userId}`)
         return res.data
     } catch (error) {
-        console.log("get view doctors call faild..!")
+        console.log("get view doctors call faild..!",error)
+        return error    
     }
 }
 
@@ -485,17 +491,19 @@ export async function getProfileDetails(userName) {
         const res = await axiosInstance.get(`/api/auth/viewProfileDetails?userName=${userName}`)
         return res.data
     } catch (error) {
-        console.log("get view doctors call faild..!")
+        console.log("get view doctors call faild..!",error)
+        return error
     }
 }
 
 //get user profile call
 export async function getUserProfile(userId) {
     try {
-        const res = await axiosInstance.get(`/api/user/getviewprofile/${userId}`)
+        const res = await axiosInstance.get(`/api/auth/getviewprofile/${userId}`)
         return res.data
     } catch (error) {
-        console.log("get user profile details ...!")
+        console.log("get user profile details ...!",error)
+        return error
     }
 }
 

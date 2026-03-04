@@ -4,8 +4,6 @@ import "./NewProfile.css"
 import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft, User2Icon, ChevronLeft, ChevronRight, Maximize2, Edit2, Share2, Image, Lock } from 'lucide-react';
 import { BiImages, BiLike } from "react-icons/bi";
 import { BiSolidVideos } from "react-icons/bi";
-import { handleEventTrailerUrl } from "../../../../helpers/eventHelpers";
-import { profileData } from "../../../../helpers/models";
 import { useRef, useState, useEffect } from "react";
 import { DoctorHeader } from "../../DoctorHeader";
 import { scrollToSection } from "../../../../helpers/scrollToSection";
@@ -18,12 +16,13 @@ import { RiBookShelfLine } from "react-icons/ri";
 import useWindowSize from "../../../../helpers/windowSize";
 import YouTube from "react-youtube";
 import { DesktopVideoCarousel } from "./DesktopVideoCaro";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet";
 
 
 
 
-function ProfileView(){
+function ProfileView({className="",bottomSections}){
 
     const[isYoutubeLoading,setIsYoutubeLoading]=useState(true)
     const[currentVideoIndex, setCurrentVideoIndex] = useState(0);
@@ -34,13 +33,13 @@ function ProfileView(){
 
     const {state}=useLocation()
 
-    const[searchParams,setSearchParams]=useSearchParams()
     
     const storedUser = JSON.parse(localStorage.getItem("user"));
     const fromNetwork=state?.fromNetwork|| false
-  const userId = state?.userId??storedUser?._id;
+    const {userId:sharedUser}=useParams()
+    const userId = sharedUser?? state?.userId?? storedUser?._id;
 
-   const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
+  const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
   const isConnected = connectionStatus === 'accepted';
 
     const windowSize=useWindowSize()
@@ -68,13 +67,13 @@ function ProfileView(){
 
     const bottomSectionForOthers=[
        { id: 'like', label: 'Like', icon: BiLike ,path:"" },
-        { id: 'share', label: 'Share', icon: Share2, onClick: handlePopUp}
+        { id: 'share', label: 'Share', icon: Share2,path:""}
     ]
 
     const bottomSectionForSelf=[
         { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"/edit-profile" },
         // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
-        { id: 'share', label: 'Share', icon: Share2,onClick: handlePopUp },
+        { id: 'share', label: 'Share', icon: Share2,path:"" },
     ]
 
     //  const bottomSections = [
@@ -85,6 +84,7 @@ function ProfileView(){
     //       ];
 
 const profileData = {
+    _id:authUser?._id,
     profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
     fullName: authUser?.fullName || 'Dr. Name',
     designation: authUser?.designation || 'Doctor',
@@ -96,7 +96,7 @@ const profileData = {
     introVideo: authUser?.profile?.introVideo || 'https://www.youtube.com/watch?v=9XFXPFjNZEc&pp=ygUIaGk5IDIwMjI%3D',
     totalExperience: authUser?.profile?.yearsOfExperience || 0,
     workExperience: authUser?.profile?.experience ? authUser.profile.experience.map(exp => ({
-      id: exp._id || Date.now(),
+      id: exp._id || new Date().now(),
       hospital: exp.hospital || '',
       duration: { from: exp.from || '', to: exp.to || '' },
       role: authUser?.designation || 'Doctor'
@@ -239,19 +239,50 @@ const profileData = {
   const m = url.match(/(?:youtu\.be\/|v\/|embed\/|watch\?v=|&v=)([^#&?]{11})/);
   return m ? m[1] : null;
 };
-
+  
 const onReady=()=>{
     setIsYoutubeLoading(false)
     console.log("in onReadyyyyy")
 }
     console.log("in onyyy",isYoutubeLoading)
 
+const handleShare = async () => {
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Check out this profile',
+        url: `https://dna-frontend-eosin.vercel.app/viewProfile/${profileData._id}`, // Shares current URL
+      });
+    } catch (error) {
+      console.log('Error sharing', error);
+    }
+  } else {
+    // Fallback: Copy to clipboard
+    navigator.clipboard.writeText(`https://dna-frontend-eosin.vercel.app/viewProfile/${profileData._id}`);
+    alert('Link copied to clipboard!');
+  }
+};
+
+console.log({bottomSections})
 
 
     return(
-        <div className="profile-main-container" ref={scrollContainerRef}>
-            {windowSize.width<786&&!fromNetwork&&<Link to="/edit-profile"><button className="w-[20vw] bg-[#ff0000]! text-white! ml-[70vw]! py-1!">Edit Profile</button></Link>}
-            {windowSize.width>786&&<MiniProfileDrawer sections={profileSections} bottomSections={fromNetwork?bottomSectionForOthers:bottomSectionForSelf} scrollContainerRef={scrollContainerRef}/>}
+        <div className={`profile-main-container ${className}`} ref={scrollContainerRef}>
+          <Helmet>
+        <title>{profileData.fullName}'s Profile</title>
+        <meta property="og:title" content={profileData.fullName} />
+        <meta property="og:image" content={profileData.profileImage} />
+      </Helmet>
+            {windowSize.width<786&&!fromNetwork&&<Link to="/edit-profile"><button className="w-[30vw] bg-linear-to-r from-[#ff0000]! to-black text-white! ml-[60vw]! py-1!"> Edit Profile</button></Link>}
+            {windowSize.width>786&&
+            <MiniProfileDrawer 
+            sections={profileSections} 
+            bottomSections={Array.isArray(bottomSections)?bottomSections: fromNetwork?bottomSectionForOthers:bottomSectionForSelf} 
+            scrollContainerRef={scrollContainerRef}
+            handleSend={handleShare}
+            isSharedUser={!!sharedUser}
+            />
+            }
             <div className="profile-background"></div>
             <section id="personal-info" className="profile-hero sub-container">
                 <div className="profile-img">
@@ -276,15 +307,15 @@ const onReady=()=>{
                 </div>
                 {windowSize.width>786&&<div className="profile-more sub-container">
                     <div 
-                    className="more"
-                    onClick={()=>scrollToSection("media-upload",scrollContainerRef)}
+                    className="more cursor-pointer"
+                    onClick={()=>scrollToSection("gallery",scrollContainerRef)}
                     >
                         <BiImages />
                         <p>{profileData.gallery.length} Photos</p>
                     </div>
                     <div 
-                    className="more"
-                    onClick={()=>scrollToSection("gallery",scrollContainerRef)}
+                    className="more cursor-pointer"
+                    onClick={()=>scrollToSection("media-upload",scrollContainerRef)}
                     >
                         <BiSolidVideos />
                         <p>{profileData.videos.length} Videos</p>
@@ -511,7 +542,7 @@ const onReady=()=>{
                                 <img
                                     src={file.url ? file.url : URL.createObjectURL(file)}
                                     alt={`Gallery ${1 + 1}`}
-                                    className="col-4 "
+                                    className="w-[25%]!"
                                 />
                             ))):
             <div className="no-data-found">

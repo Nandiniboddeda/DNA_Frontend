@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import LandingPage from './components/LandingPage';
@@ -41,6 +41,7 @@ import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
 import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
 import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
+import ShareProfileView from './components/doctorDashboard/Settings/Profile/shareProfileView';
 
 
 function App() {
@@ -67,7 +68,7 @@ function App() {
     );
 }
 
-function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCloseRegister, onCloseLogin }) {
+function AppContent() {
 
     return (
         <Routes>
@@ -80,7 +81,7 @@ function AppContent({ showRegisterForm, showLoginForm, onLogin, onRegister, onCl
             <Route path='/features' element={<Features />} />
             <Route path='/testimonials' element={<Testimonials />} />
             <Route path='/blogs' element={<Blogs />} />
-            <Route path='/profileView' element={<ProfileView />} />
+            <Route path='/viewProfile/:userId' element={<ShareProfileView />} />
             
 
             <Route element={<DoctorLayout />}>
