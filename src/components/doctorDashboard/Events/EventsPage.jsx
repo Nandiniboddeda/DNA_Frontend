@@ -4,42 +4,42 @@ import './EventsPage.css';
 import EventCard from '../../eventCard/EventCard';
 import EventDetail from '../../eventCard/EventDetail';
 import { useAuth } from '../../../context/AuthContext';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { eventsFieldNameMapping } from '../../../helpers/models';
 
-export const EventsPage = ({onBack }) => {
+export const EventsPage = () => {
 
 
    const { upcomingEvents,currentEvents,pastEvents } = useAuth()
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState('all');
   const[eventType,setEventType]=useState(null)
   const [filteredEvents,setFilteredEvents]=useState([])
   const [selectedEvent, setSelectedEvent] = useState(null);
 
-  const[searchParams,setSearchParams]=useSearchParams();
+  const[searchParams]=useSearchParams();
+  const navigate=useNavigate()
 
-  const getEventTypeColor = (type) => {
-    const colors = {
-      conference: 'blue',
-      meeting: 'green',
-      workshop: 'purple',
-      symposium: 'orange',
-      social: 'pink'
-    };
-    return colors[type] || 'gray';
-  };
+  // const getEventTypeColor = (type) => {
+  //   const colors = {
+  //     conference: 'blue',
+  //     meeting: 'green',
+  //     workshop: 'purple',
+  //     symposium: 'orange',
+  //     social: 'pink'
+  //   };
+  //   return colors[type] || 'gray';
+  // };
 
-  const getStatusColor = (status) => {
-    const colors = {
-      confirmed: 'green',
-      tentative: 'yellow',
-      completed: 'gray',
-      cancelled: 'red'
-    };
-    return colors[status] || 'gray';
-  };
+  // const getStatusColor = (status) => {
+  //   const colors = {
+  //     confirmed: 'green',
+  //     tentative: 'yellow',
+  //     completed: 'gray',
+  //     cancelled: 'red'
+  //   };
+  //   return colors[status] || 'gray';
+  // };
 
   const handleEventClick = (event) => {
     console.log('handleEventClick called with event:', event);
@@ -74,13 +74,28 @@ export const EventsPage = ({onBack }) => {
 
   console.log("filterddd eventsss",eventType,filteredEvents,{currentEvents},{upcomingEvents})
 
+  if(filteredEvents&&filteredEvents?.length===0){
+    return(
+      <div className='h-[100%] w-[100%] flex items-center justify-center'>
+        <button 
+        onClick={()=>navigate(-1)}
+        className="events-page-back-btn absolute top-0 left-0">
+          <ArrowLeft size={20} />
+          Back To Events
+        </button>
+        <p>There Are No Events</p>
+      </div>
+    )
+  }
 
   return (
     <div className="events-container">
-      {onBack && (
-        <button className="events-page-back-btn" onClick={onBack}>
+      {(
+        <button 
+        onClick={()=>navigate(-1)}
+        className="events-page-back-btn absolute top-0">
           <ArrowLeft size={20} />
-          Back
+          Back To Events
         </button>
       )}
       <div className="events-header">
