@@ -273,7 +273,7 @@ console.log({bottomSections})
         <meta property="og:title" content={profileData.fullName} />
         <meta property="og:image" content={profileData.profileImage} />
       </Helmet>
-            {windowSize.width<786&&bottomSections.length>0&&
+            {windowSize.width<786&&fromNetwork&&
               <div className="flex items-center justify-end gap-1 w-full">
                 {fromNetwork?
                 <button 

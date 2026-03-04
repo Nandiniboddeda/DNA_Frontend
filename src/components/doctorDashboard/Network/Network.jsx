@@ -41,7 +41,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
 
   // Filter users - note: findDoctors API doesn't return _id fields, so we can't filter by connectedUserIds
   const findDoctors = users
-    ? users.usersList.filter(user =>
+    ? users?.usersList?.filter(user =>
        user.fullName && user.fullName !== authUser?.fullName
     )
     : [];

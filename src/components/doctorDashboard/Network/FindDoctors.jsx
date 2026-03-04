@@ -47,13 +47,13 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
     });
   }
 
-  const filteredDoctors = findDoctors.filter((connection) =>
+  const filteredDoctors = findDoctors?.filter((connection) =>
     (connection.fullName || connection.name || "")
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase())
+      ?.toLowerCase()
+      ?.includes(searchTerm.toLowerCase())
   );
 
-  if (!filteredDoctors.length) {
+  if (!filteredDoctors) {
     return (
       <div className="network-empty">
         <Users className="empty-icon" />
