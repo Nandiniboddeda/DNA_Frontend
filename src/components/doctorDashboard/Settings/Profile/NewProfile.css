@@ -203,9 +203,9 @@
     /* background-color: blueviolet; */
 }
 .videos-container{
-    height: 60vh;
+    /* height: 60vh; */
     overflow: scroll;
-    padding-bottom: 100px;
+    /* padding-bottom: 100px; */
 }
 
 

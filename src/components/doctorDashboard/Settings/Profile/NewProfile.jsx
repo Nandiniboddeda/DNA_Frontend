@@ -322,15 +322,15 @@ console.log({bottomSections})
                 </div>
                 {windowSize.width>786&&<div className="profile-more sub-container">
                     <div 
-                    className="more cursor-pointer"
-                    onClick={()=>scrollToSection("gallery",scrollContainerRef)}
+                      className="more cursor-pointer"
+                      onClick={()=>scrollToSection("gallery",scrollContainerRef)}
                     >
                         <BiImages />
                         <p>{profileData.gallery.length} Photos</p>
                     </div>
                     <div 
-                    className="more cursor-pointer"
-                    onClick={()=>scrollToSection("media-upload",scrollContainerRef)}
+                      className="more cursor-pointer"
+                      onClick={()=>scrollToSection("media-upload",scrollContainerRef)}
                     >
                         <BiSolidVideos />
                         <p>{profileData.videos.length} Videos</p>
