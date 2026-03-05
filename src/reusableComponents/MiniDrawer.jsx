@@ -35,7 +35,8 @@ export default function MiniProfileDrawer({
   bottomSections,   // ✅ fixed prop name
   scrollContainerRef,
   handleSend,
-  isSharedUser
+  isSharedUser,
+  isLiked
 }) {
   const [activeSection, setActiveSection] = useState(sections[0]?.id);
 
@@ -141,7 +142,20 @@ export default function MiniProfileDrawer({
                     },
                   }}
                 >
-                  <ListItemIcon sx={{ minWidth: 0, justifyContent: "center" }}>
+                  <ListItemIcon 
+                    sx={{ 
+                      minWidth: 0, 
+                      justifyContent: "center",
+                      ...(section.id === 'like' && {
+                        background: isLiked ? 'linear-gradient(to right, #ca1919ff, #000000)' : 'none',
+                        borderRadius: '4px',
+                        padding: '4px',
+                        '& svg': {
+                          color: isLiked ? 'white' : 'inherit',
+                        },
+                      }),
+                    }}
+                  >
                     <Icon size={20} />
                   </ListItemIcon>
                 </ListItemButton>
