@@ -7,7 +7,7 @@ import { BiSolidVideos } from "react-icons/bi";
 import { useRef, useState, useEffect } from "react";
 import { DoctorHeader } from "../../DoctorHeader";
 import { scrollToSection } from "../../../../helpers/scrollToSection";
-import { useGetUserprofile } from "../../../../api/hooks";
+import { useGetUserprofile, useLikeViewProfile } from "../../../../api/hooks";
 import { LoaderIcon } from "../../../icons/Loader";
 import { FaTrophy } from "react-icons/fa";
 import { MdHourglassEmpty } from "react-icons/md";
@@ -30,6 +30,8 @@ function ProfileView({className="",bottomSections}){
     const[isFullscreen, setIsFullscreen] = useState(false);
     const videoCarouselRef = useRef(null);
     const [showPopUp , setShowPopUp] = useState(false);
+    const [selectedUserId, setSelectedUserId] = useState("");
+    const [isLiked, setIsLiked] = useState(false);
 
     const {state}=useLocation()
 
@@ -41,7 +43,7 @@ function ProfileView({className="",bottomSections}){
 
   const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
   const isConnected = connectionStatus === 'accepted';
-
+  const { mutate: likeViewProfile, isLoading: isLikePending } = useLikeViewProfile(userId);
     const windowSize=useWindowSize()
 
     const scrollContainerRef = useRef(null);
@@ -52,6 +54,19 @@ function ProfileView({className="",bottomSections}){
     const handleClosePopup = () => {
       setShowPopUp(false);
     };
+    const handleLikeClick = (userId) => {
+    setSelectedUserId(userId);
+    setIsLiked(!isLiked);
+    likeViewProfile({ userId }, {
+      onSuccess: () => {
+        setSelectedUserId("")
+      },
+      onError: () => {
+        setSelectedUserId("")
+        setIsLiked(!isLiked);
+      }
+    })
+  }
       const { data, isLoading } = useGetUserprofile(userId);
       const authUser = data?.data;
 
@@ -66,7 +81,7 @@ function ProfileView({className="",bottomSections}){
         ];
 
     const bottomSectionForOthers=[
-       { id: 'like', label: 'Like', icon: BiLike ,path:"",onClick:handlePopUp },
+       { id: 'like', label: 'Like', icon: BiLike ,path:"",onClick: ()=> handleLikeClick(userId) },
         { id: 'share', label: 'Share', icon: Share2,path:""}
     ]
 
@@ -278,7 +293,7 @@ console.log({bottomSections})
                 {fromNetwork?
                 <button 
                   onClick={handlePopUp}
-                  className="w-[10vw] bg-linear-to-r from-[#ff0000]! to-black text-white! py-1!">
+                  className={`w-[10vw] py-1! ${isLiked ? 'bg-gradient-to-r from-red-500 to-black text-white' : 'bg-linear-to-r from-[#ff0000]! to-black text-white!'}`}>
                     <BiLike />
                 </button>:
                 <Link to="/edit-profile">
@@ -296,6 +311,7 @@ console.log({bottomSections})
             scrollContainerRef={scrollContainerRef}
             handleSend={handleShare}
             isSharedUser={!!sharedUser}
+            isLiked={isLiked}
             />
             }
             <div className="profile-background"></div>

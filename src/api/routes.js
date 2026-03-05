@@ -537,3 +537,34 @@ export async function updateProfileApi(formData) {
         throw error.response?.data || error;
     }
 }
+
+//likes update post call
+export async function likeViewProfile(userId) {
+    try {
+        const res = await axiosInstance.post(`/api/user/likeUserProfile/${userId}`)
+        return res.data;
+    } catch (error) {
+        console.log("faild to like view profile...!")
+    }
+}
+
+//remove the like delete call
+// export async function removeLikeViewProfile(userId){
+//     try {
+//         const res= await axiosInstance.post(`/api/user/removeLike/${userId}`)
+//         return res.data;
+//     } catch (error) {
+//         console.log("failed to Remove like...!");
+//         return error
+//     }
+// }
+
+//get the likes and count
+// export async function getUserLikes(userId){
+//     try {
+//         const res = await axiosInstance.get(`/api/user/userLikes/${userId}`)
+//         return res.data
+//     } catch (error) {
+//        console.log("failed to get User likes...!"); 
+//     }
+// }
