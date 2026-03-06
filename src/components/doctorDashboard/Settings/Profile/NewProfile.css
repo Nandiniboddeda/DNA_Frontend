@@ -143,23 +143,31 @@
     margin-top: 10px;
 }
 
-.profile-bio{
-    width: 78%;
-    padding-right: 2%;
-}
-
-.profile-details{
+/* .profile-details{
     width: 20%;
-}
+} */
 
-.profile-details .card{
-    padding: 10px;
-    text-align: center;
+.profile-details .new-profile-name{
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #ff0000;
+    font-size:x-large;
 }
 
  .card{
-    color: black;
-    width: 100%;
+    /* padding: 10px; */
+    width: 33% !important;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+    text-align: center;
+    margin-top: 20px;
+    margin-right: 2%;
+    font-size: large;
+    /* font-weight: 700; */
+    /* color: gray  !important; */
+        color: black;
+
 }
 
 .badge{
@@ -175,7 +183,7 @@
     display: flex;
     /* justify-content: space-between; */
     align-items: center;
-    padding: 20px;
+    /* padding: 20px; */
     text-align: start;
     gap: 5%;
 }
@@ -589,27 +597,24 @@
     .profile-intro{
         width: 65%;
     }
-    .profile-about{
-        display: flex;
-        flex-direction: column-reverse;
-        
-    }
+    
     .profile-bio{
         width: 100%;
     }
 
     .profile-details{
-        display: flex;
+        /* display: flex;
         width: 100%;
-        gap: 3px;
-        font-size: small;
+        gap: 3px; */
+        /* margin-top: 0 !important; */
+        font-size: small !important;
 
     }
 
-    .profile-details h3{
-        font-size: medium;
-
+    .card{
+        width: 100% !important;
     }
+
     .profile-experience .card,.profile-education .card,.profile-achievements .card{
     display: flex;
     /* justify-content: space-between; */
@@ -713,6 +718,11 @@
 }
   .no-data-found{
     margin-left: 0;
+  }
+
+  .new-profile-name{
+    font-size: medium !important;
+    display: block !important;
   }
   .video-carousel-row .right {
     
