@@ -148,7 +148,9 @@
 } */
 
 .profile-details .new-profile-name{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+     font-family: "Pacifico", cursive;
+  font-weight:bold;
+  font-style: normal;
     color: #ff0000;
     font-size:x-large;
 }
