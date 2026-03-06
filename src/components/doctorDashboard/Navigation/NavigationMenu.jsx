@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   LayoutDashboard, 
   Calendar, 
@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import './NavigationMenu.css';
 import { hasAccess } from '../../../helpers/checkAccess';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import { LoaderIcon } from '../../icons/Loader';
 import NavigationSkeleton from './NavigationSkeleton';
@@ -17,10 +17,11 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   const [submenuPosition, setSubmenuPosition] = useState(null);
   const [hoveredItem, setHoveredItem] = useState(null);
   const hoverTimeoutRef = useRef(null);
+  const [isActive,setIsActive]=useState("/dashboard")
 
   const{isHomePageLoading}=useAuth()
 
-  const location=window.location
+  const location=useLocation()
 
 
   const menuItems = [
@@ -99,14 +100,12 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
     }, 100);
   };
 
-  const isActive = (path) => {
-    
-        const pathName=location.pathname
-        // console.log({pathName,path})
-        if(pathName==="/profile"&&path==="/settings") return true
-        if(path.includes(pathName)) return true
-        return false
-  };
+  const settingPaths=["/profile","/edit-profile"]
+  useEffect(()=>{
+       let pathName=location.pathname
+        if(settingPaths.includes(pathName)) pathName="/settings"
+        setIsActive(pathName)
+  },[location.pathname])
 
   if(isHomePageLoading){
     return <NavigationSkeleton />
@@ -129,7 +128,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                   <button
                     onClick={() => onItemClick(item.name)}
                     className={`navigation-main-item ${
-                      isActive(item.path) ? 'active' : ''
+                      isActive===(item.path) ? 'active' : ''
                     } bg-transparent border-0 font-medium py-2 px-3 rounded-lg transition-all duration-300  hover:bg-opacity-10 hover:shadow-lg hover:shadow-white/10 hover:scale-105 active:scale-95 flex items-center justify-between w-full text-left`}
                   >
                     <div className="navigation-item-content flex items-center gap-3">
@@ -173,9 +172,8 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                         <Link to={subItem?.path}>
                           <button
                             onClick={() => handleItemClick(subItem.name, true, item.name)}
-                            className={`navigation-submenu-item ${
-                              isActive(subItem.name, true, item.name) ? 'active' : ''
-                            }`}
+                            className={`navigation-submenu-item 
+                               `}
                           >
                             <span className="navigation-submenu-text">{subItem.name}</span>
                             {subItem.badge && (
