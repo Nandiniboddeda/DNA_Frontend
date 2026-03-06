@@ -91,7 +91,7 @@ function AppContent() {
                 <Route path="/network" element={<Network initialTab="find-doctors"/>} />
                 <Route path="/settings" element={<Settings/>} />
                 <Route path="/profile" element={<ProfileView/>} />
-                <Route path="/edit-profile" element={<Profile/>} />
+                <Route path="/edit-profile" element={<Profile onMenuClick={() => {}} />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/security" element={<Security />} />
