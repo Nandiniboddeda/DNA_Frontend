@@ -1,7 +1,7 @@
 
 import MiniProfileDrawer from "../../../../reusableComponents/MiniDrawer"
 import "./NewProfile.css"
-import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft, User2Icon, ChevronLeft, ChevronRight, Maximize2, Edit2, Share2, Image, Lock } from 'lucide-react';
+import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileText, MapPin, Mail, Phone, Calendar, GraduationCap, Star, Trash2, Edit, Eye, ArrowLeft, User2Icon, ChevronLeft, ChevronRight, Maximize2, Edit2, Share2, Image, Lock, PhoneCall } from 'lucide-react';
 import { BiImages, BiLike } from "react-icons/bi";
 import { BiSolidVideos } from "react-icons/bi";
 import { useRef, useState, useEffect } from "react";
@@ -10,7 +10,7 @@ import { scrollToSection } from "../../../../helpers/scrollToSection";
 import { useGetUserprofile, useLikeViewProfile } from "../../../../api/hooks";
 import { LoaderIcon } from "../../../icons/Loader";
 import { FaTrophy } from "react-icons/fa";
-import { MdHourglassEmpty } from "react-icons/md";
+import { MdEmail, MdHourglassEmpty, MdPhone } from "react-icons/md";
 
 import { RiBookShelfLine } from "react-icons/ri";
 import useWindowSize from "../../../../helpers/windowSize";
@@ -21,7 +21,8 @@ import "./MediaPopup.css";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Modal, Backdrop } from '@mui/material';
-import ProfilePhotoCropper from './ProfilePhotoCropper';
+import ProfilePhotoCropper from './ProfilePhotoCropper';import { AchievementTimeline } from "./TrophyTimeline";
+
 
 
 
@@ -38,8 +39,8 @@ function ProfileView({className="",bottomSections}){
     const [popupItems, setPopupItems] = useState([]);
     const [popupIndex, setPopupIndex] = useState(0);
     const [showMediaPopup, setShowMediaPopup] = useState(false);
-    const [profilePhoto, setProfilePhoto] = useState(false);
-    const [profileImage, setProfileImage] = useState(null);
+    // const [profilePhoto, setProfilePhoto] = useState(false);
+    // const [profileImage, setProfileImage] = useState(null);
 
     
     const { state } = useLocation();
@@ -108,7 +109,7 @@ function ProfileView({className="",bottomSections}){
 const profileData = {
     _id:authUser?._id,
     profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
-    fullName: authUser?.fullName || 'Dr. Name',
+    fullName: authUser?.fullName || 'Name',
     designation: authUser?.designation || 'Doctor',
     // hospitalName: authUser?.profile?.experience?.[0]?.hospital || 'Hospital Name',
     email: authUser?.email || 'email@example.com',
@@ -320,7 +321,7 @@ const openPopup = (items, index) => {
         <meta property="og:image" content={profileData.profileImage} />
       </Helmet>
             {windowSize.width<786&&!sharedUser&&
-              <div className="flex items-center justify-end gap-1 w-full">
+              <div className="fixed bottom-[12vh] right-[10px] flex items-center justify-end gap-1 w-full z-[99999]">
                 {fromNetwork?
                 <button 
                   onClick={handlePopUp}
@@ -328,7 +329,7 @@ const openPopup = (items, index) => {
                     <BiLike />
                 </button>:
                 <Link to="/edit-profile">
-                  <button className="w-[30vw] bg-linear-to-r from-[#ff0000]! to-black text-white! py-1!"> Edit Profile</button>
+                  <button className="w-[10vw] bg-linear-to-r from-[#ff0000]! to-black text-white! py-1!"><Edit2 /></button>
                 </Link>}
                 <button 
                 onClick={handleShare}
@@ -351,19 +352,6 @@ const openPopup = (items, index) => {
                     <img src={profileData.profileImage}></img>
                 </div>
                 <div className="profile-intro h-full">
-                    {/* <div>
-                        <p>Introduction Video</p>
-                    </div> */}
-                    {/* <iframe
-                        width="100%"
-                        height="100%"
-                        src={handleEventTrailerUrl(profileData?.introVideo)}
-                        title="YouTube video player"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen>
-                    </iframe> */}
                     {isYoutubeLoading&&<div className="flex justify-center items-center h-full"><LoaderIcon /></div>}
                     {!isYoutubeLoading&&<YouTube videoId={getYouTubeId(profileData?.introVideo)} opts={youtubeOpts} onReady={onReady} className="youtube-container h-full" />}
                 </div>
@@ -384,99 +372,125 @@ const openPopup = (items, index) => {
                     </div>
                 </div>}
             </section>
+            <section className=" w-full flex -mt-[20px]! justify-between! -mb-7!">
+                
+                    <div className="profile-details w-[30%] text-nowrap text-center">
+                        <p className="new-profile-name">Dr {profileData?.fullName}</p>
+                        <p className="-mt-[7px]! text-taupe-500">{profileData?.designation}</p>
+                    </div>
+                    <div className="w-[65%] md:w-[70%] md:flex-row md:text-center pl-4! py-2! flex-col gap-3 border rounded-bl-md border-t-0 border-r-0 text-md md:text-lg" >
+                        <h3 className="text-[17px]! mb-2!">Contact Details</h3>
+                        <div className=" gap-3 text-sm md:flex md:justify-around">
+                            <a href={`mailto:${profileData?.email}?body="Hi ${profileData?.fullName} I Got your contact from DNA\n"`}><div className="flex gap-2 items-center">
+                              <MdEmail className="md:h-7 md:w-7" />
+                              <p>{profileData?.email}</p>
+                            </div>
+                            </a>
+                            <div className="flex gap-2 items-center">
+                              <MdPhone className="md:h-7 md:w-7" />
+                              <p>{profileData?.phone}</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+            </section>
             <section   className="profile-about sub-container" >
-                <div className="profile-bio">
+                <div className="profile-bio w-full justify-center text-justify">
                     <div className="profile-sub-headings">
                         <h3>About</h3>
                     </div>
                     <p>{profileData.bio}</p>
                 </div>
-                <div className="profile-details">
-                    <article className="card">
-                        <header>
-                            <h3>Name</h3>
-                        </header>
-                        <p>{profileData?.fullName}</p>
-                    </article>
-                    <article className="card">
-                        <header>
-                            <h3>Email</h3>
-                        </header>
-                        <p>{profileData?.email}</p>
-                    </article>
-                    <article className="card">
-                        <header>
-                            <h3>Phone No</h3>
-                        </header>
-                        <p>{profileData?.phone}</p>
-                    </article>
-                </div>
+                
             </section>
-            <section id="work-experience"  className="profile-experience sub-container">
-                <div  className="profile-sub-headings">
-                    <h3>Experience</h3>
-                </div>
-                {
-                    profileData?.workExperience?.length>0?(profileData?.workExperience?.map((data)=>(
-                        <article className="card" key={data?.id}>
-                            <Briefcase style={{color:"red"}}/>
-                            <div>
-                                <header>
-                                    <h4>{data?.hospital}</h4>
-                                    <p className="">{data?.role}</p>
-                                </header>
-                                <p className="badge warning"><span>{data.duration.from} - {data.duration.to}</span> </p>
+
+          <div className="work-and-education md:flex  md:gap-[5%]">
+              <section id="work-experience"  className="w-full md:w-[45%]! sub-container">
+                  <div  className="profile-sub-headings">
+                      <h3>Experience</h3>
+                  </div>
+                  {
+                      profileData?.workExperience?.length>0?(
+                        <div className="flex-col relative">
+                            <div className="absolute left-[24px] top-0 h-full w-[2px] bg-gray-300 -z-50"></div>
+                        {profileData?.workExperience?.map((data,index)=>(
+
+                        <div className="experience-timeline flex gap-7 justify-start! mt-5! ">
+                            <div 
+                            className={`outer-circle h-12! w-12! rounded-full flex items-center justify-center
+                            ${index%2===0?"bg-red-600":"bg-black"} shrink-0`}
+                            >
+                              <div className=" inner-circle h-[70%] w-[70%] rounded-full bg-white">
+                              </div>
                             </div>
-                        </article>
-                    ))) : <div className="no-data-found w-full flex justify-center items-center">
-                        <div className="no-data-icon w-full flex! justify-center! items-center text-center">
-                            <MdHourglassEmpty  size={64} className=""/>
-                        </div>
-                        <h2>No Experince</h2>
-                    </div>
-                }
-                {/* <p>{profileData}</p> */}
-            </section>
-            <section id="education" className="profile-education sub-container">
-                <div className="profile-sub-headings">
-                    <h3>Education</h3>
-                </div>
-                {
-                   profileData?.education?.length>0?( profileData?.education?.map((data) => (
-                        <article className="card" key={data?.id}>
-                            <GraduationCap style={{height:"2rem",width:"2rem",color:"red"}}/>
-                            <div>
-                                <header>
-                                    <h4>{data?.university}</h4>
-                                    <p className="">{data?.degree}</p>
-                                </header>
-                                <p className="badge warning">{data.year} </p>
+                            <div className="flex-col h-fit w-fit! grow">
+                              <p className=" border-b-2 border-gray-300 w-full">
+                                {data.duration.from} - {data.duration.to}
+                              </p>
+                              <div className="block! mt-2!">
+                                      <h4>{data?.hospital}</h4>
+                                      <p className="">{data?.role}</p>
+                              </div>
                             </div>
-                        </article>
-                   ))) : <div className="no-data-found">
-                        <div className="no-data-icon">
-                            <MdHourglassEmpty  size={64} />
-                        </div>
-                        <h2>No Data Found</h2>
-                    </div>
-                }
-                {/* <p>{profileData}</p> */}
-            </section>
-            <section id="achievements"  className="profile-achievements sub-container">
+                          </div>
+                      ))}
+                      </div>) : <div className="no-data-found w-full flex justify-center items-center">
+                          <div className="no-data-icon w-full flex! justify-center! items-center text-center">
+                              <MdHourglassEmpty  size={64} className=""/>
+                          </div>
+                          <h2>No Experince</h2>
+                      </div>
+                  }
+                  {/* <p>{profileData}</p> */}
+              </section>
+              <section id="education" className="w-full mt-5! md:mt-0! md:w-[49%] sub-container">
+                  <div className="profile-sub-headings">
+                      <h3>Education</h3>
+                  </div>
+                  {
+                    profileData?.education?.length>0?( 
+                  <div className="flex-col relative"> 
+                    <div className="absolute left-[24px] top-0 h-full w-[2px] bg-gray-300 -z-50"></div>
+ 
+                      {profileData?.education?.map((data,index) => (
+                      <div className="experience-timeline flex gap-7 justify-start! mt-5!">
+                            <div 
+                            className={`outer-circle h-12! w-12! rounded-full flex items-center justify-center
+                            ${index%2===0?"bg-red-600":"bg-black"} shrink-0`}
+                            >
+                              <div className=" inner-circle h-[70%] w-[70%] rounded-full bg-white">
+                              </div>
+                            </div>
+                            <div className="flex-col h-fit w-fit! grow">
+                              <p className=" border-b-2 border-gray-300 w-full">
+                                {data.year}
+                              </p>
+                              <div className="block! mt-2!">
+                                      <h4>{data?.university}</h4>
+                                      <p className="">{data?.degree}</p>
+                              </div>
+                            </div>
+                          </div>
+                    ))}
+                    </div>) : <div className="no-data-found">
+                          <div className="no-data-icon">
+                              <MdHourglassEmpty  size={64} />
+                          </div>
+                          <h2>No Data Found</h2>
+                      </div>
+                  }
+                  {/* <p>{profileData}</p> */}
+              </section>
+          </div>
+            <section id="achievements"  className="profile-achievements mt-18! w-full! sub-container">
                 <div className="profile-sub-headings">
                     <h3>Achievements</h3>
                 </div>
                 {
-                   profileData?.achievements?.length>0?( profileData?.achievements?.map((data) => (
-                        <article className="card" key={data?.id}>
-                            <Award style={{color:"red",height:"2rem",width:"2rem"}} />
-                            <header>
-                                <h4>{data?.organization}</h4>
-                                <p className="">{data?.name}</p>
-                            </header>
-                            {/* <p className="badge warning">{data.year} </p> */}
-                        </article>
-                   ))) : <div className="no-data-found">
+                   profileData?.achievements?.length>0?
+                      <AchievementTimeline achievementsData={profileData?.achievements} />
+                   : <div className="no-data-found">
                         <div className="no-data-icon">
                             <MdHourglassEmpty  size={64} />
                         </div>
