@@ -12,11 +12,19 @@ import {
   Settings,
   ChevronDown,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 
-export default function SimpleBottomNavigation() {
-  const [value, setValue] = React.useState(window.location.pathname);
+export function MobileNavBar() {
+  const location=useLocation()
+  const [value, setValue] = React.useState(location.pathname);
+
+  const settingPaths=["/profile","/edit-profile"]
+    React.useEffect(()=>{
+         let pathName=location.pathname
+          if(settingPaths.includes(pathName)) pathName="/settings"
+          setValue(pathName)
+    },[location.pathname])
 
   return (
 <Box

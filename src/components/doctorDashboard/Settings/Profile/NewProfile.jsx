@@ -381,7 +381,7 @@ const openPopup = (items, index) => {
                         <p className="-mt-[7px]! text-taupe-500">{profileData?.designation}</p>
                     </div>
                     <div className="w-[65%] md:w-[70%] md:flex-row md:text-center pl-4! py-2! flex-col gap-3 border rounded-bl-md border-t-0 border-r-0 text-md md:text-lg" >
-                        <h3 className="text-[17px]! mb-2!">Contact Details</h3>
+                        {/* <h3 className="text-[17px]! mb-2!">Contact Details</h3> */}
                         <div className=" gap-3 text-sm md:flex md:justify-around">
                             <a href={`mailto:${profileData?.email}?body="Hi ${profileData?.fullName} I Got your contact from DNA\n"`}><div className="flex gap-2 items-center">
                               <MdEmail className="md:h-7 md:w-7" />
@@ -698,7 +698,8 @@ const openPopup = (items, index) => {
                     </div>
                 )}
 
-                <p className="flex items-center gap-3 w-full pl-[35%]! text-gray-500 mt-9!"><FaCopyright/> 2026 DNA.MBA All Rights Reserved</p>
+            <p className="copyright-text flex items-center gap-3 w-full md:pl-[35%]! text-gray-500 mt-9!"><FaCopyright/> 2026 DNA.MBA All Rights Reserved</p>
+            
             </section>
             {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}
                   {!isConnected &&fromNetwork&& (

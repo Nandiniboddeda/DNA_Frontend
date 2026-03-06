@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useFetchMemberHomePageData } from "../../api/hooks";
 import { useAuth } from "../../context/AuthContext";
 import '../doctorDashboard/Dashboard/Dashboard.css'
-import BottomNav from "../../reusableComponents/MobileNavBar";
+import { MobileNavBar } from "../../reusableComponents/MobileNavBar";
 import useWindowSize from "../../helpers/windowSize";
 import classifyEvents from "../../helpers/classifyEvents";
 
@@ -62,7 +62,7 @@ export function DoctorLayout(){
                       </div>
                     </div>
                     <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
-                  </div>:<BottomNav />}
+                  </div>:<MobileNavBar />}
           
                   {/* Mobile Menu Overlay */}
                   {isMobileMenuOpen && (
