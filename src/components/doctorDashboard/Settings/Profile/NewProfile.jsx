@@ -16,9 +16,12 @@ import { RiBookShelfLine } from "react-icons/ri";
 import useWindowSize from "../../../../helpers/windowSize";
 import YouTube from "react-youtube";
 import { DesktopVideoCarousel } from "./DesktopVideoCaro";
+import { MediaPopup } from "./MediaPopup";
+import "./MediaPopup.css";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
-
+import { Modal, Backdrop } from '@mui/material';
+import ProfilePhotoCropper from './ProfilePhotoCropper';
 
 
 
@@ -32,14 +35,18 @@ function ProfileView({className="",bottomSections}){
     const [showPopUp , setShowPopUp] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState("");
     const [isLiked, setIsLiked] = useState(false);
-
-    const {state}=useLocation()
+    const [popupItems, setPopupItems] = useState([]);
+    const [popupIndex, setPopupIndex] = useState(0);
+    const [showMediaPopup, setShowMediaPopup] = useState(false);
+    const [profilePhoto, setProfilePhoto] = useState(false);
+    const [profileImage, setProfileImage] = useState(null);
 
     
+    const { state } = useLocation();
     const storedUser = JSON.parse(localStorage.getItem("user"));
-    const fromNetwork=state?.fromNetwork|| false
+    const fromNetwork = state?.fromNetwork || false
     const {userId:sharedUser}=useParams()
-    const userId = sharedUser?? state?.userId?? storedUser?._id;
+    const userId = sharedUser ?? state?.userId ?? storedUser?._id;
 
   const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
   const isConnected = connectionStatus === 'accepted';
@@ -284,6 +291,26 @@ const handleShare = async () => {
 
 console.log({bottomSections})
 
+// Build unified item list for videos (type = 'video')
+const videoPopupItems = (profileData?.videos || []).map(v => ({
+  id:   v.id,
+  url:  v.url,
+  type: "video",
+}));
+
+// Build unified item list for gallery (type = 'image')
+const galleryPopupItems = (profileData?.gallery || []).map(img => ({
+  id:      img.id,
+  url:     img.url,
+  type:    "image",
+  caption: img.caption,
+}));
+
+const openPopup = (items, index) => {
+  setPopupItems(items);
+  setPopupIndex(index);
+  setShowMediaPopup(true);
+};
 
     return(
         <div className={`profile-main-container ${className}`} ref={scrollContainerRef}>
@@ -466,7 +493,7 @@ console.log({bottomSections})
                     {/* Desktop View - Original Layout */}
                     {windowSize.width > 768 && (   
                         profileData?.videos?.length>0?
-                        <DesktopVideoCarousel videos={profileData?.videos || []} getYouTubeId={getYouTubeId} onReady={onReady} />
+                        <DesktopVideoCarousel videos={profileData?.videos || []} getYouTubeId={getYouTubeId} onReady={onReady} onVideoClick={(index) => openPopup(videoPopupItems, index)} />
                        :<div className="no-data-found">
                         <div className="no-data-icon">
                           <MdHourglassEmpty  size={64} />
@@ -480,7 +507,11 @@ console.log({bottomSections})
                     {
                     profileData?.videos?.length>0?(
                       <div className="carousel-wrapper" ref={videoCarouselRef}>
-                        <div className="carousel-main">
+                        <div
+                          className="carousel-main"
+                          style={{ cursor: "pointer" }}
+                          onClick={() => openPopup(videoPopupItems, currentVideoIndex)}
+                        >
                           <YouTube 
   videoId={getYouTubeId(profileData.videos[currentVideoIndex]?.url)} 
   opts={{
@@ -580,11 +611,14 @@ console.log({bottomSections})
                 {windowSize.width > 768 && (
                     <div className="container img-grid">
                         {
-                            profileData?.gallery?.length>0?(profileData.gallery.map(file => (
+                            profileData?.gallery?.length>0?(profileData.gallery.map((file, idx) => (
                                 <img
+                                    key={file.id || idx}
                                     src={file.url ? file.url : URL.createObjectURL(file)}
-                                    alt={`Gallery ${1 + 1}`}
+                                    alt={`Gallery ${idx + 1}`}
                                     className=""
+                                    style={{ cursor: "pointer" }}
+                                    onClick={() => openPopup(galleryPopupItems, idx)}
                                 />
                             ))):
             <div className="no-data-found">
@@ -680,6 +714,19 @@ console.log({bottomSections})
                     </div>
                   </div>
                   )}
+                  
+                  <Modal
+                    open={showMediaPopup}
+                    onClose={()=>setShowMediaPopup(false)}
+                    className='h-[100vh]! w-[100vw]! bg-black/10'
+                  >
+                    <MediaPopup
+                      items={popupItems}
+                      initialIndex={popupIndex}
+                      onClose={() => setShowMediaPopup(false)}
+                      getYouTubeId={getYouTubeId}
+                    />                  
+                  </Modal>
         </div>
     )
 }

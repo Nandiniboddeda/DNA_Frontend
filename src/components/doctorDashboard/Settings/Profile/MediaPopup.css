@@ -1,0 +1,263 @@
+/* ===== Media Popup Overlay ===== */
+.media-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: transparent;
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popup-fade-in 0.2s ease;
+}
+
+@keyframes popup-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== Modal Box ===== */
+.media-popup-modal {
+  position: relative;
+  width: min(92vw, 960px);
+  height: min(80vh, 620px);
+  background: #f0efef;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+  animation: popup-scale-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popup-scale-in {
+  from { transform: scale(0.88); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ===== Content Area ===== */
+.media-popup-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-popup-youtube {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative;
+}
+
+.media-popup-youtube iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+.media-popup-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* ===== Close Button ===== */
+.media-popup-close {
+  position: absolute;
+  top: 44px;
+  right: 88px;
+  z-index: 20;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(8 7 7 / 55%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.media-popup-close:hover {
+  background: rgb(245, 4, 4);
+  transform: scale(1.08);
+}
+
+/* ===== Counter ===== */
+.media-popup-counter {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 15;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== Navigation Arrows ===== */
+.media-popup-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(8 7 7 / 55%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.media-popup-nav:hover {
+  background: rgba(255, 0, 0, 0.5);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.media-popup-nav--left  { left: 12px; }
+.media-popup-nav--right { right: 12px; }
+
+/* ===== Dot Indicators ===== */
+.media-popup-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 80%;
+}
+
+.media-popup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+  padding: 0;
+}
+
+.media-popup-dot.active {
+  background: #ff3c3c;
+  transform: scale(1.3);
+}
+
+.media-popup-dot:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* ===== Caption ===== */
+.media-popup-caption {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ===== Video carousel click overlay ===== */
+.video-carousel-click-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+  background: transparent;
+}
+
+.video-carousel-click-overlay:hover {
+  background: rgba(255, 0, 0, 0.08);
+  border-radius: 4px;
+}
+
+/* ===== Mobile adjustments ===== */
+@media (max-width:350px) , (max-width: 600px) {
+  .media-popup-modal {
+    width: 98vw;
+    height: 55vw;
+    min-height: 240px;
+    border-radius: 10px;
+  }
+
+  .media-popup-nav {
+    width: 44px;
+    height: 44px;
+    background: rgb(8 7 7 / 75%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .media-popup-nav:active {
+    background: rgba(255, 0, 0, 0.8);
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .media-popup-nav--left  { 
+    left: 8px;
+    transform: translateY(-50%);
+  }
+  .media-popup-nav--right { 
+    right: 8px;
+    transform: translateY(-50%);
+  }
+
+  .media-popup-nav:hover {
+    background: rgba(255, 0, 0, 0.7);
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .media-popup-counter {
+    top: 12px;
+    left: 12px;
+    font-size: 12px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.6);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .media-popup-close {
+    top: 172px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: rgb(8 7 7 / 75%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .media-popup-close:active {
+    background: rgb(245, 4, 4);
+    transform: scale(0.95);
+  }
+
+  .media-popup-close:hover {
+    background: rgb(245, 4, 4);
+    transform: scale(1.05);
+  }
+}

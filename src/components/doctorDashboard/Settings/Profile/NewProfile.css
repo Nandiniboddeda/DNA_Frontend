@@ -403,13 +403,13 @@
 .video-carousel-row .left {
     
   position: absolute;
-  top: 25%;
+  top: 40%;
   left: 5px;
 }
 .video-carousel-row .right {
     
   position: absolute;
-  top: 25%;
+  top: 40%;
   right: 5px;
 }
 
@@ -421,7 +421,7 @@
 }
 
 .video-carousel-item {
-  flex: 0 0 calc(25% - 9px); /* 4 visible, accounting for gaps */
+  flex: 0 0 calc(33.333% - 9px); /* 3 visible, accounting for gaps */
   min-width: 0;
   border-radius: 10px;
   overflow: hidden;
@@ -714,6 +714,12 @@
   .no-data-found{
     margin-left: 0;
   }
+  .video-carousel-row .right {
+    
+  position: absolute;
+  top: 40%;
+  right: 1px;
+}
 
   /* Mobile Gallery Grid - 2 Images Per Row */
   .mobile-gallery-grid {
