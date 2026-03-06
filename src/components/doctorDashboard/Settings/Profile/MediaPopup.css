@@ -243,7 +243,7 @@
   }
 
   .media-popup-close {
-    top: 172px;
+    top: 189px;
     right: 12px;
     width: 40px;
     height: 40px;
@@ -260,4 +260,15 @@
     background: rgb(245, 4, 4);
     transform: scale(1.05);
   }
+}
+
+@media (min-width: 1640px) and (max-width: 1880px) {
+    .media-popup-close {
+      top: 44px;
+      right: 340px;
+      width: 40px;
+      height: 40px;
+      background: rgb(8 7 7 / 75%);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
 }

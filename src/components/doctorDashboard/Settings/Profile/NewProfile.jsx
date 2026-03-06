@@ -523,33 +523,54 @@ const openPopup = (items, index) => {
                       <div className="carousel-wrapper" ref={videoCarouselRef}>
                         <div
                           className="carousel-main"
-                          style={{ cursor: "pointer" }}
+                          style={{ cursor: "pointer", position: "relative" }}
                           onClick={() => openPopup(videoPopupItems, currentVideoIndex)}
                         >
                           <YouTube 
-  videoId={getYouTubeId(profileData.videos[currentVideoIndex]?.url)} 
-  opts={{
-    width:"100%",
-    height:"100%",
-    playerVars: {
-    autoplay: 0,
-    controls: 1,
-    rel: 0,              // prevent unrelated suggested videos
-    modestbranding: 1,   // hide YouTube logo
-    showinfo: 0,
-    iv_load_policy: 3,
-    fs: 1
-  }
-  }} 
-  onReady={onReady} 
-  className="carousel-video"
-/>
+                          videoId={getYouTubeId(profileData.videos[currentVideoIndex]?.url)} 
+                          opts={{
+                            width:"100%",
+                            height:"100%",
+                            playerVars: {
+                            autoplay: 0,
+                            controls: 0,  // Disable controls to prevent direct interaction
+                            rel: 0,              // prevent unrelated suggested videos
+                            modestbranding: 1,   // hide YouTube logo
+                            showinfo: 0,
+                            iv_load_policy: 3,
+                            fs: 0  // Disable fullscreen
+                          }
+                          }} 
+                          onReady={onReady} 
+                          className="carousel-video"
+                        />
+                        
+                        {/* Overlay to capture clicks and prevent YouTube interaction on mobile */}
+                        <div 
+                          className="video-overlay"
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            zIndex: 10,
+                            cursor: 'pointer'
+                          }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openPopup(videoPopupItems, currentVideoIndex);
+                          }}
+                        />
                           
                           {/* Previous Button */}
                           {profileData.videos.length > 1 && (
                             <button 
                               className="carousel-btn carousel-btn-prev"
-                              onClick={handlePrevVideo}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handlePrevVideo();
+                              }}
                               onMouseEnter={() => setIsCarouselAutoPlay(false)}
                               onMouseLeave={() => setIsCarouselAutoPlay(true)}
                               title="Previous video"
@@ -562,7 +583,10 @@ const openPopup = (items, index) => {
                           {profileData.videos.length > 1 && (
                             <button 
                               className="carousel-btn carousel-btn-next"
-                              onClick={handleNextVideo}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleNextVideo();
+                              }}
                               onMouseEnter={() => setIsCarouselAutoPlay(false)}
                               onMouseLeave={() => setIsCarouselAutoPlay(true)}
                               title="Next video"
@@ -574,7 +598,10 @@ const openPopup = (items, index) => {
                           {/* Fullscreen Button */}
                           <button 
                             className="carousel-btn carousel-btn-fullscreen"
-                            onClick={handleFullscreen}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleFullscreen();
+                            }}
                             onMouseEnter={() => setIsCarouselAutoPlay(false)}
                             onMouseLeave={() => setIsCarouselAutoPlay(true)}
                             title="Fullscreen"
@@ -648,12 +675,14 @@ const openPopup = (items, index) => {
                 {windowSize.width <= 768 && (
                     <div className="mobile-gallery-grid">
                         {
-                            profileData?.gallery?.length>0?(profileData.gallery.map(file => (
+                            profileData?.gallery?.length>0?(profileData.gallery.map((file, idx) => (
                                 <div className="mobile-gallery-item">
                                     <img
                                         src={file.url ? file.url : URL.createObjectURL(file)}
-                                        alt={`Gallery ${1 + 1}`}
+                                        alt={`Gallery ${idx + 1}`}
                                         className="mobile-gallery-image"
+                                        style={{ cursor: "pointer" }}
+                                        onClick={() => openPopup(galleryPopupItems, idx)}
                                     />
                                 </div>
                             ))):

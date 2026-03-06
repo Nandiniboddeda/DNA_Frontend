@@ -44,19 +44,36 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
     height: "100%",
     playerVars: { 
       autoplay: 1, 
+      controls: 1, // Enable controls for play/pause/stop
       rel: 0, 
       modestbranding: 1,
       fs: 0, // Disable fullscreen button
       iv_load_policy: 3, // Hide video annotations
       cc_load_policy: 0, // Hide closed captions
       showinfo: 0, // Hide video info
+      playsinline: 1, // Play inline on mobile - critical for mobile
+      disablekb: 0, // Enable keyboard controls for better mobile control
+      enablejsapi: 1, // Enable JavaScript API for better control
+      origin: window.location.origin, // Set origin for security
     },
   };
 
   return (
-    <div className="media-popup-overlay" onClick={onClose}>
+    <div className="media-popup-overlay" onClick={onClose} onKeyDown={(e) => {
+      // Prevent tab navigation and other keyboard shortcuts that might navigate away
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }}>
       {/* Modal */}
-      <div className="media-popup-modal" onClick={e => e.stopPropagation()}>
+      <div className="media-popup-modal" onClick={e => e.stopPropagation()} onKeyDown={(e) => {
+        // Prevent tab navigation within modal
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}>
 
         
 
@@ -106,6 +123,17 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
                         // Cross-origin iframe access is restricted, but we've done our best
                       }
                     });
+                  }
+                }}
+                onStateChange={(event) => {
+                  // Handle player state changes to prevent unwanted navigation
+                  const player = event.target;
+                  const state = event.data;
+                  
+                  // Prevent navigation when video ends or is stopped
+                  if (state === window.YT.PlayerState.ENDED || state === window.YT.PlayerState.PAUSED) {
+                    // Keep player in current state, don't navigate
+                    event.target.stopVideo();
                   }
                 }}
               />
