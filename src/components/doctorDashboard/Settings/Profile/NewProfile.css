@@ -153,23 +153,6 @@
     font-size:x-large;
 }
 
- .card{
-    /* padding: 10px; */
-    width: 33% !important;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 10px;
-    text-align: center;
-    margin-top: 20px;
-    margin-right: 2%;
-    font-size: large;
-    /* font-weight: 700; */
-    /* color: gray  !important; */
-        color: black;
-
-}
-
 .badge{
     padding: 5px 10px;
     color: black;
@@ -178,15 +161,6 @@
 
 /*---------------------------------- experience------------------------------------------ */
 
-
-.profile-experience .card,.profile-education .card,.profile-achievements .card{
-    display: flex;
-    /* justify-content: space-between; */
-    align-items: center;
-    /* padding: 20px; */
-    text-align: start;
-    gap: 5%;
-}
 
 .profile-education div,.profile-experience div{
     width: 100%;
@@ -611,20 +585,7 @@
 
     }
 
-    .card{
-        width: 100% !important;
-    }
-
-    .profile-experience .card,.profile-education .card,.profile-achievements .card{
-    display: flex;
-    /* justify-content: space-between; */
-    align-items: center;
-    padding: 10px;
-    text-align: start;
-    font-size: small;
-    gap: 5%;
-}
-
+    
 .profile-education div,.profile-experience div{
     width: 100%;
     display: flex;
