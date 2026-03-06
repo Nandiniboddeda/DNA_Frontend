@@ -21,6 +21,8 @@ import "./MediaPopup.css";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Modal, Backdrop } from '@mui/material';
+import { FaCopyright } from "react-icons/fa6";
+
 import ProfilePhotoCropper from './ProfilePhotoCropper';import { AchievementTimeline } from "./TrophyTimeline";
 
 
@@ -695,6 +697,8 @@ const openPopup = (items, index) => {
                         }
                     </div>
                 )}
+
+                <p className="flex items-center gap-3 w-full pl-[35%]! text-gray-500 mt-9!"><FaCopyright/> 2026 DNA.MBA All Rights Reserved</p>
             </section>
             {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}
                   {!isConnected &&fromNetwork&& (
