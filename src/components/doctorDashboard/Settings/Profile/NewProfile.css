@@ -499,33 +499,32 @@
 }
 
 /* ============ GALLERY GRID ============ */
+/* Desktop Gallery - 4 Images Per Row */
 .img-grid {
-  display: flex;
-  /* grid-template-columns: repeat(4, 1fr); */
-  flex-wrap: wrap;
-  gap: 12px;
-  overflow-x: scroll;
-  width: 100%;
-  /* background-color: #6b7280; */
-  padding: 0;
-  /* justify-content: space-around; */
-}
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 8px;
+   width: 100%;
+   padding: 0;
+   max-width: 100%;
+   box-sizing: border-box;
+  }
 
 .img-grid img {
-  /* width: 25%; */
-  height: 200px;
-  object-fit: contain;
-  border-radius: 8px;
-  display: block;
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: pointer;
-  /* background-color: #4e0000; */
-}
+    width: 100% !important;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: block;
+  }
 
 .img-grid img:hover {
-  transform: scale(1.02);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.15);
-}
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
 /* ---------------------------------------no data found-------------------------------------------------- */
 
 .no-data-found {
@@ -712,22 +711,35 @@
     width: 10px;
     height: 10px;
 }
-.img-grid {
-   display: block;
-   /* height: 200px; */
-   width: 90vw;
-   /* background-color: #4e0000; */
-
-  }
-  .img-grid img {
-    /* height: 0; */
-    width: 100% !important;
-    object-fit:contain;
-    border-radius: 10px;
-    margin-bottom: 20px;
-  }
-
   .no-data-found{
     margin-left: 0;
+  }
+
+  /* Mobile Gallery Grid - 2 Images Per Row */
+  .mobile-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .mobile-gallery-item {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .mobile-gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-gallery-image:hover {
+    transform: scale(1.05);
   }
 }

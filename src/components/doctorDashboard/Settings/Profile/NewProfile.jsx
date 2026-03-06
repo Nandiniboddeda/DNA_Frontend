@@ -240,15 +240,19 @@ const profileData = {
             );
           }
 
-    const youtubeOpts={
-         width:"100%",
-        height:"100%",
-        title:"YouTube video player",
-        frameBorder:"0",
-        allow:"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
-        referrerPolicy:"strict-origin-when-cross-origin",
-        
-    }
+  const youtubeOpts = {
+  width: "100%",
+  height: "100%",
+  playerVars: {
+    autoplay: 0,
+    controls: 1,
+    rel: 0,              // prevent unrelated suggested videos
+    modestbranding: 1,   // hide YouTube logo
+    showinfo: 0,
+    iv_load_policy: 3,
+    fs: 1
+  }
+};
 
     const getYouTubeId = (url = '') => {
   const m = url.match(/(?:youtu\.be\/|v\/|embed\/|watch\?v=|&v=)([^#&?]{11})/);
@@ -478,18 +482,23 @@ console.log({bottomSections})
                       <div className="carousel-wrapper" ref={videoCarouselRef}>
                         <div className="carousel-main">
                           <YouTube 
-                            videoId={getYouTubeId(profileData.videos[currentVideoIndex]?.url)} 
-                            opts={{
-                              width:"100%",
-                              height:"100%",
-                              title:"YouTube video player",
-                              frameBorder:"0",
-                              allow:"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
-                              referrerPolicy:"strict-origin-when-cross-origin",
-                            }} 
-                            onReady={onReady} 
-                            className="carousel-video"
-                          />
+  videoId={getYouTubeId(profileData.videos[currentVideoIndex]?.url)} 
+  opts={{
+    width:"100%",
+    height:"100%",
+    playerVars: {
+    autoplay: 0,
+    controls: 1,
+    rel: 0,              // prevent unrelated suggested videos
+    modestbranding: 1,   // hide YouTube logo
+    showinfo: 0,
+    iv_load_policy: 3,
+    fs: 1
+  }
+  }} 
+  onReady={onReady} 
+  className="carousel-video"
+/>
                           
                           {/* Previous Button */}
                           {profileData.videos.length > 1 && (
@@ -567,6 +576,8 @@ console.log({bottomSections})
                  <div className="profile-sub-headings">
                     <h3>Gallery</h3>
                 </div>
+                {/* Desktop View - Grid Layout */}
+                {windowSize.width > 768 && (
                     <div className="container img-grid">
                         {
                             profileData?.gallery?.length>0?(profileData.gallery.map(file => (
@@ -584,7 +595,29 @@ console.log({bottomSections})
               </div>
                         }
                     </div>
-                
+                )}
+                {/* Mobile View - 2 Images Per Row Grid */}
+                {windowSize.width <= 768 && (
+                    <div className="mobile-gallery-grid">
+                        {
+                            profileData?.gallery?.length>0?(profileData.gallery.map(file => (
+                                <div className="mobile-gallery-item">
+                                    <img
+                                        src={file.url ? file.url : URL.createObjectURL(file)}
+                                        alt={`Gallery ${1 + 1}`}
+                                        className="mobile-gallery-image"
+                                    />
+                                </div>
+                            ))):
+                            <div className="no-data-found">
+                                <div className="no-data-icon">
+                                  <MdHourglassEmpty  size={64} />
+                                </div>
+                                <h2>No Images Found</h2>
+                              </div>
+                        }
+                    </div>
+                )}
             </section>
             {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}
                   {!isConnected &&fromNetwork&& (

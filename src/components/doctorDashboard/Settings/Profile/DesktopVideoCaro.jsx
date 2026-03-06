@@ -60,7 +60,15 @@ function VideoCarouselRow({ videos, getYouTubeId, onReady, visible = 4 }) {
             <div key={video.id || i} className="video-carousel-item">
               <YouTube
                 videoId={getYouTubeId(video?.url)}
-                opts={{ width: '100%', height: '100%' }}
+                opts={{ width: '100%', height: '100%' ,playerVars: {
+    autoplay: 0,
+    controls: 1,
+    rel: 0,              // prevent unrelated suggested videos
+    modestbranding: 1,   // hide YouTube logo
+    showinfo: 0,
+    iv_load_policy: 3,
+    fs: 1
+  }}}
                 onReady={onReady}
                 className="youtube-container"
               />
