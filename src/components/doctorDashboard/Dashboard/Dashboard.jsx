@@ -71,6 +71,12 @@ const Dashboard = () => {
   console.log("eventsData in dashboard", { pastEvents, upcomingEvents, currentEvents })
 
 
+  const statsData=[
+    {id:1,label:"Total Doctors",icon:<Users size={24}/>,data:homePageData?.data?.usersCount,bgColor:"black"},
+    {id:2,label:"Total Events",icon:<Calendar size={24} />,data: homePageData?.data?.allEvents?.length,bgColor:"red"},
+    {id:3,label:"Pending Requests",icon:<FileText size={24} />,data:homePageData?.data?.pendingRequestsCount,bgColor:"white"}
+  ]
+
     useEffect(() => {
     function onConnect() {
       // setIsConnected(true);
@@ -112,57 +118,27 @@ const Dashboard = () => {
               <div className="stats-grid">
                 <CompactProfileWidget onMenuClick={handleMenuClick} />
 
-                <div className="stats-card info-card">
+                {statsData.map(stats=>(
+                    <div className="stats-card info-card" key={stats.id}>
+                  <div className={`stats-card-icon ${stats.bgColor}`} >
+                      {stats.icon}
+                    </div>
                   <div className="stats-card-content">
                     <div className="stats-card-info">
-                      <div className="stats-card-title">Total Doctors</div>
+                      <div className="stats-card-title">{stats.label}</div>
                       <div className="stats-card-value">
-                        {(isHomePageLoading ? <LoaderIcon /> : homePageData?.data?.usersCount) ?? 0}
+                        {(isHomePageLoading ? <LoaderIcon /> : stats.data) ?? 0}
                       </div>
                       {/*<div className="stats-card-change">
                         <span className="stats-card-change-text positive">+12%</span>
                         <span className="stats-card-change-label">from last month</span>
                       </div>*/}
                     </div>
-                    <div className="stats-card-icon red">
-                      <Users size={24} />
-                    </div>
+                    
                   </div>
                 </div>
+                ))}
 
-                <div className="stats-card  info-card">
-                  <div className="stats-card-content">
-                    <div className="stats-card-info">
-                      <div className="stats-card-title">Total Events</div>
-                      <div className="stats-card-value">{(isHomePageLoading ? <LoaderIcon /> : homePageData?.data?.allEvents?.length) ?? 0}</div>
-                      {/*<div className="stats-card-change">
-                        <span className="stats-card-change-text positive">+8%</span>
-                        <span className="stats-card-change-label">from yesterday</span>
-                      </div>*/}
-                    </div>
-                    <div className="stats-card-icon black">
-                      <Calendar size={24} />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="stats-card  info-card">
-                  <div className="stats-card-content">
-                    <div className="stats-card-info">
-                      <div className="stats-card-title">Pending Requests</div>
-                      <div className="stats-card-value">
-                     {(isHomePageLoading ? <LoaderIcon /> : homePageData?.data?.pendingRequestsCount) ?? 0}
-                      </div>
-                      {/*<div className="stats-card-change">
-                        <span className="stats-card-change-text negative">-2</span>
-                        <span className="stats-card-change-label">from last week</span>
-                      </div>*/}
-                    </div>
-                    <div className="stats-card-icon white">
-                      <FileText size={24} />
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Dashboard Grid */}
