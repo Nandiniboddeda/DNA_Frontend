@@ -31,13 +31,8 @@ const ProfileWidgetSkeleton = () => (
 
 /* ── Stat Card Skeleton ── */
 const StatCardSkeleton = ({ iconColor }) => (
-  <div className="stats-card">
-    <div className="stats-card-content">
-      <div className="stats-card-info">
-        <Bone style={{ width: 110, height: 12, borderRadius: 4, marginBottom: 14 }} />
-        <Bone style={{ width: 60, height: 36, borderRadius: 6, marginBottom: 10 }} />
-      </div>
-      <Bone
+  <div className="stats-card flex flex-col items-center gap-4">
+    <Bone
         style={{
           width: 48, height: 48, borderRadius: 8, flexShrink: 0,
           background: iconColor === 'red' ? '#FEE2E2'
@@ -47,6 +42,13 @@ const StatCardSkeleton = ({ iconColor }) => (
         }}
         className='invisible  md:visible'
       />
+    <div className="stats-card-content flex flex-col items-center">
+      
+      <div className="stats-card-info">
+        <Bone style={{ width: 110, height: 12, borderRadius: 4, marginBottom: 14 }} />
+        <Bone style={{ width: 60, height: 36, borderRadius: 6, marginBottom: 10 }} />
+      </div>
+      
     </div>
   </div>
 );
