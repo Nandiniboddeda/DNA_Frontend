@@ -18,12 +18,12 @@ function EventCard({ event, onEventClick, carouselMode = false }) {
     const now = new Date();
     const eventDate = new Date(startDate);
     const created = new Date(createdAt);
-    const daysSinceCreated = (now - created) / (1000 * 60 * 60 * 24);
-    
+    const daysLeft = Math.abs(now - eventDate) / (1000 * 60 * 60 * 24);
+    console.log({daysLeft})
     if (eventDate < now) {
       return { label: 'PAST', className: 'tag-past' };
-    } else if (daysSinceCreated <= 7) {
-      return { label: 'NEW', className: 'tag-new' };
+    } else if (daysLeft < 7) {
+      return { label: 'IN THIS WEEk', className: 'tag-new' };
     } else {
       return { label: 'UPCOMING', className: 'tag-upcoming' };
     }
