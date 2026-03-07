@@ -48,7 +48,6 @@ const PendingRequest = ({
     return (
         <>
             <div className="pending-requests-container">
-            <h2>Pending Requests</h2>
             <div className="network-grid">
             {filteredRequests.map((connection) => (
                 <div key={connection._id} className="network-card">
