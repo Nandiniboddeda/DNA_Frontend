@@ -60,7 +60,7 @@ const CreateEvent = ({ onBack, onEventCreated ,
             date: newEvent.startDate,
             time: newEvent.startTime,
             location: newEvent.eventLocation,
-            status: 'ongoing',
+            status: 'Upcoming',
             attendees: 0,
             ...newEvent
         };
