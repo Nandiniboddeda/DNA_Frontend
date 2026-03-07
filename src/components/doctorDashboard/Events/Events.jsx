@@ -51,6 +51,13 @@ const Events = ({ onBack, onMenuClick }) => {
 
       <div className="events-tabs">
         <button
+          className={`events-tab ${activeTab === 'pastEvents' ? 'active' : ''}`}
+          onClick={() => handleTabChange('pastEvents')}
+        >
+          <History size={18} />
+          {windowSize.width >= 500 && <span>Past Events</span>}
+        </button>
+        <button
           className={`events-tab ${activeTab === 'currentEvents' ? 'active' : ''}`}
           onClick={() => handleTabChange('currentEvents')}
         >
@@ -64,13 +71,7 @@ const Events = ({ onBack, onMenuClick }) => {
           <CalendarDays size={18} />
           {windowSize.width >= 500 && <span>Upcoming Events</span>}
         </button>
-        <button
-          className={`events-tab ${activeTab === 'pastEvents' ? 'active' : ''}`}
-          onClick={() => handleTabChange('pastEvents')}
-        >
-          <History size={18} />
-          {windowSize.width >= 500 && <span>Past Events</span>}
-        </button>
+        
       </div>
 
       <div className="events-content">
