@@ -80,40 +80,40 @@ export const EventsPage = ({ hideHeader = false }) => {
 
   console.log("filterddd eventsss",eventType,filteredEvents,{currentEvents},{upcomingEvents})
 
-  if(filteredEvents&&filteredEvents?.length===0){
-    return(
-      <div className='h-[100%] w-[100%] flex items-center justify-center'>
-        {!hideHeader && (
-          <button 
-          onClick={()=>navigate(-1)}
-          className="events-page-back-btn absolute top-0 left-0">
-            <ArrowLeft size={20} />
-            Back To Events
-          </button>
-        )}
-        <p>There Are No Events</p>
-      </div>
-    )
-  }
+  // if(filteredEvents&&filteredEvents?.length===0){
+  //   return(
+  //     <div className='h-[100%] w-[100%] flex items-center justify-center'>
+  //       {!hideHeader && (
+  //         <button 
+  //         onClick={()=>navigate(-1)}
+  //         className="events-page-back-btn absolute top-0 left-0">
+  //           <ArrowLeft size={20} />
+  //           Back To Events
+  //         </button>
+  //       )}
+  //       <p>There Are No Events</p>
+  //     </div>
+  //   )
+  // }
 
   return (
     <div className="events-container">
-      {!hideHeader && (
+      {/* {!hideHeader && (
         <button 
         onClick={()=>navigate(-1)}
         className="events-page-back-btn absolute top-0">
           <ArrowLeft size={20} />
           Back To Events
         </button>
-      )}
-      {!hideHeader && (
+      )} */}
+      {/* {!hideHeader && (
         <div className="events-header">
           <h1>{eventsFieldNameMapping[eventType]}</h1>
           <p>Manage and view your {eventsFieldNameMapping[eventType]} and appointments</p>
         </div>
-      )}
+      )} */}
 
-      {!hideHeader && (
+      {/* {!hideHeader && (
         <div className="events-controls">
           <div className="search-bar">
             <Search className="search-icon" />
@@ -126,12 +126,12 @@ export const EventsPage = ({ hideHeader = false }) => {
             />
           </div>
           
-          {/* <button className="back-to-events-btn" onClick={handleCloseDetail}>
+           <button className="back-to-events-btn" onClick={handleCloseDetail}>
                   <ArrowLeft size={20} />
                   Back to {eventsFieldNameMapping[eventType]}
-                </button> */}
+                </button> 
         </div>
-      )}
+      )} */}
 
       <div className="events-content">
         {selectedEvent ? (
@@ -151,7 +151,7 @@ export const EventsPage = ({ hideHeader = false }) => {
               <EventCard event={event} onEventClick={handleEventClick}/>
             ))}
           </div>
-        )}
+        )} 
       </div>
     </div>
   );
