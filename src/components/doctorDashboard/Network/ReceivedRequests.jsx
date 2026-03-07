@@ -8,17 +8,27 @@ const ReceivedRequests = ({
   isLoading,
   onAccept,
   onIgnore,
-  onBack
+  onBack,
+  searchTerm
 }) => {
-  const [processingRequestId, setProcessingRequestId] = useState("");
+  const [processingAction, setProcessingAction] = useState({ requestId: "", action: "" });
+
+  const filterRequests = receivedRequests.filter(request =>{
+    const fullName =request?.senderFullName || "";
+    const designation = request?.senderDesignation || "";
+    const searchLower = (searchTerm || "").toLowerCase();
+
+    return fullName.toLowerCase().includes(searchTerm) || 
+           designation.toLowerCase().includes(searchTerm);
+    }) || [];
 
   const handleAccept = (requestId) => {
-    setProcessingRequestId(requestId);
+    setProcessingAction({ requestId, action: "accept" });
     onAccept(requestId);
   };
 
   const handleIgnore = (requestId) => {
-    setProcessingRequestId(requestId);
+    setProcessingAction({ requestId, action: "ignore" });
     onIgnore(requestId);
   };
 
@@ -48,9 +58,8 @@ const ReceivedRequests = ({
             Back
           </button>
         )}
-        <h2>Received Requests</h2>
         <div className="network-grid">
-          {receivedRequests.map((connection) => (
+          {filterRequests.map((connection) => (
             <div key={connection._id} className="network-card">
 
               <div className="network-card-header">
@@ -75,9 +84,9 @@ const ReceivedRequests = ({
                 <button
                   className="network-btn connect"
                   onClick={() => handleAccept(connection._id)}
-                  disabled={processingRequestId === connection._id}
+                  disabled={processingAction.requestId === connection._id}
                 >
-                  {processingRequestId === connection._id ? (
+                  {processingAction.requestId === connection._id && processingAction.action === "accept" ? (
                     <LoaderIcon />
                   ) : (
                     "Accept"
@@ -87,9 +96,9 @@ const ReceivedRequests = ({
                 <button
                   className="network-btn pending"
                   onClick={() => handleIgnore(connection._id)}
-                  disabled={processingRequestId === connection._id}
+                  disabled={processingAction.requestId === connection._id}
                 >
-                  {processingRequestId === connection._id ? (
+                  {processingAction.requestId === connection._id && processingAction.action === "ignore" ? (
                     <LoaderIcon />
                   ) : (
                     "Ignore"
