@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { User, Shield, Bell, Lock, ArrowLeft, X } from 'lucide-react';
 import './Settings.css';
 import { Link } from 'react-router-dom';
+import ComingPopUp from '../../../reusableComponents/ComingPopUp';
 
 const Settings = ({ onBack,onMenuClick }) => {
   const [showPopup, setShowPopup] = useState(false);
@@ -59,15 +60,7 @@ const Settings = ({ onBack,onMenuClick }) => {
         </div>
 
         {showPopup && (
-          <div className="popup-overlay" onClick={handleClosePopup}>
-            <div className="popup-content" onClick={(e) => e.stopPropagation()}>
-              <button className="close-button" onClick={handleClosePopup}>
-                <X size={20} />
-              </button>
-              <h2>Coming Soon</h2>
-              <p>This feature is under development and will be available soon!</p>
-            </div>
-          </div>
+         <ComingPopUp handleClosePopup={handleClosePopup} />
         )}
       </div>
     </div>

@@ -1,8 +1,12 @@
 import React from 'react';
 import { Lock, Key, Shield, Smartphone, Save, AlertTriangle, ArrowLeft } from 'lucide-react';
 import './Security.css';
+import ComingPopUp from '../../../../reusableComponents/ComingPopUp';
 
 const Security = ({ onBack }) => {
+  return(
+    <ComingPopUp />
+  )
   return (
     <div className="settings-container">
       <div className="settings-header">
