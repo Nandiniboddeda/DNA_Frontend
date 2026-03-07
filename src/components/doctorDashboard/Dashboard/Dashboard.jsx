@@ -72,8 +72,8 @@ const Dashboard = () => {
 
 
   const statsData=[
-    {id:1,label:"Total Doctors",icon:<Users size={24}/>,data:homePageData?.data?.usersCount,bgColor:"black"},
-    {id:2,label:"Total Events",icon:<Calendar size={24} />,data: homePageData?.data?.allEvents?.length,bgColor:"red"},
+    {id:1,label:"Total Doctors",icon:<Users size={24}/>,data:homePageData?.data?.usersCount,bgColor:"red"},
+    {id:2,label:"Total Events",icon:<Calendar size={24} />,data: homePageData?.data?.allEvents?.length,bgColor:"black"},
     {id:3,label:"Pending Requests",icon:<FileText size={24} />,data:homePageData?.data?.pendingRequestsCount,bgColor:"white"}
   ]
 
