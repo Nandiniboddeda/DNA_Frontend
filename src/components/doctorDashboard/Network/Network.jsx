@@ -195,6 +195,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
             isLoading={isPendingLoading}
             onAccept={handleAccept}
             onIgnore={handleIgnore}
+            searchTerm={searchTerm}
           />
         );
 
