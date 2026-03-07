@@ -9,8 +9,10 @@ import PendingRequest from './PendingRequest';
 import ReceivedRequests from './ReceivedRequests';
 import NetworkProfileView from './NetworkProfileView';
 import { useSearchParams } from 'react-router-dom';
-import ComingSoonPopup from './ComingSoonPopup';
 import useWindowSize from '../../../helpers/windowSize';
+import ComingPopUp from '../../../reusableComponents/ComingPopUp';
+
+
 
 const Network = ({ onBack, initialTab = 'connections' }) => {
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -21,6 +23,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
   const [showProfile, setShowProfile] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   const[searchParams,setSearchParams]=useSearchParams();
 
@@ -46,6 +49,19 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
     )
     : [];
 
+   const handleCardClick = () => {
+      setShowPopup(true);
+    };
+  
+    const handleProfileCardClick = () => {
+      if (onMenuClick) {
+        onMenuClick('Settings > Profile');
+      } 
+    };
+    const handleClosePopup = (e) => {
+      if (e) e.stopPropagation();
+      setShowPopup(false);
+    };
 
   const messages = [];
 
@@ -98,10 +114,10 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
   };
 
   const handleMessage = () => {
-    setShowComingSoon(true);
+    setShowPopup(true);
   };
-
-  useEffect(() => {
+ 
+    useEffect(() => {
     console.log("Pending Requests1:", pendingData);
     const userId = JSON.parse(localStorage.getItem("user"))?._id;
     const sent = [];
@@ -273,7 +289,9 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
           </div>
         </div>
       )}
-      <ComingSoonPopup isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
+      {showPopup && (
+        <ComingPopUp handleClosePopup={handleClosePopup}/>
+      )}
     </div>
   );
 };

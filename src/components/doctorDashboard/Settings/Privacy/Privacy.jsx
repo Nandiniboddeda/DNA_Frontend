@@ -1,8 +1,12 @@
 import React from 'react';
 import { Shield, Eye, EyeOff, Lock, Users, Globe, Save, ArrowLeft } from 'lucide-react';
 import './Privacy.css';
+import ComingPopUp from '../../../../reusableComponents/ComingPopUp';
 
 const Privacy = ({ onBack }) => {
+  return(
+    <ComingPopUp />
+  )
   return (
     <div className="settings-container">
       <div className="settings-header">
@@ -10,6 +14,7 @@ const Privacy = ({ onBack }) => {
           <button className="privacy-back-btn" onClick={onBack}>
             <ArrowLeft size={20} />
             Back
+            
           </button>
         )}
         <h1>Privacy Settings</h1>

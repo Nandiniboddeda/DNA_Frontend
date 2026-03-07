@@ -1,8 +1,12 @@
 import React from 'react';
 import { Bell, Mail, MessageSquare, Calendar, Save, Volume2, ArrowLeft } from 'lucide-react';
 import './Notifications.css';
+import ComingPopUp from '../../../../reusableComponents/ComingPopUp';
 
 const Notifications = ({ onBack }) => {
+  return(
+    <ComingPopUp />
+  )
   return (
     <div className="settings-container">
       <div className="settings-header">
