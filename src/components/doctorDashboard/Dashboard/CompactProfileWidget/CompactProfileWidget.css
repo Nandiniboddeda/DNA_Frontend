@@ -233,3 +233,12 @@
   border-bottom: 2px solid #e5e7eb;
   padding-bottom: 0.75rem;
 }
+
+@media (min-width: 1200px) and (max-width: 1300px) {
+  .profile-designation {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: 80% !important;
+  }
+}
