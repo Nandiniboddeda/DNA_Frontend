@@ -1,52 +1,84 @@
-import React from 'react';
-import { Calendar, ArrowLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { Calendar, ArrowLeft, Clock, CalendarDays, History } from 'lucide-react';
 import './Events.css';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import useWindowSize from '../../../helpers/windowSize';
+import { EventsPage } from './EventsPage';
 
 const Events = ({ onBack, onMenuClick }) => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const windowSize = useWindowSize();
+  
+  // Get active tab from URL params or default to 'currentEvents'
+  const activeTab = searchParams.get('eventsType') || 'currentEvents';
+
+  const handleTabChange = (tabType) => {
+    setSearchParams({ eventsType: tabType });
+    if (onMenuClick) {
+      const menuMap = {
+        'currentEvents': 'Events > Current Events',
+        'upcomingEvents': 'Events > Upcoming Events',
+        'pastEvents': 'Events > Past Events'
+      };
+      onMenuClick(menuMap[tabType]);
+    }
+  };
+
   return (
     <div className="events-container">
+      {onBack && (
+        <button className="events-back-btn" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )}
+      
       <div className="events-header">
-        {onBack && (
-          <button className="events-back-btn" onClick={onBack}>
-            <ArrowLeft size={20} />
-            Back
-          </button>
-        )}
-        <h1>Events</h1>
-        <p>Manage your events and appointments</p>
+        <h1 className="events-title">Events</h1>
+        <p className="events-subtitle">Manage your events and appointments</p>
+      </div>
+
+      <div className="events-controls">
+        <div className="events-search">
+          <Calendar className="events-search-icon" />
+          <input
+            type="text"
+            placeholder="Search events..."
+            className="events-search-input"
+          />
+        </div>
+      </div>
+
+      <div className="events-tabs">
+        <button
+          className={`events-tab ${activeTab === 'currentEvents' ? 'active' : ''}`}
+          onClick={() => handleTabChange('currentEvents')}
+        >
+          <Calendar size={18} />
+          {windowSize.width >= 500 && <span>Current Events</span>}
+        </button>
+        <button
+          className={`events-tab ${activeTab === 'upcomingEvents' ? 'active' : ''}`}
+          onClick={() => handleTabChange('upcomingEvents')}
+        >
+          <CalendarDays size={18} />
+          {windowSize.width >= 500 && <span>Upcoming Events</span>}
+        </button>
+        <button
+          className={`events-tab ${activeTab === 'pastEvents' ? 'active' : ''}`}
+          onClick={() => handleTabChange('pastEvents')}
+        >
+          <History size={18} />
+          {windowSize.width >= 500 && <span>Past Events</span>}
+        </button>
       </div>
 
       <div className="events-content">
-        <div className="events-info">
-          <Link to="/eventsPage?eventsType=pastEvents">
-            <div className="info-card" onClick={() => onMenuClick && onMenuClick('Events > Past Events')}>
-              <Calendar className="info-icon" />
-              <h3>Past Events</h3>
-              <p>View and manage your historical events</p>
-            </div>
-          </Link>
-
-          <Link to="/eventsPage?eventsType=currentEvents">
-          <div className="info-card" onClick={() => onMenuClick && onMenuClick('Events > Current Events')}>
-            <Calendar className="info-icon" />
-            <h3>Current Events</h3>
-            <p>View and manage your current events</p>
-          </div>
-          </Link>
-
-          <Link to="/eventsPage?eventsType=upcomingEvents">
-            <div className="info-card" onClick={() => onMenuClick && onMenuClick('Events > Upcoming')}>
-              <Calendar className="info-icon" />
-              <h3>Upcoming Events</h3>
-              <p>View and manage your upcoming events</p>
-            </div>
-          </Link>
-
-        </div>
+        <EventsPage hideHeader={true} />
       </div>
     </div>
   );
 };
 
 export default Events;
+

@@ -7,8 +7,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { eventsFieldNameMapping } from '../../../helpers/models';
 
-export const EventsPage = () => {
-
+export const EventsPage = ({ hideHeader = false }) => {
 
    const { upcomingEvents,currentEvents,pastEvents } = useAuth()
 
@@ -84,12 +83,14 @@ export const EventsPage = () => {
   if(filteredEvents&&filteredEvents?.length===0){
     return(
       <div className='h-[100%] w-[100%] flex items-center justify-center'>
-        <button 
-        onClick={()=>navigate(-1)}
-        className="events-page-back-btn absolute top-0 left-0">
-          <ArrowLeft size={20} />
-          Back To Events
-        </button>
+        {!hideHeader && (
+          <button 
+          onClick={()=>navigate(-1)}
+          className="events-page-back-btn absolute top-0 left-0">
+            <ArrowLeft size={20} />
+            Back To Events
+          </button>
+        )}
         <p>There Are No Events</p>
       </div>
     )
@@ -97,7 +98,7 @@ export const EventsPage = () => {
 
   return (
     <div className="events-container">
-      {(
+      {!hideHeader && (
         <button 
         onClick={()=>navigate(-1)}
         className="events-page-back-btn absolute top-0">
@@ -105,28 +106,32 @@ export const EventsPage = () => {
           Back To Events
         </button>
       )}
-      <div className="events-header">
-        <h1>{eventsFieldNameMapping[eventType]}</h1>
-        <p>Manage and view your {eventsFieldNameMapping[eventType]} and appointments</p>
-      </div>
-
-      <div className="events-controls">
-        <div className="search-bar">
-          <Search className="search-icon" />
-          <input
-            type="text"
-            placeholder="Search events..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="search-input"
-          />
+      {!hideHeader && (
+        <div className="events-header">
+          <h1>{eventsFieldNameMapping[eventType]}</h1>
+          <p>Manage and view your {eventsFieldNameMapping[eventType]} and appointments</p>
         </div>
-        
-        {/* <button className="back-to-events-btn" onClick={handleCloseDetail}>
-                <ArrowLeft size={20} />
-                Back to {eventsFieldNameMapping[eventType]}
-              </button> */}
-      </div>
+      )}
+
+      {!hideHeader && (
+        <div className="events-controls">
+          <div className="search-bar">
+            <Search className="search-icon" />
+            <input
+              type="text"
+              placeholder="Search events..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="search-input"
+            />
+          </div>
+          
+          {/* <button className="back-to-events-btn" onClick={handleCloseDetail}>
+                  <ArrowLeft size={20} />
+                  Back to {eventsFieldNameMapping[eventType]}
+                </button> */}
+        </div>
+      )}
 
       <div className="events-content">
         {selectedEvent ? (
