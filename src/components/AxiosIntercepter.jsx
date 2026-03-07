@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axiosInstance from "../axiosInstance";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./axiosIntercepter.css"
 import { toast } from "react-toastify";
 
@@ -8,23 +8,24 @@ function AxiosInterceptor({children}){
     const[authErr,setAuthErr]=useState(false)
     const[adminErr,setAdminErr]=useState(false)
     const[userErr,setUserErr]=useState(false)
-    const location=window.location
-    console.log("locationnonnn",location)
+    const location=useLocation();
+    console.log("locationnnn",location)
     console.log("AxiosInterceptor Mounted");
 
     const navigate=useNavigate()
 
-    useEffect(() => {
+    // useEffect(() => {
     const interceptor = axiosInstance.interceptors.response.use(
       (response) => response,
       (error) => {
         console.error("Error in res", error.response);
 
-        toast.error(
+       if(((location.pathname!=="/login")&&(location.pathname!=="/admin/login"))){ 
+        toast.error( 
           error?.response?.data?.message ||
             "Something Went Wrong! Please try Reloading"
         );
-
+      }
         if (
           error.response &&
           error.response.status === 401
@@ -59,36 +60,36 @@ function AxiosInterceptor({children}){
         return Promise.reject(error);
       }
     );
-    return () => {
-      axiosInstance.interceptors.response.eject(interceptor);
-    };
-  }, []);
+  //   return () => {
+  //     axiosInstance.interceptors.response.eject(interceptor);
+  //   };
+  // }, []);
 
     function handleClick(){
         if(userErr){
             navigate("/admin")
         }
         else if(adminErr){
-            navigate("/landing")
+            navigate("/login")
         }
         else {
             if(location.pathname.includes("admin")){
                 navigate("/admin")
             }
             else{
-                navigate("/landing")
+                navigate("/login")
             }
         }
         setAuthErr(false)
         setAdminErr(false)
         setUserErr(false)
     }
-    console.log({authErr})
+    console.log({authErr},authErr&&(location.pathname!=="/landing")||(location.pathname!=="/admin/login"))
 
     return(
         <>
             {
-              authErr&&(location.pathname!=="/landing")||(location.pathname!=="/admin/login")&&authErr&&(  
+              authErr&&((location.pathname!=="/login")&&(location.pathname!=="/admin/login"))&&(  
                 <div className="unauth-div">
                     <div className="unauth-popup">
                         <p>You are Unauthorised please login</p>

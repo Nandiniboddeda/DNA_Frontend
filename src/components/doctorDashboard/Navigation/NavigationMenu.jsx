@@ -38,12 +38,12 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
       icon: Calendar,
       badge: null,
       subItems: [
-        { name: 'Past Events', badge: null,path:"/eventsPage?eventsType=pastEvents" },
-        { name: 'Current Events', badge: null,path:"/eventsPage?eventsType=currentEvents" },
-        { name: 'Upcoming', badge: null,path:"/eventsPage?eventsType=upcomingEvents" },
+        { name: 'Past Events', badge: null,path:"/events?eventsType=pastEvents" },
+        { name: 'Current Events', badge: null,path:"/events?eventsType=currentEvents" },
+        { name: 'Upcoming', badge: null,path:"/events?eventsType=upcomingEvents" },
       ],
       accessName:"events:read",
-      path:"/events"
+      path:"/events?eventsType=currentEvents"
     },
     {
       name: 'Network',
@@ -103,6 +103,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   const settingPaths=["/profile","/edit-profile"]
   useEffect(()=>{
        let pathName=location.pathname
+       console.log({pathName})
         if(settingPaths.includes(pathName)) pathName="/settings"
         setIsActive(pathName)
   },[location.pathname])
@@ -128,7 +129,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                   <button
                     onClick={() => onItemClick(item.name)}
                     className={`navigation-main-item ${
-                      isActive===(item.path) ? 'active' : ''
+                      item.path.includes(isActive) ? 'active' : ''
                     } bg-transparent border-0 font-medium py-2 px-3 rounded-lg transition-all duration-300  hover:bg-opacity-10 hover:shadow-lg hover:shadow-white/10 hover:scale-105 active:scale-95 flex items-center justify-between w-full text-left`}
                   >
                     <div className="navigation-item-content flex items-center gap-3">

@@ -7,7 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useFetchMemberHomePageData } from "../../api/hooks";
 import { Menu, X } from "lucide-react";
 import DNALogo from "../../assets/dnalogo.png";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import useWindowSize from "../../helpers/windowSize";
 
 export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
@@ -18,7 +18,7 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
       const{activeMenuItem,setActiveMenuItem,setHomePageData,setAccess,setIsHomePageLoading}=useAuth()
 
       const{data:userHomeData,isPending}=useFetchMemberHomePageData()
-
+      const location=useLocation();
       const handleMenuClick = (item) => {
     setActiveMenuItem(item);
     setIsMobileMenuOpen(false);
@@ -57,7 +57,6 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
 
     
   function getPageName(){
-          const location=window.location;
           console.log({location})
           const pathname=location.pathname
           return pathname.slice(1,2).toLocaleUpperCase()+pathname.slice(2,pathname.length)
