@@ -14,18 +14,23 @@ function AxiosInterceptor({children}){
 
     const navigate=useNavigate()
 
+        console.log({authErr},((location.pathname==="/login")||(location.pathname==="/admin/login")))
+    const isLoginOrRegPage=((location.pathname==="/login")||(location.pathname==="/admin/login"))
+
     // useEffect(() => {
     const interceptor = axiosInstance.interceptors.response.use(
       (response) => response,
       (error) => {
         console.error("Error in res", error.response);
 
-       if(((location.pathname!=="/login")&&(location.pathname!=="/admin/login"))){ 
-        toast.error( 
-          error?.response?.data?.message ||
+        if(isLoginOrRegPage){
+                  return Promise.reject(error);
+        }
+        
+       toast.error(
+            error?.response?.data?.message ||
             "Something Went Wrong! Please try Reloading"
-        );
-      }
+          );
         if (
           error.response &&
           error.response.status === 401
@@ -84,7 +89,6 @@ function AxiosInterceptor({children}){
         setAdminErr(false)
         setUserErr(false)
     }
-    console.log({authErr},authErr&&(location.pathname!=="/landing")||(location.pathname!=="/admin/login"))
 
     return(
         <>
