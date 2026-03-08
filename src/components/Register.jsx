@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 
 const Register = ({ onClose, onLogin, onLoginSuccess }) => {
-    const { setfromrequest } = useAuth();
+    const { setfromrequest,register } = useAuth();
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
@@ -92,7 +92,9 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
         setIsLoading(true);
         try {
             // Call register on backend
-            await onLoginSuccess(formData, 'register');
+            // await onLoginSuccess(formData, 'register');
+            await register(formData);
+
 
             // After register succeeds → show PaymentPopup
             // LandingPage will NOT navigate because action === 'register'
