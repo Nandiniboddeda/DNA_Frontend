@@ -552,7 +552,9 @@
     align-items: center;
     justify-content: center;
 }
-
+.work-and-education.md\:flex.md\:gap-\[5\%\] {
+    margin-bottom: -55px;
+}
 
 @media (max-width: 768px) {
     .profile-main-container{

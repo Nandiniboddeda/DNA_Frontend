@@ -295,5 +295,4 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
     </div>
   );
 };
-
 export default Network;
