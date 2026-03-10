@@ -261,7 +261,7 @@
    ════════════════════════════ */
 .dna-right {
   flex: 1;
-  height: 90vh;
+  min-height: 90vh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -515,7 +515,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color var(--transition);
-  padding: 0;
+  padding: 10px;
 }
 .dna-switch-btn:hover {
   color: var(--red-dark);
