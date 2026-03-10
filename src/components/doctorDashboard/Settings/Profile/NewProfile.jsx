@@ -18,7 +18,7 @@ import YouTube from "react-youtube";
 import { DesktopVideoCarousel } from "./DesktopVideoCaro";
 import { MediaPopup } from "./MediaPopup";
 import "./MediaPopup.css";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Modal, Backdrop } from '@mui/material';
 import { FaCopyright } from "react-icons/fa6";
@@ -46,6 +46,9 @@ function ProfileView({className="",bottomSections}){
 
     
     const { state } = useLocation();
+    const navigate=useNavigate();
+
+
     const storedUser = JSON.parse(localStorage.getItem("user"));
     const fromNetwork = state?.fromNetwork || false
     const {userId:sharedUser}=useParams()
@@ -92,13 +95,13 @@ function ProfileView({className="",bottomSections}){
 
     const bottomSectionForOthers=[
        { id: 'like', label: 'Like', icon: BiLike ,path:"",onClick: ()=> handleLikeClick(userId) },
-        { id: 'share', label: 'Share', icon: Share2,path:""}
+        { id: 'share', label: 'Share', icon: Share2,path:"",onClick:handleShare}
     ]
 
     const bottomSectionForSelf=[
-        { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"/edit-profile" },
+        { id: 'edit-profile', label: 'Edit Profile', icon: Edit2,path:"",onClick:()=>navigate("/edit-profile")},
         // { id: 'professional-info', label: 'Professional Information', icon: User2Icon ,path:"#professional" },
-        { id: 'share', label: 'Share', icon: Share2,path:"" },
+        { id: 'share', label: 'Share', icon: Share2,path:"",onClick:handleShare },
     ]
 
     //  const bottomSections = [
@@ -275,19 +278,19 @@ const onReady=()=>{
 }
     console.log("in onyyy",isYoutubeLoading)
 
-const handleShare = async () => {
+async function handleShare() {
   if (navigator.share) {
     try {
       await navigator.share({
         title: 'Check out this profile',
-        url: `https://dna-frontend-eosin.vercel.app/viewProfile/${profileData._id}`, // Shares current URL
+        url: `https://dev.dna.mba/app/viewProfile/${profileData._id}`, // Shares current URL
       });
     } catch (error) {
       console.log('Error sharing', error);
     }
   } else {
     // Fallback: Copy to clipboard
-    navigator.clipboard.writeText(`https://dna-frontend-eosin.vercel.app/viewProfile/${profileData._id}`);
+    navigator.clipboard.writeText(`https://dev.dna.mba/app/viewProfile/${profileData._id}`);
     alert('Link copied to clipboard!');
   }
 };
@@ -343,7 +346,6 @@ const openPopup = (items, index) => {
             sections={profileSections} 
             bottomSections={Array.isArray(bottomSections)?bottomSections: fromNetwork?bottomSectionForOthers:bottomSectionForSelf} 
             scrollContainerRef={scrollContainerRef}
-            handleSend={handleShare}
             isSharedUser={!!sharedUser}
             isLiked={isLiked}
             />

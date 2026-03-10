@@ -32,9 +32,8 @@ const DrawerStyled = styled(Drawer)(({isSharedUser}) => ({
 
 export default function MiniProfileDrawer({
   sections,
-  bottomSections,   // ✅ fixed prop name
+  bottomSections, 
   scrollContainerRef,
-  handleSend,
   isSharedUser,
   isLiked
 }) {
@@ -115,23 +114,10 @@ export default function MiniProfileDrawer({
                 <ListItemButton
                   onClick={() => {
                     // console.log("e inminindrawer",e.target)
-                    if(section.id==="share"){
-                      handleSend()
-                    }
                     if(section.onClick){
                       section.onClick();
                     }
-                    else if (section.path?.startsWith("#")) {
-                      scrollToSection(
-                        section.id,
-                        scrollContainerRef,
-                        setActiveSection
-                      );
-                       
-                    } else if (section.path) {
-                      window.location.href = section.path;
-                      
-                    }
+                    
                   }}
                   sx={{
                     justifyContent: "center",
