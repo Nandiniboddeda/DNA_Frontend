@@ -8,6 +8,7 @@ function AxiosInterceptor({children}){
     const[authErr,setAuthErr]=useState(false)
     const[adminErr,setAdminErr]=useState(false)
     const[userErr,setUserErr]=useState(false)
+    let errMsg;
     const location=useLocation();
     console.log("locationnnn",location)
     console.log("AxiosInterceptor Mounted");
@@ -31,6 +32,7 @@ function AxiosInterceptor({children}){
             error?.response?.data?.message ||
             "Something Went Wrong! Please try Reloading"
           );
+        errMsg=error?.response?.data?.message
         if (
           error.response &&
           error.response.status === 401
@@ -97,6 +99,7 @@ function AxiosInterceptor({children}){
                 <div className="unauth-div">
                     <div className="unauth-popup">
                         <p>You are Unauthorised please login</p>
+                        {errMsg==="Session Expired"&&<p>{errMsg}</p>}
                         <button onClick={()=>handleClick()}>OK</button>
                     </div>
                 </div>

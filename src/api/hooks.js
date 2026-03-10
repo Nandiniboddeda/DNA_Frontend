@@ -47,7 +47,7 @@ export function useAdminLogin() {
     return useMutation({
         mutationFn: (loginData) => adminLogin(loginData),
         onSuccess: (response) => {
-            localStorage.setItem("token", response.token);
+            // localStorage.setItem("token", response.token);
             console.log("admin login response :- ", response);
         },
         onError: (err) => {
@@ -482,7 +482,7 @@ export function useLogin(setUser, setToken, setAuthUser) {
                 setToken(data.token);
                 axiosInstance.defaults.headers.common["Authorization"] =
                     `Bearer ${data.token}`;
-                localStorage.setItem("token", data.token);
+                // localStorage.setItem("token", data.token);
 
                 // Transform backend user data
                 const userData = {
