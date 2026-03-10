@@ -2,13 +2,15 @@ import React, { useState, useRef } from "react";
 import { useUpdatePaymentDetails, useGetUserDetails } from "../../../api/hooks";
 import "./PaymentPopup.css";
 import { useAuth } from "../../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 /* ─── Email Input Panel ─── */
-function EmailPanel({ onNext, email, setEmail ,switchTab,setSubView}) {
+function EmailPanel({ onNext, email, setEmail ,setShowPayment}) {
   const { setAuthUser } = useAuth();
   const { data: userDetails, isLoading, error, refetch } = useGetUserDetails(email);
   
   const canProceed = email.trim().length > 0 && email.includes('@');
+  const navigate=useNavigate();
 
   React.useEffect(() => {
     if (userDetails?.success && userDetails?.data) {
@@ -75,13 +77,13 @@ function EmailPanel({ onNext, email, setEmail ,switchTab,setSubView}) {
       </button>
       <p className="dna-switch-row mt-4!">
         New to Doctors Alliance?{" "}
-        <button className="dna-switch-btn" type="button" onClick={() => setSubView("main")}>
+        <button className="dna-switch-btn" type="button" onClick={() => setShowPayment(false)}>
           Register Here
         </button>
       </p>
        <p className="dna-switch-row mt-2!">
           Already registered?{" "}
-          <button className="dna-switch-btn" type="button" onClick={() => switchTab(true)}>
+          <button className="dna-switch-btn" type="button" onClick={() => navigate("/login")}>
             Sign In
           </button>
       </p>
@@ -250,7 +252,7 @@ function WaitPanel() {
 }
 
 /* ─── Main Popup ─── */
-function PaymentPopup({ onClose ,switchTab,setSubView}) {
+function PaymentPopup({ onClose ,setShowPayment}) {
   const [submitted, setSubmitted] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const [email, setEmail] = useState("");
@@ -298,8 +300,7 @@ function PaymentPopup({ onClose ,switchTab,setSubView}) {
             onNext={handleEmailNext} 
             email={email} 
             setEmail={setEmail} 
-            switchTab={switchTab}
-            setSubView={setSubView}
+            setShowPayment={setShowPayment}
             />
           ) : (
             <PaymentPanel onSubmit={handleSubmit} />
