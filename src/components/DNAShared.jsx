@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Lock, Stethoscope, Eye, EyeOff, Activity, ClipboardPlus } from "lucide-react";
+import DNALogo from "./doctorDashboard/Common/DNALogo";
 
 /* ── SVG medical decorations ── */
 export const MedicalBg = () => (
@@ -23,12 +24,14 @@ export const DNALeftPanel = () => (
   <div className="dna-left">
     <MedicalBg />
     <div className="dna-logo">
-      <div className="dna-logo-box">
-        <span className="dna-logo-abbr">DNA</span>
-        <span className="dna-logo-sub">DOCTORS<br />NETWORK</span>
+      <div className="dna-logo-box bg-white">
+              <DNALogo size={70}/>
+
+        {/* <span className="dna-logo-abbr">DNA</span>
+        <span className="dna-logo-sub">DOCTORS<br />NETWORK</span> */}
       </div>
       <div className="dna-logo-text">
-        <h3>Doctors Alliance Network</h3>
+        <h3>Doctors Network Alliance</h3>
         <p>Transforming Healthcare Collaboration</p>
       </div>
     </div>

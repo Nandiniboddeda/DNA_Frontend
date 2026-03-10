@@ -111,7 +111,7 @@ export default function DNARegister({ onClose }) {
           <div className="dna-form-area">
             <div className="dna-heading">
               <h2 className="register-title">Join the <em>Alliance.</em></h2>
-              <p>Register your practitioner account today</p>
+              <p>Register your account today</p>
             </div>
 
             <Divider />

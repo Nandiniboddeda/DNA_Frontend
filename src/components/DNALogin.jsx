@@ -237,7 +237,7 @@ export default function DNALogin({ onClose }) {
                 <div className="dna-heading">
                   <h2>Welcome <em>back,</em></h2>
                   <h2>Doctor.</h2>
-                  <p>Sign in to your DNA practitioner dashboard</p>
+                  <p>Sign in to your DNA dashboard</p>
                 </div>
 
                 <Divider />
