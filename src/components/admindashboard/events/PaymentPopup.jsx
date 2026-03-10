@@ -2,78 +2,109 @@ import React, { useState, useRef } from "react";
 import { useUpdatePaymentDetails, useGetUserDetails } from "../../../api/hooks";
 import "./PaymentPopup.css";
 import { useAuth } from "../../../context/AuthContext";
+import { LoaderIcon } from "../../icons/Loader";
+
+
+/* ─── Step Indicator ─── */
+function StepIndicator({ currentStep }) {
+  const steps = ["Email", "Payment", "Verify"];
+  return (
+    <div className="step-indicator">
+      {steps.map((label, i) => (
+        <React.Fragment key={i}>
+          <div className={`step-item ${currentStep === i ? "active" : currentStep > i ? "done" : ""}`}>
+            <div className="step-circle">
+              {currentStep > i ? (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              ) : (
+                <span>{i + 1}</span>
+              )}
+            </div>
+            <span className="step-label">{label}</span>
+          </div>
+          {i < steps.length - 1 && <div className={`step-line ${currentStep > i ? "filled" : ""}`} />}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
 import { useNavigate } from "react-router-dom";
 
 /* ─── Email Input Panel ─── */
 function EmailPanel({ onNext, email, setEmail ,setShowPayment}) {
   const { setAuthUser } = useAuth();
   const { data: userDetails, isLoading, error, refetch } = useGetUserDetails(email);
-  
-  const canProceed = email.trim().length > 0 && email.includes('@');
+
+  const canProceed = email.trim().length > 0 && email.includes("@");
   const navigate=useNavigate();
 
   React.useEffect(() => {
     if (userDetails?.success && userDetails?.data) {
-      // Store the user data in auth context
       setAuthUser(userDetails.data);
-      // Show success message or enable proceed button
     }
   }, [userDetails, setAuthUser]);
 
   React.useEffect(() => {
-    if (error) {
-      console.error('Failed to get user details:', error);
-    }
+    if (error) console.error("Failed to get user details:", error);
   }, [error]);
 
   const handleNext = async () => {
     if (!canProceed) return;
-    // Manually trigger the API call when Next button is clicked
     await refetch();
   };
 
   const canProceedToPayment = userDetails?.success && userDetails?.data;
 
   return (
-    <div className="popup-panel-email">
-      <div className="panel-blob" />
+    <div className="panel email-panel">
+      <div className="panel-eyebrow">Step 1 of 3</div>
+      <h2 className="panel-title">Enter your email</h2>
+      <p className="panel-subtitle">We'll look up your account to get started</p>
 
-      {/* Header */}
-      <div className="popup-header">
-        <div>
-          <div className="popup-title">Enter Email</div>
-          <div className="popup-subtitle">Please provide your email address</div>
+      <div className="field-group">
+        <label className="field-label">Email Address</label>
+        <div className="input-wrapper">
+          <svg className="input-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" strokeWidth="1.5"/>
+            <polyline points="22,6 12,13 2,6" stroke="currentColor" strokeWidth="1.5"/>
+          </svg>
+          <input
+            className="field-input-pay"
+            type="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && (canProceedToPayment ? onNext() : handleNext())}
+          />
         </div>
       </div>
 
-      {/* Email input */}
-      <div className="emailsection">
-      <div className="field-wrap">
-        <label className="field-label">Email Address</label>
-        <input
-          className="field-input"
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
-
-      {/* Success message */}
       {canProceedToPayment && (
-        <div style={{ color: 'green', fontSize: '14px', marginBottom: '10px' }}>
-          ✓ User found: {userDetails.data.fullName}
+        <div className="user-found-badge">
+          <span className="badge-dot" />
+          <span>Found: <strong>{userDetails.data.fullName}</strong></span>
         </div>
       )}
 
-      {/* Next/Proceed button */}
+      {error && (
+        <div className="error-badge">
+          <span>⚠</span>
+          <span>Could not find account. Please check your email.</span>
+        </div>
+      )}
+
       <button
-        className="submit-btn"
+        className="action-btn-css"
         disabled={!canProceed || isLoading}
         onClick={canProceedToPayment ? onNext : handleNext}
       >
-        <span className="shimmer" />
-        {isLoading ? 'Loading...' : canProceedToPayment ? 'Proceed to Payment →' : 'Next →'}
+        {isLoading ? (
+          <span className="btn-loader" />
+        ) : canProceedToPayment ? (
+          <>Continue to Payment <span className="btn-arrow">→</span></>
+        ) : (
+          <>Look up account <span className="btn-arrow">→</span></>
+        )}
       </button>
       <p className="dna-switch-row mt-4!">
         New to Doctors Alliance?{" "}
@@ -87,23 +118,29 @@ function EmailPanel({ onNext, email, setEmail ,setShowPayment}) {
             Sign In
           </button>
       </p>
-      </div>
     </div>
   );
 }
 
-/* ─── Panel 1: Payment Details ─── */
-function PaymentPanel({ onSubmit }) {
+/* ─── Payment Details Panel ─── */
+function PaymentPanel({ onSubmit, ispaymentLoading }) {
   const [file, setFile] = useState(null);
   const [paymentRefId, setPaymentId] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef();
 
-  const {mutate : paymentDetails } = useUpdatePaymentDetails();
-
   const handleFile = (e) => {
     const f = e.target.files?.[0];
-    if (f) setFile(f);
+    if (f) {
+      setFile(f);
+    }
+  };
+
+  const handleFileRemove = () => {
+    setFile(null);
+    if (fileRef.current) {
+      fileRef.current.value = '';
+    }
   };
 
   const handleDrop = (e) => {
@@ -116,136 +153,151 @@ function PaymentPanel({ onSubmit }) {
   const canSubmit = file && paymentRefId.trim().length > 0;
 
   const handleSubmit = () => {
-    if (canSubmit) {
-      const formData = new FormData();
-      formData.append('paymentRefId', paymentRefId);
-      formData.append('paymentRefImg', file);
-      onSubmit(formData);
-    }
+    if (!canSubmit) return;
+    const formData = new FormData();
+    formData.append("paymentRefId", paymentRefId);
+    formData.append("paymentRefImg", file);
+    onSubmit(formData);
   };
 
   return (
-    <div className="popup-panel">
+    <div className="panel payment-panel">
+      <div className="panel-eyebrow">Step 2 of 3</div>
+      <h2 className="panel-title">Complete payment</h2>
+      <p className="panel-subtitle">Scan the QR code and upload your receipt</p>
 
-      {/* Header */}
-      <div className="popup-header">
-        
-        <div>
-          <div className="popup-title">Payment Details</div>
-          <div className="popup-subtitle">Complete your payment verification</div>
+      {/* QR Code */}
+      <div className="qr-section">
+        <div className="qr-label">
+          <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+            <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/>
+          </svg>
+          Scan to pay
+        </div>
+        <div className="qr-frame">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TestQRCode123" alt="Payment QR Code" className="qr-image" />
         </div>
       </div>
 
-      <div className="paymentsection">
-      {/* QR Code */}
-      <div className="qr-code-section">
-        <div className="section-label">Scan QR Code for Payment</div>
-        <div className="qr-code-container">
-          <img 
-            src="/src/assets/qr-code.jpeg" 
-            alt="Payment QR Code"
-            className="qr-code-image"
+      {/* Upload */}
+      <div className="field-group">
+        <label className="field-label">Upload Payment Screenshot</label>
+        <div
+          className={`drop-zone ${dragOver ? "dragging" : ""} ${file ? "has-file" : ""}`}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={handleDrop}
+          onClick={() => fileRef.current?.click()}
+        >
+          <input type="file" accept="image/*" onChange={handleFile} ref={fileRef} className="drop-input" onClick={(e) => e.stopPropagation()}/>
+          {!file ? (
+            <div className="drop-content">
+              <div className="drop-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  <polyline points="17 8 12 3 7 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <div className="drop-text">
+                <span className="drop-title">Drop screenshot here</span>
+                <span className="drop-hint">or click to browse</span>
+              </div>
+            </div>
+          ) : (
+            <div className="file-preview">
+              <div className="file-icon">✓</div>
+              <div className="file-info">
+                <span className="file-name">{file.name}</span>
+                <span className="file-size">{(file.size / 1024).toFixed(1)} KB</span>
+              </div>
+              <button className="file-remove" onClick={(e) => { e.stopPropagation(); handleFileRemove(); }}>✕</button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Payment ID */}
+      <div className="field-group">
+        <label className="field-label">Payment Reference ID</label>
+        <div className="input-wrapper">
+          <svg className="input-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" strokeWidth="1.5"/>
+            <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" strokeWidth="1.5"/>
+          </svg>
+          <input
+            className="field-input-pay"
+            type="text"
+            placeholder="e.g. TXN8472910XYZ"
+            value={paymentRefId}
+            onChange={(e) => setPaymentId(e.target.value)}
           />
         </div>
       </div>
 
-      {/* Upload screenshot */}
-      <div className="section-label">Upload Payment Screenshot</div>
-      <div
-        className={`screenshot-upload-zone ${dragOver ? "screenshot-upload-zone--dragging" : ""}`}
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={handleDrop}
-      >
-        <input type="file" accept="image/*" onChange={handleFile} ref={fileRef} className="screenshot-upload-input" />
-        <div className="screenshot-upload-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M17 8L12 3L7 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M12 3V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-        {!file ? (
-          <>
-            <div className="screenshot-upload-content">
-              <div className="screenshot-upload-title">Drop your payment screenshot here</div>
-            </div>
-          </>
+      <button className="action-btn-css" disabled={!canSubmit || ispaymentLoading} onClick={handleSubmit}>
+        {ispaymentLoading ? (
+          <><LoaderIcon /></>
         ) : (
-          <>
-            <div className="screenshot-upload-success">
-              ✓ Screenshot uploaded successfully
-            </div>
-            <div className="screenshot-preview">
-              <span className="screenshot-preview-icon">📎</span>
-              <span className="screenshot-preview-name">{file.name}</span>
-              <span className="screenshot-preview-size">
-                ({(file.size / 1024).toFixed(1)} KB)
-              </span>
-            </div>
-          </>
+          <>Submit Payment <span className="btn-arrow">→</span></>
         )}
-      </div>
-      
-
-      {/* Payment ID input */}
-      <div className="field-wrap">
-        <label className="field-label">Add Payment ID</label>
-        <input
-          className="field-input"
-          type="text"
-          placeholder="e.g. TXN8472910XYZ"
-          value={paymentRefId}
-          onChange={(e) => setPaymentId(e.target.value)}
-        />
-      </div>
-
-      {/* Submit */}
-      <button
-        className="submit-btn"
-        disabled={!canSubmit}
-        onClick={handleSubmit}
-      >
-        <span className="shimmer" />
-        Submit Payment →
       </button>
-      </div>
     </div>
   );
 }
 
-/* ─── Panel 2: Waiting Screen ─── */
+/* ─── Wait / Processing Panel ─── */
 function WaitPanel() {
   return (
-    <div className="popup-panel wait-panel">
-      <div className="wait-badge">Processing</div>
-
-      <div className="orbit-loader">
-        <div className="orbit-ring" />
-        <div className="orbit-ring" />
-        <div className="orbit-core" />
+    <div className="panel wait-panel">
+      <div className="wait-visual">
+        <div className="pulse-rings">
+          <div className="pulse-ring r1" />
+          <div className="pulse-ring r2" />
+          <div className="pulse-ring r3" />
+        </div>
+        <div className="wait-icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+          </svg>
+        </div>
       </div>
 
-      <div className="wait-heading">
-        Please wait while Admin<br />checks your payment
+      <div className="wait-badge-pill">
+        <span className="live-dot" />
+        Reviewing your payment
       </div>
 
-      <div className="wait-body">
-        Our team is reviewing your payment details.
-        Once verified, you'll receive a{" "}
-        <strong>confirmation message</strong> from us.
-        This usually takes a few minutes.
-      </div>
+      <h2 className="wait-title">Hang tight!</h2>
+      <p className="wait-body">
+        Our team is currently verifying your payment details.
+        You'll receive a confirmation once approved — usually within a few minutes.
+      </p>
 
-      <div className="progress-bar-wrap">
-        <div className="progress-bar-fill" />
-      </div>
-
-      <div className="wait-steps">
-        <div className="step-dot active" />
-        <div className="step-dot active" />
-        <div className="step-dot" />
-        <div className="step-dot" />
+      <div className="wait-steps-track">
+        <div className="track-step done">
+          <div className="track-dot" />
+          <span>Email verified</span>
+        </div>
+        <div className="track-connector filled" />
+        <div className="track-step done">
+          <div className="track-dot" />
+          <span>Payment submitted</span>
+        </div>
+        <div className="track-connector" />
+        <div className="track-step pending">
+          <div className="track-dot pulse" />
+          <span>Admin review</span>
+        </div>
+        <div className="track-connector" />
+        <div className="track-step">
+          <div className="track-dot" />
+          <span>Confirmed</span>
+        </div>
       </div>
     </div>
   );
@@ -253,21 +305,17 @@ function WaitPanel() {
 
 /* ─── Main Popup ─── */
 function PaymentPopup({ onClose ,setShowPayment}) {
-  const [submitted, setSubmitted] = useState(false);
-  const [showEmail, setShowEmail] = useState(false);
+  const [step, setStep] = useState(0); // 0 = email, 1 = payment, 2 = wait
   const [email, setEmail] = useState("");
-  const { mutate: paymentDetails } = useUpdatePaymentDetails();
+  const { mutate: paymentDetails , isPending: ispaymentLoading} = useUpdatePaymentDetails();
   const { authUser, fromrequest } = useAuth();
-  const userId = authUser?._id || authUser?.userId; // Handle both _id and userId from API response
-  
-  console.log("authUSer", authUser);
-  console.log("fromrequest", fromrequest);
-  console.log("userId", userId);
+  const userId = authUser?._id || authUser?.userId;
 
-  // Check if we need to show email input first
   React.useEffect(() => {
     if (fromrequest === true) {
-      setShowEmail(true);
+      setStep(0);
+    } else {
+      setStep(1);
     }
   }, [fromrequest]);
 
@@ -275,37 +323,51 @@ function PaymentPopup({ onClose ,setShowPayment}) {
     paymentDetails(
       { userId, body: paymentData },
       {
-        onSuccess: () => {
-          setSubmitted(true);
-        },
-        onError: (error) => {
-          console.error('Payment submission failed:', error);
-          // Handle error if needed
-        }
+        onSuccess: () => setStep(2),
+        onError: (err) => console.error("Payment submission failed:", err),
       }
     );
   };
 
-  const handleEmailNext = () => {
-    setShowEmail(false);
-  };
-
   return (
     <div className="overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="popup-track">
-        <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
-        <div className={`popup-slides ${submitted ? "slide-right" : ""}`}>
-          {showEmail && fromrequest === true ? (
+      <div className="popup-card">
+        {/* Header */}
+        <div className="popup-header-pay">
+          <div className="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+              <path d="M2 17l10 5 10-5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+              <path d="M2 12l10 5 10-5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <span className="brand-name">Payment</span>
+          <button className="close-btn" onClick={onClose} aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        {/* Step indicator — hide on wait screen */}
+        {step < 2 && <StepIndicator currentStep={step} />}
+
+        {/* Panels — conditional render */}
+        <div className="panel-body">
+          {step === 0 && (
             <EmailPanel 
-            onNext={handleEmailNext} 
+            onNext={() => setStep(1)} 
             email={email} 
             setEmail={setEmail} 
             setShowPayment={setShowPayment}
             />
-          ) : (
-            <PaymentPanel onSubmit={handleSubmit} />
           )}
-          <WaitPanel />
+          {step === 1 && (
+            <PaymentPanel onSubmit={handleSubmit} ispaymentLoading={ispaymentLoading} />
+          )}
+          {step === 2 && (
+            <WaitPanel />
+          )}
         </div>
       </div>
     </div>
