@@ -41,6 +41,7 @@ import '@knadh/oat/oat.min.js';
 import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
 import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
 import ShareProfileView from './components/doctorDashboard/Settings/Profile/ShareProfileView';
+import DNALoginPage from './components/DNALoginPage';
 
 
 function App() {
@@ -81,7 +82,7 @@ function AppContent() {
             <Route path='/testimonials' element={<Testimonials />} />
             <Route path='/blogs' element={<Blogs />} />
             <Route path='/viewProfile/:userId' element={<ShareProfileView />} />
-            
+            <Route path='/dnalogin' element={<DNALoginPage />} />
 
             <Route element={<DoctorLayout />}>
                 <Route path="/dashboard" element={<Dashboard />} />
