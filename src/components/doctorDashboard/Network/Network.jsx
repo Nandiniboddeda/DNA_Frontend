@@ -235,12 +235,11 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
         />
       ) : (
         <div>
-          <div className="network-header">
-            <h1 className="network-title">Network</h1>
-            <p className="network-subtitle">Connect with healthcare professionals</p>
-          </div>
-
-          <div className="network-controls">
+          <div className="network-header-row">
+            <div className="network-header">
+              <h1 className="network-title">Network</h1>
+              <p className="network-subtitle">Connect with healthcare professionals</p>
+            </div>
             <div className="network-search">
               <Search className="network-search-icon" />
               <input

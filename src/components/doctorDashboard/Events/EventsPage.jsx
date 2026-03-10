@@ -7,17 +7,16 @@ import { useAuth } from '../../../context/AuthContext';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { eventsFieldNameMapping } from '../../../helpers/models';
 
-export const EventsPage = ({ hideHeader = false }) => {
+export const EventsPage = ({ hideHeader = false, searchQuery = '', selectedFilter = 'all', selectedDate = '' }) => {
 
    const { upcomingEvents,currentEvents,pastEvents } = useAuth()
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const[eventType,setEventType]=useState(null)
-  const [filteredEvents,setFilteredEvents]=useState([])
-  const [selectedEvent, setSelectedEvent] = useState(null);
-
   const[searchParams]=useSearchParams();
   const navigate=useNavigate()
+
+  const[eventType,setEventType]=useState(searchParams.get("eventsType"))
+  const [filteredEvents,setFilteredEvents]=useState([])
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   // const getEventTypeColor = (type) => {
   //   const colors = {
@@ -61,12 +60,63 @@ export const EventsPage = ({ hideHeader = false }) => {
   // )},[upcomingEvents])
 
 
-  useEffect(()=>{
-      if(eventType==="currentEvents") setFilteredEvents(currentEvents)
-      if(eventType==="pastEvents") setFilteredEvents(pastEvents)
-      if(eventType==="upcomingEvents") setFilteredEvents(upcomingEvents)
-      
-  },[eventType,currentEvents,pastEvents,upcomingEvents])
+  // Apply search and filters
+  useEffect(() => {
+    // Get events based on active tab only (tab-based search)
+    let events = [];
+    const currentEventType = eventType || 'currentEvents';
+    if(currentEventType === "currentEvents") events = currentEvents || []
+    else if(currentEventType === "pastEvents") events = pastEvents || []
+    else if(currentEventType === "upcomingEvents") events = upcomingEvents || []
+    else events = []
+    
+    // Apply search based on selected filter type within the active tab
+    if (searchQuery || (selectedFilter === 'date' && selectedDate)) {
+      switch(selectedFilter) {
+        case 'all':
+          // Search across all fields within the active tab
+          events = events.filter(event => 
+            event?.eventName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            event?.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            event?.eventLocation?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            event?.date?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            event?.startDate?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            event?.registrationFee?.toString().includes(searchQuery)
+          );
+          break;
+        case 'eventName':
+          events = events.filter(event => 
+            event?.eventName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            event?.title?.toLowerCase().includes(searchQuery.toLowerCase())
+          );
+          break;
+        case 'date':
+          // Use selectedDate for date filtering
+          if (selectedDate) {
+            events = events.filter(event => {
+              const eventDate = new Date(event?.date || event?.startDate);
+              const filterDate = new Date(selectedDate);
+              return eventDate.toDateString() === filterDate.toDateString();
+            });
+          }
+          break;
+        case 'location':
+          events = events.filter(event => {
+            const location = event?.eventLocation || '';
+            return location.toLowerCase().includes(searchQuery.toLowerCase());
+          });
+          break;
+        case 'price':
+          events = events.filter(event => {
+            const price = event?.registrationFee || 0;
+            return price.toString().includes(searchQuery);
+          });
+          break;
+      }
+    }
+    
+    setFilteredEvents(events);
+  }, [eventType, currentEvents, pastEvents, upcomingEvents, searchQuery, selectedFilter, selectedDate]);
 
   useEffect(()=>{
     if(selectedEvent){
@@ -113,26 +163,6 @@ export const EventsPage = ({ hideHeader = false }) => {
         </div>
       )} */}
 
-      {/* {!hideHeader && (
-        <div className="events-controls">
-          <div className="search-bar">
-            <Search className="search-icon" />
-            <input
-              type="text"
-              placeholder="Search events..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="search-input"
-            />
-          </div>
-          
-           <button className="back-to-events-btn" onClick={handleCloseDetail}>
-                  <ArrowLeft size={20} />
-                  Back to {eventsFieldNameMapping[eventType]}
-                </button> 
-        </div>
-      )} */}
-
       <div className="events-content">
         {selectedEvent ? (
           <div className="event-detail-inline">
@@ -144,6 +174,18 @@ export const EventsPage = ({ hideHeader = false }) => {
               <h2>{selectedEvent.eventName}</h2>
             </div>
             <EventDetail event={selectedEvent} />
+          </div>
+        ) : filteredEvents.length === 0 ? (
+          <div className="events-empty">
+            <div className="events-empty-icon">
+              <Search size={64} />
+            </div>
+            <h3 className="events-empty-title">No Data Found</h3>
+            <p className="events-empty-text">
+              {searchQuery || (selectedFilter === 'date' && selectedDate) 
+                ? 'No events match your search criteria' 
+                : 'There are no events in this category'}
+            </p>
           </div>
         ) : (
           <div className="events-grid">
