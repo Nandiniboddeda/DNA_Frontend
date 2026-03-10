@@ -174,7 +174,7 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
       </div>
       {/* Close */}
         <button className="media-popup-close" onClick={onClose}>
-          <X size={22} />
+          <X size={28} />
         </button>
     </div>
   );
