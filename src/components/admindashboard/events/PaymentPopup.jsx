@@ -28,13 +28,15 @@ function StepIndicator({ currentStep }) {
     </div>
   );
 }
+import { useNavigate } from "react-router-dom";
 
 /* ─── Email Input Panel ─── */
-function EmailPanel({ onNext, email, setEmail ,switchTab,setSubView}) {
+function EmailPanel({ onNext, email, setEmail ,setShowPayment}) {
   const { setAuthUser } = useAuth();
   const { data: userDetails, isLoading, error, refetch } = useGetUserDetails(email);
 
   const canProceed = email.trim().length > 0 && email.includes("@");
+  const navigate=useNavigate();
 
   React.useEffect(() => {
     if (userDetails?.success && userDetails?.data) {
@@ -106,13 +108,13 @@ function EmailPanel({ onNext, email, setEmail ,switchTab,setSubView}) {
       </button>
       <p className="dna-switch-row mt-4!">
         New to Doctors Alliance?{" "}
-        <button className="dna-switch-btn" type="button" onClick={() => setSubView("main")}>
+        <button className="dna-switch-btn" type="button" onClick={() => setShowPayment(false)}>
           Register Here
         </button>
       </p>
        <p className="dna-switch-row mt-2!">
           Already registered?{" "}
-          <button className="dna-switch-btn" type="button" onClick={() => switchTab(true)}>
+          <button className="dna-switch-btn" type="button" onClick={() => navigate("/login")}>
             Sign In
           </button>
       </p>
@@ -302,7 +304,7 @@ function WaitPanel() {
 }
 
 /* ─── Main Popup ─── */
-function PaymentPopup({ onClose ,switchTab,setSubView}) {
+function PaymentPopup({ onClose ,setShowPayment}) {
   const [step, setStep] = useState(0); // 0 = email, 1 = payment, 2 = wait
   const [email, setEmail] = useState("");
   const { mutate: paymentDetails , isPending: ispaymentLoading} = useUpdatePaymentDetails();
@@ -357,8 +359,7 @@ function PaymentPopup({ onClose ,switchTab,setSubView}) {
             onNext={() => setStep(1)} 
             email={email} 
             setEmail={setEmail} 
-            switchTab={switchTab}
-            setSubView={setSubView}
+            setShowPayment={setShowPayment}
             />
           )}
           {step === 1 && (

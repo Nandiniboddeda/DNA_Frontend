@@ -42,6 +42,8 @@ import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfil
 import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
 import ShareProfileView from './components/doctorDashboard/Settings/Profile/ShareProfileView';
 import DNALoginPage from './components/DNALoginPage';
+import DNALogin    from "./components/DNALogin";
+import DNARegister from "./components/DNARegister";
 
 
 function App() {
@@ -74,8 +76,8 @@ function AppContent() {
         <Routes>
             {/* <Route path='/' element={<Navigate to="/landing" replace/>}/> */}
             <Route path='/landing' element={<LandingPage/>}/>
-             <Route path='/login' element={<DNALoginPage />} />
-             <Route path='/register' element={<Register />} />
+             <Route path='/login' element={<DNALogin />} />
+             <Route path='/register' element={<DNARegister />} />
              <Route path='/about' element={<AboutPage />} />
             <Route path='/memberShip' element={<Members />} />
             <Route path='/features' element={<Features />} />
