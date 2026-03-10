@@ -69,7 +69,7 @@ export function MobileNavBar() {
         value="/events"
         icon={<Calendar size={20} />}
         component={Link}
-        to="/events"
+        to="/events?eventsType=currentEvents"
       />
 
       <BottomNavigationAction
