@@ -1,218 +1,579 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import {
+  Mail, Lock, Eye, EyeOff, Phone, User, Stethoscope,
+  X, ArrowRight, ChevronLeft, Activity, ClipboardPlus,
+} from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+import PaymentPopup from "./admindashboard/events/PaymentPopup";
 import "./DNALogin.css";
+import { IoMdClose, IoMdCloseCircle } from "react-icons/io";
 
+/* ── SVG medical decorations ── */
+const MedicalBg = () => (
+  <svg className="dna-medical-bg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice">
+    <rect x="288" y="55"  width="12" height="38" rx="3" fill="white"/>
+    <rect x="275" y="68"  width="38" height="12" rx="3" fill="white"/>
+    <rect x="285" y="340" width="64" height="80" rx="5" fill="none" stroke="white" strokeWidth="1.8"/>
+    <rect x="302" y="332" width="30" height="12" rx="3" fill="none" stroke="white" strokeWidth="1.8"/>
+    <line x1="299" y1="368" x2="337" y2="368" stroke="white" strokeWidth="1.4"/>
+    <line x1="299" y1="382" x2="337" y2="382" stroke="white" strokeWidth="1.4"/>
+    <line x1="299" y1="396" x2="322" y2="396" stroke="white" strokeWidth="1.4"/>
+    <circle cx="200" cy="220" r="130" fill="none" stroke="white" strokeWidth="0.7" strokeDasharray="5 10"/>
+    <circle cx="200" cy="220" r="180" fill="none" stroke="white" strokeWidth="0.4" strokeDasharray="2 14"/>
+  </svg>
+);
 
+/* ── Reusable controlled text input ── */
+const InputField = ({ label, icon: Icon, type = "text", placeholder, name, value, onChange, error, inputClass = "" }) => (
+  <div className="dna-field">
+    <label>{label}</label>
+    <div className="dna-input-wrap">
+      <span className="dna-input-icon">
+        <Icon size={14} strokeWidth={1.8} />
+      </span>
+      <input
+        type={type}
+        placeholder={placeholder}
+        name={name}
+        value={value}
+        onChange={onChange}
+        className={`dna-input ${inputClass} ${error ? "dna-input--error" : ""}`}
+      />
+    </div>
+    {error && <span className="dna-error-msg">{error}</span>}
+  </div>
+);
 
-/* Stethoscope SVG doodle */
-function Stethoscope({ size = 80, alpha = 0.22 }) {
-  const s = `rgba(200,0,26,${alpha})`;
-  const f = `rgba(200,0,26,${alpha * 0.4})`;
+/* ── Controlled password field ── */
+const PasswordField = ({ label, placeholder, name, value, onChange, error }) => {
+  const [show, setShow] = useState(false);
   return (
-    <svg width={size} height={size * 1.35} viewBox="0 0 80 108" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18 8 C18 8 12 8 10 15 C8 22 10 32 10 32" stroke={s} strokeWidth="4" strokeLinecap="round"/>
-      <path d="M54 8 C54 8 60 8 62 15 C64 22 62 32 62 32" stroke={s} strokeWidth="4" strokeLinecap="round"/>
-      <circle cx="18" cy="6" r="4.5" fill={f} stroke={s} strokeWidth="2.5"/>
-      <circle cx="54" cy="6" r="4.5" fill={f} stroke={s} strokeWidth="2.5"/>
-      <path d="M10 32 C10 46 36 48 36 60" stroke={s} strokeWidth="4" strokeLinecap="round"/>
-      <path d="M62 32 C62 46 36 48 36 60" stroke={s} strokeWidth="4" strokeLinecap="round"/>
-      <path d="M36 60 L36 78" stroke={s} strokeWidth="4" strokeLinecap="round"/>
-      <path d="M36 78 Q36 95 52 98" stroke={s} strokeWidth="4" strokeLinecap="round" fill="none"/>
-      <circle cx="52" cy="100" r="8" fill={f} stroke={s} strokeWidth="2.5"/>
-      <circle cx="52" cy="100" r="3.5" fill={s} opacity="0.5"/>
-    </svg>
+    <div className="dna-field">
+      <label>{label}</label>
+      <div className="dna-input-wrap">
+        <span className="dna-input-icon">
+          <Lock size={14} strokeWidth={1.8} />
+        </span>
+        <input
+          type={show ? "text" : "password"}
+          placeholder={placeholder}
+          name={name}
+          value={value}
+          onChange={onChange}
+          className={`dna-input dna-input--pr ${error ? "dna-input--error" : ""}`}
+        />
+        <button className="dna-eye-btn" type="button" onClick={() => setShow(s => !s)}>
+          {show ? <EyeOff size={15} strokeWidth={1.8} /> : <Eye size={15} strokeWidth={1.8} />}
+        </button>
+      </div>
+      {error && <span className="dna-error-msg">{error}</span>}
+    </div>
   );
-}
+};
 
-/* Medical Cross SVG doodle */
-function MedicalCross({ size = 60, alpha = 0.18 }) {
-  const s = `rgba(200,0,26,${alpha})`;
-  const f = `rgba(200,0,26,${alpha * 0.3})`;
-  return (
-    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="32" y="8" width="16" height="64" rx="8" fill={f} stroke={s} strokeWidth="2"/>
-      <rect x="8" y="32" width="64" height="16" rx="8" fill={f} stroke={s} strokeWidth="2"/>
-      <circle cx="40" cy="40" r="38" fill="none" stroke={s} strokeWidth="1.5" opacity="0.5"/>
-    </svg>
-  );
-}
+/* ── CTA Button ── */
+const CtaButton = ({ children, onClick, disabled }) => (
+  <button className="dna-cta" type="button" onClick={onClick} disabled={disabled}>
+    {children}
+  </button>
+);
 
-/* Heartbeat SVG doodle */
-function Heartbeat({ size = 100, alpha = 0.15 }) {
-  const s = `rgba(200,0,26,${alpha})`;
-  return (
-    <svg width={size} height={size * 0.6} viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 36 L30 36 L35 20 L45 52 L55 8 L65 44 L75 28 L90 36 L120 36" 
-            stroke={s} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="30" cy="36" r="2" fill={s}/>
-      <circle cx="90" cy="36" r="2" fill={s}/>
-    </svg>
-  );
-}
+/* ── Divider ── */
+const Divider = () => (
+  <div className="dna-divider">
+    <div className="dna-divider-line" />
+    <Stethoscope size={13} strokeWidth={1.5} />
+    <div className="dna-divider-line" />
+  </div>
+);
 
-/* Prescription Pad SVG doodle */
-function PrescriptionPad({ size = 70, alpha = 0.12 }) {
-  const s = `rgba(200,0,26,${alpha})`;
-  return (
-    <svg width={size} height={size * 1.2} viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="12" y="8" width="56" height="80" rx="4" fill="none" stroke={s} strokeWidth="2"/>
-      <line x1="20" y1="20" x2="60" y2="20" stroke={s} strokeWidth="1.5"/>
-      <line x1="20" y1="30" x2="50" y2="30" stroke={s} strokeWidth="1.5"/>
-      <line x1="20" y1="40" x2="55" y2="40" stroke={s} strokeWidth="1.5"/>
-      <path d="M20 50 Q30 48 40 50 T60 50" stroke={s} strokeWidth="1.5" fill="none"/>
-      <circle cx="25" cy="65" r="8" fill="none" stroke={s} strokeWidth="1.5"/>
-      <path d="M25 61 L25 69 M21 65 L29 65" stroke={s} strokeWidth="1.5"/>
-    </svg>
-  );
+/* ── Tab bar ── */
+const TabBar = ({ isLogin, onSwitch, dark }) => (
+  <div className={`dna-tabs ${dark ? "dna-tabs--dark" : "dna-tabs--light"}`}>
+    {[["Login", true], ["Register", false]].map(([label, forLogin]) => (
+      <button
+        key={label}
+        className={`dna-tab ${isLogin === forLogin ? "active" : ""}`}
+        onClick={() => onSwitch(forLogin)}
+        type="button"
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+);
 
-}
+/* ════════════════════════════════════════ */
+export default function DNAAuthPopup({ onClose }) {
+  const { login, register, forgotPassword, verifyOTP, resetPassword, setfromrequest } = useAuth();
+  const navigate = useNavigate();
 
-export default function DNALoginPage() {
-  const [showPwd, setShowPwd]   = useState(false);
-  const [remember, setRemember] = useState(false);
-  const [email, setEmail]       = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading]   = useState(false);
-  const [success, setSuccess]   = useState(false);
+  /* ── UI state ── */
+  const [isLogin,       setIsLogin]       = useState(true);
+  const [animating,     setAnimating]     = useState(false);
+  const [visible,       setVisible]       = useState(false);
+  const [isLoading,     setIsLoading]     = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => { setLoading(false); setSuccess(true); }, 1900);
+  /* ── Sub-view state ── */
+  // "main" | "forgot-email" | "forgot-otp" | "forgot-reset" | "payment"
+  const [subView, setSubView] = useState("main");
+
+  /* ── Login form ── */
+  const [loginData, setLoginData] = useState({ email: "", password: "" });
+  const [loginErrors, setLoginErrors] = useState({});
+
+  /* ── Register form ── */
+  const [regData, setRegData] = useState({
+    fullName: "", email: "", password: "", confirmPassword: "", phoneNo: "", designation: "",
+  });
+  const [regErrors, setRegErrors] = useState({});
+
+  /* ── Forgot password ── */
+  const [forgotEmail,  setForgotEmail]  = useState("");
+  const [otpValue,     setOtpValue]     = useState("");
+  const [otpError,     setOtpError]     = useState("");
+  const [newPass,      setNewPass]      = useState({ newPassword: "", confirmPassword: "" });
+  const [newPassErrors, setNewPassErrors] = useState({});
+
+  useEffect(() => { setTimeout(() => setVisible(true), 60); }, []);
+
+  /* ── Tab switch ── */
+  const switchTab = (toLogin) => {
+    if (toLogin === isLogin) return;
+    setAnimating(true);
+    setTimeout(() => {
+      setIsLogin(toLogin);
+      setSubView("main");
+      setLoginErrors({});
+      setRegErrors({});
+      setAnimating(false);
+    }, 280);
   };
 
+  /* ── Login handlers ── */
+  const handleLoginChange = (e) => {
+    const { name, value } = e.target;
+    setLoginData(p => ({ ...p, [name]: value }));
+    if (loginErrors[name]) setLoginErrors(p => ({ ...p, [name]: "" }));
+  };
+
+  const validateLogin = () => {
+    const errors = {};
+    if (!loginData.email.trim()) errors.email = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(loginData.email)) errors.email = "Email is invalid";
+    if (!loginData.password) errors.password = "Password is required";
+    setLoginErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleLoginSubmit = async () => {
+    if (!validateLogin()) return;
+    setIsLoading(true);
+    try {
+      await login(loginData, "login");
+      navigate("/dashboard");
+    } catch {
+      setLoginErrors({ general: "Invalid email or password. Please check your credentials." });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  /* ── Register handlers ── */
+  const handleRegChange = (e) => {
+    const { name, value } = e.target;
+    setRegData(p => ({ ...p, [name]: value }));
+    if (regErrors[name]) setRegErrors(p => ({ ...p, [name]: "" }));
+  };
+
+  const validateRegister = () => {
+    const errors = {};
+    if (!regData.fullName.trim())       errors.fullName    = "Full Name is required";
+    if (!regData.email.trim())          errors.email       = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(regData.email)) errors.email = "Email is invalid";
+    if (!regData.password)              errors.password    = "Password is required";
+    else if (regData.password.length < 8) errors.password  = "Password must be at least 8 characters";
+    if (!regData.confirmPassword)       errors.confirmPassword = "Please confirm your password";
+    else if (regData.password !== regData.confirmPassword) errors.confirmPassword = "Passwords do not match";
+    if (!regData.phoneNo.trim())        errors.phoneNo     = "Phone number is required";
+    else if (!/^\d{10}$/.test(regData.phoneNo.replace(/\s/g, ""))) errors.phoneNo = "Phone number must be 10 digits";
+    if (!regData.designation.trim())    errors.designation = "Designation is required";
+    setRegErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleRegisterSubmit = async () => {
+    if (!validateRegister()) return;
+    setIsLoading(true);
+    try {
+      await register(regData);
+      setSubView("payment");
+    } catch (error) {
+      console.error("Registration failed:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  /* ── Forgot password handlers ── */
+  const handleForgotSubmit = async () => {
+    if (!forgotEmail.trim() || !/\S+@\S+\.\S+/.test(forgotEmail)) return;
+    try {
+      await forgotPassword({ email: forgotEmail });
+      setSubView("forgot-otp");
+    } catch {}
+  };
+
+  const handleOtpSubmit = async () => {
+    if (!/^\d{6}$/.test(otpValue)) { setOtpError("OTP must be 6 digits"); return; }
+    try {
+      await verifyOTP({ email: forgotEmail, otp: otpValue });
+      setSubView("forgot-reset");
+    } catch {}
+  };
+
+  const handleResetSubmit = async () => {
+    const errors = {};
+    if (!newPass.newPassword || newPass.newPassword.length < 6) errors.newPassword = "Min. 6 characters";
+    if (newPass.newPassword !== newPass.confirmPassword) errors.confirmPassword = "Passwords do not match";
+    setNewPassErrors(errors);
+    if (Object.keys(errors).length) return;
+    try {
+      await resetPassword({ email: forgotEmail, newPassword: newPass.newPassword });
+      resetForgotFlow();
+    } catch {}
+  };
+
+  const resetForgotFlow = () => {
+    setForgotEmail(""); setOtpValue(""); setOtpError("");
+    setNewPass({ newPassword: "", confirmPassword: "" }); setNewPassErrors({});
+    setSubView("main");
+  };
+
+  /* ── Payment popup close ── */
+  const handlePaymentClose = () => {
+    setfromrequest(null);
+    setSubView("main");
+    if (onClose) onClose();
+  };
+
+  /* ── Close entire popup ── */
+  const handleClose = () => {
+    if (onClose) onClose();
+    else window.location.href = "https://dev.dna.mba/";
+  };
+
+  /* ── Payment popup (replaces entire card) ── */
+  if (subView === "payment") {
+    return <PaymentPopup onClose={handlePaymentClose} switchTab={switchTab} subView={subView} setSubView={setSubView}/>;
+  }
+
+
+
+  const isForgot = subView.startsWith("forgot");
+
+  function onKeyDownHandle(e){
+    // e.preventDefault();
+    if(e.keyCode===13){
+
+      isLogin?handleLoginSubmit():handleRegisterSubmit();
+    }
+  }
+
   return (
-    <div className="dna-page">
+    <div className={`dna-overlay ${visible ? "visible" : ""}`} onKeyDown={onKeyDownHandle}>
+      <div className={`dna-card ${visible ? "visible" : ""}`}>
 
-      {/* ══════════ LEFT PANEL ══════════ */}
-      <div className="dna-left">
-        {/* Background decorations */}
-        <div className="deco-c1" />
-        <div className="deco-c2" />
-        <div className="deco-c3" />
-
-        {/* Medical Doodle Decorations */}
-        <div className="medical-doodles">
-          <div className="doodle stethoscope-doodle">
-            <Stethoscope size={70} alpha={0.8} />
-          </div>
-          <div className="doodle medical-cross-doodle">
-            <MedicalCross size={55} alpha={0.75} />
-          </div>
-          <div className="doodle heartbeat-doodle">
-            <Heartbeat size={90} alpha={0.7} />
-          </div>
-          <div className="doodle prescription-doodle">
-            <PrescriptionPad size={60} alpha={0.65} />
-          </div>
-        </div>
-
-        {/* ── BRAND ── */}
-        <div className="brand-header">
-          <div className="brand-badge">
-            <span className="badge-dna">DNA</span>
-            <span className="badge-sub">DOCTORS{"\n"}NETWORK</span>
-          </div>
-          <div className="brand-info">
-            <div className="brand-name">Doctors Alliance Network</div>
-            <div className="brand-tag">Transforming Healthcare Collaboration</div>
-          </div>
-        </div>
-
-        {/* ── HERO ── */}
-        <div className="hero-section">
-          {/* Pill */}
-        
-
-          {/* Heading */}
-          <div className="hero-heading">
-            <span className="h-solid">Doctors.</span>
-            <span className="h-italic">Alliance.</span>
-            <span className="h-outline">Network.</span>
-          </div>
-
-          {/* Description */}
-          <p className="hero-desc">
-            Access your doctor network and connect with healthcare professionals worldwide
-          </p>
-
-         
-        </div>
-
-      </div>
-
-      {/* ══════════ RIGHT PANEL ══════════ */}
-      <div className="dna-right">
-        <div className="right-blob" />
-        <div className="right-accent" />
-        <div className="right-accent2" />
-
-        <div className="form-card">
-          <div className="card-topbar" />
-
-          
-
-          <h2 className="card-title">
-            Welcome <em>back,</em><br />Doctor.
-          </h2>
-          <p className="card-sub">Sign in to your DNA practitioner dashboard</p>
-
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="field">
-              <label className="field-label">Email Address</label>
-              <div className="input-group">
-                <div className="input-icon-box">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/>
-                  </svg>
-                </div>
-                <input type="email" placeholder="doctor@dnanetwork.org"
-                  value={email} onChange={e => setEmail(e.target.value)} autoComplete="email"/>
-              </div>
+        {/* ══ LEFT RED PANEL ══ */}
+        <div className="dna-left">
+          <MedicalBg />
+          <div className="dna-logo">
+            <div className="dna-logo-box">
+              <span className="dna-logo-abbr">DNA</span>
+              <span className="dna-logo-sub">DOCTORS<br />NETWORK</span>
             </div>
+            <div className="dna-logo-text">
+              <h3>Doctors Alliance Network</h3>
+              <p>Transforming Healthcare Collaboration</p>
+            </div>
+          </div>
 
-            <div className="field">
-              <label className="field-label">Password</label>
-              <div className="input-group">
-                <div className="input-icon-box">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>
-                  </svg>
+          <div className="dna-hero-login">
+            <p className="dna-hero-login-line dna-hero-login-line--solid">Doctors</p>
+            <p className="dna-hero-login-line dna-hero-login-line--outline">Network</p>
+            <p className="dna-hero-login-line dna-hero-login-line--italic">Alliance</p>
+            <p className="dna-hero-login-desc">
+              Access your doctor network and connect with healthcare professionals worldwide
+            </p>
+            <div className="dna-features">
+              {[
+                [Activity,      "Live Dashboard"],
+                [ClipboardPlus, "Share Knowledge"],
+              ].map(([Icon, text]) => (
+                <div className="dna-feature-item" key={text}>
+                  <Icon size={13} strokeWidth={1.8} />
+                  <span>{text}</span>
                 </div>
-                <input type={showPwd ? "text" : "password"} placeholder="Enter your password"
-                  value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password"/>
-                <button type="button" className="eye-btn" onClick={() => setShowPwd(!showPwd)}>
-                  {showPwd ? (
-                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
-                      <line x1="1" y1="1" x2="23" y2="23"/>
-                    </svg>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ══ RIGHT WHITE PANEL ══ */}
+        <div className="dna-right">
+          <div className="dna-top-bar" />
+
+          <button className="border-none! absolute!  right-4 top-3" type="button" aria-label="Close" onClick={handleClose}>
+            <IoMdCloseCircle className="text-[red]! h-7! w-7! "/>
+          </button>
+
+          {/* Mobile tab strip — hide on forgot views */}
+          {!isForgot && (
+            <div className="dna-mobile-tabs">
+              <TabBar isLogin={isLogin} onSwitch={switchTab} dark={false} />
+            </div>
+          )}
+
+          {/* Animated form area */}
+          <div className={`dna-form-area ${animating ? "animating" : ""}`}>
+
+            {/* ══ FORGOT: EMAIL ══ */}
+            {subView === "forgot-email" && (
+              <div className="dna-forgot-panel">
+                <div className="dna-forgot-icon"><Lock size={22} strokeWidth={1.6} /></div>
+                <div>
+                  <h2>Reset <em>Password</em></h2>
+                  <p>Enter your registered email and we'll send an OTP.</p>
+                </div>
+                <Divider />
+                <div className="dna-field">
+                  <label>Email Address</label>
+                  <div className="dna-input-wrap">
+                    <span className="dna-input-icon"><Mail size={14} strokeWidth={1.8} /></span>
+                    <input
+                      type="email"
+                      placeholder="your@registered.email"
+                      value={forgotEmail}
+                      onChange={e => setForgotEmail(e.target.value)}
+                      className="dna-input"
+                    />
+                  </div>
+                </div>
+                <CtaButton onClick={handleForgotSubmit}>
+                  Send OTP <ArrowRight size={16} strokeWidth={2.2} />
+                </CtaButton>
+                <p className="dna-switch-row">
+                      <button className="dna-switch-btn" type="button" onClick={resetForgotFlow}>
+                          Back to Login                     
+                      </button>
+                </p>
+                
+              </div>
+            )}
+
+            {/* ══ FORGOT: OTP ══ */}
+            {subView === "forgot-otp" && (
+              <div className="dna-forgot-panel">
+                <div className="dna-forgot-icon"><Lock size={22} strokeWidth={1.6} /></div>
+                <div>
+                  <h2>Verify <em>OTP</em></h2>
+                  <p>Enter the 6-digit OTP sent to your email.</p>
+                </div>
+                <Divider />
+                <div className="dna-field">
+                  <label>Enter OTP</label>
+                  <div className="dna-input-wrap">
+                    <span className="dna-input-icon"><Lock size={14} strokeWidth={1.8} /></span>
+                    <input
+                      type="text"
+                      placeholder="6-digit OTP"
+                      value={otpValue}
+                      maxLength={6}
+                      onChange={e => { setOtpValue(e.target.value); setOtpError(""); }}
+                      className={`dna-input ${otpError ? "dna-input--error" : ""}`}
+                    />
+                  </div>
+                  {otpError && <span className="dna-error-msg">{otpError}</span>}
+                </div>
+                <CtaButton onClick={handleOtpSubmit}>
+                  Verify OTP <ArrowRight size={16} strokeWidth={2.2} />
+                </CtaButton>
+                <p className="dna-switch-row">
+                      <button className="dna-switch-btn" type="button" onClick={resetForgotFlow}>
+                          Back to Login                     
+                       </button>
+                </p>
+              </div>
+            )}
+
+            {/* ══ FORGOT: RESET PASSWORD ══ */}
+            {subView === "forgot-reset" && (
+              <div className="dna-forgot-panel">
+                <div className="dna-forgot-icon"><Lock size={22} strokeWidth={1.6} /></div>
+                <div>
+                  <h2>New <em>Password</em></h2>
+                  <p>Create your new password below.</p>
+                </div>
+                <Divider />
+                <PasswordField
+                  label="New Password"
+                  placeholder="Min. 6 characters"
+                  name="newPassword"
+                  value={newPass.newPassword}
+                  onChange={e => setNewPass(p => ({ ...p, newPassword: e.target.value }))}
+                  error={newPassErrors.newPassword}
+                />
+                <PasswordField
+                  label="Confirm Password"
+                  placeholder="Re-enter new password"
+                  name="confirmPassword"
+                  value={newPass.confirmPassword}
+                  onChange={e => setNewPass(p => ({ ...p, confirmPassword: e.target.value }))}
+                  error={newPassErrors.confirmPassword}
+                />
+                <CtaButton onClick={handleResetSubmit}>
+                  Reset Password <ArrowRight size={16} strokeWidth={2.2} />
+                </CtaButton>
+               <p className="dna-switch-row">
+                      <button className="dna-switch-btn" type="button" onClick={resetForgotFlow}>
+                          Back to Login                     
+                       </button>
+                </p>
+              </div>
+            )}
+
+            {/* ══ MAIN: LOGIN / REGISTER ══ */}
+            {subView === "main" && (
+              <>
+                <div className="dna-heading">
+                  {isLogin ? (
+                    <>
+                      <h2>Welcome <em>back,</em></h2>
+                      <h2>Doctor.</h2>
+                      <p>Sign in to your DNA practitioner dashboard</p>
+                    </>
                   ) : (
-                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                    </svg>
+                    <>
+                      <h2 className="register-title">Join the <em>Alliance.</em></h2>
+                      <p>Register your practitioner account today</p>
+                    </>
                   )}
-                </button>
-              </div>
-            </div>
+                </div>
 
-            <div className="form-row">
-              
-              <a href="#" className="link-red text-red-500">Forgot password?</a>
-            </div>
+                <Divider />
 
-            <button type="submit"
-              className={`btn-primary${success ? " btn-success" : ""}`}
-              disabled={loading || success}>
-              {success ? (
-                <><span>Access Granted</span><span className="btn-icon">✓</span></>
-              ) : loading ? (
-                <><span>Verifying...</span><span className="btn-spin btn-icon">⟳</span></>
-              ) : (
-                <><span>Sign In to Portal</span><span className="btn-icon">→</span></>
-              )}
-            </button>
-          </form>
+                {/* ── LOGIN FIELDS ── */}
+                {isLogin ? (
+                  <div className="dna-fields">
+                    {loginErrors.general && (
+                      <div className="dna-general-error">{loginErrors.general}</div>
+                    )}
+
+                    <InputField
+                      label="Email Address"
+                      icon={Mail}
+                      type="email"
+                      placeholder="doctor@dnanetwork.org"
+                      name="email"
+                      value={loginData.email}
+                      onChange={handleLoginChange}
+                      error={loginErrors.email}
+                    />
+                    <PasswordField
+                      label="Password"
+                      placeholder="Enter your password"
+                      name="password"
+                      value={loginData.password}
+                      onChange={handleLoginChange}
+                      error={loginErrors.password}
+                    />
+
+                    <button
+                      className="dna-forgot-link"
+                      type="button"
+                      onClick={() => setSubView("forgot-email")}
+                    >
+                      Forgot password?
+                    </button>
+
+                    <CtaButton onClick={handleLoginSubmit} disabled={isLoading}>
+                      {isLoading ? "Signing in…" : <>Sign In to Portal <ArrowRight size={16} strokeWidth={2.2} /></>}
+                    </CtaButton>
+
+                    <p className="dna-switch-row">
+                      New to Doctors Alliance?{" "}
+                      <button className="dna-switch-btn" type="button" onClick={() => switchTab(false)}>
+                        Register Here
+                      </button>
+                    </p>
+                  </div>
+
+                ) : (
+                  /* ── REGISTER FIELDS ── */
+                  <div className="dna-fields dna-fields--register">
+                    <div className="dna-grid-2">
+                      <InputField
+                        label="Full Name"   icon={User}        placeholder="Dr. Full Name"
+                        name="fullName"     value={regData.fullName}  onChange={handleRegChange} error={regErrors.fullName}
+                      />
+                      <InputField
+                        label="Designation" icon={Stethoscope} placeholder="e.g. Cardiologist"
+                        name="designation"  value={regData.designation} onChange={handleRegChange} error={regErrors.designation}
+                      />
+                    </div>
+
+                    <InputField
+                      label="Email Address" icon={Mail}  type="email" placeholder="your@email.com"
+                      name="email"          value={regData.email}   onChange={handleRegChange} error={regErrors.email}
+                    />
+                    <InputField
+                      label="Phone Number"  icon={Phone} type="tel"   placeholder="10-digit number"
+                      name="phoneNo"        value={regData.phoneNo} onChange={handleRegChange} error={regErrors.phoneNo}
+                    />
+
+                    <div className="dna-grid-2">
+                      <PasswordField
+                        label="Password"         placeholder="Min. 8 chars"
+                        name="password"          value={regData.password}        onChange={handleRegChange} error={regErrors.password}
+                      />
+                      <PasswordField
+                        label="Confirm Password" placeholder="Re-enter"
+                        name="confirmPassword"   value={regData.confirmPassword} onChange={handleRegChange} error={regErrors.confirmPassword}
+                      />
+                    </div>
+
+                    {/* "Already registered? Open Payment" shortcut */}
+                    
+
+                    <CtaButton onClick={handleRegisterSubmit} disabled={isLoading}>
+                      {isLoading ? "Registering…" : <>Create Account <ArrowRight size={16} strokeWidth={2.2} /></>}
+                    </CtaButton>
+
+                    <p className="dna-switch-row">
+                      Already registered?{" "}
+                      <button className="dna-switch-btn" type="button" onClick={() => switchTab(true)}>
+                        Sign In
+                      </button>
+                    </p>
+
+                    <p className="dna-switch-row" style={{ marginBottom: 0 }}>
+                      Payment Pending?{" "}
+                      <button
+                        className="dna-switch-btn"
+                        type="button"
+                        onClick={() => { setfromrequest(true); setSubView("payment"); }}
+                      >
+                        Open Payment
+                      </button>
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
+
       </div>
     </div>
   );

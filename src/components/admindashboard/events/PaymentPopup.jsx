@@ -4,7 +4,7 @@ import "./PaymentPopup.css";
 import { useAuth } from "../../../context/AuthContext";
 
 /* ─── Email Input Panel ─── */
-function EmailPanel({ onNext, email, setEmail }) {
+function EmailPanel({ onNext, email, setEmail ,switchTab,setSubView}) {
   const { setAuthUser } = useAuth();
   const { data: userDetails, isLoading, error, refetch } = useGetUserDetails(email);
   
@@ -73,6 +73,18 @@ function EmailPanel({ onNext, email, setEmail }) {
         <span className="shimmer" />
         {isLoading ? 'Loading...' : canProceedToPayment ? 'Proceed to Payment →' : 'Next →'}
       </button>
+      <p className="dna-switch-row mt-4!">
+        New to Doctors Alliance?{" "}
+        <button className="dna-switch-btn" type="button" onClick={() => setSubView("main")}>
+          Register Here
+        </button>
+      </p>
+       <p className="dna-switch-row mt-2!">
+          Already registered?{" "}
+          <button className="dna-switch-btn" type="button" onClick={() => switchTab(true)}>
+            Sign In
+          </button>
+      </p>
       </div>
     </div>
   );
@@ -238,7 +250,7 @@ function WaitPanel() {
 }
 
 /* ─── Main Popup ─── */
-function PaymentPopup({ onClose }) {
+function PaymentPopup({ onClose ,switchTab,setSubView}) {
   const [submitted, setSubmitted] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const [email, setEmail] = useState("");
@@ -282,7 +294,13 @@ function PaymentPopup({ onClose }) {
         <button className="close-btn" onClick={onClose} aria-label="Close">✕</button>
         <div className={`popup-slides ${submitted ? "slide-right" : ""}`}>
           {showEmail && fromrequest === true ? (
-            <EmailPanel onNext={handleEmailNext} email={email} setEmail={setEmail} />
+            <EmailPanel 
+            onNext={handleEmailNext} 
+            email={email} 
+            setEmail={setEmail} 
+            switchTab={switchTab}
+            setSubView={setSubView}
+            />
           ) : (
             <PaymentPanel onSubmit={handleSubmit} />
           )}
