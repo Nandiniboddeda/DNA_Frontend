@@ -147,7 +147,7 @@ export const EventsPage = ({ hideHeader = false, searchQuery = '', selectedFilte
   // }
 
   return (
-    <div className="events-container">
+    <div className="events-det-container">
       {/* {!hideHeader && (
         <button 
         onClick={()=>navigate(-1)}
