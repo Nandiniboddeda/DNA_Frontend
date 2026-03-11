@@ -120,10 +120,11 @@
 
 /* Main Content */
 .event-detail-content {
-  display: grid;
-  grid-template-columns: 1fr 350px;
+  display: flex;
+  /* grid-template-columns: 1fr 350px; */
   gap: 30px;
-  max-width: 1400px;
+  /* max-width: 1400px; */
+  width: 100% !important;
   margin: -50px auto 0;
   padding: 0 20px 40px;
   position: relative;

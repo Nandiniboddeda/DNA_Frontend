@@ -22,14 +22,6 @@
   --gradient-text: linear-gradient(135deg, var(--primary-red), var(--primary-dark));
 }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  line-height: 1.6;
-  color: var(--text-primary);
-  background: var(--bg-white);
-  overflow-x: hidden;
-}
-
 /* ===== ARTICLE PAGE LAYOUT ===== */
 .article-page {
   min-height: 100vh;

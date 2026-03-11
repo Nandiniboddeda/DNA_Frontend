@@ -12,7 +12,7 @@
 
     .dashboard-main {
     margin-left: 20vw;
-    margin-top: 80px;
+    padding-top: 80px;
     width: 80vw;
     display: flex;
     flex-direction: column;
