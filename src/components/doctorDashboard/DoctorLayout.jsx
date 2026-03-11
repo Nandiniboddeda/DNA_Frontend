@@ -50,15 +50,15 @@ export function DoctorLayout(){
 
     return(
        
-        <div className="dashboard-container">
+        <div className="doc-dashboard-container">
 
 
             {/* Sidebar Navigation */}
                   {windowSize?.width>786?<div className={`dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
-                    <div className="dashboard-sidebar-header">
-                      <div className="dashboard-logo-container">
+                    <div className="doc-dashboard-sidebar-header">
+                      <div className="doc-dashboard-logo-container">
                         <DNALogo size={42} />
-                        <span className="dashboard-logo-text">Doctors Network Alliance</span>
+                        <span className="doc-dashboard-logo-text">Doctors Network Alliance</span>
                       </div>
                     </div>
                     <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
@@ -74,10 +74,10 @@ export function DoctorLayout(){
 
             
             {/* Main Content Area */}
-            <div className="dashboard-main">
+            <div className="doc-dashboard-main">
                 {/* Top Header */}
                 <DoctorHeader toggleMobileMenu={toggleMobileMenu} isMobileMenuOpen={isMobileMenuOpen}/>
-                <main className="dashboard-content">
+                <main className="doc-dashboard-content">
                     <Outlet />
                 </main>
 
