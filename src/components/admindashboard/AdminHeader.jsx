@@ -1,18 +1,23 @@
 import { useState } from "react";
 import "./AdminHeader.css"
+import { useNavigate } from "react-router-dom";
+import { useSignOut } from "../../api/hooks";
 
 export function AdminHeader({activeSection}){
 
     // const [activeSection, setActiveSection] = useState('dashboard');
 const [profileClicked, setProfileClicked] = useState(false);
     const [showLogout, setShowLogout] = useState(false);
+    const navigate=useNavigate()
+    const{mutate:signOut}=useSignOut();
 
     
 
     const handleLogout = () => {
         const confirmLogout = window.confirm('Are you sure you want to logout?');
         if (confirmLogout) {
-            window.location.href = '/admin/login';
+            signOut();
+            navigate('/admin/login');
         }
     };
 

@@ -14,11 +14,11 @@ const useUserHook = () => {
          setLoading(true);
          setError(null);
          
-         const token = localStorage.getItem("token");
+        //  const token = localStorage.getItem("token");
 
          const response = await axiosInstance.get(`/api/userscount`, {
             headers: {
-                Authorization: `Bearer ${token}`
+                // Authorization: `Bearer ${token}`
             }
          })
          console.log("response all users data :-", response.data)
