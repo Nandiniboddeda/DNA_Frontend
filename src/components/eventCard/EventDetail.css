@@ -524,6 +524,7 @@
     order: -1;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     display: grid;
+    width: 100%;
   }
   
   .event-title {
