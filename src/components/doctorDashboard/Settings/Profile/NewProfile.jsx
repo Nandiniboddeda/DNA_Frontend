@@ -319,12 +319,12 @@ const openPopup = (items, index) => {
 };
 
     return(
-        <div className={`profile-main-container ${className}`} ref={scrollContainerRef}>
-          <Helmet>
-        <title>{profileData.fullName}'s Profile</title>
-        <meta property="og:title" content={profileData.fullName} />
-        <meta property="og:image" content={profileData.profileImage} />
-      </Helmet>
+    <div className={`profile-main-container ${className}`} ref={scrollContainerRef}>
+        <Helmet>
+          <title>{profileData.fullName}'s Profile</title>
+          <meta property="og:title" content={profileData.fullName} />
+          <meta property="og:image" content={profileData.profileImage} />
+        </Helmet>
             {windowSize.width<786&&!sharedUser&&
               <div className="fixed bottom-[12vh] right-[10px] flex items-center justify-end gap-1 w-full z-[99999]">
                 {fromNetwork?
@@ -350,7 +350,7 @@ const openPopup = (items, index) => {
             isLiked={isLiked}
             />
             }
-            <div className="profile-background"></div>
+          <div className="profile-background"></div>
             <section id="personal-info" className="profile-hero sub-container">
                 <div className="profile-img">
                     <img src={profileData.profileImage}></img>
@@ -380,19 +380,19 @@ const openPopup = (items, index) => {
                 
                     <div className="profile-details w-[30%] text-nowrap text-center">
                         <p className="new-profile-name">Dr {profileData?.fullName}</p>
-                        <p className="-mt-[7px]! text-taupe-500">{profileData?.designation}</p>
+                        <p className=" text-taupe-500">{profileData?.designation}</p>
                     </div>
                     <div className="w-[65%] md:w-[70%] md:flex-row md:text-center pl-4! py-2! flex-col gap-3 border rounded-bl-md border-t-0 border-r-0 text-md md:text-lg" >
                         {/* <h3 className="text-[17px]! mb-2!">Contact Details</h3> */}
                         <div className=" gap-3 text-sm md:flex md:justify-around">
                             <a href={`mailto:${profileData?.email}?body="Hi ${profileData?.fullName} I Got your contact from DNA\n"`}><div className="flex gap-2 items-center">
                               <MdEmail className="md:h-7 md:w-7" />
-                              <p>{profileData?.email}</p>
+                              <p className="w-[90%] text-ellipsis! overflow-hidden!">{profileData?.email}</p>
                             </div>
                             </a>
                             <div className="flex gap-2 items-center">
                               <MdPhone className="md:h-7 md:w-7" />
-                              <p>{profileData?.phone}</p>
+                              <p className="w-[90%] text-ellipsis! overflow-hidden!">{profileData?.phone}</p>
                             </div>
                         </div>
                         
@@ -487,7 +487,7 @@ const openPopup = (items, index) => {
                   {/* <p>{profileData}</p> */}
               </section>
           </div>
-            <section id="achievements"  className="profile-achievements mt-18! w-full! sub-container">
+            <section id="achievements"  className="profile-achievements w-full! sub-container">
                 <div className="profile-sub-headings">
                     <h3>Achievements</h3>
                 </div>

@@ -626,17 +626,17 @@ const handleSubmit = async (e) => {
 
 
   return (
-    <div className="profile-page-wrapper">
+    <div className="doc-edit-page-wrapper">
       {onBack && (
-        <button className="profile-back-btn" onClick={onBack}>
+        <button className="doc-edit-back-btn" onClick={onBack}>
           <ArrowLeft size={20} />
           Back
         </button>
       )}
       {/* Profile Page Sidebar */}
-      {windowSize.width>768&&<aside className="profile-page-sidebar" ref={sidebarRef}>
-        <nav className="profile-page-nav">
-          <h3 className="profile-page-nav-title">Profile Sections</h3>
+      {windowSize.width>768&&<aside className="doc-edit-page-sidebar" ref={sidebarRef}>
+        <nav className="doc-edit-page-nav">
+          <h3 className="doc-edit-page-nav-title">Profile Sections</h3>
           {profileSections.map((section) => {
             const Icon = section.icon;
             return (
@@ -664,12 +664,12 @@ const handleSubmit = async (e) => {
 
 
       {/* Main Content Area */}
-      <div className="profile-main-area">
+      <div className="doc-edit-main-area">
         {/* Top Right View Profile Button */}
-        <div className="profile-page-top-right">
+        <div className="doc-edit-page-top-right">
           <Link to="/profile">
             <button 
-              className="profile-page-view-btn"
+              className="doc-edit-page-view-btn"
               onClick={() => onMenuClick('Settings > View Profile')}
             >
               <Eye size={16} />
@@ -679,13 +679,13 @@ const handleSubmit = async (e) => {
         </div>
 
         {/* Original Profile Content */}
-        <div className="profile-container">
+        <div className="doc-edit-container">
 
-      <div className="profile-header">
+      <div className="doc-edit-header">
 
-        <h1 className="profile-title">Doctor Profile</h1>
+        <h1 className="doc-edit-title">Doctor Profile</h1>
 
-        <p className="profile-subtitle">Manage your professional information</p>
+        <p className="doc-edit-subtitle">Manage your professional information</p>
 
       </div>
 
@@ -693,17 +693,17 @@ const handleSubmit = async (e) => {
 
       <div className="card profile-header-section">
 
-        <div className="profile-edit-image-container">
+        <div className="doc-edit-edit-image-container">
 
-          <div className="profile-edit-image-wrapper">
+          <div className="doc-edit-edit-image-wrapper">
 
             {profileData.profileImage ? (
 
-              <img src={profileData.profileImage} alt="Profile" className="profile-edit-image" />
+              <img src={profileData.profileImage} alt="Profile" className="doc-edit-edit-image" />
 
             ) : (
 
-              <div className="profile-edit-image-placeholder">
+              <div className="doc-edit-edit-image-placeholder">
 
                 <User size={48} />
 
@@ -713,7 +713,7 @@ const handleSubmit = async (e) => {
 
             <button
 
-              className="profile-edit-image-upload-btn"
+              className="doc-edit-edit-image-upload-btn"
 
               onClick={() => setProfilePhoto(true)}
 
@@ -741,7 +741,7 @@ const handleSubmit = async (e) => {
 
         </div>
 
-        <div className="profile-info">
+        <div className="doc-edit-info">
 
           <h2 className="doctor-name">{profileData.fullName || 'Dr. John Doe'}</h2>
 
