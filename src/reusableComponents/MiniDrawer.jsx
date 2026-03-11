@@ -18,11 +18,11 @@ const DrawerStyled = styled(Drawer)(({isSharedUser}) => ({
   "& .MuiDrawer-paper": {
     width: drawerWidth,
     position: "fixed",
-    top: "100px",
+    top: "15vh",
     left: isSharedUser?"0vw":"20vw",
-    height: "calc(100vh - 100px)",
-    display: "flex",               // 👈 important
-    flexDirection: "column",       // 👈 important
+    height: "85vh",
+    display: "flex",        
+    flexDirection: "column",
     overflowX: "hidden",
     boxSizing: "border-box",
     borderRight: "1px solid rgba(0,0,0,0.1)",
