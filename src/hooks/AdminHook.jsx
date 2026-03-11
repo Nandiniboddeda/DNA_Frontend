@@ -14,11 +14,11 @@ const useAdminUsers = () => {
             setLoading(true);
             setError(null);
 
-            const token = localStorage.getItem("token");
+            // const token = localStorage.getItem("token");
 
             const response = await axiosInstance.get(`/api/admin/users`, {
                 headers: {
-                    Authorization: `Bearer ${token}`,
+                    // Authorization: `Bearer ${token}`,
                 }
             })
             console.log("response all users data :-", response.data)

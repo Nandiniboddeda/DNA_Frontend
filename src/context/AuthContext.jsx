@@ -1,7 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import axiosInstance from '../axiosInstance';
-import { useLogin, useUpdateProfile } from '../api/hooks';
+import { useLogin, useSignOut, useUpdateProfile } from '../api/hooks';
 
 
 const AuthContext = createContext();
@@ -28,7 +28,8 @@ export const AuthProvider = ({ children }) => {
   const[homePageData,setHomePageData]=useState(null)
   const[isHomePageLoading,setIsHomePageLoading]=useState(false)
 
-
+  
+  const{mutate:signOut,isSuccess}=useSignOut()
 
   const loginMutation = useLogin(setUser, setToken, setAuthUser);
   const login = async (credentials) => {
@@ -38,7 +39,7 @@ export const AuthProvider = ({ children }) => {
   // Check for existing user data in localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
-    const storedToken = localStorage.getItem('token');
+    // const storedToken = localStorage.getItem('token');
 
     if (storedUser) {
       const parsedUser = JSON.parse(storedUser);
@@ -46,12 +47,12 @@ export const AuthProvider = ({ children }) => {
       setAuthUser(parsedUser);
     }
 
-    if (storedToken) {
-      setToken(storedToken);
-      axiosInstance.defaults.headers.common["Authorization"] =
-        `Bearer ${storedToken}`;
+    // if (storedToken) {
+    //   setToken(storedToken);
+    //   axiosInstance.defaults.headers.common["Authorization"] =
+    //     `Bearer ${storedToken}`;
 
-    }
+    // }
 
     setIsLoading(false);
   }, []);
@@ -59,12 +60,12 @@ export const AuthProvider = ({ children }) => {
   //Check if user is authenticated and if so , set the user data
   const checkAuth = async () => {
     try {
-      const token = localStorage.getItem("token");
+      // const token = localStorage.getItem("token");
       if (!token) return;
 
       const { data } = await axiosInstance.get("/api/auth/check", {
         headers: {
-          Authorization: `Bearer ${token}`
+          // Authorization: `Bearer ${token}`
         }
       });
 
@@ -188,17 +189,19 @@ export const AuthProvider = ({ children }) => {
 
   //logout 
   const logout = () => {
+    
+    signOut();
+    // ot.toast('', 'Logged out Successfull', { variant: 'success' ,placement: 'top-left '})       
+
+  };
+  if(isSuccess){
     setUser(null);
     setAuthUser(null);
     setToken(null);
     localStorage.removeItem('user');
-    localStorage.removeItem("token");
-    axiosInstance.defaults.headers.common["Authorization"] = null;
     toast.success("Logged out successfully.");
-    // ot.toast('', 'Logged out Successfull', { variant: 'success' ,placement: 'top-left '})       
-
-  };
-
+    window.location.href = "https://dev.dna.mba/";
+    }
   //forgetpassword
   const forgotPassword = async (data)=>{
     try {

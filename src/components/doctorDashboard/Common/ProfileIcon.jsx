@@ -24,7 +24,6 @@ const ProfileIcon = ({ onMenuClick }) => {
   const handleLogout = async() => {
     await logout();
     setIsOpen(false);
-    window.location.href = "https://dev.dna.mba/";
   };
 
   const handleEditProfile = () => {

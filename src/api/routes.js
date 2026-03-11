@@ -18,6 +18,19 @@ export async function adminLogin(loginData) {
     }
 }
 
+
+export async function signOut(){
+    try{
+        await axiosInstance.post("/api/auth/signOut")
+        
+        return;
+    }
+    catch(error){
+        console.log("Error in getHomePageData", error)
+        return error;
+    }
+}
+
 export async function getHomePageData() {
     try {
         const res = await axiosInstance.get("/api/admin/getHomePageData")
@@ -520,13 +533,13 @@ export async function userLogin(loginData) {
 //update profile with formdata
 export async function updateProfileApi(formData) {
     try {
-        const token = localStorage.getItem("token");
+        // const token = localStorage.getItem("token");
         const res = await axiosInstance.put(
             "/api/user/update-profile",
             formData,
             {
                 headers: {
-                    Authorization: `Bearer ${token}`,
+                    // Authorization: `Bearer ${token}`,
                     "Content-Type": "multipart/form-data",
                 },
             }

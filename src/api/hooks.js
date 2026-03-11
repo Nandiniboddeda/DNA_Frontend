@@ -35,6 +35,7 @@ import {
     updateProfileApi,
     getProfileDetails,
     likeViewProfile,
+    signOut,
 } from "./routes";
 import { toast } from "react-toastify";
 import axiosInstance from "../axiosInstance";
@@ -54,6 +55,22 @@ export function useAdminLogin() {
             console.log("Error in Admin Login", err)
             toast.error(err?.response?.data?.message)
         }
+    })
+}
+
+export function useSignOut(){
+    // const queryClient=useQueryClient();
+    return useMutation({
+        mutationFn:()=>signOut(),
+        onSuccess: (response) => {
+            // localStorage.setItem("token", response.token);
+            console.log("sign out response :- ", response);
+        },
+        onError: (err) => {
+            console.log("Error in sign out", err)
+            toast.error(err?.response?.data?.message)
+        }
+
     })
 }
 
