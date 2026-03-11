@@ -5,8 +5,16 @@
   position: relative;
 }
 
-.network-header {
+.network-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   margin-bottom: 32px;
+  gap: 24px;
+}
+
+.network-header {
+  margin-bottom: 0;
 }
 
 .network-title {
@@ -31,8 +39,9 @@
 
 .network-search {
   position: relative;
-  flex: 1;
-  max-width: 400px;
+  flex: 0 0 auto;
+  max-width: 320px;
+  width: 100%;
 }
 
 .network-search-icon {
@@ -622,13 +631,19 @@
     padding: 16px;
   }
   
-  .network-controls {
+  .network-header-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 16px;
   }
   
   .network-search {
     max-width: none;
+  }
+  
+  .network-controls {
+    flex-direction: column;
+    align-items: stretch;
   }
   
   /* .network-tabs {

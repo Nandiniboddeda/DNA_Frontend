@@ -352,43 +352,154 @@
     left: 16px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 1.1em;
-    color: #9ca3af;
-    z-index: 2;
+
+position: absolute;
+
+left: 16px;
+
+top: 50%;
+
+transform: translateY(-50%);
+
+font-size: 1.1em;
+
+color: #000000;
+
+z-index: 2;
+
 }
 
 .input-wrapper-login input {
-    width: 100%;
-    padding: 16px 16px 16px 48px;
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
-    font-size: 0.95em;
-    transition: all 0.3s ease;
-    background: #fafbfc;
-    font-weight: 500;
-    color: #000000;
+
+width: 100%;
+
+padding: 16px 16px 16px 48px;
+
+border: 2px solid #e5e7eb;
+
+border-radius: 12px;
+
+font-size: 0.95em;
+
+transition: all 0.3s ease;
+
+background: #fafbfc;
+
+font-weight: 500;
+
+color: #000000;
+
 }
 
 .input-wrapper-login input::placeholder {
-    color: #666666;
+
+color: #666666;
+
 }
 
 .input-wrapper-login input:focus {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
-    outline: none;
-    transform: translateY(-1px);
-    background: white;
+
+border-color: #dc2626;
+
+box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+
+outline: none;
+
+transform: translateY(-1px);
+
+background: white;
+
 }
 
 .input-wrapper-login input.error {
-    border-color: #dc2626;
-    background: #fef2f2;
+
+border-color: #dc2626;
+
+background: #fef2f2;
+
+}
+
+.input-email {
+
+position: relative;
+
+width: 403px;
+
+}
+
+.input-email .input-icon {
+
+position: absolute;
+
+left: 16px;
+
+top: 50%;
+
+transform: translateY(-50%);
+
+font-size: 1.1em;
+
+color: #000000;
+
+z-index: 2;
+
+}
+
+.input-email input {
+
+width: 100%;
+
+padding: 16px 16px 16px 48px;
+
+border: 2px solid #e5e7eb;
+
+border-radius: 12px;
+
+font-size: 0.95em;
+
+transition: all 0.3s ease;
+
+background: #fafbfc;
+
+font-weight: 500;
+
+color: #000000;
+
+box-sizing: border-box;
+
+}
+
+.input-email input::placeholder {
+
+color: #666666;
+
+}
+
+.input-email input:focus {
+
+border-color: #dc2626;
+
+box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+
+outline: none;
+
+transform: translateY(-1px);
+
+background: white;
+
+}
+
+.input-email input.error {
+
+border-color: #dc2626;
+
+background: #fef2f2;
+
 }
 
 .input-wrapper .input-icon {
 
-    position: absolute;
+position: absolute;
 
     left: 16px;
 
@@ -398,7 +509,7 @@
 
     font-size: 1.1em;
 
-    color: #9ca3af;
+    color: #000000;
 
     z-index: 2;
 
@@ -480,7 +591,7 @@
 
     font-size: 1.1em;
 
-    color: #9ca3af;
+    color: #000000;
 
     padding: 6px;
 
@@ -816,326 +927,6 @@
 
 
 
-/* Forgot Password Popup Styles */
-
-.forgot-password-overlay {
-
-    position: fixed;
-
-    top: 0;
-
-    left: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    background: rgba(0, 0, 0, 0.7);
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    z-index: 2100;
-
-    animation: fadeIn 0.3s ease;
-
-}
-
-
-
-.forgot-password-form {
-
-    background: white;
-
-    border-radius: 20px;
-
-    width: 90%;
-
-    max-width: 450px;
-
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
-
-    animation: slideUp 0.4s ease;
-
-    overflow: hidden;
-
-}
-
-
-
-.forgot-password-header {
-
-    background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
-
-    padding: 25px 30px;
-
-    border-bottom: 1px solid #e8eaed;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-}
-
-
-
-.forgot-password-header h2 {
-
-    margin: 0;
-
-    font-size: 1.5em;
-
-    color: #1a1a1a;
-
-    font-weight: 700;
-
-}
-
-
-
-.forgot-password-content {
-
-    padding: 40px 30px;
-
-    text-align: center;
-
-}
-
-
-
-.forgot-password-icon {
-
-    font-size: 3em;
-
-    margin-bottom: 20px;
-
-    opacity: 0.8;
-
-}
-
-
-
-.forgot-password-content h3 {
-
-    font-size: 1.4em;
-
-    color: #1a1a1a;
-
-    margin-bottom: 15px;
-
-    font-weight: 600;
-
-}
-
-
-
-.forgot-password-content p {
-
-    color: #6b7280;
-
-    font-size: 0.95em;
-
-    margin-bottom: 30px;
-
-    line-height: 1.5;
-
-}
-
-
-
-.forgot-password-form-inner {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 20px;
-
-}
-
-
-
-.forgot-input-group {
-
-    text-align: left;
-
-}
-
-
-
-.forgot-input-group label {
-
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: #374151;
-
-    font-weight: 600;
-
-    font-size: 0.95em;
-
-}
-
-
-
-.forgot-password-form-inner .input-wrapper {
-
-    position: relative;
-
-}
-
-
-
-.forgot-password-form-inner .input-icon {
-
-    position: absolute;
-
-    left: 15px;
-
-    top: 50%;
-
-    transform: translateY(-50%);
-
-    font-size: 1.1em;
-
-    color: #9ca3af;
-
-}
-
-
-
-.forgot-password-form-inner input {
-
-    width: 390px;
-
-    padding: 15px 15px 15px 45px;
-
-    border: 2px solid #e5e7eb;
-
-    border-radius: 12px;
-
-    font-size: 0.95em;
-
-    transition: all 0.3s ease;
-
-    background: #fafbfc;
-
-    font-weight: 500;
-
-    color: #000000;
-
-}
-
-
-
-.forgot-password-form-inner input::placeholder {
-
-    color: #666666;
-
-}
-
-
-
-.forgot-password-form-inner input:focus {
-
-    border-color: #dc2626;
-
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
-
-    outline: none;
-
-    transform: translateY(-1px);
-
-    background: white;
-
-}
-
-
-
-.reset-password-btn {
-
-    width: 100%;
-
-    padding: 16px;
-
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-
-    color: white;
-
-    border: none;
-
-    border-radius: 12px;
-
-    font-size: 1em;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: all 0.3s ease;
-
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-
-}
-
-
-
-.reset-password-btn:hover {
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
-
-}
-
-
-
-.back-to-login-btn {
-
-    width: 100%;
-
-    padding: 14px;
-
-    background: transparent;
-
-    color: #6b7280;
-
-    border: 2px solid #e5e7eb;
-
-    border-radius: 12px;
-
-    font-size: 0.9em;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: all 0.3s ease;
-
-    margin-top: 12px;
-
-}
-
-
-
-.back-to-login-btn:hover {
-
-    border-color: #dc2626;
-
-    color: #dc2626;
-
-    transform: translateY(-1px);
-
-}
-
-
-
 /* Animations */
 
 @keyframes fadeIn {
@@ -1256,6 +1047,11 @@
         width: 369px;
     }
 
+    .input-email {
+        position: relative;
+        width: 369px;
+    }
+
     .login-popup-title h2 {
 
         font-size: 1.1em;
@@ -1361,46 +1157,6 @@
 
 
 
-    /* Forgot password modal */
-
-    .forgot-password-form {
-
-        width: 90vw;
-
-        max-width: 350px;
-
-        border-radius: 16px;
-
-    }
-
-
-
-    .forgot-password-header {
-
-        padding: 15px 20px;
-
-    }
-
-
-
-    .forgot-password-content {
-
-        padding: 20px 20px;
-
-    }
-
-
-
-    .forgot-password-form-inner input {
-
-        width: 100%;
-
-        box-sizing: border-box;
-
-    }
-
-
-
     .login-options {
 
         flex-wrap: wrap;
@@ -1433,9 +1189,15 @@
 
     }
 
-
-
     .input-wrapper-login input {
+
+        font-size: 0.9em;
+
+        padding: 13px 40px 13px 42px;
+
+    }
+
+    .input-email input {
 
         font-size: 0.9em;
 
@@ -1445,79 +1207,41 @@
 
 }
 
-
-
 /* Tablet Devices (481px - 768px) */
-
 @media screen and (min-width: 481px) and (max-width: 768px) {
-
-    /* Forgot password popup adjustments for tablet */
-
-    .forgot-password-form {
-
-        width: 80vw;
-
-        max-width: 400px;
-
-        border-radius: 16px;
+    .input-email {
+        position: relative;
+        width: 369px;
     }
-
-    .forgot-password-header {
-
-        padding: 18px 22px;
-    }
-
-    .forgot-password-content {
-
-        padding: 25px 22px;
-    }
-
-    .forgot-password-form-inner input {
-
-        width: 100%;
-
-        padding: 14px 16px 14px 46px;
-
-        font-size: 0.95em;
-
-        box-sizing: border-box;
-    }
-
-    .forgot-input-group label {
-
+    
+    .input-email input {
         font-size: 0.9em;
-
-        margin-bottom: 8px;
+        padding: 14px 44px 14px 44px;
     }
-
-    .reset-password-btn {
-
-        padding: 14px 24px;
-
-        font-size: 0.95em;
-    }
-
-    .back-to-login-btn {
-
-        padding: 12px 18px;
-
-        font-size: 0.85em;
-
-        margin-top: 12px;
-
-    }
-
 }
 
-/* Make both input fields full width */
-.forgot-password-form-inner input {
-    width: 100%;
-    box-sizing: border-box;
+/* Medium Screens (769px - 1024px) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .input-email {
+        position: relative;
+        width: 380px;
+    }
+    
+    .input-email input {
+        padding: 15px 16px 15px 46px;
+    }
 }
 
-/* Ensure input group behaves properly */
-.forgot-input-group {
-    position: relative;
+/* Large Tablets (1025px - 1200px) */
+@media screen and (min-width: 1025px) and (max-width: 1200px) {
+    .input-email {
+        position: relative;
+        width: 390px;
+    }
+    
+    .input-email input {
+        padding: 15px 16px 15px 47px;
+    }
 }
 
 /* Fix password toggle positioning */
@@ -1527,9 +1251,4 @@
     /* instead of -123px */
     top: 50%;
     transform: translateY(-50%);
-}
-
-/* Add space inside password field so text doesn't overlap icon */
-.forgot-password-form-inner input[type="password"] {
-    padding-right: 50px;
 }

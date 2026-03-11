@@ -1426,6 +1426,18 @@
     .dna-eco-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /* .dashboard-header-right {
+        margin-right: 195px;
+    } */
+    .dashboard-header {
+        left: 20vw;
+
+    }
+    .dashboard-header-left{
+        margin-left: 0px;
+    max-width: 37%;
+    }
 }
 
 @media (max-width: 991px) {
@@ -1511,7 +1523,15 @@
         background: var(--dna-navy) !important;
     }
 }
-
+@media (max-width: 768px) {
+    .dna-logo {
+        width: 120px;
+    }
+    .dashboard-header {
+        left: 0vw !important;
+        width: 100vw !important;
+    }
+}
 @media (max-width: 640px) {
 
     .dna-about,

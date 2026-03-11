@@ -37,8 +37,10 @@ const [profileClicked, setProfileClicked] = useState(false);
                     <div className="dashboard-header-content">
                         <div className="dashboard-header-left">
                             <h1 className="dashboard-title text-black"></h1>
+                        </div>
+                        <div className="dashboard-header-right">
                             <div className="dna-profile-container">
-                                <button className="dna-profile-btn" title="Profile" onClick={handleProfileClick}>
+                                <button className="dna-profile-btn" onClick={handleProfileClick}>
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                         <circle cx="12" cy="7" r="4"></circle>
@@ -53,8 +55,6 @@ const [profileClicked, setProfileClicked] = useState(false);
                                     </button>
                                 )}
                             </div>
-                        </div>
-                        <div className="dashboard-header-right">
                         </div>
                     </div>
                 </header>

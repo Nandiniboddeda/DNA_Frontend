@@ -3,6 +3,7 @@ import './Register.css';
 import PaymentPopup from './admindashboard/events/PaymentPopup';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import { FaTimes, FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Register = ({ onClose, onLogin, onLoginSuccess }) => {
     const { setfromrequest,register } = useAuth();
@@ -139,7 +140,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                 <div className="popup-form">
                     <div className="popup-header register-header">
                         <h2>Register with Doctors Alliance Network</h2>
-                        <a href="https://dev.dna.mba/"> <button className="close-btn">×</button> </ a>
+                        <a href="https://dev.dna.mba/"> <button className="close-btn"><FaTimes /></button> </ a>
                     </div>
                     <form onSubmit={handleSubmit} className="registration-form">
                         <div className="form-row">
@@ -186,7 +187,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                                         className="password-toggle-btn"
                                         onClick={togglePasswordVisibility}
                                     >
-                                        {showPassword ? "👁️" : "👁️‍🗨️"}
+                                        {showPassword ? <FaEye /> : <FaEyeSlash />}
                                     </button>
                                 </div>
                                 {formErrors.password && <span className="error-message">{formErrors.password}</span>}
@@ -207,7 +208,7 @@ const Register = ({ onClose, onLogin, onLoginSuccess }) => {
                                         className="password-toggle-btn"
                                         onClick={toggleConfirmPasswordVisibility}
                                     >
-                                        {showConfirmPassword ? "👁️" : "👁️‍🗨️"}
+                                        {showConfirmPassword ? <FaEye /> : <FaEyeSlash />}
                                     </button>
                                 </div>
                                 {formErrors.confirmPassword && <span className="error-message">{formErrors.confirmPassword}</span>}

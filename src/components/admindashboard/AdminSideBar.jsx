@@ -1,22 +1,30 @@
-
 import { useState } from 'react';
 import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import "./AdminSideBar.css"
 import { hasAccess } from '../../helpers/checkAccess';
+import { 
+  FiBarChart2, 
+  FiUsers, 
+  FiShield, 
+  FiUser,
+  FiCalendar,
+  FiCreditCard,
+  FiSettings
+} from 'react-icons/fi';
 
 export function AdminSideBar({activeSection}){
         const location=useLocation();
 
     
     const menuItems = [
-        { id: 'dashboard', label: 'Dashboard', icon: '📊' ,path:"/admin/dashboard",accessName:"*"},
-        { id: 'users', label: 'Users', icon: '👥' ,path:"/admin/users",accessName:"users:read"},
-        { id: 'roles', label: 'Role Management', icon: '🔐',path:"/admin/rolemanagement" ,accessName:"roleManagement:read"},
-        { id: 'members', label: 'Members', icon: '👨‍⚕️',path:"/admin/members",accessName:"members:read" },
-        { id: 'events', label: 'Events', icon: '📅' ,path:"/admin/events",accessName:"events:read"},
-        { id: 'payment', label: 'Payments', icon: '💳',path:"/admin/payments" ,accessName:"payments:read" },
-        { id: 'settings', label: 'Settings', icon: '⚙️',path:"/admin/settings" ,accessName:"settings:read"}
+        { id: 'dashboard', label: 'Dashboard', icon: <FiBarChart2 />, path:"/admin/dashboard",accessName:"*"},
+        { id: 'users', label: 'Users', icon: <FiUsers />, path:"/admin/users",accessName:"users:read"},
+        { id: 'roles', label: 'Role Management', icon: <FiShield />,path:"/admin/rolemanagement" ,accessName:"roleManagement:read"},
+        { id: 'members', label: 'Members', icon: <FiUser />,path:"/admin/members",accessName:"members:read" },
+        { id: 'events', label: 'Events', icon: <FiCalendar />, path:"/admin/events",accessName:"events:read"},
+        { id: 'payment', label: 'Payments', icon: <FiCreditCard />,path:"/admin/payments" ,accessName:"payments:read" },
+        { id: 'settings', label: 'Settings', icon: <FiSettings />,path:"/admin/settings" ,accessName:"settings:read"}
     ];
     console.log({activeSection})
 
