@@ -2,6 +2,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import axiosInstance from '../axiosInstance';
 import { useLogin, useSignOut, useUpdateProfile } from '../api/hooks';
+import {  useQueryClient } from '@tanstack/react-query';
 
 
 const AuthContext = createContext();
@@ -28,7 +29,8 @@ export const AuthProvider = ({ children }) => {
   const[homePageData,setHomePageData]=useState(null)
   const[isHomePageLoading,setIsHomePageLoading]=useState(false)
 
-  
+  const queryClient=useQueryClient()
+
   const{mutate:signOut,isSuccess}=useSignOut()
 
   const loginMutation = useLogin(setUser, setToken, setAuthUser);
@@ -199,7 +201,9 @@ export const AuthProvider = ({ children }) => {
     setAuthUser(null);
     setToken(null);
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
     toast.success("Logged out successfully.");
+    queryClient.clear()
     window.location.href = "https://dev.dna.mba/";
     }
   //forgetpassword
