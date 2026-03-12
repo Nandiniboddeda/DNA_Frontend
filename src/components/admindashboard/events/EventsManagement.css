@@ -10,7 +10,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0rem;
+    margin-bottom: 2rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid #e9ecef;
 }
@@ -24,6 +24,79 @@
 .dna-events-header-right {
     display: flex;
     align-items: center;
+    gap: 1rem;
+}
+
+.dna-events-search-filter-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgb(219, 216, 216);
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 4px;
+}
+
+.dna-events-filter-select {
+    padding: 0.5rem;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background: white;
+    min-width: 120px;
+}
+
+.dna-events-filter-select:focus {
+    border-color: #b11226;
+    box-shadow: 0 0 0 3px rgba(177, 18, 38, 0.1);
+}
+
+.dna-events-search-input {
+    padding: 0.5rem 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 250px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.dna-events-search-input:focus {
+    border-color: #b11226;
+    box-shadow: 0 0 0 3px rgba(177, 18, 38, 0.1);
+}
+
+.dna-events-search-input::placeholder {
+    color: #6c757d;
+}
+
+.dna-events-search-icon-btn {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+
+.dna-events-search-icon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+}
+
+.dna-events-search-icon-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
 }
 
 .dna-events-back-btn {

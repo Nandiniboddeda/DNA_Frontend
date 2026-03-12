@@ -16,6 +16,15 @@ import { socket } from '../../socket';
 import { AdminSideBar } from './AdminSideBar';
 import { AdminHeader } from './AdminHeader';
 import { Outlet } from 'react-router-dom';
+import { 
+  FiBarChart2, 
+  FiUsers, 
+  FiShield, 
+  FiUser,
+  FiCalendar,
+  FiCreditCard,
+  FiSettings
+} from 'react-icons/fi';
 
 const AdminDashboard = () => {
 
@@ -30,13 +39,13 @@ const AdminDashboard = () => {
     const [isAnyModalOpen, setIsAnyModalOpen] = useState(false);
 
     const menuItems = [
-        { id: 'dashboard', label: 'Dashboard', icon: '📊',accessName:"*" },
-        { id: 'users', label: 'Users', icon: '👥',accessName:"users:read" },
-        { id: 'roles', label: 'Role Management', icon: '🔐',accessName:"roles:read" },
-        { id: 'members', label: 'Members', icon: '👨‍⚕️',accessName:"members:read" },
-        { id: 'events', label: 'Events', icon: '📅',accessName:"events:read" },
-        { id: 'payment', label: 'Payment', icon: '💳',accessName:"payments:read" },
-        { id: 'settings', label: 'Settings', icon: '⚙️',accessName:"settings:read" }
+        { id: 'dashboard', label: 'Dashboard', icon: <FiBarChart2 />,accessName:"*" },
+        { id: 'users', label: 'Users', icon: <FiUsers />,accessName:"users:read" },
+        { id: 'roles', label: 'Role Management', icon: <FiShield />,accessName:"roles:read" },
+        { id: 'members', label: 'Members', icon: <FiUser />,accessName:"members:read" },
+        { id: 'events', label: 'Events', icon: <FiCalendar />,accessName:"events:read" },
+        { id: 'payment', label: 'Payment', icon: <FiCreditCard />,accessName:"payments:read" },
+        { id: 'settings', label: 'Settings', icon: <FiSettings />,accessName:"settings:read" }
     ];
 
     const handleSectionChange = (sectionId) => {
@@ -126,11 +135,11 @@ const AdminDashboard = () => {
             {/* Sidebar Navigation */}
             <AdminSideBar />
             {/* Main Content Area */}
-            <div className="dashboard-main"> 
+            <div className="dashboard-main-admin"> 
                 {/* Top Header */}
                 <AdminHeader activeSection={"DashBoard"}/>
                 {/* Dashboard Content */}
-                <div className="dashboard-content">
+                <div className="dashboard-content-admin">
                     <Outlet />
                 </div>
             </div>

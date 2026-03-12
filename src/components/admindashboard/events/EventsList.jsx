@@ -6,16 +6,14 @@ import { LoaderIcon } from '../../icons/Loader';
 import { Eye, Edit, Trash2 } from 'lucide-react';
 import { hasAccess } from '../../../helpers/checkAccess';
 
-const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading,isDeleteLoading,deleteEventId}) => {
-    const [searchTerm, setSearchTerm] = useState('');
-    const [filterField, setFilterField] = useState('all');
+const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsLoading,isDeleteLoading,deleteEventId, searchQuery, filterField}) => {
     const[filteredEvents,setFilteredEvents]=useState([])
     console.log({events,isEventsLoading})
     // Filter events based on search and filter
     useEffect(() => {
         setFilteredEvents(events?.filter(event => {
-            const searchLower = searchTerm.toLowerCase();
-            if(searchTerm.trim()===""){
+            const searchLower = searchQuery.toLowerCase();
+            if(searchQuery.trim()===""){
                 return true
             }
             if (filterField === 'all') {
@@ -37,37 +35,12 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
             }
         })
         )
-    },[searchTerm,events])
+    },[searchQuery,events,filterField])
 
     
     console.log("filteredEvents in eventList",filteredEvents)
     return (
         <div className="dna-events-list-container">
-            {/* Search and Filter */}
-            <div className="dna-events-search-container">
-                <select 
-                    className="dna-events-filter-select"
-                    value={filterField}
-                    onChange={(e) => setFilterField(e.target.value)}
-                >
-                    <option value="all">All Fields</option>
-                    <option value="id">ID</option>
-                    <option value="eventName">Title</option>
-                    <option value="startDate">Date</option>
-                    <option value="startTime">Time</option>
-                    <option value="eventLocation">Location</option>
-                    <option value="status">Status</option>
-                    <option value="noOfAttendees">Attendees</option>
-                </select>
-                <input 
-                    type="text"
-                    className="dna-events-search-input"
-                    placeholder="Search events..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                />
-            </div>
-
             {/* Events Table */}
             <div className="dna-events-table-container">
                 {<table className="dna-events-data-table">
