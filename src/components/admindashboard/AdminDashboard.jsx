@@ -131,15 +131,15 @@ const AdminDashboard = () => {
  
 
     return (
-        <div className="dashboard-container">
+        <div className="admin-dashboard-container h-screen! w-screen! bg-amber-700! ">
             {/* Sidebar Navigation */}
             <AdminSideBar />
             {/* Main Content Area */}
-            <div className="dashboard-main-admin"> 
+            <div className="admin-dashboard-main"> 
                 {/* Top Header */}
                 <AdminHeader activeSection={"DashBoard"}/>
                 {/* Dashboard Content */}
-                <div className="dashboard-content-admin">
+                <div className="admin-dashboard-content">
                     <Outlet />
                 </div>
             </div>

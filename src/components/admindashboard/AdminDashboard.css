@@ -10,13 +10,13 @@
 
 /* Doctor Dashboard Container and Sidebar Styles */
 
-    .dashboard-main-admin {
+.admin-dashboard-main {
     margin-left: 20vw;
-    margin-top: 40px;
     width: 80vw;
     display: flex;
+    height: 100vh;
     flex-direction: column;
-    }
+}
 
 /* Doctor Dashboard Header Styles */
 .dashboard-header {
@@ -30,7 +30,7 @@
 }
 
 /* Modal open state for dashboard header */
-.dashboard-main .dashboard-header.modal-open {
+.admin-dashboard-main .dashboard-header.modal-open {
   opacity: 0.3 !important;
   pointer-events: none;
 }
@@ -40,7 +40,7 @@
   pointer-events: none;
 }
 
-.dashboard-header-content {
+.admin-dashboard-header-content {
   padding: 16px 24px;
   display: flex;
   align-items: center;
@@ -70,25 +70,19 @@
   overflow: visible;
 }
 
-.dashboard-content-admin {
+.admin-dashboard-content {
   /* flex: 1; */
-  margin-left: vw;
   width: 80vw;
-  padding: 24px;
-  background: #F9FAFB;
+  background: #ffffff;
   position: relative;
-}
-.dashboard-content-admin {
   padding: 24px;
   flex: 1;
-  background: #FFFFFF !important;
-  height: calc(100vh - 100px);
-  margin-top: 60px;
-  overflow-y: auto;
+  height: 85vh !important;
+  margin-top: 15vh;
+  overflow-y: scroll;
   overflow-x: hidden;
-  position: relative;
-  
 }
+
 .dna-header-left {
     display: flex;
     align-items: center;
@@ -575,6 +569,10 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .admin-dashboard-content{
+        height: 88vh;
+        margin-top: 12vh;
+    }
     .dna-dashboard-content {
         flex-direction: column;
     }

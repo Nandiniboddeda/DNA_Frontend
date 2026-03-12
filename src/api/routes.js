@@ -1,7 +1,9 @@
 import axiosInstance from "../axiosInstance";
 import { toast } from "react-toastify";
 
-
+import '@knadh/oat/oat.min.css';
+import '@knadh/oat/oat.min.js';
+// import {ot} from '@knadh/oat'
 
 
 export async function adminLogin(loginData) {
@@ -544,6 +546,7 @@ export async function updateProfileApi(formData) {
                 },
             }
         );
+// ot.toast('Bottom right', '',{ placement: 'bottom-left' })
         return res.data;
 
     } catch (error) {
@@ -557,7 +560,8 @@ export async function likeViewProfile(userId) {
         const res = await axiosInstance.post(`/api/user/likeUserProfile/${userId}`)
         return res.data;
     } catch (error) {
-        console.log("faild to like view profile...!")
+        console.log("faild to like view profile...!",error)
+        return error
     }
 }
 
