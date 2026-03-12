@@ -121,7 +121,7 @@ const UsersManagement = ({ onBack }) => {
                         </button>
                     </div>
                    {hasAccess("users:write")&& 
-                   <button onClick={()=>{
+                   <button className="dna-users-add-user-btn" onClick={()=>{
                     setShowAddUser(true)
                     setEditingMember(null)
                     }}>

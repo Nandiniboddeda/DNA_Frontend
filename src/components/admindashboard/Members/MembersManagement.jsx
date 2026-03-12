@@ -131,13 +131,55 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
     // Filter members based on search and filter
     const filteredMembers = members.filter(member => {
         const searchLower = searchTerm.toLowerCase();
-
+        
+        if (searchTerm.trim() === "") {
+            return true;
+        }
+        
         if (filterField === 'all') {
             return Object.values(member).some(value =>
-                value.toString().toLowerCase().includes(searchLower)
+                value && value.toString().toLowerCase().includes(searchLower)
             );
         } else {
-            return member[filterField]?.toString().toLowerCase().includes(searchLower);
+            switch(filterField){
+                case "id":
+                    return member._id?.toString().toLowerCase().includes(searchLower);
+                case "name":
+                    return member.fullName?.toString().toLowerCase().includes(searchLower);
+                case "designation":
+                    return member.designation?.toString().toLowerCase().includes(searchLower);
+                case "phone":
+                    return member.phoneNo?.toString().toLowerCase().includes(searchLower);
+                case "status":
+                    return (member.status || "Active")?.toString().toLowerCase().includes(searchLower);
+                case "joined":
+                    const createdAt = member.createdAt;
+                    if (!createdAt) return false;
+                    
+                    const date = new Date(createdAt);
+                    const formattedDate = date.toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "2-digit", 
+                        year: "numeric"
+                    });
+                    
+                    // Try multiple date formats for better searchability
+                    const dateFormats = [
+                        formattedDate,                           // DD/MM/YYYY
+                        date.toLocaleDateString("en-US"),     // MM/DD/YYYY
+                        date.toLocaleDateString(),              // Local format
+                        date.toISOString().split('T')[0],       // YYYY-MM-DD
+                        date.getDate().toString(),              // Day only
+                        date.getMonth().toString(),             // Month only  
+                        date.getFullYear().toString()           // Year only
+                    ];
+                    
+                    return dateFormats.some(format => 
+                        format && format.toLowerCase().includes(searchLower)
+                    );
+                default:
+                    return member[filterField]?.toString().toLowerCase().includes(searchLower);
+            }
         }
     });
 
@@ -236,14 +278,14 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                             </tr>
                         )}
 
-                        {!loading && users.length === 0 && (
+                        {!loading && filteredMembers.length === 0 && (
                             <tr>
                                 <td colSpan="8" style={{ textAlign: 'center' }}>
                                     No members found
                                 </td>
                             </tr>
                         )}
-                        {!loading && users.map((member, index) => {
+                        {!loading && filteredMembers.map((member, index) => {
                             const status = member.status || "Active";
                             const joined = member.createdAt
                                 ? new Date(member.createdAt).toLocaleDateString()

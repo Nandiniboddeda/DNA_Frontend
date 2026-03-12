@@ -10,9 +10,9 @@
 
 /* Doctor Dashboard Container and Sidebar Styles */
 
-    .dashboard-main {
+    .dashboard-main-admin {
     margin-left: 20vw;
-    margin-top: 80px;
+    margin-top: 40px;
     width: 80vw;
     display: flex;
     flex-direction: column;
@@ -70,15 +70,25 @@
   overflow: visible;
 }
 
-.dashboard-content {
+.dashboard-content-admin {
   /* flex: 1; */
-  /* margin-left: 20vw; */
+  margin-left: vw;
   width: 80vw;
   padding: 24px;
   background: #F9FAFB;
   position: relative;
 }
-
+.dashboard-content-admin {
+  padding: 24px;
+  flex: 1;
+  background: #FFFFFF !important;
+  height: calc(100vh - 100px);
+  margin-top: 60px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  
+}
 .dna-header-left {
     display: flex;
     align-items: center;
