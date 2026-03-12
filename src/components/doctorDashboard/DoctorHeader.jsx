@@ -63,7 +63,7 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
   }
 
     return(
-        <header className="dashboard-header">
+        <header className="doc-dashboard-header">
           
                       {/* Mobile Menu Toggle */}
             {/* <button
@@ -74,16 +74,16 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
                   >
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>    */}
-          <div className="dashboard-header-content">
-            <div className="dashboard-header-left">
+          <div className="doc-dashboard-header-content">
+            <div className="doc-dashboard-header-left">
              {useWindowSize().width>768? <h1 className="dashboard-title text-black">{getPageName()}</h1>              
-              :<Link to="/dashboard"><img src={DNALogo} className="dna-logo"></img></Link>}
+              :<Link to="/dashboard"><img src={DNALogo} className="dna-logo-header"></img></Link>}
               <p className="dashboard-subtitle">
                 {welcomeMessages[welMsgType]}
               </p>
             </div>
 
-            <div className="dashboard-header-right">
+            <div className="doc-dashboard-header-right">
               <NotificationIcon />
               <ProfileIcon onMenuClick={handleMenuClick} />
             </div>

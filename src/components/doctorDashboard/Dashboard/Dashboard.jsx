@@ -113,7 +113,7 @@ const Dashboard = () => {
      
         <main>
           {activeMenuItem === 'Dashboard' && (
-            <div className="dashboard-section">
+            <div className="doc-dashboard-section">
               {/* Stats Grid */}
               <div className="stats-grid">
                 <CompactProfileWidget onMenuClick={handleMenuClick} />
@@ -142,20 +142,20 @@ const Dashboard = () => {
               </div>
 
               {/* Dashboard Grid */}
-              <div className="dashboard-grid">
+              <div className="doc-dashboard-grid">
                 <div className='event-body'>
-                    <div className="dashboard-card-header">
-                      <h3 className="dashboard-card-title">Ongoing Events</h3>
+                    <div className="doc-dashboard-card-header">
+                      <h3 className="doc-dashboard-card-title">Ongoing Events</h3>
                     </div>
-                    <div className="dashboard-card">
+                    <div className="doc-dashboard-card">
                           <EventCarousel events={currentEvents} />
                     </div>
               </div>
               <div className='event-body'>
-                  <div className="dashboard-card-header">
-                    <h3 className="dashboard-card-title">Upcoming Events</h3>
+                  <div className="doc-dashboard-card-header">
+                    <h3 className="doc-dashboard-card-title">Upcoming Events</h3>
                   </div>
-                  <div className="dashboard-card">
+                  <div className="doc-dashboard-card">
                     <EventCarousel events={upcomingEvents} />
                   </div>
               </div>  
@@ -185,12 +185,12 @@ const Dashboard = () => {
             !activeMenuItem.startsWith('Events') &&
             !activeMenuItem.startsWith('Network') &&
             !activeMenuItem.startsWith('Settings') && (
-              <div className="dashboard-empty-state">
-                <div className="dashboard-empty-icon">
-                  <FileText className="dashboard-empty-icon-inner" />
+              <div className="doc-dashboard-empty-state">
+                <div className="doc-dashboard-empty-icon">
+                  <FileText className="doc-dashboard-empty-icon-inner" />
                 </div>
-                <h2 className="dashboard-empty-title">{activeMenuItem}</h2>
-                <p className="dashboard-empty-text">This section is under development. Check back soon!</p>
+                <h2 className="doc-dashboard-empty-title">{activeMenuItem}</h2>
+                <p className="doc-dashboard-empty-text">This section is under development. Check back soon!</p>
               </div>
             )} */}
         </main>

@@ -224,7 +224,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 345px !important;
+  /* max-width: 345px !important; */
 }
 
 .network-card:hover {

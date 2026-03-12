@@ -1,6 +1,6 @@
 
 .event-card {
-  width: 100%;
+  width: 100% !important;
   background-color: #ffffff;
   border-radius: 12px;
   overflow: hidden;
@@ -125,7 +125,7 @@
 
 /* Carousel Card Mode */
 .event-carousel-card {
-  width: 100%;
+  width: 100% !important;
   height: 100%;
   position: relative;
   display: flex;
@@ -225,6 +225,5 @@
 @media (max-width: 768px) {
   .event-card {
     width: 100%;
-    max-width: 350px;
   }
 }

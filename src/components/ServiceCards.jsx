@@ -30,16 +30,6 @@ const styles = `
     padding: 0;
   }
 
-  body {
-    background: #f0eef5;
-    font-family: 'Lato', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-  }
-
   .section {
     width: 100%;
     max-width: 1200px;
