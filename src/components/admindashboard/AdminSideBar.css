@@ -1,4 +1,4 @@
-.dashboard-sidebar {
+.admin-dashboard-sidebar {
   width: 20vw;
   position: fixed;
   left: 0;
@@ -19,12 +19,12 @@
   }
 }
 
-.dashboard-sidebar-header {
+.admin-dashboard-sidebar-header {
   padding: 16px;
   border-bottom: 1px solid #E5E5E5;
 }
 
-.dashboard-logo-container {
+.admin-dashboard-logo-container {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -36,7 +36,7 @@
   border-radius: 8px;
 }
 
-.dashboard-logo-text {
+.admin-dashboard-logo-text {
   font-size: 1.125rem;
   font-weight: 600;
   color: #1F2937;

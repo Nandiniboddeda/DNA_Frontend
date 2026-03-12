@@ -29,11 +29,11 @@ export function AdminSideBar({activeSection}){
     console.log({activeSection})
 
     return(
-         <div className="dashboard-sidebar">
-                <div className="dashboard-sidebar-header">
-                    <div className="dashboard-logo-container">
+         <div className="admin-dashboard-sidebar">
+                <div className="admin-dashboard-sidebar-header">
+                    <div className="admin-dashboard-logo-container">
                         <img src={dnaLogo} alt="DNA Network Logo" className="dna-logo-img" />
-                        <span className="dashboard-logo-text">Doctors Network Alliance</span>
+                        <span className="admin-dashboard-logo-text">Doctors Network Alliance</span>
                     </div>
                 </div>
                 <nav className="dna-sidebar-nav">

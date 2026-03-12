@@ -317,9 +317,10 @@ const openPopup = (items, index) => {
   setPopupIndex(index);
   setShowMediaPopup(true);
 };
+console.log({state})
 
     return(
-    <div className={`profile-main-container ${className}`} ref={scrollContainerRef}>
+    <div className={`profile-main-container ${className} ${state?.className}`} ref={scrollContainerRef}>
         <Helmet>
           <title>{profileData.fullName}'s Profile</title>
           <meta property="og:title" content={profileData.fullName} />

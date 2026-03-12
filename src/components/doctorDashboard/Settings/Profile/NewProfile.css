@@ -7,18 +7,18 @@
     position: relative;
     /* margin-top: -20px; */
     height: 100%;
-    padding:0px 50px;    
-    width: 82vw;
+    padding:0px 24px;    
+    width: calc(82vw-60px);
     /* background-color: rgba(128, 128, 128, 0.253); */
     margin-right: 0;
-    margin-left: 30px;
+    margin-left: 60px;
     overflow-y: auto ; 
     overflow-x: hidden;
     transition: all ease-in-out;
     /* border-top-left-radius: 20px; */
     scroll-behavior: smooth;
     /* padding-left: 0px; */
-    background-color: #fff;
+    background-color: #ffffff;
     /* z-index: 990009999; */
 }
 

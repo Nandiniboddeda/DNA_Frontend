@@ -7,9 +7,7 @@ const URL='https://dna-backend-7xn3.onrender.com'
 
 export const socket = io(URL,{
     autoConnect:false,
-    auth:{
-        token:`Bearer ${localStorage.getItem("token")}`
-    }
+    withCredentials:true
 });
 
     // socket.on("user-count",(count)=>{console.log("coutttttt",count)})

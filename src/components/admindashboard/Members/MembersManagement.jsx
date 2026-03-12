@@ -7,6 +7,7 @@ import { LoaderIcon } from '../../icons/Loader';
 import NetworkProfileView from './membersviewprofile';
 import RegistrationForm from '../Users/RegisterForm';
 import MemberEdit from './memberedit';
+import { useNavigate } from 'react-router-dom';
 
 const MembersManagement = ({ onBack, onModalStateChange }) => {
     const [members, setMembers] = useState([]);
@@ -29,6 +30,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
 
     const users = data?.data || [];
     const totalUsers = data?.totalusers || 0;
+    const navigate=useNavigate()
 
     console.log("users in members management", users);
 
@@ -51,11 +53,9 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
     }, [showBlockConfirm, showDeleteConfirm, showProfile, showRoleEditForm, onModalStateChange]);
 
     const handleView = (memberId) => {
-        const member = members.find(m => m._id === memberId);
-        if (member) {
-            setSelectedMember(member);
-            setShowProfile(true);
-        }
+        navigate("/admin/profile",{
+            state:{userId:memberId,fromNetwork:true,connectionStatus:"accepted",className:"p-0!"}
+        })
     };
 
     const handleEditRole = (member) => {
@@ -83,8 +83,9 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
     const handleEdit = (memberId) => {
         const member = members.find(m => m._id === memberId);
         if (member) {
-            setSelectedMember(member);
-            setShowEdit(true);
+            navigate("/admin/editProfile",{
+            state:{memberDetails:member}
+       })
         }
     };
 
@@ -273,7 +274,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                         {loading && (
                             <tr>
                                 <td colSpan="8" style={{ textAlign: 'center' }}>
-                                    <LoaderIcon />
+                                    <LoaderIcon className={"w-full flex justify-center"}/>
                                 </td>
                             </tr>
                         )}

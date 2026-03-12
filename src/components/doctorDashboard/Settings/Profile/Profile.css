@@ -5,25 +5,55 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background: #f8fafc;
-  position: relative;
+  /* background: #ffffff; */
+  position: relative !important;
   margin-top: 0;
+      /* margin-left: 15vw; */
+
 }
 
 /* Profile Page Sidebar */
 .doc-edit-page-sidebar {
-  width: 23%;
+  /* display: none; */
+  width: 22%;
   background: #ffffff;
   border-right: 2px solid #dc2626;
   position: fixed;
   top: 15vh;
   height: 85vh;
+  left: 20vw !important;
   padding: 1.5rem;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
   z-index: 9999;
   overflow-y: auto;
   flex-shrink: 0;
 }
+
+
+.doc-edit-main-area {
+  flex: 1;
+  /* margin-left: 55%; */
+  position: relative;
+  padding-left: 0;
+  margin-top: 0;
+  width: 74% !important;
+  display: block;
+  margin-left: 26%;
+  /* background-color: #059669; */
+}
+
+
+
+.doc-edit-container {
+    background-color: #ffffff;
+    margin: 0px;
+    padding: 3rem;
+    /* background: #f8fafc; */
+    width: 100%;
+    min-height: 100vh;
+
+}
+
 
 .doc-edit-page-nav-title {
   font-size: 1.125rem;
@@ -80,15 +110,6 @@
 }
 
 /* Profile Main Content Area */
-.doc-edit-main-area {
-  flex: 1;
-  margin-left: 55%;
-  position: relative;
-  padding-left: 0;
-  margin-top: 0;
-  width: 60%;
-  display: block;
-}
 
 /* Profile Page Top Right Button */
 .doc-edit-page-top-right {
@@ -119,16 +140,6 @@
   box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
 }
 
-.doc-edit-container {
-     max-width: 127%;
-    margin: 0px;
-    padding: 2rem;
-    background: #f8fafc;
-    min-height: 100vh;
-    margin-left: -296px;
-    margin-right: 99px;
-
-}
 
 .doc-edit-header {
   text-align: center;
@@ -748,8 +759,8 @@ form-group {
   }
   
   .doc-edit-main-area {
-    /* margin-left: 0; */
-    width: 100%;
+    margin-left: 0;
+    width: 100% !important;
   }
   
   .doc-edit-page-top-right {

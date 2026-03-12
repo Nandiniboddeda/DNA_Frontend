@@ -4,9 +4,9 @@ import { Loader2, Loader2Icon, LoaderPinwheelIcon } from "lucide-react";
 import { GiMedicines } from "react-icons/gi";
 import { IoIosAddCircleOutline } from "react-icons/io";
 
-export function LoaderIcon(){
+export function LoaderIcon({className}){
     return (
-        <div className="hstack" style={{gap: "var(--space-8)"}}>
+        <div className={`hstack ${className}`} style={{gap: "var(--space-8)"}}>
             {/* <div aria-busy="true" data-spinner="small"></div> */}
             {/* <div aria-busy="true"></div> */}
             <div aria-busy="true" data-spinner="large"></div>

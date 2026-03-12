@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { scrollToSection } from "../helpers/scrollToSection";
 
-const drawerWidth = 60;
+const drawerWidth = "60px";
 
 const DrawerStyled = styled(Drawer)(({isSharedUser}) => ({
   width: drawerWidth,

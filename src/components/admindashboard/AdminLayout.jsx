@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import './AdminDashboard.css';
+import './AdminLayout.css';
 import DashboardOverview from './Overview/DashboardOverview';
 import UsersManagement from './Users/UsersManagement';
 import RoleManagement from './Roles/RoleManagement';
@@ -7,11 +7,7 @@ import MembersManagement from './Members/MembersManagement';
 import EventsManagement from './events/EventsManagement';
 import SettingsManagement from './Settings/SettingsManagement';
 import PaymentManagement from './Payment/PaymentManagement';
-import dnaLogo from '../../assets/DNA logo copy.jpg.jpeg';
-import useAdminUsers from '../../hooks/AdminHook';
-import { useFetchHomePageData } from '../../api/hooks';
-import { useAuth } from '../../context/AuthContext';
-import { hasAccess } from '../../helpers/checkAccess';
+
 import { socket } from '../../socket';
 import { AdminSideBar } from './AdminSideBar';
 import { AdminHeader } from './AdminHeader';
@@ -26,6 +22,7 @@ import {
   FiCreditCard,
   FiSettings
 } from 'react-icons/fi';
+import { Socket } from 'socket.io-client';
 
 const AdminDashboard = () => {
 
@@ -76,10 +73,10 @@ const AdminDashboard = () => {
         switch(activeSection) {
             case 'dashboard':
                 return <DashboardOverview 
-                            membersCount={homePageData?.data?.membersCount} 
-                            isFetchLoading={isFetchLoading} 
-                            usersCount={homePageData?.data?.usersCount}
-                            activeUsers={activeUsers}
+                            // membersCount={homePageData?.data?.membersCount} 
+                            // isFetchLoading={isFetchLoading} 
+                            // usersCount={homePageData?.data?.usersCount}
+                            // activeUsers={activeUsers}
                         />;
             case 'users':
                 return <UsersManagement onBack={handleBack} />;
@@ -116,15 +113,13 @@ const AdminDashboard = () => {
     //   setFooEvents(previous => [...previous, value]);
     }
 
-    // socket.on('connect', onConnect);
-    socket.on('disconnect', onDisconnect);
-    socket.on('foo', onFooEvent);
+    socket.on('connect', onConnect);
     socket.connect()
 
     return () => {
       socket.off('connect', onConnect);
-      socket.off('disconnect', onDisconnect);
       socket.off('foo', onFooEvent);
+      socket.disconnect()
     };
   }, []);
 
