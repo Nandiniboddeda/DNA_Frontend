@@ -1,7 +1,9 @@
 .role-management {
     padding: 0rem;
-    /* background: #f8f9fa; */
+    background: #ffffff;
     min-height: 100%;
+    /* height: fit-content !important; */
+    overflow-y: scroll !important;
 }
 
 .dna-page-header {
