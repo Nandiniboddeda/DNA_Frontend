@@ -84,7 +84,7 @@ const EventPanelSkeleton = ({ title }) => (
 export default function DashboardSkeleton() {
   return (
     <main>
-      <div className="dashboard-section">
+      <div className="doc-dashboard-section">
 
         {/* Stats Grid */}
         <div className="stats-grid">

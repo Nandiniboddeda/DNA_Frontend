@@ -36,15 +36,15 @@ import Security from './components/doctorDashboard/Settings/Security/Security';
 import Privacy from './components/doctorDashboard/Settings/Privacy/Privacy';
 import { EventsPage } from './components/doctorDashboard/Events/EventsPage';
 import ViewProfilePopUp from './components/doctorDashboard/Settings/Profile/ViewProfilePopUp';
-import '@knadh/oat/oat.min.css';
-import '@knadh/oat/oat.min.js';
+
 import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
 import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
 import ShareProfileView from './components/doctorDashboard/Settings/Profile/ShareProfileView';
 import DNALoginPage from './components/DNALoginPage';
 import DNALogin    from "./components/DNALogin";
 import DNARegister from "./components/DNARegister";
-
+import '@knadh/oat/oat.min.css';
+import '@knadh/oat/oat.min.js';
 
 function App() {
    
