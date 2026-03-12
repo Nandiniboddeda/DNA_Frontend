@@ -149,7 +149,6 @@
 .dna-members-data-table td:nth-child(2),
 .dna-members-data-table td:nth-child(3),
 .dna-members-data-table td:nth-child(4) {
-    max-width: 150px;
     min-width: 150px;
     white-space: nowrap;
     overflow: hidden;
@@ -205,9 +204,9 @@
 
 .dna-members-action-btn {
     padding: 0.5rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid !important;
     border-radius: 6px;
-    background: white;
+    /* background: white; */
     cursor: pointer;
     transition: all 0.3s ease;
     margin: 0 0.25rem;
@@ -375,13 +374,122 @@
 }
 
 @media (max-width: 768px) {
-    .dna-members-data-table {
+    /* Hide table headers on mobile */
+    .dna-members-data-table thead {
+        display: none;
+    }
+    
+    /* Convert table rows to cards on mobile */
+    .dna-members-data-table,
+    .dna-members-data-table tbody,
+    .dna-members-data-table tr {
+        display: block;
+        width: 100%;
+    }
+    
+    .dna-members-data-table tr {
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        position: relative;
+    }
+    
+    .dna-members-data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border: none;
+        border-bottom: 1px solid #f1f3f4;
+        font-size: 0.9rem;
+        max-width: none;
+        min-width: auto;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+    }
+    
+    .dna-members-data-table td:last-child {
+        border-bottom: none;
+        justify-content: center;
+        gap: 0.5rem;
+        padding-top: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    /* Add labels before each data cell */
+    .dna-members-data-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #6c757d;
+        min-width: 80px;
         font-size: 0.8rem;
     }
     
-    .dna-members-data-table th,
-    .dna-members-data-table td {
-        padding: 0.75rem 0.5rem;
+    .dna-members-data-table td:last-child::before {
+        content: "Actions";
+    
+        top: 0.5rem;
+        left: 1rem;
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+    
+    /* Status badge styling in cards */
+    .dna-members-status {
+        margin-left: auto;
+    }
+    
+    /* Action buttons in cards */
+    .dna-members-action-btn {
+        margin: 0;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Role cell styling in cards */
+    .dna-members-role-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .dna-members-role-cell span {
+        margin-left: 0;
+    }
+    
+    .dna-members-role-edit-btn {
+        align-self: flex-end;
+    }
+    
+    /* Search container responsive */
+    .dna-members-page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .dna-members-header-right {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .dna-members-search-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .dna-members-filter-select,
+    .dna-members-search-input {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .dna-members-search-input {
+        width: 100%;
     }
     
     /* Responsive Modal Styles */

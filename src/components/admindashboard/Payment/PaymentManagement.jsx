@@ -217,22 +217,21 @@ const PaymentManagement = ({ onBack }) => {
 
                             return (
                                 <tr key={payment.id}>
-                                    <td>{payment.id}</td>
-                                    <td>{payment.name || "—"}</td>
-                                    <td>{payment.phone || "—"}</td>
-                                    <td>
+                                    <td data-label="ID">{payment.id}</td>
+                                    <td data-label="Name">{payment.name || "—"}</td>
+                                    <td data-label="Phone">{payment.phone || "—"}</td>
+                                    <td data-label="Status">
                                         <span className={`dna-members-status ${status.toLowerCase()}`}>
                                             {status}
                                         </span>
                                     </td>
-                                    <td>{formatJoinDate(payment.joined)}</td>
-                                    <td>{payment.amount || "—"}</td>
-                                    <td>{payment.paymentReferenceId || "—"}</td>
-                                    {hasAccess("payments:update")&&<td>
+                                    <td data-label="Joined">{formatJoinDate(payment.joined)}</td>
+                                    <td data-label="Amount">{payment.amount || "—"}</td>
+                                    <td data-label="Payment Reference ID">{payment.paymentReferenceId || "—"}</td>
+                                    {hasAccess("payments:update")&&<td data-label="Actions">
                                         <button
                                             className="dna-members-action-btn view"
                                             onClick={() => handleView(payment)}
-                                            title="View Payment Details"
                                         >
                                             <Eye size={16} />
                                         </button>

@@ -573,7 +573,7 @@
 
 .dna-members-header-right {
     display: flex;
-    align-items: center;
+    align-items: end !important;
 }
 
 .dna-members-back-btn {
@@ -952,4 +952,13 @@
     .permissions-checkboxes {
         grid-template-columns: 1fr;
     }
+    
+    .dna-page-header {
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+   
 }

@@ -81,18 +81,18 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                             </tr>:<tbody>
                         {hasAccess("events:read")&&filteredEvents&&filteredEvents?.length>0&&filteredEvents?.map((event,index) => (
                             <tr key={event?.id}>
-                                <td>{index+1}</td>
-                                <td>{event?.eventName}</td>
-                                <td>{getFullDate(event?.startDate)}</td>
-                                <td>{getTime(event?.startDate)}</td>
-                                <td>{event?.eventLocation}</td>
-                                <td>
+                                <td data-label="ID">{index+1}</td>
+                                <td data-label="Title">{event?.eventName}</td>
+                                <td data-label="Date">{getFullDate(event?.startDate)}</td>
+                                <td data-label="Time">{getTime(event?.startDate)}</td>
+                                <td data-label="Location">{event?.eventLocation}</td>
+                                <td data-label="Status">
                                     <span className={`dna-events-status ${getEventStatus(event?.startDate)?.toLowerCase()}`}>
                                         {getEventStatus(event?.startDate)}
                                     </span>
                                 </td>
-                                <td>{event.noOfAttendees}</td>
-                                <td>
+                                <td data-label="Attendees">{event.noOfAttendees}</td>
+                                <td data-label="Actions">
                                     <div className="dna-events-action-btns">
                                         <button 
                                             className="dna-events-action-btn view"

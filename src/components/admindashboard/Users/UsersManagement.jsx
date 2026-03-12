@@ -159,16 +159,16 @@ const UsersManagement = ({ onBack }) => {
                         }
                         {filteredUsers?.length>0&&filteredUsers.map(user => (
                             <tr key={user._id}>
-                                <td>{user._id}</td>
-                                <td>{user.fullName}</td>
-                                <td>{user.email}</td>
-                                <td>
+                                <td data-label="ID">{user._id}</td>
+                                <td data-label="Name">{user.fullName}</td>
+                                <td data-label="Email">{user.email}</td>
+                                <td data-label="Role">
                                     <span className={`dna-users-status ${user?.status?.toLowerCase()}`}>
                                         {user?.role?.roleName?.charAt(0).toUpperCase() + user?.role?.roleName?.slice(1)}
 
                                     </span>
-                                </td>                          
-                                <td>
+                                </td>                           
+                                <td data-label="Actions">
                                     {/* <button 
                                         className="dna-users-action-btn view"
                                         onClick={() => handleView(user?.id)}

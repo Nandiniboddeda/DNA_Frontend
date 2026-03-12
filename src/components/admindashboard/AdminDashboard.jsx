@@ -15,6 +15,7 @@ import { hasAccess } from '../../helpers/checkAccess';
 import { socket } from '../../socket';
 import { AdminSideBar } from './AdminSideBar';
 import { AdminHeader } from './AdminHeader';
+import { MobileNavBar } from './adminMobileNavBar';
 import { Outlet } from 'react-router-dom';
 import { 
   FiBarChart2, 
@@ -132,7 +133,7 @@ const AdminDashboard = () => {
 
     return (
         <div className="dashboard-container">
-            {/* Sidebar Navigation */}
+            {/* Sidebar Navigation - Desktop only */}
             <AdminSideBar />
             {/* Main Content Area */}
             <div className="dashboard-main-admin"> 
@@ -143,6 +144,8 @@ const AdminDashboard = () => {
                     <Outlet />
                 </div>
             </div>
+            {/* Mobile Navigation Bar - Mobile only */}
+            <MobileNavBar />
         </div>
     );
 };
