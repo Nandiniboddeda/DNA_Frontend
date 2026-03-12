@@ -219,6 +219,7 @@
     
     .dna-events-header-right {
         width: 100%;
+        display: block;
     }
 
     /* Responsive Modal Styles */

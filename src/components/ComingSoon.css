@@ -265,3 +265,68 @@
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+
+  .cs-page{
+    padding:20px;
+  }
+
+  .row{
+    flex-direction:row;
+  }
+
+  .word{
+    font-size: clamp(50px,18vw,100px);
+    letter-spacing:2px;
+  }
+
+  .divider{
+    width:4px;
+    margin:0 8px;
+  }
+
+  .heart-svg{
+    width:min(80vw,320px);
+    height:min(80vw,320px);
+  }
+
+  .line{
+    width:90%;
+  }
+
+  .tagline{
+    font-size:12px;
+    letter-spacing:4px;
+    text-align:center;
+  }
+
+}
+
+
+/* Small Mobile */
+@media (max-width: 480px){
+
+  .word{
+    font-size: clamp(42px,20vw,80px);
+    letter-spacing:1px;
+  }
+
+  .divider{
+    width:3px;
+    margin:0 6px;
+  }
+
+  .heart-svg{
+    width:min(85vw,260px);
+    height:min(85vw,260px);
+  }
+
+  .tagline{
+    font-size:10px;
+    letter-spacing:3px;
+  }
+
+}

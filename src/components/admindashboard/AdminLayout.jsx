@@ -11,6 +11,7 @@ import PaymentManagement from './Payment/PaymentManagement';
 import { socket } from '../../socket';
 import { AdminSideBar } from './AdminSideBar';
 import { AdminHeader } from './AdminHeader';
+import { MobileNavBar } from './adminMobileNavBar';
 import { Outlet } from 'react-router-dom';
 import { 
   FiBarChart2, 
@@ -126,18 +127,20 @@ const AdminDashboard = () => {
  
 
     return (
-        <div className="admin-dashboard-container h-screen! w-screen! bg-amber-700! ">
-            {/* Sidebar Navigation */}
+        <div className="dashboard-container">
+            {/* Sidebar Navigation - Desktop only */}
             <AdminSideBar />
             {/* Main Content Area */}
-            <div className="admin-dashboard-main"> 
+            <div className="dashboard-main-admin"> 
                 {/* Top Header */}
                 <AdminHeader activeSection={"DashBoard"}/>
                 {/* Dashboard Content */}
-                <div className="admin-dashboard-content">
+                <div className="dashboard-content-admin">
                     <Outlet />
                 </div>
             </div>
+            {/* Mobile Navigation Bar - Mobile only */}
+            <MobileNavBar />
         </div>
     );
 };
