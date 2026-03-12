@@ -53,7 +53,7 @@ const NotificationIcon = () => {
   return()=>{
     socket.off("notification",handleNotification)
   }
-  },[socket])
+  },[])
 
 
   console.log("notification listenerssssssssss",socket.listeners("notification").length);

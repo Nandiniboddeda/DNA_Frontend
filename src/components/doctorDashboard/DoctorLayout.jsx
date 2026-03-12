@@ -9,6 +9,7 @@ import '../doctorDashboard/Dashboard/Dashboard.css'
 import { MobileNavBar } from "../../reusableComponents/MobileNavBar";
 import useWindowSize from "../../helpers/windowSize";
 import classifyEvents from "../../helpers/classifyEvents";
+import { socket } from "../../socket";
 
 export function DoctorLayout(){
 
@@ -46,6 +47,31 @@ export function DoctorLayout(){
 
    
   },[homePageData])
+
+
+       useEffect(() => {
+      function onConnect(err) {
+      //   setIsConnected(true);
+        console.log("Websocket connecteddd",err)
+      }
+  
+      function onDisconnect() {
+      //   setIsConnected(false);
+      }
+  
+      function onFooEvent(value) {
+      //   setFooEvents(previous => [...previous, value]);
+      }
+  
+      socket.on('connect', onConnect);
+      socket.connect()
+  
+      return () => {
+        socket.off('connect', onConnect);
+        socket.off('foo', onFooEvent);
+        socket.disconnect()
+      };
+    }, []);
       
 
     return(
@@ -54,7 +80,8 @@ export function DoctorLayout(){
 
 
             {/* Sidebar Navigation */}
-                  {windowSize?.width>786?<div className={`dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
+                  {windowSize?.width>786?
+                  <div className={`doc-dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
                     <div className="doc-dashboard-sidebar-header">
                       <div className="doc-dashboard-logo-container">
                         <DNALogo size={42} />

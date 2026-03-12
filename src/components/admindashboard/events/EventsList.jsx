@@ -66,15 +66,15 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                     }
                     {
                         (isEventsLoading)&&
-                        <tr>
-                            <td colSpan="8" style={{ textAlign: 'center' }}>
-                                <LoaderIcon />
-                            </td>
-                        </tr>
+                         <tr>
+                                <td colSpan="8" style={{ textAlign: 'center' }}>
+                                    <LoaderIcon className={"w-full flex justify-center"}/>
+                                </td>   
+                            </tr>
                     }
                     {hasAccess("events:read")&&!isEventsLoading&&(filteredEvents?.length===0||!filteredEvents)?
                             <tr>
-                                 <td colSpan="8" style={{ textAlign: 'center' }}>
+                                 <td colSpan="8" style={{ textAlign: 'center' ,backgroundColor:"red !important"}}>
                                     <span>There are no events created</span>
                                 </td> 
                                   

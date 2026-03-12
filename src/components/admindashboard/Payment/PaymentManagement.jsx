@@ -200,7 +200,7 @@ const PaymentManagement = ({ onBack }) => {
                         {loading && (
                             <tr>
                                 <td colSpan="8" style={{ textAlign: 'center' }}>
-                                    <LoaderIcon />
+                                    <LoaderIcon className={"w-full flex justify-center"}/>
                                 </td>
                             </tr>
                         )}

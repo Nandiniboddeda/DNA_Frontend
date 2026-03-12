@@ -5,7 +5,7 @@ import { User, Upload, Plus, X, Award, BookOpen, Briefcase, Camera, Video, FileT
 import './Profile.css';
 
 import { AuthContext } from '../../../../context/AuthContext';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import MiniProfileDrawer from '../../../../reusableComponents/MiniDrawer';
 import useWindowSize from '../../../../helpers/windowSize';
 import ProfilePhotoCropper, { dataURLtoBlob } from './ProfilePhotoCropper';
@@ -27,10 +27,20 @@ const Profile = ({ onMenuClick, onBack }) => {
 
   const { updateProfile, authUser } = useContext(AuthContext);
   const [activeSection, setActiveSection] = useState('personal-info');
-  const[profilePhoto,setProfilePhoto]=useState(false)
+  const [profilePhoto, setProfilePhoto] = useState(false)
   const sidebarRef = useRef(null);
-  const windowSize=useWindowSize()
-  
+  const windowSize = useWindowSize()
+  let detailsToUpdate = authUser
+
+  const { state } = useLocation();
+
+
+  const memberDetails = state?.memberDetails
+
+  if (memberDetails) {
+    detailsToUpdate = memberDetails
+  }
+
 
   const [profileData, setProfileData] = useState({
 
@@ -90,10 +100,10 @@ const Profile = ({ onMenuClick, onBack }) => {
 
   // Populate profile data with authUser data when component loads or authUser changes
   useEffect(() => {
-    if (authUser) {
-      console.log('Populating profile with authUser data:', authUser);
+    if (detailsToUpdate) {
+      console.log('Populating profile with detailsToUpdate data:', detailsToUpdate);
 
-      const mediaUpload = authUser.profile?.mediaUpload || [];
+      const mediaUpload = detailsToUpdate.profile?.mediaUpload || [];
 
       const videos = mediaUpload
         .filter(item => item.type === "video")
@@ -111,16 +121,16 @@ const Profile = ({ onMenuClick, onBack }) => {
 
       setProfileData(prev => ({
         ...prev,
-        profileImage: authUser.profilepic || '',
-        fullName: authUser.fullName || '',
-        email: authUser.email || '',
-        phone: authUser.phoneNo || '',
-        bio: authUser.bio || '',
-        designation: authUser.designation || '',
-        hospitalName: authUser.hospitalName || '',
-        totalExperience: authUser.profile?.yearsOfExperience || '',
-        introVideo: authUser.profile?.introVideo || '',
-        workExperience: authUser.profile?.experience ? authUser.profile.experience.map(exp => ({
+        profileImage: detailsToUpdate.profilepic || '',
+        fullName: detailsToUpdate.fullName || '',
+        email: detailsToUpdate.email || '',
+        phone: detailsToUpdate.phoneNo || '',
+        bio: detailsToUpdate.bio || '',
+        designation: detailsToUpdate.designation || '',
+        hospitalName: detailsToUpdate.hospitalName || '',
+        totalExperience: detailsToUpdate.profile?.yearsOfExperience || '',
+        introVideo: detailsToUpdate.profile?.introVideo || '',
+        workExperience: detailsToUpdate.profile?.experience ? detailsToUpdate.profile.experience.map(exp => ({
           id: exp._id || Date.now(),
           hospital: exp.hospital || '',
           duration: {
@@ -128,24 +138,24 @@ const Profile = ({ onMenuClick, onBack }) => {
             to: exp.to || ''
           }
         })) : [],
-        education: authUser.profile?.education?.length ? authUser.profile.education.map(edu => ({
+        education: detailsToUpdate.profile?.education?.length ? detailsToUpdate.profile.education.map(edu => ({
           id: edu._id || Date.now(),
           degree: edu.degree || '',
           university: edu.university || '',
           year: edu.year || ''
         })) : [],
-        achievements: authUser.profile?.achievements?.length ? authUser.profile.achievements.map(ach => ({
+        achievements: detailsToUpdate.profile?.achievements?.length ? detailsToUpdate.profile.achievements.map(ach => ({
           id: ach._id || Date.now(),
           name: ach.achievementsName || '',
           organization: ach.issuingOrganization || ''
         })) : [],
-        // interests: authUser.profile?.Interests || [],
-        
+        // interests: detailsToUpdate.profile?.Interests || [],
+
         videos,
         mediaImages: images
       }));
     }
-  }, [authUser]);
+  }, [detailsToUpdate]);
 
 
 
@@ -516,7 +526,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
 
 
-   
+
 
 
 
@@ -544,72 +554,72 @@ const Profile = ({ onMenuClick, onBack }) => {
     }
   };
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  console.log(" Save Profile clicked");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    console.log(" Save Profile clicked");
 
-  if (!validateForm()) {
-    console.log(" Validation failed", errors);
-    return;
-  }
-
-  setIsSubmitting(true); 
-  
-  try {
-    const formData = new FormData();
-
-    formData.append("fullName", profileData.fullName);
-    formData.append("email", profileData.email);
-    formData.append("phoneNo", profileData.phone?.toString());
-    formData.append("bio", profileData.bio || '');
-    formData.append("designation", profileData.designation);
-    formData.append("yearsOfExperience", profileData.totalExperience || '');
-    formData.append("introVideo", profileData.introVideo || '');
-    formData.append("hospitalName", profileData.hospitalName || '');
-    // Handle profile image - only append if it exists and is a data URL
-    if (profileData.profileImage && profileData.profileImage.startsWith('data:')) {
-      try {
-        formData.append("profilepic", dataURLtoBlob(profileData.profileImage));
-      } catch (error) {
-        console.error('Error processing profile image:', error);
-      }
+    if (!validateForm()) {
+      console.log(" Validation failed", errors);
+      return;
     }
-    formData.append("experience", JSON.stringify(profileData.workExperience));
-    formData.append("education", JSON.stringify(profileData.education));
-    formData.append("achievements", JSON.stringify(profileData.achievements));
 
-    profileData.videos.forEach(video => {
-      if (video.url) { 
-        formData.append("mediaUpload", JSON.stringify({ type: "video", url: video.url }));
+    setIsSubmitting(true);
+
+    try {
+      const formData = new FormData();
+
+      formData.append("fullName", profileData.fullName);
+      formData.append("email", profileData.email);
+      formData.append("phoneNo", profileData.phone?.toString());
+      formData.append("bio", profileData.bio || '');
+      formData.append("designation", profileData.designation);
+      formData.append("yearsOfExperience", profileData.totalExperience || '');
+      formData.append("introVideo", profileData.introVideo || '');
+      formData.append("hospitalName", profileData.hospitalName || '');
+      // Handle profile image - only append if it exists and is a data URL
+      if (profileData.profileImage && profileData.profileImage.startsWith('data:')) {
+        try {
+          formData.append("profilepic", dataURLtoBlob(profileData.profileImage));
+        } catch (error) {
+          console.error('Error processing profile image:', error);
+        }
       }
-    });
+      formData.append("experience", JSON.stringify(profileData.workExperience));
+      formData.append("education", JSON.stringify(profileData.education));
+      formData.append("achievements", JSON.stringify(profileData.achievements));
 
-    profileData.mediaImages.forEach(file => {
-      if (file instanceof File) { 
-        formData.append("mediaUploadImages", file);
-      } else if(file.url){
-        formData.append("existingImages", file.url);
+      profileData.videos.forEach(video => {
+        if (video.url) {
+          formData.append("mediaUpload", JSON.stringify({ type: "video", url: video.url }));
+        }
+      });
+
+      profileData.mediaImages.forEach(file => {
+        if (file instanceof File) {
+          formData.append("mediaUploadImages", file);
+        } else if (file.url) {
+          formData.append("existingImages", file.url);
+        }
+      });
+
+      console.log(" FormData built, calling updateProfile");
+      const result = await updateProfile(formData);
+
+      // Handle success response
+      if (result?.success) {
+        setSubmitMessage('Profile updated successfully!');
       }
-    });
 
-    console.log(" FormData built, calling updateProfile");
-    const result = await updateProfile(formData);
-    
-    // Handle success response
-    if (result?.success) {
-      setSubmitMessage('Profile updated successfully!');
+    } catch (err) {
+      console.error("❌ Submit error:", err);
+      setSubmitMessage(err?.response?.data?.message || err?.message || 'Error saving profile');
+    } finally {
+      setIsSubmitting(false);
     }
-    
-  } catch (err) {
-    console.error("❌ Submit error:", err);
-    setSubmitMessage(err?.response?.data?.message || err?.message || 'Error saving profile');
-  } finally {
-    setIsSubmitting(false); 
-  }
-};
+  };
 
-// Check if user data exists
-  if (!authUser) {
+  // Check if user data exists
+  if (!detailsToUpdate) {
     return (
       <div className="view-profile-container">
         <div className="no-data-found">
@@ -633,8 +643,16 @@ const handleSubmit = async (e) => {
           Back
         </button>
       )}
+      {
+        state.onBack && (
+        <button className="doc-edit-back-btn" onClick={state.onBack}>
+          <ArrowLeft size={20} />
+          Back
+        </button>
+      )
+      }
       {/* Profile Page Sidebar */}
-      {windowSize.width>768&&<aside className="doc-edit-page-sidebar" ref={sidebarRef}>
+      {windowSize.width > 768 && <aside className="doc-edit-page-sidebar" ref={sidebarRef}>
         <nav className="doc-edit-page-nav">
           <h3 className="doc-edit-page-nav-title">Profile Sections</h3>
           {profileSections.map((section) => {
@@ -652,7 +670,7 @@ const handleSubmit = async (e) => {
           })}
         </nav>
       </aside>
-}
+      }
       {/* <div style={{ marginLeft: 80, padding: "40px" }}>
         <section id="personal-info">Personal Info Content</section>
         <section id="professional-info">Professional Info</section>
@@ -668,7 +686,7 @@ const handleSubmit = async (e) => {
         {/* Top Right View Profile Button */}
         <div className="doc-edit-page-top-right">
           <Link to="/profile">
-            <button 
+            <button
               className="doc-edit-page-view-btn"
               onClick={() => onMenuClick('Settings > View Profile')}
             >
@@ -681,802 +699,802 @@ const handleSubmit = async (e) => {
         {/* Original Profile Content */}
         <div className="doc-edit-container">
 
-      <div className="doc-edit-header">
+          <div className="doc-edit-header">
 
-        <h1 className="doc-edit-title">Doctor Profile</h1>
+            <h1 className="doc-edit-title">Doctor Profile</h1>
 
-        <p className="doc-edit-subtitle">Manage your professional information</p>
+            <p className="doc-edit-subtitle">Manage your professional information</p>
 
-      </div>
+          </div>
 
 
 
-      <div className="card profile-header-section">
+          <div className="card profile-header-section">
 
-        <div className="doc-edit-edit-image-container">
+            <div className="doc-edit-edit-image-container">
 
-          <div className="doc-edit-edit-image-wrapper">
+              <div className="doc-edit-edit-image-wrapper">
 
-            {profileData.profileImage ? (
+                {profileData.profileImage ? (
 
-              <img src={profileData.profileImage} alt="Profile" className="doc-edit-edit-image" />
+                  <img src={profileData.profileImage} alt="Profile" className="doc-edit-edit-image" />
 
-            ) : (
+                ) : (
 
-              <div className="doc-edit-edit-image-placeholder">
+                  <div className="doc-edit-edit-image-placeholder">
 
-                <User size={48} />
+                    <User size={48} />
+
+                  </div>
+
+                )}
+
+                <button
+
+                  className="doc-edit-edit-image-upload-btn"
+
+                  onClick={() => setProfilePhoto(true)}
+
+                >
+
+                  <Camera size={20} />
+
+                </button>
 
               </div>
 
-            )}
+              <input
 
-            <button
+                ref={fileInputRef}
 
-              className="doc-edit-edit-image-upload-btn"
+                type="file"
 
-              onClick={() => setProfilePhoto(true)}
+                accept="image/*"
 
-            >
+                onChange={handleProfileImageUpload}
 
-              <Camera size={20} />
+                className="hidden"
+
+              />
+
+            </div>
+
+            <div className="doc-edit-info">
+
+              <h2 className="doctor-name">{profileData.fullName || 'Dr. John Doe'}</h2>
+
+              <p className="doctor-designation">{profileData.designation || 'Cardiologist'}</p>
+
+            </div>
+
+          </div>
+
+
+
+          <div id="personal-info" className="card">
+
+            <h3 className="section-title">
+
+              <User size={20} />
+
+              Personal Information
+
+            </h3>
+
+            <div className="form-grid">
+
+              <div className="form-group">
+
+                <label>Full Name</label>
+
+                <input
+
+                  type="text"
+
+                  name="fullName"
+
+                  value={profileData.fullName}
+
+                  onChange={handleInputChange}
+
+                  placeholder="Dr. John Doe"
+
+                  className={errors.fullName ? 'error' : ''}
+
+                />
+
+                {errors.fullName && <span className="error-message">{errors.fullName}</span>}
+
+              </div>
+
+              <div className="form-group">
+
+                <label>Email</label>
+
+                <input
+
+                  type="email"
+
+                  name="email"
+
+                  value={profileData.email}
+
+                  onChange={handleInputChange}
+
+                  placeholder="john.doe@hospital.com"
+
+                  className={errors.email ? 'error' : ''}
+
+                />
+
+                {errors.email && <span className="error-message">{errors.email}</span>}
+
+              </div>
+
+              <div className="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+
+                  type="tel"
+
+                  name="phone"
+
+                  value={profileData.phone}
+
+                  onChange={handleInputChange}
+
+                  placeholder="+1 (555) 123-4567"
+
+                  className={errors.phone ? 'error' : ''}
+
+                />
+
+                {errors.phone && <span className="error-message">{errors.phone}</span>}
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div id="professional-info" className="card">
+
+            <h3 className="section-title">
+
+              <Briefcase size={20} />
+
+              Professional Information
+
+            </h3>
+
+            <div className="form-grid">
+
+              <div className="form-group full-width">
+
+                <label>Bio / About</label>
+
+                <textarea
+
+                  name="bio"
+
+                  value={profileData.bio}
+
+                  onChange={handleInputChange}
+
+                  placeholder="Tell us about your professional background and expertise..."
+
+                  rows={4}
+
+                />
+
+              </div>
+
+              <div className="form-group full-width">
+
+                <label>Intro Video URL</label>
+
+                <input
+
+                  type="url"
+
+                  name="introVideo"
+
+                  value={profileData.introVideo || ''}
+
+                  onChange={handleInputChange}
+
+                  placeholder="https://youtube.com/watch?v=..."
+
+                  className="intro-video-input"
+
+                />
+
+                <small className="input-hint">Add a YouTube or Vimeo video link to introduce yourself</small>
+
+              </div>
+
+              <div className="form-group">
+
+                <label>Designation</label>
+
+                <input
+
+                  type="text"
+
+                  name="designation"
+
+                  value={profileData.designation}
+
+                  onChange={handleInputChange}
+
+                  placeholder="Senior Cardiologist"
+
+                  className={errors.designation ? 'error' : ''}
+
+                />
+
+                {errors.designation && <span className="error-message">{errors.designation}</span>}
+
+              </div>
+
+              <div className="form-group">
+
+                <label>Hospital Name</label>
+
+                <input
+
+                  type="text"
+
+                  name="hospitalName"
+
+                  value={profileData.hospitalName}
+
+                  onChange={handleInputChange}
+
+                  placeholder="City Medical Center"
+
+                  className={errors.hospitalName ? 'error' : ''}
+
+                />
+
+                {errors.hospitalName && <span className="error-message">{errors.hospitalName}</span>}
+
+              </div>
+
+              <div className="form-group">
+
+                <label>Total Years of Experience</label>
+
+                <input
+
+                  type="number"
+
+                  name="totalExperience"
+
+                  value={profileData.totalExperience}
+
+                  onChange={handleInputChange}
+
+                  placeholder="15"
+
+                  className={errors.totalExperience ? 'error' : ''}
+
+                />
+
+                {errors.totalExperience && <span className="error-message">{errors.totalExperience}</span>}
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div id="work-experience" className="card">
+
+            <h3 className="section-title">
+
+              <Briefcase size={20} />
+
+              Work Experience
+
+            </h3>
+
+            <div className="experience-list">
+
+              {profileData.workExperience.map((exp) => (
+
+                <div key={exp.id} className="experience-item">
+
+                  <div className="experience-header">
+
+
+
+                    <button
+
+                      className="remove-btn"
+
+                      onClick={() => removeWorkExperience(exp.id)}
+
+                    >
+
+                      <Trash2 size={16} />
+
+                    </button>
+
+                  </div>
+
+                  <div className="form-grid">
+
+                    <div className="form-group">
+
+                      <label>Hospital Name</label>
+
+                      <input
+
+                        type="text"
+
+                        value={exp.hospital}
+
+                        onChange={(e) => updateWorkExperience(exp.id, 'hospital', e.target.value)}
+
+                        placeholder="Hospital Name"
+
+                      />
+
+                    </div>
+
+                    <div className="form-group">
+
+                      <label>From</label>
+
+                      <input
+
+                        type="month"
+
+                        value={exp.duration?.from || ''}
+
+                        min="1950-01"
+
+                        max="2030-12"
+
+                        onChange={(e) => updateWorkExperience(exp.id, 'duration', { ...(exp.duration || {}), from: e.target.value })}
+
+                      />
+
+                    </div>
+
+                    <div className="form-group">
+
+                      <label>To</label>
+
+                      <input
+
+                        type="month"
+
+                        value={exp.duration?.to || ''}
+
+                        min="1950-01"
+
+                        max="2030-12"
+
+                        onChange={(e) => updateWorkExperience(exp.id, 'duration', { ...(exp.duration || {}), to: e.target.value })}
+
+                      />
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+            <button className="add-btn" onClick={addWorkExperience}>
+
+              <Plus size={16} />
+
+              Add Experience
 
             </button>
 
           </div>
 
-          <input
 
-            ref={fileInputRef}
 
-            type="file"
+          <div id="education" className="card">
 
-            accept="image/*"
+            <h3 className="section-title">
 
-            onChange={handleProfileImageUpload}
+              <GraduationCap size={20} />
 
-            className="hidden"
+              Education Details
 
-          />
+            </h3>
 
-        </div>
+            <div className="education-list">
 
-        <div className="doc-edit-info">
+              {profileData.education.map((edu) => (
 
-          <h2 className="doctor-name">{profileData.fullName || 'Dr. John Doe'}</h2>
+                <div key={edu.id} className="education-item">
 
-          <p className="doctor-designation">{profileData.designation || 'Cardiologist'}</p>
+                  <div className="education-header">
 
-        </div>
 
-      </div>
 
+                    <button
 
+                      className="remove-btn"
 
-      <div id="personal-info" className="card">
+                      onClick={() => removeEducation(edu.id)}
 
-        <h3 className="section-title">
+                    >
 
-          <User size={20} />
+                      <Trash2 size={16} />
 
-          Personal Information
+                    </button>
 
-        </h3>
+                  </div>
 
-        <div className="form-grid">
+                  <div className="form-grid">
 
-          <div className="form-group">
+                    <div className="form-group">
 
-            <label>Full Name</label>
+                      <label>Degree Name</label>
 
-            <input
+                      <input
 
-              type="text"
+                        type="text"
 
-              name="fullName"
+                        value={edu.degree}
 
-              value={profileData.fullName}
+                        onChange={(e) => updateEducation(edu.id, 'degree', e.target.value)}
 
-              onChange={handleInputChange}
+                        placeholder="MBBS, MD, etc."
 
-              placeholder="Dr. John Doe"
+                      />
 
-              className={errors.fullName ? 'error' : ''}
+                    </div>
 
-            />
+                    <div className="form-group">
 
-            {errors.fullName && <span className="error-message">{errors.fullName}</span>}
+                      <label>University Name</label>
 
-          </div>
+                      <input
 
-          <div className="form-group">
+                        type="text"
 
-            <label>Email</label>
+                        value={edu.university}
 
-            <input
+                        onChange={(e) => updateEducation(edu.id, 'university', e.target.value)}
 
-              type="email"
+                        placeholder="University Name"
 
-              name="email"
+                      />
 
-              value={profileData.email}
+                    </div>
 
-              onChange={handleInputChange}
+                    <div className="form-group">
 
-              placeholder="john.doe@hospital.com"
+                      <label>Year of Completion</label>
 
-              className={errors.email ? 'error' : ''}
+                      <input
 
-            />
+                        type="number"
 
-            {errors.email && <span className="error-message">{errors.email}</span>}
+                        value={edu.year}
 
-          </div>
+                        onChange={(e) => updateEducation(edu.id, 'year', e.target.value)}
 
-          <div className="form-group">
+                        placeholder="2020"
 
-            <label>Phone Number</label>
+                        min="1950"
 
-            <input
+                        max={new Date().getFullYear()}
 
-              type="tel"
+                      />
 
-              name="phone"
+                    </div>
 
-              value={profileData.phone}
-
-              onChange={handleInputChange}
-
-              placeholder="+1 (555) 123-4567"
-
-              className={errors.phone ? 'error' : ''}
-
-            />
-
-            {errors.phone && <span className="error-message">{errors.phone}</span>}
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-
-      <div id="professional-info" className="card">
-
-        <h3 className="section-title">
-
-          <Briefcase size={20} />
-
-          Professional Information
-
-        </h3>
-
-        <div className="form-grid">
-
-          <div className="form-group full-width">
-
-            <label>Bio / About</label>
-
-            <textarea
-
-              name="bio"
-
-              value={profileData.bio}
-
-              onChange={handleInputChange}
-
-              placeholder="Tell us about your professional background and expertise..."
-
-              rows={4}
-
-            />
-
-          </div>
-
-          <div className="form-group full-width">
-
-            <label>Intro Video URL</label>
-
-            <input
-
-              type="url"
-
-              name="introVideo"
-
-              value={profileData.introVideo || ''}
-
-              onChange={handleInputChange}
-
-              placeholder="https://youtube.com/watch?v=..."
-
-              className="intro-video-input"
-
-            />
-
-            <small className="input-hint">Add a YouTube or Vimeo video link to introduce yourself</small>
-
-          </div>
-
-          <div className="form-group">
-
-            <label>Designation</label>
-
-            <input
-
-              type="text"
-
-              name="designation"
-
-              value={profileData.designation}
-
-              onChange={handleInputChange}
-
-              placeholder="Senior Cardiologist"
-
-              className={errors.designation ? 'error' : ''}
-
-            />
-
-            {errors.designation && <span className="error-message">{errors.designation}</span>}
-
-          </div>
-
-          <div className="form-group">
-
-            <label>Hospital Name</label>
-
-            <input
-
-              type="text"
-
-              name="hospitalName"
-
-              value={profileData.hospitalName}
-
-              onChange={handleInputChange}
-
-              placeholder="City Medical Center"
-
-              className={errors.hospitalName ? 'error' : ''}
-
-            />
-
-            {errors.hospitalName && <span className="error-message">{errors.hospitalName}</span>}
-
-          </div>
-
-          <div className="form-group">
-
-            <label>Total Years of Experience</label>
-
-            <input
-
-              type="number"
-
-              name="totalExperience"
-
-              value={profileData.totalExperience}
-
-              onChange={handleInputChange}
-
-              placeholder="15"
-
-              className={errors.totalExperience ? 'error' : ''}
-
-            />
-
-            {errors.totalExperience && <span className="error-message">{errors.totalExperience}</span>}
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-
-      <div id="work-experience" className="card">
-
-        <h3 className="section-title">
-
-          <Briefcase size={20} />
-
-          Work Experience
-
-        </h3>
-
-        <div className="experience-list">
-
-          {profileData.workExperience.map((exp) => (
-
-            <div key={exp.id} className="experience-item">
-
-              <div className="experience-header">
-
-                
-
-                <button
-
-                  className="remove-btn"
-
-                  onClick={() => removeWorkExperience(exp.id)}
-
-                >
-
-                  <Trash2 size={16} />
-
-                </button>
-
-              </div>
-
-              <div className="form-grid">
-
-                <div className="form-group">
-
-                  <label>Hospital Name</label>
-
-                  <input
-
-                    type="text"
-
-                    value={exp.hospital}
-
-                    onChange={(e) => updateWorkExperience(exp.id, 'hospital', e.target.value)}
-
-                    placeholder="Hospital Name"
-
-                  />
+                  </div>
 
                 </div>
 
-                <div className="form-group">
-
-                  <label>From</label>
-
-                  <input
-
-                    type="month"
-
-                    value={exp.duration?.from || ''}
-
-                    min="1950-01"
-
-                    max="2030-12"
-
-                    onChange={(e) => updateWorkExperience(exp.id, 'duration', { ...(exp.duration || {}), from: e.target.value })}
-
-                  />
-
-                </div>
-
-                <div className="form-group">
-
-                  <label>To</label>
-
-                  <input
-
-                    type="month"
-
-                    value={exp.duration?.to || ''}
-
-                    min="1950-01"
-
-                    max="2030-12"
-
-                    onChange={(e) => updateWorkExperience(exp.id, 'duration', { ...(exp.duration || {}), to: e.target.value })}
-
-                  />
-
-                </div>
-
-              </div>
+              ))}
 
             </div>
 
-          ))}
+            <button className="add-btn" onClick={addEducation}>
 
-        </div>
+              <Plus size={16} />
 
-        <button className="add-btn" onClick={addWorkExperience}>
+              Add Education
 
-          <Plus size={16} />
+            </button>
 
-          Add Experience
-
-        </button>
-
-      </div>
+          </div>
 
 
 
-      <div id="education" className="card">
+          <div id="achievements" className="card">
 
-        <h3 className="section-title">
+            <h3 className="section-title">
 
-          <GraduationCap size={20} />
+              <Award size={20} />
 
-          Education Details
+              Achievements & Awards
 
-        </h3>
+            </h3>
 
-        <div className="education-list">
+            <div className="achievements-list">
 
-          {profileData.education.map((edu) => (
+              {profileData.achievements.map((ach) => (
 
-            <div key={edu.id} className="education-item">
+                <div key={ach.id} className="achievement-item">
 
-              <div className="education-header">
+                  <div className="achievement-header">
 
-                
 
-                <button
 
-                  className="remove-btn"
+                    <button
 
-                  onClick={() => removeEducation(edu.id)}
+                      className="remove-btn"
 
-                >
+                      onClick={() => removeAchievement(ach.id)}
 
-                  <Trash2 size={16} />
+                    >
 
-                </button>
+                      <Trash2 size={16} />
 
-              </div>
+                    </button>
 
-              <div className="form-grid">
+                  </div>
 
-                <div className="form-group">
+                  <div className="form-grid">
 
-                  <label>Degree Name</label>
+                    <div className="form-group">
 
-                  <input
+                      <label>Award / Achievement Name</label>
 
-                    type="text"
+                      <input
 
-                    value={edu.degree}
+                        type="text"
 
-                    onChange={(e) => updateEducation(edu.id, 'degree', e.target.value)}
+                        value={ach.name}
 
-                    placeholder="MBBS, MD, etc."
+                        onChange={(e) => updateAchievement(ach.id, 'name', e.target.value)}
 
-                  />
+                        placeholder="Best Doctor Award"
 
-                </div>
+                      />
 
-                <div className="form-group">
+                    </div>
 
-                  <label>University Name</label>
+                    <div className="form-group">
 
-                  <input
+                      <label>Organization</label>
 
-                    type="text"
+                      <input
 
-                    value={edu.university}
+                        type="text"
 
-                    onChange={(e) => updateEducation(edu.id, 'university', e.target.value)}
+                        value={ach.organization}
 
-                    placeholder="University Name"
+                        onChange={(e) => updateAchievement(ach.id, 'organization', e.target.value)}
 
-                  />
+                        placeholder="Medical Association"
 
-                </div>
+                      />
 
-                <div className="form-group">
+                    </div>
 
-                  <label>Year of Completion</label>
-
-                  <input
-
-                    type="number"
-
-                    value={edu.year}
-
-                    onChange={(e) => updateEducation(edu.id, 'year', e.target.value)}
-
-                    placeholder="2020"
-
-                    min="1950"
-
-                    max={new Date().getFullYear()}
-
-                  />
+                  </div>
 
                 </div>
 
-              </div>
+              ))}
 
             </div>
 
-          ))}
+            <button className="add-btn" onClick={addAchievement}>
 
-        </div>
+              <Plus size={16} />
 
-        <button className="add-btn" onClick={addEducation}>
+              Add Achievement
 
-          <Plus size={16} />
-
-          Add Education
-
-        </button>
-
-      </div>
+            </button>
 
 
 
-      <div id="achievements" className="card">
 
-        <h3 className="section-title">
+          </div>
 
-          <Award size={20} />
 
-          Achievements & Awards
 
-        </h3>
+          <div id="media-upload" className="card">
 
-        <div className="achievements-list">
+            <h3 className="section-title">
 
-          {profileData.achievements.map((ach) => (
+              <Video size={20} />
 
-            <div key={ach.id} className="achievement-item">
+              Media Upload
 
-              <div className="achievement-header">
+            </h3>
 
-                
 
-                <button
 
-                  className="remove-btn"
+            <div className="videos-section">
 
-                  onClick={() => removeAchievement(ach.id)}
+              <h4>Videos</h4>
 
-                >
+              {profileData.videos.map((video) => (
 
-                  <Trash2 size={16} />
-
-                </button>
-
-              </div>
-
-              <div className="form-grid">
-
-                <div className="form-group">
-
-                  <label>Award / Achievement Name</label>
+                <div key={video.id} className="video-item">
 
                   <input
 
-                    type="text"
+                    type="url"
 
-                    value={ach.name}
+                    value={video.url}
 
-                    onChange={(e) => updateAchievement(ach.id, 'name', e.target.value)}
+                    onChange={(e) => updateVideo(video.id, e.target.value)}
 
-                    placeholder="Best Doctor Award"
-
-                  />
-
-                </div>
-
-                <div className="form-group">
-
-                  <label>Organization</label>
-
-                  <input
-
-                    type="text"
-
-                    value={ach.organization}
-
-                    onChange={(e) => updateAchievement(ach.id, 'organization', e.target.value)}
-
-                    placeholder="Medical Association"
+                    placeholder="https://youtube.com/watch?v=..."
 
                   />
 
+                  <button
+
+                    className="remove-btn"
+
+                    onClick={() => removeVideo(video.id)}
+
+                  >
+
+                    <Trash2 size={16} />
+
+                  </button>
+
                 </div>
 
-              </div>
+              ))}
 
-            </div>
+              <button className="add-btn" onClick={addVideo}>
 
-          ))}
+                <Plus size={16} />
 
-        </div>
-
-        <button className="add-btn" onClick={addAchievement}>
-
-          <Plus size={16} />
-
-          Add Achievement
-
-        </button>
-
-
-
-
-      </div>
-
-
-
-      <div id="media-upload" className="card">
-
-        <h3 className="section-title">
-
-          <Video size={20} />
-
-          Media Upload
-
-        </h3>
-
-
-
-        <div className="videos-section">
-
-          <h4>Videos</h4>
-
-          {profileData.videos.map((video) => (
-
-            <div key={video.id} className="video-item">
-
-              <input
-
-                type="url"
-
-                value={video.url}
-
-                onChange={(e) => updateVideo(video.id, e.target.value)}
-
-                placeholder="https://youtube.com/watch?v=..."
-
-              />
-
-              <button
-
-                className="remove-btn"
-
-                onClick={() => removeVideo(video.id)}
-
-              >
-
-                <Trash2 size={16} />
+                Add Video
 
               </button>
 
             </div>
 
-          ))}
-
-          <button className="add-btn" onClick={addVideo}>
-
-            <Plus size={16} />
-
-            Add Video
-
-          </button>
-
-        </div>
 
 
+            <div className="award-images-section">
 
-        <div className="award-images-section">
+              <h4>Gallery</h4>
 
-          <h4>Gallery</h4>
+              <button
 
-          <button
+                className="upload-btn"
 
-            className="upload-btn"
+                onClick={() => awardImagesRef.current?.click()}
 
-            onClick={() => awardImagesRef.current?.click()}
+              >
 
-          >
+                <Upload size={16} />
 
-            <Upload size={16} />
+                Upload Gallery Images
 
-            Upload Gallery Images
+              </button>
 
-          </button>
+              <input
 
-          <input
+                ref={awardImagesRef}
 
-            ref={awardImagesRef}
+                type="file"
 
-            type="file"
+                accept="image/*"
 
-            accept="image/*"
+                multiple
 
-            multiple
+                onChange={handleAwardImagesUpload}
 
-            onChange={handleAwardImagesUpload}
+                className="hidden"
 
-            className="hidden"
+              />
 
-          />
+              <div className="image-gallery">
 
-          <div className="image-gallery">
+                {profileData.mediaImages.map((file, index) => (
+                  <div key={index} className="image-item">
+                    <img
+                      src={file.url ? file.url : URL.createObjectURL(file)}
+                      alt={`Gallery ${index + 1}`}
+                    />
+                    <button
+                      className="image-remove-btn"
+                      onClick={() => removeAwardImage(index)}
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+                ))}
 
-            {profileData.mediaImages.map((file, index) => (
-              <div key={index} className="image-item">
-                <img
-                  src={ file.url ? file.url : URL.createObjectURL(file)}
-                  alt={`Gallery ${index + 1}`}
-                />
-                <button
-                  className="image-remove-btn"
-                  onClick={() => removeAwardImage(index)}
-                >
-                  <X size={16} />
-                </button>
+
               </div>
-            ))}
 
+            </div>
+
+          </div>
+
+
+
+
+
+
+
+          {submitMessage && (
+
+            <div className={`submit-message ${submitMessage.includes('Error') ? 'error' : 'success'}`}>
+
+              {submitMessage}
+
+            </div>
+
+          )}
+
+          <div className="save-section">
+
+            <button
+
+              className="save-btn"
+
+              onClick={handleSubmit}
+
+              disabled={isSubmitting}
+
+            >
+
+              {isSubmitting ? 'Saving...' : 'Save Profile'}
+
+            </button>
 
           </div>
 
         </div>
-
       </div>
 
+      <Modal
+        open={profilePhoto}
+        onClose={() => setProfilePhoto(false)}
+        className='h-full w-full flex items-center justify-center'>{
+          <ProfilePhotoCropper
+            onCropComplete={(dataUrl, blob) => {
+              // dataUrl → for preview
+              // blob → for server upload via FormData
+              console.log("cropCompletee", { dataUrl, blob })
+              // fileInputRef.current.files[0]=dataUrl
+              setProfilePhoto(false)
+              setProfileData(prev => ({
 
+                ...prev,
 
+                profileImage: dataUrl
 
+              }));
 
-
-
-      {submitMessage && (
-
-        <div className={`submit-message ${submitMessage.includes('Error') ? 'error' : 'success'}`}>
-
-          {submitMessage}
-
-        </div>
-
-      )}
-
-      <div className="save-section">
-
-        <button
-
-          className="save-btn"
-
-          onClick={handleSubmit}
-
-          disabled={isSubmitting}
-
-        >
-
-          {isSubmitting ? 'Saving...' : 'Save Profile'}
-
-        </button>
-
-        </div>
-
-        </div>
-      </div>
-
-      <Modal 
-      open={profilePhoto}
-      onClose={()=>setProfilePhoto(false)}
-      className='h-full w-full flex items-center justify-center'>{
-       <ProfilePhotoCropper
-          onCropComplete={(dataUrl, blob) => {
-            // dataUrl → for preview
-            // blob → for server upload via FormData
-            console.log("cropCompletee",{dataUrl,blob})
-            // fileInputRef.current.files[0]=dataUrl
-            setProfilePhoto(false)
-            setProfileData(prev => ({
-
-          ...prev,
-
-          profileImage: dataUrl
-
-        }));
-
-          }}
-        />
-      }</Modal>
+            }}
+          />
+        }</Modal>
     </div>
 
   );

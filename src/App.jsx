@@ -8,7 +8,7 @@ import Register from './components/Register';
 import Login from './components/Login';
 import Dashboard from './components/doctorDashboard/Dashboard/Dashboard';
 import AdminAuth from './components/admindashboard/AdminAuth';
-import AdminDashboard from './components/admindashboard/AdminDashboard';
+import AdminDashboard from './components/admindashboard/AdminLayout';
 
 import './App.css';
 import AxiosInterceptor from './components/AxiosIntercepter';
@@ -106,20 +106,19 @@ function AppContent() {
             <Route path="/admin/login" element={<AdminAuth />} />
 
             <Route path="/admin" element={<AdminDashboard />}>
-            <Route index  element={<Navigate to="/admin/login" replace />} />
-            <Route path="dashboard" element={<DashboardOverview />} />
-            <Route path="users" element={<UsersManagement />} />
-            <Route path="rolemanagement" element={<RoleManagement />} />
-            <Route path="members" element={<MembersManagement />} />
-            <Route path="events" element={<EventsManagement />} />
-            <Route path="payments" element={<PaymentManagement />} />
-            <Route path="settings" element={<SettingsManagement />} />
+                <Route index  element={<Navigate to="/admin/login" replace />} />
+                <Route path="dashboard" element={<DashboardOverview />} />
+                <Route path="users" element={<UsersManagement />} />
+                <Route path="rolemanagement" element={<RoleManagement />} />
+                <Route path="members" element={<MembersManagement />} />
+                <Route path="events" element={<EventsManagement />} />
+                <Route path="payments" element={<PaymentManagement />} />
+                <Route path="settings" element={<SettingsManagement />} />
+                <Route path="profile" element={<ProfileView />} />
+                <Route path="editProfile" element={<Profile onMenuClick={() => {}} />} />
             </Route>
 
-
-            
-            
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="*" element={<Navigate to="/login" />} />
         </Routes>
     );
 }

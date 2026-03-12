@@ -58,9 +58,13 @@ export const DNALeftPanel = () => (
 );
 
 /* ── Reusable controlled text input ── */
-export const InputField = ({ label, icon: Icon, type = "text", placeholder, name, value, onChange, error, inputClass = "" }) => (
+export const InputField = ({ label, icon: Icon, type = "text", placeholder, name, value, onChange, error, inputClass = "",note="" }) => (
   <div className="dna-field">
-    <label>{label}</label>
+    <div className="flex flex-col">
+      <label>{label}</label>
+    <p className="note text-sm text-gray-400 h-3">{note}</p>
+    </div>
+    
     <div className="dna-input-wrap">
       <span className="dna-input-icon">
         <Icon size={14} strokeWidth={1.8} />

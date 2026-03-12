@@ -28,6 +28,8 @@ export const AuthProvider = ({ children }) => {
   const [activeMenuItem, setActiveMenuItem] = useState("Dashboard");
   const[homePageData,setHomePageData]=useState(null)
   const[isHomePageLoading,setIsHomePageLoading]=useState(false)
+  const [activeUsers,setActiveUsers]=useState(0)
+  
 
   const queryClient=useQueryClient()
 
@@ -497,6 +499,8 @@ export const AuthProvider = ({ children }) => {
     setHomePageData,
     isHomePageLoading,
     setIsHomePageLoading,
+    activeUsers,
+    setActiveUsers
   };
 
   return (

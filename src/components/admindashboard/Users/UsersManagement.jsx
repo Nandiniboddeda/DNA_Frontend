@@ -145,7 +145,7 @@ const UsersManagement = ({ onBack }) => {
                             isUsersLoading ? (
                                 <tr>
                                     <td colSpan="6" style={{ textAlign: 'center' }}>
-                                        <LoaderIcon />
+                                        <LoaderIcon className={"w-full flex justify-center"}/>
                                     </td>
 
                                 </tr>) : (!filteredUsers || filteredUsers?.length === 0) && (

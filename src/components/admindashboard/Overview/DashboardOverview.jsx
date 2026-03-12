@@ -5,24 +5,25 @@ import useAdminUsers from '../../../hooks/AdminHook';
 import { useFetchHomePageData } from '../../../api/hooks';
 import { socket } from '../../../socket';
 import { useAuth } from '../../../context/AuthContext';
+import { LoaderIcon } from '../../icons/Loader';
 
 const DashboardOverview = (props) => {
 
-        const [activeUsers,setActiveUsers]=useState(0)
-        const{access,setAccess}=useAuth()
+        const{access,setAccess,activeUsers,setActiveUsers}=useAuth()
 
 
     // const {users, loading} = useAdminUsers();
         const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
 
-    const [stats] = useState({
-        totalUsers: 1247,
-        activeUsers: 892,
-        totalDoctors: 156,
-        activeDoctors: 89,
-        totalRevenue: 45890,
-        monthlyRevenue: 12450
-    });
+
+    
+        const stats=[
+            {id:1,label:"Total Users",data:homePageData?.data?.usersCount,icon:<Users size={24} style={{color: '#dc2626'}} />},
+            {id:2,label:"Active Users",data:activeUsers?.toLocaleString(),icon:<UserCircle size={24} style={{color: '#ef4444'}}/>},
+            {id:3,label:"Total Doctors",data:homePageData?.data?.membersCount,icon:<Stethoscope size={24} style={{color: '#f87171'}} />},
+            // {id:1,label:"Total Users",data:homePageData?.data?.usersCount,icon:<Users size={24} style={{color: '#dc2626'}} />},
+            // {id:1,label:"Total Users",data:homePageData?.data?.usersCount,icon:<Users size={24} style={{color: '#dc2626'}} />},
+        ]
       useEffect(()=>{
            socket.on("user-count",(res)=>{
             console.log("coutttttt",res)
@@ -30,10 +31,9 @@ const DashboardOverview = (props) => {
         })
     
         return()=>{
-            socket.off("user-count")
-        }
-        
-       },[socket])
+            socket.off("user-count")       
+         }
+       },[])
 
         useEffect(()=>{
         if(homePageData){
@@ -44,55 +44,28 @@ const DashboardOverview = (props) => {
 
 
 
+
+
     return (
         <div className="dna-overview-content">
             <h2>Dashboard Overview</h2>
-            <div className="dna-overview-stats-grid">
-                <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon" style={{background: 'rgba(220, 38, 38, 0.1)'}}><Users size={24} style={{color: '#dc2626'}} /></div>
-                    <div className="dna-overview-stat-info">
-                        <h3>Total Users</h3>
-                        <span className="dna-overview-stat-number">
-                            {isFetchLoading ? "Loading..." : homePageData?.data?.usersCount}
-                        </span>
+                <div className="dna-overview-stats-grid">
+                    {stats.map(stat=>(  
+                            <div className="dna-overview-stat-card">
+                                <div className="dna-overview-stat-icon">
+                                    {stat.icon}
+                                </div>
+                                <div className="dna-overview-stat-info">
+                                    <h3>{stat.label}</h3>
+                                    <span className="dna-overview-stat-number">
+                                        {isFetchLoading ? <LoaderIcon /> : stat.data}
+                                    </span>
+                                </div>
+                            </div>
+                        
+                    ))}
                     </div>
-                </div>
-                <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon" style={{background: 'rgba(239, 68, 68, 0.1)'}}><UserCircle size={24} style={{color: '#ef4444'}} /></div>
-                    <div className="dna-overview-stat-info">
-                        <h3>Active Users</h3>
-                        <span className="dna-overview-stat-number">{activeUsers?.toLocaleString()}</span>
-                    </div>
-                </div>
-                <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon" style={{background: 'rgba(248, 113, 113, 0.1)'}}><Stethoscope size={24} style={{color: '#f87171'}} /></div>
-                    <div className="dna-overview-stat-info">
-                        <h3>Total Doctors</h3>
-                        <span className="dna-overview-stat-number"> {isFetchLoading ? "Loading..." : homePageData?.data?.membersCount}</span>
-                    </div>
-                </div>
-                <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon" style={{background: 'rgba(254, 202, 202, 0.1)'}}><Activity size={24} style={{color: '#fca5a5'}} /></div>
-                    <div className="dna-overview-stat-info">
-                        <h3>Active Doctors</h3>
-                        <span className="dna-overview-stat-number">{stats.activeDoctors.toLocaleString()}</span>
-                    </div>
-                </div>
-                <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon" style={{background: 'rgba(252, 165, 165, 0.1)'}}><DollarSign size={24} style={{color: '#fca5a5'}} /></div>
-                    <div className="dna-overview-stat-info">
-                        <h3>Total Revenue</h3>
-                        <span className="dna-overview-stat-number">${stats.totalRevenue.toLocaleString()}</span>
-                    </div>
-                </div>
-                <div className="dna-overview-stat-card">
-                    <div className="dna-overview-stat-icon" style={{background: 'rgba(220, 38, 38, 0.15)'}}><TrendingUp size={24} style={{color: '#dc2626'}} /></div>
-                    <div className="dna-overview-stat-info">
-                        <h3>Monthly Revenue</h3>
-                        <span className="dna-overview-stat-number">${stats.monthlyRevenue.toLocaleString()}</span>
-                    </div>
-                </div>
-            </div>
+                
 
             {/* <div className="dna-overview-recent-activity">
                 <div className="dna-overview-activity-header">
