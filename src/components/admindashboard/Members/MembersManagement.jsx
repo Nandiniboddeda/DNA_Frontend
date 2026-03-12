@@ -294,21 +294,21 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                             return (
                                 <tr key={member._id}>
                                     {/* Default ID: 1,2,3 */}
-                                    <td>{index + 1}</td>
+                                    <td data-label="ID">{index + 1}</td>
 
-                                    <td>{member.fullName || "—"}</td>
-                                    <td>{member.designation || "—"}</td>
-                                    <td>{member.phoneNo || "—"}</td>
+                                    <td data-label="Name">{member.fullName || "—"}</td>
+                                    <td data-label="Designation">{member.designation || "—"}</td>
+                                    <td data-label="Phone">{member.phoneNo || "—"}</td>
 
-                                    <td>
+                                    <td data-label="Status">
                                         <span className={`dna-members-status ${status.toLowerCase()}`}>
                                             {status}
                                         </span>
                                     </td>
 
-                                    <td>{formatJoinDate(member.createdAt)}</td>
+                                    <td data-label="Joined">{formatJoinDate(member.createdAt)}</td>
 
-                                    <td>
+                                    <td data-label="Role">
                                         <div className="dna-members-role-cell">
                                             <span>{member?.role?.roleName?.charAt(0).toUpperCase() + member?.role?.roleName?.slice(1)}</span>
                                             <button
@@ -321,7 +321,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                                         </div>
                                     </td>
 
-                                    <td>
+                                    <td data-label="Actions">
                                         <button
                                             className="dna-members-action-btn view"
                                             onClick={() => handleView(member._id)}
