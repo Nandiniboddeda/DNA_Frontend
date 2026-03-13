@@ -83,7 +83,7 @@
 }
 
 .dna-events-data-table th {
-    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
+    background: linear-gradient(135deg, #b11226 0%, #b11226 100%);
     color: white;
     padding: 1rem;
     text-align: center;

@@ -85,7 +85,7 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
         console.log({eventsData})
 
     return (
-        <div className={`dna-events-management-content ${hasModalOpen ? 'modal-open' : ''}`}>
+        <div className="dna-events-management-content">
             {isViewingEvent ? (
                 <div>
                     <div className="dna-events-page-header">
@@ -132,8 +132,8 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                 />
-                                <button className="dna-events-search-icon-btn">
-                                    <Search size={16} />
+                                <button className="dna-events-reach-btn">
+                                    <Search size={20} className="search-icon-events" />
                                 </button>
                             </div>
                             <CreateEvent 

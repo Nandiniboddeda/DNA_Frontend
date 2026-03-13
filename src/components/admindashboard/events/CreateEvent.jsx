@@ -151,129 +151,129 @@ const CreateEvent = ({ onBack, onEventCreated ,
                         <div className="dna-create-event-modal-content">
                             <div className="dna-create-event-modal-header">
                                 <button 
-                                    className="dna-create-event-back-btn"
-                                    onClick={handleCloseModal}
-                                    title="Back to Events"
-                                >
-                                    &times;
-                                </button>
-                                <h3>{isUpdateEvent ? 'Update Event' : 'Create New Event'}</h3>
-                            </div>
-                            <div className="dna-create-event-form-grid">
-                                <div className="dna-create-event-form-item">
-                                    <label>Event Name *</label>
-                                    <input
-                                        type="text"
-                                        className="dna-create-event-form-input"
-                                        value={newEvent.eventName}
-                                        onChange={(e) => setNewEvent({...newEvent, eventName: e.target.value})}
-                                        placeholder="Enter event name"
-                                    />
+                                        className="dna-create-event-back-btn"
+                                        onClick={handleCloseModal}
+                                        title="Back to Events"
+                                    >
+                                        &times;
+                                    </button>
+                                    <h3>{isUpdateEvent ? 'Update Event' : 'Create New Event'}</h3>
                                 </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Banner</label>
-                                    <input
-                                        type="file"
-                                        className="dna-create-event-form-input"
-                                        onChange={(e) => handleProfileImageUpload(e)}
-                                        placeholder="Upload banner image"
-                                        accept="image/*"
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Event Trailer Video (optional)</label>
-                                    <input
-                                        type="url"
-                                        className="dna-create-event-form-input"
-                                        onChange={(e) => setNewEvent({...newEvent, trailer: e.target.value})}
-                                        placeholder="Enter trailer video URL"
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Venue (address)</label>
-                                    <input
-                                        type="text"
-                                        className="dna-create-event-form-input"
-                                        value={newEvent.eventLocation}
-                                        onChange={(e) => setNewEvent({...newEvent, eventLocation: e.target.value})}
-                                        placeholder="Enter Venue address"
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Chief Guest</label>
-                                    <div className="dna-create-event-chef-guest-container">
+                                <div className="dna-create-event-form-grid">
+                                    <div className="dna-create-event-form-item">
+                                        <label>Event Name *</label>
                                         <input
                                             type="text"
                                             className="dna-create-event-form-input"
-                                            placeholder="Type guest name and press Enter"
-                                            onKeyPress={handleKeyPress}
+                                            value={newEvent.eventName}
+                                            onChange={(e) => setNewEvent({...newEvent, eventName: e.target.value})}
+                                            placeholder="Enter event name"
                                         />
-                                        <div className="dna-create-event-chef-guest-list">
-                                            {newEvent?.guests.map((guest, index) => (
-                                                <div key={index} className="dna-create-event-chef-guest-tag">
-                                                    {guest}
-                                                    <button 
-                                                        className="dna-create-event-remove-guest"
-                                                        onClick={() => handleChiefGuestChange(guest)}
-                                                    >
-                                                        ×
-                                                    </button>
-                                                </div>
-                                            ))}
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Banner</label>
+                                        <input
+                                            type="file"
+                                            className="dna-create-event-form-input"
+                                            onChange={(e) => handleProfileImageUpload(e)}
+                                            placeholder="Upload banner image"
+                                            accept="image/*"
+                                        />
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Event Trailer Video (optional)</label>
+                                        <input
+                                            type="url"
+                                            className="dna-create-event-form-input"
+                                            onChange={(e) => setNewEvent({...newEvent, trailer: e.target.value})}
+                                            placeholder="Enter trailer video URL"
+                                        />
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Venue (address)</label>
+                                        <input
+                                            type="text"
+                                            className="dna-create-event-form-input"
+                                            value={newEvent.eventLocation}
+                                            onChange={(e) => setNewEvent({...newEvent, eventLocation: e.target.value})}
+                                            placeholder="Enter Venue address"
+                                        />
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Chief Guest</label>
+                                        <div className="dna-create-event-chef-guest-container">
+                                            <input
+                                                type="text"
+                                                className="dna-create-event-form-input"
+                                                placeholder="Type guest name and press Enter"
+                                                onKeyPress={handleKeyPress}
+                                            />
+                                            <div className="dna-create-event-chef-guest-list">
+                                                {newEvent?.guests.map((guest, index) => (
+                                                    <div key={index} className="dna-create-event-chef-guest-tag">
+                                                        {guest}
+                                                        <button 
+                                                            className="dna-create-event-remove-guest"
+                                                            onClick={() => handleChiefGuestChange(guest)}
+                                                        >
+                                                            ×
+                                                        </button>
+                                                    </div>
+                                                ))}
+                                            </div>
                                         </div>
                                     </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Description</label>
+                                        <textarea
+                                            className="dna-create-event-form-textarea"
+                                            value={newEvent.description}
+                                            onChange={(e) => setNewEvent({...newEvent, description: e.target.value})}
+                                            placeholder="Enter event description"
+                                            rows="4"
+                                        />
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Registration Fee *</label>
+                                        <input
+                                            type="number"
+                                            className="dna-create-event-form-input"
+                                            value={Number(newEvent.registrationFee).toString()}
+                                            onChange={(e) => setNewEvent({...newEvent, registrationFee: e.target.value})}
+                                            min="0"
+                                        />
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Event Start Date *</label>
+                                        <input
+                                            type="date"
+                                            className="dna-create-event-form-input"
+                                            value={newEvent.startDate}
+                                            onChange={(e) => setNewEvent({...newEvent, startDate: e.target.value})}
+                                        />
+                                    </div>
+                                    <div className="dna-create-event-form-item">
+                                        <label>Event Start Time *</label>
+                                        <input
+                                            type="time"
+                                            className="dna-create-event-form-input"
+                                            value={newEvent.startTime}
+                                            onChange={(e) => setNewEvent({...newEvent, startTime: e.target.value})}
+                                        />
+                                    </div>
                                 </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Description</label>
-                                    <textarea
-                                        className="dna-create-event-form-textarea"
-                                        value={newEvent.description}
-                                        onChange={(e) => setNewEvent({...newEvent, description: e.target.value})}
-                                        placeholder="Enter event description"
-                                        rows="4"
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Registration Fee *</label>
-                                    <input
-                                        type="number"
-                                        className="dna-create-event-form-input"
-                                        value={Number(newEvent.registrationFee).toString()}
-                                        onChange={(e) => setNewEvent({...newEvent, registrationFee: e.target.value})}
-                                        min="0"
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Event Start Date *</label>
-                                    <input
-                                        type="date"
-                                        className="dna-create-event-form-input"
-                                        value={newEvent.startDate}
-                                        onChange={(e) => setNewEvent({...newEvent, startDate: e.target.value})}
-                                    />
-                                </div>
-                                <div className="dna-create-event-form-item">
-                                    <label>Event Start Time *</label>
-                                    <input
-                                        type="time"
-                                        className="dna-create-event-form-input"
-                                        value={newEvent.startTime}
-                                        onChange={(e) => setNewEvent({...newEvent, startTime: e.target.value})}
-                                    />
+                                <div className="dna-create-event-modal-actions">
+                                    <button className="dna-create-event-cancel-btn" onClick={handleCloseModal}>
+                                        Cancel
+                                    </button>
+                                    {isUpdateEvent?<button className="dna-create-event-save-btn" onClick={handleSaveEvent}>
+                                        {isUpdateLoading?<LoaderIcon />:"Update Event"}
+                                    </button>:
+                                    <button className="dna-create-event-save-btn" onClick={handleSaveEvent}>
+                                        {isCreationLoading?<LoaderIcon />:"Create Event"}
+                                    </button>}
                                 </div>
                             </div>
-                            <div className="dna-create-event-modal-actions">
-                                <button className="dna-create-event-cancel-btn" onClick={handleCloseModal}>
-                                    Cancel
-                                </button>
-                                {isUpdateEvent?<button className="dna-create-event-save-btn" onClick={handleSaveEvent}>
-                                    {isUpdateLoading?<LoaderIcon />:"Update Event"}
-                                </button>:
-                                <button className="dna-create-event-save-btn" onClick={handleSaveEvent}>
-                                    {isCreationLoading?<LoaderIcon />:"Create Event"}
-                                </button>}
-                            </div>
-                        </div>
                     </div>
                 </div>
             )}

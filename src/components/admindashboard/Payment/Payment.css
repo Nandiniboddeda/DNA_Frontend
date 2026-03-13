@@ -15,23 +15,24 @@
     gap: 0.5rem;
 }
 
-.dna-members-header-right {
+.dna-payment-header-right {
     display: flex;
     align-items: center;
 }
 
-.dna-members-search-container {
+.dna-payment-search-container {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
     background: white;
     border: 1px solid #dee2e6;
     border-radius: 8px;
     padding: 0.25rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    gap: 10px;
 }
 
-.dna-members-filter-select {
+.dna-payment-filter-select {
     padding: 0.5rem;
     border: 1px solid #dee2e6;
     border-radius: 6px;
@@ -40,49 +41,59 @@
     color: #495057;
     outline: none;
     min-width: 120px;
+    border-right: 1px solid #dee2e6;
+    margin-right: 0;
 }
 
-.dna-members-filter-select:focus {
+.dna-payment-filter-select:focus {
     border-color: #b11226;
     box-shadow: 0 0 0 2px rgba(177, 18, 38, 0.1);
 }
 
-.dna-members-search-input {
+.dna-payment-search-input {
     padding: 0.5rem 0.75rem;
     border: 1px solid #dee2e6;
     border-radius: 6px;
     font-size: 0.9rem;
     outline: none;
-    width: 250px;
+    width: 260px;
     transition: border-color 0.3s ease;
+    margin-right: -12px;
 }
 
-.dna-members-search-input:focus {
+.dna-payment-search-input:focus {
     border-color: #b11226;
     box-shadow: 0 0 0 2px rgba(177, 18, 38, 0.1);
 }
 
-.dna-members-search-btn {
+.dna-payment-reach-btn {
     background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
     color: white;
     border: none;
     padding: 0.5rem 0.75rem;
-    border-radius: 6px;
+    border-radius: 0 6px 6px 0;
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 500;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    margin-left: 0;
+    min-width: 44px;
 }
 
-.dna-members-search-btn:hover {
+.dna-payment-reach-btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(177, 18, 38, 0.3);
 }
 
-.dna-members-back-btn {
+.search-icon-payment {
+    width: 24px;
+    height: 24px;
+}
+
+.dna-payment-back-btn {
     background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
     color: white;
     border: none;

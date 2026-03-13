@@ -20,6 +20,8 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
     const [showRoleEditForm, setShowRoleEditForm] = useState(false);
     const [editingMember, setEditingMember] = useState(null);
     const [showEdit, setShowEdit] = useState(false);
+    // const [currentPage, setCurrentPage] = useState(1);
+    // const [itemsPerPage] = useState(10);
 
     const { mutate: deleteUserInAdmin, isPending: isDeleteLoading } = useDeleteUserInAdmin();
     const { data, isPending: loading } = useAdminUsersData();
@@ -184,6 +186,34 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
         }
     });
 
+    // // Pagination calculations
+    // const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
+    // const indexOfLastItem = currentPage * itemsPerPage;
+    // const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    // const currentMembers = filteredMembers.slice(indexOfFirstItem, indexOfLastItem);
+
+    // // Reset to page 1 when search or filter changes
+    // useEffect(() => {
+    //     setCurrentPage(1);
+    // }, [searchTerm, filterField]);
+
+    // // Pagination functions
+    // const handlePageChange = (pageNumber) => {
+    //     setCurrentPage(pageNumber);
+    // };
+
+    // const handlePreviousPage = () => {
+    //     if (currentPage > 1) {
+    //         setCurrentPage(currentPage - 1);
+    //     }
+    // };
+
+    // const handleNextPage = () => {
+    //     if (currentPage < totalPages) {
+    //         setCurrentPage(currentPage + 1);
+    //     }
+    // };
+
     const formatJoinDate = (createdAt) => {
         if (!createdAt) return "_";
         const date = new Date(createdAt);
@@ -250,12 +280,72 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
-                        <button className="dna-members-search-btn">
-                            <Search size={16} />
+                        <button className="dna-members-reach-btn">
+                            <Search size={20} className="search-icon-members" />
                         </button>
                     </div>
                 </div>
             </div>
+
+            {/* // Pagination */}
+            {/* {totalPages > 1 && (
+                <div className="dna-members-pagination-container">
+                    <div className="dna-members-pagination-info">
+                        Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, filteredMembers.length)} of {filteredMembers.length} members
+                    </div>
+                    <div className="dna-members-pagination-controls">
+                        <button
+                            className="dna-members-pagination-btn dna-members-pagination-prev"
+                            onClick={handlePreviousPage}
+                            disabled={currentPage === 1}
+                        >
+                            ← Previous
+                        </button>
+                        
+                        <div className="dna-members-pagination-numbers">
+                            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumber) => {
+                                // Show first page, last page, current page, and pages around current
+                                if (
+                                    pageNumber === 1 ||
+                                    pageNumber === totalPages ||
+                                    (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                                ) {
+                                    return (
+                                        <button
+                                            key={pageNumber}
+                                            className={`dna-members-pagination-number ${
+                                                currentPage === pageNumber ? 'active' : ''
+                                            }`}
+                                            onClick={() => handlePageChange(pageNumber)}
+                                        >
+                                            {pageNumber}
+                                        </button>
+                                    );
+                                } else if (
+                                    (pageNumber === currentPage - 2 && pageNumber > 1) ||
+                                    (pageNumber === currentPage + 2 && pageNumber < totalPages)
+                                ) {
+                                    return (
+                                        <span key={pageNumber} className="dna-members-pagination-ellipsis">
+                                            ...
+                                        </span>
+                                    );
+                                }
+                                return null;
+                            })}
+                        </div>
+                        
+                        <button
+                            className="dna-members-pagination-btn dna-members-pagination-next"
+                            onClick={handleNextPage}
+                            disabled={currentPage === totalPages}
+                        >
+                            Next →
+                        </button>
+                    </div>
+                </div>
+            )} */}
+
             <div className="dna-members-table-container">
                 <table className="dna-members-data-table">
                     <thead>
