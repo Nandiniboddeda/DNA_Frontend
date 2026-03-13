@@ -6,6 +6,7 @@ import { SectionDivider } from "../../../helpers/SectionDivider";
 import { ErrorMsg } from "../../../helpers/ErrorMsg";
 import { useFetchAllRoles } from "../../../api/hooks";
 import { RoleSelector } from "./RoleSelector";
+import { X, Eye, EyeOff } from 'lucide-react';
 
 
 export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, isCreateUserLoading, initialData, isEditMode=false,fromMembers=false }) {
@@ -110,17 +111,18 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
   // -----------------> it is only for members page there is another component down 
   if(fromMembers){
     return(
-        <div className="popup-overlay">
-            <div className="popup-form" role="dialog" aria-modal="true" aria-labelledby="formTitle">
-              <form className="registration-form" onSubmit={handleSubmit} noValidate>
+        <div className="rf-popup-overlay">
+            <div className="rf-popup-form" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+              <form className="rf-registration-form" onSubmit={handleSubmit} noValidate>
 
               {/* Header */}
-              <div className="popup-header">
+              <div className="rf-popup-header">
                 <div>
-                  <p className="popup-header-sub">Admin Panel</p>
                   <h2 id="formTitle">{isEditMode ? "Edit Member Role" : "Create New User"}</h2>
                 </div>
-                <button className="close-btn" onClick={onClose} aria-label="Close">×</button>
+                <button className="rf-close-btn" onClick={onClose} aria-label="Close">
+                    <X size={20} />
+                </button>
               </div>
             <RoleSelector 
             rolesData={rolesData} 
@@ -132,11 +134,11 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
             roleToAdd={roleToAdd}
             />
              {/* ── Actions ── */}
-            <div className="form-actions">
-              <button type="button" className="btn-cancel" onClick={onClose}>
+            <div className="rf-form-actions">
+              <button type="button" className="rf-btn-cancel" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="btn-submit" disabled={isCreateUserLoading || loading}>
+              <button type="submit" className="rf-btn-submit" disabled={isCreateUserLoading || loading}>
                 {isCreateUserLoading || loading ? (
                   isEditMode ? "Updating…" : "Creating…"
                 ) : (
@@ -155,56 +157,54 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
     <>
 
 
-      <div className="popup-overlay">
-        <div className="popup-form" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div className="rf-popup-overlay">
+        <div className="rf-popup-form" role="dialog" aria-modal="true" aria-labelledby="formTitle">
 
           {/* Header */}
-          <div className="popup-header">
+          <div className="rf-popup-header">
             <div>
-              <p className="popup-header-sub">Admin Panel</p>
               <h2 id="formTitle">{isEditMode ? "Edit Member Role" : "Create New User"}</h2>
             </div>
-            <button className="close-btn" onClick={onClose} aria-label="Close">×</button>
+            <button className="rf-close-btn" onClick={onClose} aria-label="Close">×</button>
           </div>
 
           {/* Form */}
-          <form className="registration-form" onSubmit={handleSubmit} noValidate>
+          <form className="rf-registration-form" onSubmit={handleSubmit} noValidate>
 
             {/* ── Personal Info ── */}
-            <div className="form-row">
+            <div className="rf-form-row">
               <SectionDivider label="Personal Info" />
 
-              <div className="form-group full-width">
-                <label htmlFor="fullName">Full Name <span className="req">*</span></label>
+              <div className="rf-form-group rf-full-width">
+                <label htmlFor="fullName">Full Name <span className="rf-req">*</span></label>
                 <input
                   id="fullName" name="fullName" type="text"
                   placeholder="e.g. Jane Doe"
                   value={form.fullName} onChange={handleChange}
-                  className={errors.fullName ? "has-error" : ""}
-                  autoComplete="name"
+                  className={errors.fullName ? "rf-has-error" : ""}
                 />
                 <ErrorMsg msg={errors.fullName} />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="email">Email Address <span className="req">*</span></label>
+              <div className="rf-form-group">
+                <label htmlFor="email">Email Address <span className="rf-req">*</span></label>
                 <input
                   id="email" name="email" type="email"
                   placeholder="jane@example.com"
                   value={form.email} onChange={handleChange}
-                  className={errors.email ? "has-error" : ""}
+                  className={errors.email ? "rf-has-error" : ""}
                   autoComplete="email"
                 />
                 <ErrorMsg msg={errors.email} />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="phoneNo">Phone Number <span className="req">*</span></label>
+              <div className="rf-form-group">
+                <label htmlFor="phoneNo">Phone Number <span className="rf-req">*</span></label>
                 <input
                   id="phoneNo" name="phoneNo" type="tel"
                   placeholder="+1 555 000 0000"
                   value={form.phoneNo} onChange={handleChange}
-                  className={errors.phoneNo ? "has-error" : ""}
+                  className={errors.phoneNo ? "rf-has-error" : ""}
                   autoComplete="tel"
                 />
                 <ErrorMsg msg={errors.phoneNo} />
@@ -213,27 +213,27 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
 
             {/* ── Security ── */}
             {!isEditMode && (
-              <div className="form-row">
+              <div className="rf-form-row">
                 <SectionDivider label="Security" />
 
-                <div className="form-group full-width">
-                  <label htmlFor="password">Password <span className="req">*</span></label>
-                  <div className="input-wrapper">
+                <div className="rf-form-group rf-full-width">
+                  <label htmlFor="password">Password <span className="rf-req">*</span></label>
+                  <div className="rf-input-wrapper">
                     <input
                       id="password" name="password"
                       type={showPassword ? "text" : "password"}
                       placeholder="Min. 8 characters"
                       value={form.password} onChange={handleChange}
-                      className={errors.password ? "has-error" : ""}
+                      className={errors.password ? "rf-has-error" : ""}
                       autoComplete="new-password"
                     />
                     <button
                       type="button"
-                      className="password-toggle-btn"
+                      className="rf-password-toggle-btn"
                       onClick={() => setShowPassword(s => !s)}
                       aria-label="Toggle password visibility"
                     >
-                      {showPassword ? "🙈" : "👁️"}
+                      {showPassword ? <Eye size={16} /> : <EyeOff size={16} />}
                     </button>
                   </div>
                   <ErrorMsg msg={errors.password} />
@@ -242,10 +242,10 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
             )}
 
             {/* ── Profile ── */}
-            <div className="form-row">
+            <div className="rf-form-row">
               <SectionDivider label="Profile" />
 
-              <div className="form-group full-width">
+              <div className="rf-form-group rf-full-width">
                 <label htmlFor="bio">Bio</label>
                 <textarea
                   id="bio" name="bio"
@@ -265,10 +265,10 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
             setRoleToAdd={setRoleToAdd}
             roleToAdd={roleToAdd}
             />
-             {!isEditMode&&<div className="dashboard-toggle-row">
-                  <div className="dashboard-toggle-info">
-                    <span className="dashboard-toggle-label">Dashboard Access</span>
-                    <span className="dashboard-toggle-sub">
+             {!isEditMode&&<div className="rf-dashboard-toggle-row">
+                  <div className="rf-dashboard-toggle-info">
+                    <span className="rf-dashboard-toggle-label">Dashboard Access</span>
+                    <span className="rf-dashboard-toggle-sub">
                       Redirects to{" "}
                       <strong>
                         {dashboardAccess === "admin" ? "Admin Dashboard" : "Members Dashboard"}
@@ -277,27 +277,27 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
                   </div>
 
                   <div
-                    className="toggle-track"
+                    className="rf-toggle-track"
                     role="switch"
                     aria-checked={dashboardAccess === "admin"}
                     aria-label="Dashboard access toggle"
                     onClick={() => setDashboardAccess(d => d === "admin" ? "member" : "admin")}
                   >
-                    <div className={`toggle-pill ${dashboardAccess === "member" ? "right" : ""}`} />
-                    <span className={`toggle-option ${dashboardAccess === "admin" ? "active" : "inactive"}`}>
+                    <div className={`rf-toggle-pill ${dashboardAccess === "member" ? "rf-right" : ""}`} />
+                    <span className={`rf-toggle-option ${dashboardAccess === "admin" ? "rf-active" : "rf-inactive"}`}>
                       Admin
                     </span>
-                    <span className={`toggle-option ${dashboardAccess === "member" ? "active" : "inactive"}`}>
+                    <span className={`rf-toggle-option ${dashboardAccess === "member" ? "rf-active" : "rf-inactive"}`}>
                       Members
                     </span>
                   </div>
                 </div>}
 
             {/* ── Payment Status ── */}
-            {/* <div className="form-row">
+            {/* <div className="rf-form-row">
               <SectionDivider label="Payment" />
 
-              <div className="form-group full-width">
+              <div className="rf-form-group rf-full-width">
                 <label>Payment Status</label>
                 <div className="payment-badge">
                   <div className="badge-dot" />
@@ -307,11 +307,11 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
             </div> */}
 
             {/* ── Actions ── */}
-            <div className="form-actions">
-              <button type="button" className="btn-cancel" onClick={onClose}>
+            <div className="rf-form-actions">
+              <button type="button" className="rf-btn-cancel" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="btn-submit" disabled={isCreateUserLoading || loading}>
+              <button type="submit" className="rf-btn-submit" disabled={isCreateUserLoading || loading}>
                 {isCreateUserLoading || loading ? (
                   isEditMode ? "Updating…" : "Creating…"
                 ) : (

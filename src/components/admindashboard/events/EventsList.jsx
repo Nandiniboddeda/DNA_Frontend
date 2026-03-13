@@ -28,6 +28,8 @@ const EventsList = ({ events, onEventView, onEventEdit, onEventDelete ,isEventsL
                         return getTime(event["startDate"])?.toString().toLowerCase().includes(searchLower);
                     case "status":
                         return getEventStatus(event["startDate"])?.toString().toLowerCase().includes(searchLower);
+                    case "id":
+                        return event._id?.toString().toLowerCase().includes(searchLower);
                     default:
                         return event[filterField]?.toString().toLowerCase().includes(searchLower);
 

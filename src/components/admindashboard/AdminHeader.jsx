@@ -8,17 +8,26 @@ export function AdminHeader({activeSection}){
     // const [activeSection, setActiveSection] = useState('dashboard');
 const [profileClicked, setProfileClicked] = useState(false);
     const [showLogout, setShowLogout] = useState(false);
+    const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
     const navigate=useNavigate()
     const{mutate:signOut}=useSignOut();
 
     
 
     const handleLogout = () => {
-        const confirmLogout = window.confirm('Are you sure you want to logout?');
-        if (confirmLogout) {
-            signOut();
-            navigate('/admin/login');
-        }
+        setShowLogoutConfirm(true);
+        setProfileClicked(false);
+        setShowLogout(false);
+    };
+
+    const handleConfirmLogout = () => {
+        signOut();
+        navigate('/admin/login');
+        setShowLogoutConfirm(false);
+    };
+
+    const handleCancelLogout = () => {
+        setShowLogoutConfirm(false);
     };
 
     const handleProfileClick = () => {
@@ -33,6 +42,7 @@ const [profileClicked, setProfileClicked] = useState(false);
     };
 
     return(
+        <>
         <header className="admin-dashboard-header">
                     <div className="admin-dashboard-header-content">
                         <div className="admin-dashboard-header-left">
@@ -59,5 +69,33 @@ const [profileClicked, setProfileClicked] = useState(false);
                     </div>
                 </header>
 
+            {/* Logout Confirmation Modal */}
+            {showLogoutConfirm && (
+                <div className="admin-logout-confirm-overlay">
+                    <div className="admin-logout-confirm-modal">
+                        <div className="admin-logout-confirm-content">
+                            <h3>Logout</h3>
+                            <p>Are you sure you want to logout?</p>
+
+                            <div className="admin-logout-confirm-actions">
+                                <button
+                                    className="admin-logout-confirm-btn admin-logout-confirm-yes"
+                                    onClick={handleConfirmLogout}
+                                >
+                                    Yes
+                                </button>
+
+                                <button
+                                    className="admin-logout-confirm-btn admin-logout-confirm-no"
+                                    onClick={handleCancelLogout}
+                                >
+                                    No
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </>
     )
 }
