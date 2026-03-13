@@ -14,7 +14,7 @@
 
 /* Mobile responsive - hide sidebar on small screens */
 @media (max-width: 768px) {
-  .dashboard-sidebar {
+  .admin-dashboard-sidebar {
     display: none;
   }
 }

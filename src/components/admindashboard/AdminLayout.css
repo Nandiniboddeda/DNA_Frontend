@@ -608,14 +608,15 @@ html, body {
         padding: 16px;
         min-height: calc(100vh - 80px);
         overflow-y: auto;
-        margin-top: 70px;
+        margin-top: 90px;
         margin-left: 0;
     }
     
     /* Hide filter dropdowns on mobile */
     .dna-members-filter-select,
     .dna-users-filter-select,
-    .dna-events-filter-select {
+    .dna-events-filter-select,
+    .dna-payment-filter-select {
         display: none !important;
     }
     
