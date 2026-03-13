@@ -24,13 +24,19 @@ html, body {
 
 /* Doctor Dashboard Container and Sidebar Styles */
 
-    .dashboard-main-admin {
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+.dashboard-main-admin {
     margin-left: 20vw;
-    margin-top: 40px;
     width: 80vw;
     display: flex;
     flex-direction: column;
-    }
+    height: 100vh;
+}
 
 /* Mobile responsive - full width when sidebar is hidden */
 @media (max-width: 768px) {
@@ -96,23 +102,14 @@ html, body {
 }
 
 .dashboard-content-admin {
-  /* flex: 1; */
-  margin-left: vw;
-  width: 80vw;
-  padding: 24px;
-  background: #F9FAFB;
-  position: relative;
-}
-.dashboard-content-admin {
-  padding: 24px;
+  padding: 24px 24px 24px 24px;
+  padding-top: 100px;
   flex: 1;
   background: #FFFFFF !important;
-  height: calc(100vh - 100px);
-  margin-top: 60px;
   overflow-y: auto;
   overflow-x: hidden;
   position: relative;
-  
+  height: calc(100vh - 80px);
 }
 /* Mobile responsive - full width content area */
 
@@ -220,7 +217,6 @@ html, body {
 /* Sidebar */
 .dna-sidebar {
     width: 250px;
-    background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
     border-right: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
     position: fixed;
@@ -242,7 +238,6 @@ html, body {
     display: flex;
     align-items: center;
     padding: 0.875rem 1.5rem;
-    background: transparent;
     border: none;
     border-left: 4px solid transparent;
     color: #4B5563;
@@ -256,13 +251,11 @@ html, body {
 }
 
 .dna-nav-item:hover {
-    background: #F3F4F6;
     border-left-color: #b11226;
     color: #1F2937;
 }
 
 .dna-nav-item.active {
-    background: linear-gradient(90deg, rgba(177, 18, 38, 0.1) 0%, transparent 100%);
     border-left-color: #b11226;
     color: #b11226;
     font-weight: 600;
@@ -371,13 +364,13 @@ html, body {
 
 .dna-stat-icon {
     font-size: 2rem;
-    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
     width: 60px;
     height: 60px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: white;
 }
 
 .dna-stat-info h3 {
@@ -415,7 +408,6 @@ html, body {
 }
 
 .dna-data-table th {
-    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
     color: white;
     padding: 1rem;
     text-align: left;
@@ -584,7 +576,6 @@ html, body {
 }
 
 .dna-save-btn {
-    background: linear-gradient(135deg, #b11226 0%, #8b0000 100%);
     color: white;
     border: none;
     padding: 0.75rem 2rem;

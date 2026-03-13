@@ -28,6 +28,8 @@ const UsersManagement = ({ onBack }) => {
     const [filterField, setFilterField] = useState('all');
     const [showAddUser,setShowAddUser]=useState(false)
     const [editingMember, setEditingMember] = useState(null);
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
+    const [selectedUser, setSelectedUser] = useState(null);
 
     const handleView = (userId) => {
         console.log('View user:', userId);
@@ -39,10 +41,32 @@ const UsersManagement = ({ onBack }) => {
         console.log('Edit user:', userId);
     };
 
-    const handleDelete = (userId) => {
-        console.log('Delete user:', userId);
-        deleteUser(userId)
+    const handleDelete = (user) => {
+        console.log('Delete user:', user);
+        setSelectedUser(user);
+        setShowDeleteConfirm(true);
+    };
 
+    const handleConfirmDelete = () => {
+        if (selectedUser) {
+            deleteUser(selectedUser._id, {
+                onSuccess: () => {
+                    toast.success(`User ${selectedUser.fullName} has been deleted successfully`);
+                    setShowDeleteConfirm(false);
+                    setSelectedUser(null);
+                },
+                onError: () => {
+                    toast.error(`Failed to delete user ${selectedUser.fullName}`);
+                    setShowDeleteConfirm(false);
+                    setSelectedUser(null);
+                }
+            });
+        }
+    };
+
+    const handleCancelDelete = () => {
+        setShowDeleteConfirm(false);
+        setSelectedUser(null);
     };
 
     // Filter users based on search and filter
@@ -116,8 +140,8 @@ const UsersManagement = ({ onBack }) => {
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
-                        <button className="dna-users-search-btn">
-                            <Search size={16} />
+                        <button className="dna-users-reach-btn">
+                            <Search size={20} className="search-icon-users" />
                         </button>
                     </div>
                    {hasAccess("users:write")&& 
@@ -183,7 +207,7 @@ const UsersManagement = ({ onBack }) => {
                                     </button>}
                                     {hasAccess("users:delete")&&<button 
                                         className="dna-users-action-btn delete"
-                                        onClick={() => handleDelete(user._id)}
+                                        onClick={() => handleDelete(user)}
                                     >
                                         <Trash2 size={16} />
                                     </button>}
@@ -193,6 +217,35 @@ const UsersManagement = ({ onBack }) => {
                     </tbody>
                 </table>
             </div>
+
+            {/* Delete Confirmation Modal */}
+            {showDeleteConfirm && selectedUser && (
+                <div className="dna-users-confirm-overlay">
+                    <div className="dna-users-confirm-modal">
+                        <div className="dna-users-confirm-content">
+                            <h3>Delete User</h3>
+                            <p>
+                                Are you sure you want to delete user <strong>{selectedUser.fullName}</strong>? 
+                                This action cannot be undone.
+                            </p>
+                            <div className="dna-users-confirm-actions">
+                                <button
+                                    className="dna-users-confirm-btn dna-users-confirm-cancel"
+                                    onClick={handleCancelDelete}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    className="dna-users-confirm-btn dna-users-confirm-delete"
+                                    onClick={handleConfirmDelete}
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

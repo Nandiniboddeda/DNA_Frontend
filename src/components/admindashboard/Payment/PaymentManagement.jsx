@@ -108,8 +108,22 @@ const PaymentManagement = ({ onBack }) => {
     };
 
     const handleMail = (payment) => {
-        paymentMail( payment.userId)
-    }
+        console.log('Send payment notification mail:', payment);
+        setSelectedPayment(payment);
+        setPopupMessage(`Are you sure you want to send payment notification email to ${payment.name}?`);
+        setShowPopup(true);
+        setPendingAction(() => () => {
+            paymentMail(payment.userId, {
+                onSuccess: () => {
+                    toast.success(`Payment notification email sent to ${payment.name}`);
+                },
+                onError: () => {
+                    toast.error(`Failed to send payment notification email to ${payment.name}`);
+                }
+            });
+            closePopup();
+        });
+    };
 
     const closePopup = () => {
         setShowPopup(false);
@@ -154,9 +168,9 @@ const PaymentManagement = ({ onBack }) => {
                     <h2>Payment Management</h2>
                 </div>
                 <div className="dna-members-header-right">
-                    <div className="dna-members-search-container">
+                    <div className="dna-payment-search-container">
                         <select
-                            className="dna-members-filter-select"
+                            className="dna-payment-filter-select"
                             value={filterField}
                             onChange={(e) => setFilterField(e.target.value)}
                         >
@@ -171,13 +185,13 @@ const PaymentManagement = ({ onBack }) => {
                         </select>
                         <input
                             type="text"
-                            className="dna-members-search-input"
+                            className="dna-payment-search-input"
                             placeholder="Search payments..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
-                        <button className="dna-members-search-btn">
-                            <Search size={16} />
+                        <button className="dna-payment-reach-btn">
+                            <Search size={20} className="search-icon-payment" />
                         </button>
                     </div>
                 </div>
