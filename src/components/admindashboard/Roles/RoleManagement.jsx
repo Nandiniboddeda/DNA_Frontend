@@ -14,6 +14,7 @@ const RoleManagement = ({ onBack }) => {
     const [editingRole, setEditingRole] = useState(null);
     const [roleData,setRoleData]=useState()
     const[deleteRoleId,setDeleteRoleId]=useState(null)
+    const[showDeleteConfirm, setShowDeleteConfirm] = useState(false)
     
     const {data:roles,isPending:isRoleFetchLoading}=useFetchAllRoles()
     const {mutate:deleteRole,isPending:isRoleDeletePending}=useDeleteRole()
@@ -96,12 +97,19 @@ const RoleManagement = ({ onBack }) => {
 
 
     const handleDeleteRole = (roleId) => {
-        if (window.confirm('Are you sure you want to delete this role?')) {
-            // setRoles(roles.filter(role => role.id !== roleId));
-            setDeleteRoleId(roleId)
-            deleteRole(roleId)
-            console.log("in handleDelete",roleId)
-        }
+        setDeleteRoleId(roleId);
+        setShowDeleteConfirm(true);
+    };
+
+    const handleConfirmDelete = () => {
+        deleteRole(deleteRoleId);
+        setShowDeleteConfirm(false);
+        setDeleteRoleId(null);
+    };
+
+    const handleCancelDelete = () => {
+        setShowDeleteConfirm(false);
+        setDeleteRoleId(null);
     };
 
     const openEditModal = (role) => {
@@ -195,6 +203,36 @@ const RoleManagement = ({ onBack }) => {
                             </div>
                         ))}
                     </div>
+
+                    {/* Delete Confirmation Modal */}
+                    {showDeleteConfirm && (
+                        <div className="role-delete-confirm-overlay">
+                            <div className="role-delete-confirm-modal">
+                                <div className="role-delete-confirm-content">
+                                    <h3>Delete Role</h3>
+                                    <p>Are you sure you want to delete this role?</p>
+
+                                    <div className="role-delete-confirm-actions">
+                                        <button
+                                            className="role-delete-confirm-btn role-delete-confirm-yes"
+                                            onClick={handleConfirmDelete}
+                                            disabled={isRoleDeletePending}
+                                        >
+                                            {isRoleDeletePending ? 'Deleting...' : 'Yes'}
+                                        </button>
+
+                                        <button
+                                            className="role-delete-confirm-btn role-delete-confirm-no"
+                                            onClick={handleCancelDelete}
+                                            disabled={isRoleDeletePending}
+                                        >
+                                            No
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
 
                 </>
             )}
