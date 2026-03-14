@@ -24,9 +24,22 @@ const DashboardOverview = (props) => {
             // {id:1,label:"Total Users",data:homePageData?.data?.usersCount,icon:<Users size={24} style={{color: '#dc2626'}} />},
             // {id:1,label:"Total Users",data:homePageData?.data?.usersCount,icon:<Users size={24} style={{color: '#dc2626'}} />},
         ]
-      
+      useEffect(()=>{
+           socket.on("user-count",(res)=>{
+            console.log("coutttttt",res)
+            setActiveUsers(res?.count)
+        })
+    
+        return()=>{
+            socket.off("user-count")       
+         }
+       },[])
 
-       
+        useEffect(()=>{
+        if(homePageData){
+            setAccess(homePageData?.data?.accessList)
+        }
+    },[homePageData])
 
 
 
