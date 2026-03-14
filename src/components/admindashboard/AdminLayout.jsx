@@ -23,22 +23,15 @@ import {
   FiSettings
 } from 'react-icons/fi';
 import { Socket } from 'socket.io-client';
-import { useFetchHomePageData } from '../../api/hooks';
-import { useAuth } from '../../context/AuthContext';
 
 const AdminDashboard = () => {
 
-            const{setAccess,setActiveUsers}=useAuth()
-    
 
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
     const [showLogout, setShowLogout] = useState(false);
     // const{refetchUsers}=useAdminUsers()
     const [profileClicked, setProfileClicked] = useState(false);
-
-            const{data:homePageData,isPending:isFetchLoading}=useFetchHomePageData()
-    
     
     // Track if any modal is open
     const [isAnyModalOpen, setIsAnyModalOpen] = useState(false);
@@ -106,42 +99,43 @@ const AdminDashboard = () => {
         }
     };
 
-    useEffect(() => {
-        socket.connect()
-        socket.on("user-count", (res) => {
-            console.log("coutttttt", res)
-            setActiveUsers(res?.count)
-        })
+      useEffect(() => {
+    function onConnect(err) {
+    //   setIsConnected(true);
+      console.log("Websocket connecteddd",err)
+    }
 
-        return () => {
-            socket.off("user-count")
-            socket.disconnect()
-        };
-    }, []);
+    function onDisconnect() {
+    //   setIsConnected(false);
+    }
 
-   useEffect(()=>{
-        if(homePageData){
-            setAccess(homePageData?.data?.accessList)
-        }
-    },[homePageData])
+    function onFooEvent(value) {
+    //   setFooEvents(previous => [...previous, value]);
+    }
 
-    useEffect(()=>{
-        
-       },[])
+    socket.on('connect', onConnect);
+    socket.connect()
+
+    return () => {
+      socket.off('connect', onConnect);
+      socket.off('foo', onFooEvent);
+      socket.disconnect()
+    };
+  }, []);
 
  
  
 
     return (
-        <div className="admin-dashboard-container h-screen! w-screen! bg-amber-700! ">
-            {/* Sidebar Navigation */}
+        <div className="dashboard-container">
+            {/* Sidebar Navigation - Desktop only */}
             <AdminSideBar />
             {/* Main Content Area */}
-            <div className="admin-dashboard-main"> 
+            <div className="dashboard-main-admin"> 
                 {/* Top Header */}
                 <AdminHeader activeSection={"DashBoard"}/>
                 {/* Dashboard Content */}
-                <div className="admin-dashboard-content">
+                <div className="dashboard-content-admin">
                     <Outlet />
                 </div>
             </div>
