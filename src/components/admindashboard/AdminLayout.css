@@ -1,4 +1,26 @@
+/* DNA Admin Dashboard - Using Doctor Dashboard Styles */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Ensure body can scroll on mobile */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    html, body {
+        overflow-y: auto;
+        height: auto;
+        min-height: 100vh;
+    }
+}
 
 /* Doctor Dashboard Container and Sidebar Styles */
 
@@ -8,15 +30,48 @@
     position: relative;
 }
 
-.admin-dashboard-main {
+.dashboard-main-admin {
     margin-left: 20vw;
     width: 80vw;
     display: flex;
-    height: 100vh;
     flex-direction: column;
+    height: 100vh;
 }
 
-.admin-dashboard-header-content {
+/* Mobile responsive - full width when sidebar is hidden */
+@media (max-width: 768px) {
+    .dashboard-main {
+        margin-left: 0;
+        width: 100vw;
+        padding-bottom: 80px; /* Add padding for mobile nav bar */
+        height: 100vh;
+        overflow-y: auto; /* Enable vertical scrolling */
+    }
+}
+
+/* Doctor Dashboard Header Styles */
+.dashboard-header {
+  background: #FFFFFF;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #E5E5E5;
+  transition: opacity 0.3s ease;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+/* Modal open state for dashboard header */
+.dashboard-main .dashboard-header.modal-open {
+  opacity: 0.3 !important;
+  pointer-events: none;
+}
+
+.dashboard-header.modal-open {
+  opacity: 0.3 !important;
+  pointer-events: none;
+}
+
+.dashboard-header-content {
   padding: 16px 24px;
   display: flex;
   align-items: center;
@@ -24,20 +79,99 @@
   overflow: visible;
 }
 
-.admin-dashboard-content {
-  /* flex: 1; */
-  width: 80vw;
-  background: #ffffff;
-  position: relative;
-  padding: 24px;
+.dashboard-header-lefts {
   flex: 1;
-  height: 85vh !important;
-  margin-top: 15vh;
-  overflow-y: scroll;
-  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
 
+.dashboard-header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: visible;
+}
+
+.dashboard-content-admin {
+  padding: 24px 24px 24px 24px;
+  padding-top: 130px;
+  flex: 1;
+  background: #FFFFFF !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  height: calc(100vh - 80px);
+}
+/* Mobile responsive - full width content area */
+
+.dna-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dna-logo-img {
+    height: 40px;
+    width: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.dna-header-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.dna-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dna-profile-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dna-logout-btn-hover {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-left: 0.5rem;
+    animation: slideIn 0.3s ease;
+}
+
+.dna-logout-btn-hover:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 
 .dna-logout-btn {
     background: rgba(255, 255, 255, 0.1);
@@ -164,7 +298,37 @@
     border-color: #D1D5DB;
 }
 
+.dna-logout-btn-hover {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    margin-right: 0.5rem;
+    background: white;
+    color: #DC2626;
+    border: 1px solid #E5E7EB;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    z-index: 1000;
+}
 
+.dna-logout-btn-hover:hover {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+}
+
+/* Main Content */
+.dna-main-content {
+    flex: 1;
+    margin-left: 250px;
+    padding: 2rem;
+    overflow-y: auto;
+}
 
 /* Overview Content */
 .dna-overview-content h2 {
@@ -429,6 +593,86 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    /* Fix vertical scrolling for new admin classes */
+    .dashboard-main-admin {
+        margin-left: 0;
+        width: 100vw;
+        margin-top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        padding-bottom: 80px;
+    }
+    
+    .dashboard-content-admin {
+        width: 100vw;
+        padding: 16px;
+        min-height: calc(100vh - 80px);
+        overflow-y: auto;
+        margin-top: 90px;
+        margin-left: 0;
+    }
+    
+    /* Hide filter dropdowns on mobile */
+    .dna-members-filter-select,
+    .dna-users-filter-select,
+    .dna-events-filter-select,
+    .dna-payment-filter-select {
+        display: none !important;
+    }
+    
+    /* Make search containers single line horizontal on mobile */
+    .dna-members-search-container,
+    .dna-users-search-container,
+    .dna-events-search-container {
+        flex-direction: row !important;
+        gap: 0.5rem;
+        align-items: center;
+        width: 100%;
+    }
+
+    .dna-filter-select{
+        display: none !important;
+    }
+    
+    /* Page header vertical layout on mobile */
+    .dna-page-header,
+    .dna-users-page-header,
+    .dna-members-page-header {
+        flex-direction: column !important;
+        gap: 1rem;
+        align-items: stretch !important;
+    }
+    
+    .dna-header-left,
+    .dna-members-header-left {
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .dna-header-right,
+    .dna-members-header-right {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    /* Search input takes remaining space */
+    .dna-members-search-input,
+    .dna-users-search-input,
+    .dna-events-search-input {
+        flex: 1;
+        min-width: 0;
+        width: auto !important;
+    }
+    
+    /* Search button remains visible */
+    .dna-members-search-btn,
+    .dna-users-search-btn,
+    .dna-events-search-btn {
+        flex-shrink: 0;
+    }
+    
     .admin-dashboard-content{
         height: 88vh;
         margin-top: 12vh;
@@ -445,7 +689,11 @@
         height: auto;
         order: 2;
     }
- 
+    
+    .dna-main-content {
+        margin-left: 0;
+        order: 1;
+    }
     
     .dna-stats-grid {
         grid-template-columns: 1fr;
@@ -466,17 +714,5 @@
     .dna-data-table th,
     .dna-data-table td {
         padding: 0.75rem 0.5rem;
-    }
-}
-
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
     }
 }
