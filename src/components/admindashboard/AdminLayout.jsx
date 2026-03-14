@@ -38,7 +38,8 @@ import { MobileNavBar } from '../../reusableComponents/MobileNavBar';
 
 const AdminDashboard = () => {
 
-    const{setAccess}=useAuth()
+            const{setAccess,setActiveUsers}=useAuth()
+    
 
     const [activeSection, setActiveSection] = useState('dashboard');
     const [navigationHistory, setNavigationHistory] = useState(['dashboard']);
@@ -161,28 +162,17 @@ const AdminDashboard = () => {
 ];
 
       useEffect(() => {
-    function onConnect(err) {
-    //   setIsConnected(true);
-      console.log("Websocket connecteddd",err)
-    }
-
-    function onDisconnect() {
-    //   setIsConnected(false);
-    }
-
-    function onFooEvent(value) {
-    //   setFooEvents(previous => [...previous, value]);
-    }
-
-    socket.on('connect', onConnect);
     socket.connect()
+        socket.on("user-count", (res) => {
+            console.log("coutttttt", res)
+            setActiveUsers(res?.count)
+        })
 
-    return () => {
-      socket.off('connect', onConnect);
-      socket.off('foo', onFooEvent);
-      socket.disconnect()
-    };
-  }, []);
+        return () => {
+            socket.off("user-count")
+            socket.disconnect()
+        };
+    }, []);
 
    useEffect(()=>{
         if(homePageData){
@@ -196,11 +186,11 @@ const AdminDashboard = () => {
             {/* Sidebar Navigation */}
             <AdminSideBar />
             {/* Main Content Area */}
-            <div className="dashboard-main-admin"> 
+            <div className="admin-dashboard-main"> 
                 {/* Top Header */}
                 <AdminHeader activeSection={"DashBoard"}/>
                 {/* Dashboard Content */}
-                <div className="dashboard-content-admin">
+                <div className="admin-dashboard-content">
                     <Outlet />
                 </div>
             </div>
