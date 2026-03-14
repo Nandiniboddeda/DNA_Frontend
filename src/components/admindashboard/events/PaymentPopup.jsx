@@ -3,6 +3,7 @@ import { useUpdatePaymentDetails, useGetUserDetails } from "../../../api/hooks";
 import "./PaymentPopup.css";
 import { useAuth } from "../../../context/AuthContext";
 import { LoaderIcon } from "../../icons/Loader";
+import paymentQr from "../../../assets/paymentQR.png" 
 
 
 /* ─── Step Indicator ─── */
@@ -177,8 +178,9 @@ function PaymentPanel({ onSubmit, ispaymentLoading }) {
           </svg>
           Scan to pay
         </div>
-        <div className="qr-frame">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TestQRCode123" alt="Payment QR Code" className="qr-image" />
+        <div className="qr-frame flex flex-col gap-2">
+          <img src={paymentQr} alt="Payment QR Code" className="qr-image" />
+          <a href="upi://pay?pa=healt77994816@barodampay&pn=HEALTH%20HUB%20MEDIA%20PRIVATE%20LIMITED&am=20000&cu=INR&tn=DNA.Mba"><button>Paynow</button></a>
         </div>
       </div>
 

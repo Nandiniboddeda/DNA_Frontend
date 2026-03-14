@@ -31,9 +31,9 @@ export default function DNALogin({ onClose }) {
   const [newPassErrors, setNewPassErrors] = useState({});
 
    const{data}=useAuthCheck()
-    if(data?.message!=="Request failed with status code 401"){
-        navigate("/dashboard")
-    }
+    // if(data?.message!=="Request failed with status code 401"){
+    //     navigate("/dashboard")
+    // }
     console.log("dataaa in login",data)
 
   useEffect(() => { setTimeout(() => setVisible(true), 60); }, []);
