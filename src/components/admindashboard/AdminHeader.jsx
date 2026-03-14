@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./AdminHeader.css"
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useSignOut } from "../../api/hooks";
+import { adminModulesMapping } from "../../helpers/models";
 
 export function AdminHeader({activeSection}){
 
@@ -10,6 +11,7 @@ const [profileClicked, setProfileClicked] = useState(false);
     const [showLogout, setShowLogout] = useState(false);
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
     const navigate=useNavigate()
+    const location=useLocation()
     const{mutate:signOut}=useSignOut();
 
     
@@ -43,10 +45,10 @@ const [profileClicked, setProfileClicked] = useState(false);
 
     return(
         <>
-        <header className="admin-dashboard-header">
+        <header className="admin-dashboard-header ">
                     <div className="admin-dashboard-header-content">
-                        <div className="admin-dashboard-header-left">
-                            <h1 className="admin-dashboard-title text-black"></h1>
+                        <div className="">
+                            <p className="font-medium text-xl  text-black">{adminModulesMapping[location.pathname]}</p>
                         </div>
                         <div className="admin-dashboard-header-right">
                             <div className="dna-profile-container">

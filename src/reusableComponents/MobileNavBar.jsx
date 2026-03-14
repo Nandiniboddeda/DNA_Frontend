@@ -2,92 +2,84 @@ import * as React from 'react';
 import Box from '@mui/material/Box';
 import BottomNavigation from '@mui/material/BottomNavigation';
 import BottomNavigationAction from '@mui/material/BottomNavigationAction';
-import RestoreIcon from '@mui/icons-material/Restore';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { 
-  LayoutDashboard, 
-  Calendar, 
-  Users, 
-  Settings,
-  ChevronDown,
-} from 'lucide-react';
+
 import { Link, useLocation } from 'react-router-dom';
 
-
-export function MobileNavBar() {
-  const location=useLocation()
+export function MobileNavBar({navItems,navTop="",navBottom=0}) {
+  const location = useLocation();
   const [value, setValue] = React.useState(location.pathname);
 
-  const settingPaths=["/profile","/edit-profile"]
-    React.useEffect(()=>{
-         let pathName=location.pathname
-          if(settingPaths.includes(pathName)) pathName="/settings"
-          setValue(pathName)
-    },[location.pathname])
+  React.useEffect(() => {
+    setValue(location.pathname);
+  }, [location.pathname]);
 
   return (
-<Box
-  sx={{
-    position: "fixed",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    width: "100%",
-    zIndex: 1000,
-  }}
->  
+    <Box
+      sx={{
+        position: "fixed",
+        top: navTop,
+        bottom:navBottom,
+        left: 0,
+        right: 0,
+        height:"10%",
+        width: "100%",
+        zIndex: 1000,
+        display: { xs: 'block', md: 'none' }, // Only show on mobile devices
+        overflowX: 'auto', // Enable horizontal scrolling
+        '&::-webkit-scrollbar': {
+          height: '4px', // Thin scrollbar for mobile
+        },
+        '&::-webkit-scrollbar-track': {
+          background: '#f1f1f1',
+        },
+        '&::-webkit-scrollbar-thumb': {
+          background: '#888',
+          borderRadius: '2px',
+        },
+      }}
+    >  
+      <BottomNavigation
+        value={value}
+        onChange={(event, newValue) => setValue(newValue)}
+        showLabels
+        sx={{
+          minWidth: 'max-content', // Allow content to determine width
+          width: 'auto', // Don't force full width
+          "& .MuiBottomNavigationAction-root": {
+            color: "gray",
+            minWidth: '80px', // Minimum width for each item
+            maxWidth: '100px', // Maximum width for each item
+            padding: '6px 8px',
+            fontSize: '0.75rem',
+            whiteSpace: 'nowrap',
+          },
+          "& .Mui-selected": {
+            color: "red",
+            borderTop: "none",
+            outline: "none"
+          },
+          "& .Mui-selected svg": {
+            color: "red",
+          },
+        }}
+      >
+       {
+          navItems.map((item) => {
+            const Icon = item.icon;
 
-   <BottomNavigation
-  value={value}
-  onChange={(event, newValue) => setValue(newValue)}
-  showLabels
-  sx={{
-    "& .MuiBottomNavigationAction-root": {
-      color: "gray",
-    },
-    "& .Mui-selected": {
-      color: "red",
-      borderTop: "none",
-      outline:"none"
-    },
-    "& .Mui-selected svg": {
-    color: "red",
-  },
-  }}
->
-        <BottomNavigationAction
-        label="Dashboard"
-        value="/dashboard"
-        icon={<LayoutDashboard size={20} />}
-        component={Link}
-        to="/dashboard"
-      />
-
-      <BottomNavigationAction
-        label="Events"
-        value="/events"
-        icon={<Calendar size={20} />}
-        component={Link}
-        to="/events?eventsType=currentEvents"
-      />
-
-      <BottomNavigationAction
-        label="Network"
-        value="/network"
-        icon={<Users size={20} />}
-        component={Link}
-        to="/network"
-      />
-
-      <BottomNavigationAction
-        label="Settings"
-        value="/settings"
-        icon={<Settings size={20} />}
-        component={Link}
-        to="/settings"
-      />
-</BottomNavigation>
+            return (
+              <BottomNavigationAction
+                key={item.value}
+                label={item.label}
+                value={item.value}
+                icon={<Icon size={20} />}
+                component={Link}
+                to={item.to}
+              />
+            );
+  })
+       }
+      </BottomNavigation>
     </Box>
   );
 }

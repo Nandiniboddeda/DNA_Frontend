@@ -256,7 +256,6 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                             ← Back
                         </button>
                     )}
-                    <h2>Members Management</h2>
                 </div>
                 <div className="dna-members-header-right">
                     <div className="dna-members-search-container">

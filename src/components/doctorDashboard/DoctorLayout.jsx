@@ -10,6 +10,12 @@ import { MobileNavBar } from "../../reusableComponents/MobileNavBar";
 import useWindowSize from "../../helpers/windowSize";
 import classifyEvents from "../../helpers/classifyEvents";
 import { socket } from "../../socket";
+import {
+  LayoutDashboard,
+  Calendar,
+  Users,
+  Settings
+} from "lucide-react";
 
 export function DoctorLayout(){
 
@@ -33,7 +39,36 @@ export function DoctorLayout(){
   const handleMenuClick = (item) => {
     setActiveMenuItem(item);
     setIsMobileMenuOpen(false);
+
+
   };
+
+  const userNavItems = [
+  {
+    label: "Dashboard",
+    value: "/dashboard",
+    icon: LayoutDashboard,
+    to: "/dashboard"
+  },
+  {
+    label: "Events",
+    value: "/events",
+    icon: Calendar,
+    to: "/events?eventsType=currentEvents"
+  },
+  {
+    label: "Network",
+    value: "/network",
+    icon: Users,
+    to: "/network"
+  },
+  {
+    label: "Settings",
+    value: "/settings",
+    icon: Settings,
+    to: "/settings"
+  }
+];
 
   useEffect(()=>{
     setAccess(homePageData?.data?.accesses)
@@ -89,7 +124,7 @@ export function DoctorLayout(){
                       </div>
                     </div>
                     <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
-                  </div>:<MobileNavBar />}
+                  </div>:<MobileNavBar navItems={userNavItems} />}
           
                   {/* Mobile Menu Overlay */}
                   {isMobileMenuOpen && (

@@ -139,7 +139,6 @@ const RoleManagement = ({ onBack }) => {
                                     ← Back
                                 </button>
                             )}
-                            <h2>Role Management</h2>
                         </div>
                         {hasAccess("roles:write")&&<div className="dna-members-header-right">
                             <button 

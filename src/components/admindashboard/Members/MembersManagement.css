@@ -489,8 +489,9 @@
     }
     
     .dna-members-search-container {
-        flex-direction: column;
+        /* flex-direction: column; */
         gap: 0.5rem;
+        width: 100%;
     }
     
     .dna-members-filter-select,

@@ -26,7 +26,7 @@ export function AdminSideBar({activeSection}){
         { id: 'payment', label: 'Payments', icon: <FiCreditCard />,path:"/admin/payments" ,accessName:"payments:read" },
         { id: 'settings', label: 'Settings', icon: <FiSettings />,path:"/admin/settings" ,accessName:"settings:read"}
     ];
-    console.log({activeSection})
+    console.log({activeSection},location)
 
     return(
          <div className="admin-dashboard-sidebar">

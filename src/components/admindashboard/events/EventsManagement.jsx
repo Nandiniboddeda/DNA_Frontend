@@ -107,7 +107,6 @@ const EventsManagement = ({ onBack, onModalStateChange }) => {
                                     ← Back
                                 </button>
                             )}
-                            <h2>Events Management</h2>
                         </div>
                         <div className="dna-events-header-right">
                             <div className="dna-events-search-filter-container">

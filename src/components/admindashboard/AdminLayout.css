@@ -2,9 +2,12 @@
 
 /* Doctor Dashboard Container and Sidebar Styles */
 
-.dashboard-container {
+
+
+
+.admin-dashboard-container {
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
     position: relative;
 }
 
@@ -12,7 +15,7 @@
     margin-left: 20vw;
     width: 80vw;
     display: flex;
-    height: 100vh;
+    height: 100%;
     flex-direction: column;
 }
 
@@ -429,9 +432,19 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+
     .admin-dashboard-content{
         height: 88vh;
+        width: 100vw;
         margin-top: 12vh;
+        margin-left: 0 !important;
+    }
+
+    .admin-dashboard-main {
+        margin-left: 0;
+        margin-top: 20% !important;
+        height: 88%;
+
     }
     .dna-dashboard-content {
         flex-direction: column;

@@ -35,7 +35,6 @@ const DashboardOverview = (props) => {
 
     return (
         <div className="dna-overview-content">
-            <h2>Dashboard Overview</h2>
                 <div className="dna-overview-stats-grid">
                     {stats.map(stat=>(  
                             <div className="dna-overview-stat-card">
@@ -45,7 +44,7 @@ const DashboardOverview = (props) => {
                                 <div className="dna-overview-stat-info">
                                     <h3>{stat.label}</h3>
                                     <span className="dna-overview-stat-number">
-                                        {isFetchLoading ? <LoaderIcon /> : stat.data}
+                                        {isFetchLoading ? <LoaderIcon iconSize='medium'/> : stat.data}
                                     </span>
                                 </div>
                             </div>

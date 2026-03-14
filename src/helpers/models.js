@@ -25,6 +25,16 @@ export const eventsFieldNameMapping={
     "upcomingEvents":"Upcoming Events"
 }
 
+export const adminModulesMapping={
+  "/admin/dashboard":"Dashboard Overview",
+  "/admin/users":"User Management",
+  "/admin/rolemanagement":"Role Management",
+  "/admin/members":"Members Management",
+  "/admin/events":"Events Management",
+  "/admin/payments":"Payments Management",
+  "/admin/settings":"Settings",
+}
+
  export const mockExperienceData = [
   {
     id: "65f1a2b3c4d5e6f789001",

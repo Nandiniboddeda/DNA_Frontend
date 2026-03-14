@@ -6,6 +6,17 @@ import '@knadh/oat/oat.min.js';
 // import {ot} from '@knadh/oat'
 
 
+export async function authCheck(){
+    try{
+        const res=await axiosInstance.get("/api/user/authCheck");
+        return res;
+    }
+    catch(error){
+        console.log("Error in authcheck in routes.js",error)
+        return error
+    }
+}
+
 export async function adminLogin(loginData) {
     try {
         console.log("loginData in adminLogin", loginData)
