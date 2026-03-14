@@ -1,0 +1,32 @@
+name: CI Build on PR
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    branches:
+      - dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js (or your build environment)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Specify your required version
+
+      - name: Install dependencies
+        run: npm install # Replace with your dependency installation command
+
+      - name: Run build
+        run: npm run build # Replace with your project's build command
+
+      # - name: Run tests
+      #   run: npm test # Replace with your project's test command
