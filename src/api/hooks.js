@@ -48,7 +48,10 @@ export function useAuthCheck(){
     return useQuery(
         {
             queryFn:()=>authCheck(),
-            refetchOnWindowFocus:false
+            refetchOnWindowFocus:false,
+            onSuccess:(res)=>{
+                console.log("Success AuthCheck",res)
+            }
         }
     )
 }

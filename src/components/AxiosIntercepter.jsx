@@ -97,17 +97,17 @@ function AxiosInterceptor({ children }) {
     <>
       {
         authErr && ((location.pathname !== "/login") && (location.pathname !== "/admin/login")) && (
-          <AuthWarning errWarning={"You Are Unauthorized! Please Login To Continue"} errMsg={errMsg} />
+          <AuthWarning errWarning={"You Are Unauthorized! Please Login To Continue"} errMsg={errMsg} handleClick={handleClick}/>
         )
       }
       {
         adminErr && (
-          <AuthWarning errWarning={"You are not an Admin! Please login as User"} errMsg={errMsg} />
+          <AuthWarning errWarning={"You are not an Admin! Please login as User"} errMsg={errMsg} handleClick={handleClick}/>
         )
       }
       {
         userErr && (
-          <AuthWarning errWarning={"You are Not an User! Please login as admin"} errMsg={errMsg} />
+          <AuthWarning errWarning={"You are Not an User! Please login as admin"} errMsg={errMsg} handleClick={handleClick}/>
         )
       }
       {children}

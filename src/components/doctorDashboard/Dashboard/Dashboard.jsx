@@ -119,7 +119,7 @@ const Dashboard = () => {
                 <CompactProfileWidget onMenuClick={handleMenuClick} />
 
                 {statsData.map(stats=>(
-                    <div className="stats-card info-card" key={stats.id}>
+                <div className="stats-card" key={stats.id}>
                   <div className={`stats-card-icon ${stats.bgColor}`} >
                       {stats.icon}
                     </div>

@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
 import { User, Shield, Bell, Lock, ArrowLeft, X } from 'lucide-react';
 import './Settings.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import ComingPopUp from '../../../reusableComponents/ComingPopUp';
+import {useAuth} from "../../../context/AuthContext"
 
 const Settings = ({ onBack,onMenuClick }) => {
   const [showPopup, setShowPopup] = useState(false);
+
+  const{logout}=useAuth()
+  const navigate=useNavigate()
 
   const handleCardClick = () => {
     setShowPopup(true);
   };
 
   const handleProfileCardClick = () => {
+    navigate("/profile")
     if (onMenuClick) {
       onMenuClick('Settings > Profile');
     } 
@@ -36,25 +41,25 @@ const Settings = ({ onBack,onMenuClick }) => {
       <div className="settings-content">
         <div className="settings-info">
           
-          <Link to="/profile">
-              <div className="info-card" onClick={handleProfileCardClick}>
-                <User className="info-icon" />
+          
+              <div className="settings-info-card" onClick={handleProfileCardClick}>
+                <User className="settings-info-icon" />
                 <h3>Profile</h3>
               </div> 
-          </Link>
+       
           
-          <div className="info-card" onClick={handleCardClick}>
-            <Shield className="info-icon" />
+          <div className="settings-info-card" onClick={handleCardClick}>
+            <Shield className="settings-info-icon" />
             <h3>Privacy</h3>
           </div>
           
-          <div className="info-card" onClick={handleCardClick}>
-            <Bell className="info-icon" />
+          <div className="settings-info-card" onClick={handleCardClick}>
+            <Bell className="settings-info-icon" />
             <h3>Notifications</h3>
           </div>
           
-          <div className="info-card" onClick={handleCardClick}>
-            <Lock className="info-icon" />
+          <div className="settings-info-card" onClick={handleCardClick}>
+            <Lock className="settings-info-icon" />
             <h3>Security</h3>
           </div>
         </div>
@@ -63,6 +68,10 @@ const Settings = ({ onBack,onMenuClick }) => {
          <ComingPopUp handleClosePopup={handleClosePopup} />
         )}
       </div>
+      <button 
+      className='w-full md:w-[50%] md:ml-[25%]! rounded-sm! py-4! mt-5! bg-red-500! text-white!'
+      onClick={()=>logout()}
+      >Logout</button>
     </div>
   );
 };

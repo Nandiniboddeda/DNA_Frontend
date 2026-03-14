@@ -2,10 +2,11 @@ import React, { useContext } from 'react';
 import { AuthContext } from "../../../../context/AuthContext";
 import { User, TrendingUp } from 'lucide-react';
 import './CompactProfileWidget.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const CompactProfileWidget = ({ onMenuClick }) => {
   const { user } = useContext(AuthContext);
+  const navigate=useNavigate();
 
   const calculateProfileCompletion = () => {
     if (!user) return { percentage: 0, filledFields: 0, totalFields: 12 };
@@ -41,12 +42,21 @@ const CompactProfileWidget = ({ onMenuClick }) => {
     return '#f59e0b';
   };
 
+  function handleNavigate(){
+      if(percentage===100){
+        navigate("/profile")
+      }
+      else{
+        navigate("/edit-profile")
+      }
+  }
+
   return ( 
-    <div className="compact-profile-widget stats-card"> 
-      <h3 className="profile-widget-title">Update profile status</h3>
-      <div className='main-widget-body'>
+    <div className="compact-profile-widget rounded-sm!"> 
+      {percentage<100?<h3 className="profile-widget-title">Update profile status</h3>:<h3 className="profile-widget-title">Profile</h3>}
+
+      <div className='main-widget-body' onClick={handleNavigate}>
         <div className="widget-header">
-        <Link to="/edit-profile">
           <button className="profile-section" style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left' }}>
             <div className="profile-avatar">
               {user?.profileImage ? (
@@ -70,7 +80,6 @@ const CompactProfileWidget = ({ onMenuClick }) => {
               </div>
             </div>
           </button>
-        </Link>
           
         </div>
         
@@ -81,15 +90,17 @@ const CompactProfileWidget = ({ onMenuClick }) => {
             </div>
           </div>
           <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ 
+            <div
+              className="progress-fill"
+              style={{
                 width: `${percentage}%`,
                 backgroundColor: getCompletionColor()
               }}
             ></div>
           </div>
-          </div>
+        </div>
+      
+
       </div>
     </div>
   );

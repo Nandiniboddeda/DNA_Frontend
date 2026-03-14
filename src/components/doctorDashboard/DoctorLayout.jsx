@@ -85,25 +85,12 @@ export function DoctorLayout(){
 
 
        useEffect(() => {
-      function onConnect(err) {
-      //   setIsConnected(true);
-        console.log("Websocket connecteddd",err)
-      }
+     
   
-      function onDisconnect() {
-      //   setIsConnected(false);
-      }
-  
-      function onFooEvent(value) {
-      //   setFooEvents(previous => [...previous, value]);
-      }
-  
-      socket.on('connect', onConnect);
       socket.connect()
   
       return () => {
-        socket.off('connect', onConnect);
-        socket.off('foo', onFooEvent);
+      
         socket.disconnect()
       };
     }, []);
@@ -124,7 +111,7 @@ export function DoctorLayout(){
                       </div>
                     </div>
                     <NavigationMenu activeItem={activeMenuItem} onItemClick={handleMenuClick} />
-                  </div>:<MobileNavBar navItems={userNavItems} />}
+                  </div>:<MobileNavBar navItems={userNavItems} navBottom={"0px"}/>}
           
                   {/* Mobile Menu Overlay */}
                   {isMobileMenuOpen && (

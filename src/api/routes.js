@@ -9,11 +9,12 @@ import '@knadh/oat/oat.min.js';
 export async function authCheck(){
     try{
         const res=await axiosInstance.get("/api/user/authCheck");
-        return res;
+        console.log("responseeee in authCheck",res)
+        return res.data;
     }
     catch(error){
         console.log("Error in authcheck in routes.js",error)
-        return error
+        return error;
     }
 }
 

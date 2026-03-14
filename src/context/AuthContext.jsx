@@ -195,10 +195,6 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     
     signOut();
-    // ot.toast('', 'Logged out Successfull', { variant: 'success' ,placement: 'top-left '})       
-
-  };
-  if(isSuccess){
     setUser(null);
     setAuthUser(null);
     setToken(null);
@@ -206,6 +202,11 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token');
     toast.success("Logged out successfully.");
     queryClient.clear()
+    // ot.toast('', 'Logged out Successfull', { variant: 'success' ,placement: 'top-left '})       
+
+  };
+  if(isSuccess){
+    
     window.location.href = "https://dev.dna.mba/";
     }
   //forgetpassword

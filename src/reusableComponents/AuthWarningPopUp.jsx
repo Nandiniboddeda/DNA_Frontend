@@ -1,6 +1,6 @@
 
 
-function AuthWarning({errWarning,errMsg}){
+function AuthWarning({errWarning,errMsg,handleClick}){
 
 
     return(

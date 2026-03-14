@@ -21,7 +21,7 @@ export function MobileNavBar({navItems,navTop="",navBottom=0}) {
         bottom:navBottom,
         left: 0,
         right: 0,
-        height:"10%",
+        height:"8%",
         width: "100%",
         zIndex: 1000,
         display: { xs: 'block', md: 'none' }, // Only show on mobile devices
@@ -45,6 +45,7 @@ export function MobileNavBar({navItems,navTop="",navBottom=0}) {
         sx={{
           minWidth: 'max-content', // Allow content to determine width
           width: 'auto', // Don't force full width
+          height:"100%",
           "& .MuiBottomNavigationAction-root": {
             color: "gray",
             minWidth: '80px', // Minimum width for each item

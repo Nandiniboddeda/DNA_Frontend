@@ -43,7 +43,7 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
     width: "100%",
     height: "100%",
     playerVars: { 
-      autoplay: 1, 
+      autoplay: 0, 
       controls: 1, // Enable controls for play/pause/stop
       rel: 0, 
       modestbranding: 1,
@@ -99,7 +99,7 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
               <YouTube
                 key={`${current}-${getYouTubeId(item.url)}`}
                 videoId={getYouTubeId(item.url)}
-                opts={youtubeOpts}
+            opts={{...youtubeOpts,playerVars:{...youtubeOpts.playerVars,playlist:getYouTubeId(item.url),loop:1}}} 
                 className="media-popup-youtube"
                 onReady={(event) => {
                   const iframe = event.target.getIframe();

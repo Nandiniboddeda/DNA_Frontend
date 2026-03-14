@@ -1,11 +1,12 @@
 /* Compact Profile Widget Styles */
 .compact-profile-widget {
   background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border-radius: 16px;
+  /* border-radius: 16px; */
   padding: 1.5rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  /* box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); */
   border: 1px solid #e2e8f0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: fit-content;
 }
 
 .compact-profile-widget:hover {
