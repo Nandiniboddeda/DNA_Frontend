@@ -41,6 +41,12 @@
     margin-bottom: 0.5rem;
 }
 
+.dna-overview-stat-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .dna-overview-stat-info h3 {
     color: #2c3e50;
     margin-bottom: 0.5rem;
@@ -48,10 +54,11 @@
     font-weight: 600;
 }
 
-.dna-overview-stat-info p {
+.dna-overview-stat-info span {
     color: #6c757d;
     margin: 0;
-    font-size: 0.9rem;
+    /* font-size: 0.9rem; */
+    font-weight:bold ;
 }
 
 .dna-overview-recent-activity {

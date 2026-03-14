@@ -117,7 +117,6 @@ const UsersManagement = ({ onBack }) => {
                             ← Back
                         </button>
                     )}
-                    <h2>User Management</h2>
                 </div>
                 <div className="dna-header-right">
                     <div className="dna-search-container">

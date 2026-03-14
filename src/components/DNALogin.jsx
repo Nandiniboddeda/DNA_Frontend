@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { IoMdCloseCircle } from "react-icons/io";
 import { DNALeftPanel, InputField, PasswordField, CtaButton, Divider } from "./DNAShared";
 import "./DNALogin.css";
+import { useAuthCheck } from "../api/hooks";
 
 // subView: "main" | "forgot-email" | "forgot-otp" | "forgot-reset"
 export default function DNALogin({ onClose }) {
@@ -28,6 +29,12 @@ export default function DNALogin({ onClose }) {
   const [otpError,      setOtpError]      = useState("");
   const [newPass,       setNewPass]       = useState({ newPassword: "", confirmPassword: "" });
   const [newPassErrors, setNewPassErrors] = useState({});
+
+   const{data}=useAuthCheck()
+    if(data?.message!=="Request failed with status code 401"){
+        navigate("/dashboard")
+    }
+    console.log("dataaa in login",data)
 
   useEffect(() => { setTimeout(() => setVisible(true), 60); }, []);
 

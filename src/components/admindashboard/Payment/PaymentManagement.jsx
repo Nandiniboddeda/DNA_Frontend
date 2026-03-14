@@ -165,7 +165,6 @@ const PaymentManagement = ({ onBack }) => {
                             ← Back
                         </button>
                     )}
-                    <h2>Payment Management</h2>
                 </div>
                 <div className="dna-members-header-right">
                     <div className="dna-payment-search-container">

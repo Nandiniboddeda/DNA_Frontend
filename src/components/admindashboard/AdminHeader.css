@@ -37,6 +37,7 @@
 
 .admin-dashboard-header-content {
   padding: 16px 24px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;

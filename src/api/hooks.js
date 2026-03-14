@@ -36,11 +36,22 @@ import {
     getProfileDetails,
     likeViewProfile,
     signOut,
+    authCheck,
 } from "./routes";
 import { toast } from "react-toastify";
 import axiosInstance from "../axiosInstance";
 
 
+
+
+export function useAuthCheck(){
+    return useQuery(
+        {
+            queryFn:()=>authCheck(),
+            refetchOnWindowFocus:false
+        }
+    )
+}
 
 
 export function useAdminLogin() {
