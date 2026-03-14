@@ -643,14 +643,7 @@ const Profile = ({ onMenuClick, onBack }) => {
           Back
         </button>
       )}
-      {
-        state.onBack && (
-        <button className="doc-edit-back-btn" onClick={state.onBack}>
-          <ArrowLeft size={20} />
-          Back
-        </button>
-      )
-      }
+      
       {/* Profile Page Sidebar */}
       {windowSize.width > 768 && <aside className="doc-edit-page-sidebar" ref={sidebarRef}>
         <nav className="doc-edit-page-nav">

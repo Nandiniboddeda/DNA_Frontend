@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { GoTrophy } from "react-icons/go";
+
 
 const sampleData = [
   { id: 1, name: "Best Innovation Award 2023", organization: "Tech Excellence Foundation", image: "" },
@@ -132,20 +134,7 @@ function GoldCard({ item, index }) {
                   <img src={item.image} alt={item.name}
                     style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 ) : (
-                  <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
-                    <path d="M10 6h20v14a10 10 0 01-20 0V6z" fill="url(#tg)" opacity="0.95"/>
-                    <path d="M30 11h4a4 4 0 010 8h-4M10 11H6a4 4 0 000 8h4"
-                      stroke="#f5d060" strokeWidth="2" strokeLinecap="round" fill="none"/>
-                    <rect x="17" y="20" width="6" height="5" rx="1" fill="#f5d060" opacity="0.85"/>
-                    <rect x="13" y="25" width="14" height="3.5" rx="1.5" fill="#f5d060" opacity="0.9"/>
-                    <rect x="10" y="28.5" width="20" height="3" rx="1.5" fill="#f5d060"/>
-                    <defs>
-                      <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#f9e07a"/>
-                        <stop offset="100%" stopColor="#c8922a"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
+                  <GoTrophy size={30} color="#f5d060"/>
                 )}
               </div>
 
@@ -195,7 +184,7 @@ function GoldCard({ item, index }) {
             }}>Achievement</div>
             <h3 style={{
               margin: "0 0 14px",
-              fontFamily: "'Cinzel', serif",
+              // fontFamily: "monospace",
               fontSize: 15,
               fontWeight: 700,
               lineHeight: 1.35,
@@ -224,8 +213,8 @@ function GoldCard({ item, index }) {
               </svg>
               <span style={{
                 fontSize: 11,
-                color: "#d4a94a",
-                fontFamily: "'Cinzel', serif",
+                color: "#f5d060",
+                // fontFamily: "'Cinzel', serif",
                 letterSpacing: 0.5,
                 fontWeight: 400,
                 opacity: 0.85,

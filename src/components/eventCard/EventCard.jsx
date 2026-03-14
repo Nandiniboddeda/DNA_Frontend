@@ -43,6 +43,9 @@ function EventCard({ event, onEventClick, carouselMode = false }) {
 
   const handleCardClick = () => {
     console.log('EventCard clicked:', event);
+    navigate("/eventsDetail",{
+      state:{...event}
+    })
     if (onEventClick) {
       console.log('Calling onEventClick with event:', event);
       onEventClick(event);

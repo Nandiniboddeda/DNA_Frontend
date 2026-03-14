@@ -45,6 +45,7 @@ import DNALogin    from "./components/DNALogin";
 import DNARegister from "./components/DNARegister";
 import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
+import EventDetail from './components/eventCard/EventDetail';
 
 function App() {
    
@@ -90,6 +91,7 @@ function AppContent() {
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/events" element={<Events />}/>
                 <Route path="/eventsPage" element={<EventsPage />}/>
+                <Route path="/eventsDetail" element={<EventDetail />}/>
                 <Route path="/network" element={<Network initialTab="find-doctors"/>} />
                 <Route path="/settings" element={<Settings/>} />
                 <Route path="/profile" element={<ProfileView/>} />
