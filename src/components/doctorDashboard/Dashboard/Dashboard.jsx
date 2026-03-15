@@ -22,6 +22,7 @@ import { EventsPage } from '../Events/EventsPage';
 import { socket } from '../../../socket';
 import './Dashboard.css';
 import DashboardSkeleton from './DashboardSkeleton';
+import { useNavigate } from 'react-router-dom';
 
 
 const Dashboard = () => {
@@ -33,6 +34,8 @@ const Dashboard = () => {
   const [activeMenuItem, setActiveMenuItem] = useState('Dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [welMsgType, setWelMsgType] = useState(null)
+
+  const navigate=useNavigate()
 
 
   console.log("homePageData", homePageData)
@@ -72,9 +75,9 @@ const Dashboard = () => {
 
 
   const statsData=[
-    {id:1,label:"Total Doctors",icon:<Users size={24}/>,data:homePageData?.data?.usersCount,bgColor:"red"},
-    {id:2,label:"Total Events",icon:<Calendar size={24} />,data: homePageData?.data?.allEvents?.length,bgColor:"black"},
-    {id:3,label:"Pending Requests",icon:<FileText size={24} />,data:homePageData?.data?.pendingRequestsCount,bgColor:"white"}
+    {id:1,label:"Total Doctors",icon:<Users size={24}/>,data:homePageData?.data?.usersCount,bgColor:"red",path:"/network?initialValue=find-doctors"},
+    {id:2,label:"Total Events",icon:<Calendar size={24} />,data: homePageData?.data?.allEvents?.length,bgColor:"black",path:"/events?eventsType=currentEvents"},
+    {id:3,label:"Pending Requests",icon:<FileText size={24} />,data:homePageData?.data?.pendingRequestsCount,bgColor:"white",path:"/network?initialValue=pendingRequests"}
   ]
 
     useEffect(() => {
@@ -119,7 +122,7 @@ const Dashboard = () => {
                 <CompactProfileWidget onMenuClick={handleMenuClick} />
 
                 {statsData.map(stats=>(
-                <div className="stats-card" key={stats.id}>
+                <div className="stats-card cursor-pointer" key={stats.id} onClick={()=>navigate(stats.path)}>
                   <div className={`stats-card-icon ${stats.bgColor}`} >
                       {stats.icon}
                     </div>

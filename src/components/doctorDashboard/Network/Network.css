@@ -372,8 +372,8 @@
 }
 
 .network-btn.connect {
-    border: 1px solid tomato;
-    color: tomato;
+    border: 1px solid rgb(184, 19, 19);
+    color: rgb(184, 19, 19);
     /* border-left: 4px solid #FF0000; */
 }
 
