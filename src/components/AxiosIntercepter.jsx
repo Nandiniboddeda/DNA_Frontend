@@ -16,16 +16,24 @@ function AxiosInterceptor({ children }) {
 
   const navigate = useNavigate()
 
-  console.log({ authErr }, ((location.pathname === "/login") || (location.pathname === "/admin/login")))
-  const isLoginOrRegPage = ((location.pathname === "/login") || (location.pathname === "/admin/login"))
+  console.log({ authErr }, ((location.pathname === "/login") || (location.pathname === "/admin/login") || (location.pathname === "/register")))
+  const isLoginOrRegPage = ((location.pathname === "/login") || (location.pathname === "/admin/login")|| (location.pathname === "/register"))
 
   // useEffect(() => {
   const interceptor = axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
-      console.error("Error in res", error.response);
-
+      console.error("Error in res", error.response,{isLoginOrRegPage});
+      
       if (isLoginOrRegPage) {
+        return Promise.reject(error);
+      }
+
+      if (
+        error.response &&
+        error.response.status === 401 && error.response.data.message === "You Are Not Authenticated"
+
+      ) {
         return Promise.reject(error);
       }
 
