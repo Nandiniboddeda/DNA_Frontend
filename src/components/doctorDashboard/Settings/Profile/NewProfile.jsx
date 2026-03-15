@@ -388,8 +388,8 @@ function ProfileView({ className = "", bottomSections }) {
       <section className=" w-full flex -mt-[20px]! justify-between! -mb-7!">
 
         <div className="profile-details w-[30%] text-nowrap text-center">
-          <p className="new-profile-name">Dr {profileData?.fullName}</p>
-          <p className=" text-taupe-500">{profileData?.designation}</p>
+          <p className="new-profile-name w-[100%] overflow-hidden text-ellipsis!">Dr {profileData?.fullName}</p>
+          <p className=" text-taupe-500 w-[100%] overflow-hidden text-ellipsis!">{profileData?.designation}</p>
         </div>
         <div className="contact-details w-[65%] md:w-[70%] md:flex-row md:text-center pl-4! py-2! flex-col gap-3 border rounded-b-md border-t-0 text-md md:text-lg" >
           {/* <h3 className="text-[17px]! mb-2!">Contact Details</h3> */}
