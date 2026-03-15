@@ -8,7 +8,7 @@ import '@knadh/oat/oat.min.js';
 
 export async function authCheck(){
     try{
-        const res=await axiosInstance.get("/api/user/authCheck");
+        const res=await axiosInstance.get("/api/auth/authCheck");
         console.log("responseeee in authCheck",res)
         return res.data;
     }
