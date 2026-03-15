@@ -254,32 +254,32 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
 
           <div className="network-tabs">
             <button
-              className={`network-tab ${activeTab === 'connections' ? 'active' : ''}`}
+              className={`network-tab flex flex-col md:flex-row ${activeTab === 'connections' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'connections'})}
             >
               <Users size={18} />
-              {windowSize.width>=500&&<span>Connections</span>}
+              {<span className='w-[100%] overflow-hidden text-ellipsis'>Connections</span>}
             </button>
             <button
-              className={`network-tab ${activeTab === 'find-doctors' ? 'active' : ''}`}
+              className={`network-tab flex flex-col md:flex-row ${activeTab === 'find-doctors' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'find-doctors'})}
             >
               <Search size={18} />
-              {windowSize.width>=500&&<span>Find Doctors</span>}
+              {<span className='w-[100%] overflow-hidden text-ellipsis'>Find Doctors</span>}
             </button>
             <button
-              className={`network-tab ${activeTab === 'pendingRequests' ? 'active' : ''}`}
+              className={`network-tab flex flex-col md:flex-row ${activeTab === 'pendingRequests' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'pendingRequests'})}
             >
               <Send size={18} />
-              {windowSize.width>=500&&<span>Pending Requests</span>}
+              {<span className='w-[100%] overflow-hidden text-ellipsis'>Pending Requests</span>}
             </button>
             <button
-              className={`network-tab ${activeTab === 'requestReceived' ? 'active' : ''}`}
+              className={`network-tab flex flex-col md:flex-row ${activeTab === 'requestReceived' ? 'active' : ''}`}
               onClick={() => setSearchParams({initialValue:'requestReceived'})}
             >
               <Clock size={18} />
-              {windowSize.width>=500&&<span>Request Received</span>}
+              {<span className='w-[100%] overflow-hidden text-ellipsis'>Request Received</span>}
             </button>
           </div>
 

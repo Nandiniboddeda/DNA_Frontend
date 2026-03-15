@@ -14,8 +14,8 @@ const ProfileWidgetSkeleton = () => (
 
     {/* Avatar + name */}
     <div className="ds-row" style={{ gap: 12, marginBottom: 20 }}>
-      <Bone style={{ width: 48, height: 48, borderRadius: '50%', flexShrink: 0 }} />
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <Bone className='h-10 w-10 rounded-full!' />
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8,justifyContent:"center",alignItems:"center" }}>
         <Bone style={{ width: '55%', height: 13, borderRadius: 4 }} />
         <Bone style={{ width: '40%', height: 11, borderRadius: 4 }} />
       </div>
@@ -23,7 +23,7 @@ const ProfileWidgetSkeleton = () => (
 
     {/* Progress row */}
     <div className="ds-row" style={{ gap: 12, alignItems: 'center' }}>
-      <Bone style={{ width: 44, height: 44, borderRadius: '50%' }} />
+      <Bone style={{  height: 44, }} />
       <Bone style={{ flex: 1, height: 10, borderRadius: 20 }} />
     </div>
   </div>
