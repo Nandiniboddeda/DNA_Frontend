@@ -48,7 +48,7 @@ function ProfileView({ className = "", bottomSections }) {
   const { state } = useLocation();
   const navigate = useNavigate();
 
-
+  console.log("stateeee in profile pageee",state)
   const storedUser = JSON.parse(localStorage.getItem("user"));
   const fromNetwork = state?.fromNetwork || false
   const { userId: sharedUser } = useParams()

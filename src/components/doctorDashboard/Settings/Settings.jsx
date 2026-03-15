@@ -69,7 +69,7 @@ const Settings = ({ onBack,onMenuClick }) => {
         )}
       </div>
       <button 
-      className='w-full md:w-[50%] md:ml-[25%]! rounded-sm! py-4! mt-5! bg-red-500! text-white!'
+      className='w-full md:w-[50%] md:ml-[25%]! rounded-sm! py-4! mt-5! bg-red-700! text-white!'
       onClick={()=>logout()}
       >Logout</button>
     </div>

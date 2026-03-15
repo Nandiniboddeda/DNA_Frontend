@@ -101,10 +101,12 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
   };
 
   const settingPaths=["/profile","/edit-profile"]
+  const eventsPaths=["/eventsDetail"]
   useEffect(()=>{
        let pathName=location.pathname
        console.log({pathName})
         if(settingPaths.includes(pathName)) pathName="/settings"
+        if(eventsPaths.includes(pathName)) pathName="/events"
         setIsActive(pathName)
   },[location.pathname])
 
