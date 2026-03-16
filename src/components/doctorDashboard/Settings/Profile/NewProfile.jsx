@@ -329,7 +329,7 @@ function ProfileView({ className = "", bottomSections }) {
         <meta property="og:image" content={profileData.profileImage} />
       </Helmet>
       {windowSize.width < 786 && !sharedUser &&
-        <div className="fixed bottom-[12vh] right-[10px] flex items-center justify-end gap-1 w-full z-[99999]">
+        <div className="fixed bottom-[12vh] right-[10px] flex items-center justify-end gap-1 w-full z-[99]">
           {fromNetwork ?
             <button
               onClick={handlePopUp}

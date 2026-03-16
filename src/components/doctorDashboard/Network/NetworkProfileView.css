@@ -2921,6 +2921,10 @@
   .main-content-only {
     padding: 1rem;
   }
+  .network-lock-overlay {
+    margin-left: 0 !important;
+    width: 100vw !important;
+  }
 
 /* Network No Data Found Styles */
 .network-no-data-found {
@@ -7021,6 +7025,11 @@
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 41, 59, 0.78) 100%);
   backdrop-filter: blur(2px);
   animation: lockOverlayFadeIn 0.5s ease forwards;
+  margin-left: 18vw;
+  height: 88vh;
+  margin-top:12vh;
+  width: 85vw;
+  
 }
 
 @keyframes lockOverlayFadeIn {
