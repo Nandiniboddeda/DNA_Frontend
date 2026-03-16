@@ -19,7 +19,7 @@ function AxiosInterceptor({ children }) {
   console.log({ authErr }, ((location.pathname === "/login") || (location.pathname === "/admin/login") || (location.pathname === "/register")))
   const isLoginOrRegPage = ((location.pathname === "/login") || (location.pathname === "/admin/login")|| (location.pathname === "/register"))
 
-  // useEffect(() => {
+  useEffect(() => {
   const interceptor = axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -76,10 +76,10 @@ function AxiosInterceptor({ children }) {
       return Promise.reject(error);
     }
   );
-  //   return () => {
-  //     axiosInstance.interceptors.response.eject(interceptor);
-  //   };
-  // }, []);
+    return () => {
+      axiosInstance.interceptors.response.eject(interceptor);
+    };
+  }, []);
 
   function handleClick() {
     if (userErr) {

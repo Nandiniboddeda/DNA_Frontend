@@ -378,7 +378,7 @@
 }
 
 .network-btn.connect:hover {
-  background-color: #2563eb;
+  /* background-color: #2563eb; */
 }
 
 .network-btn.message {

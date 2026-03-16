@@ -52,10 +52,10 @@ const CompactProfileWidget = ({ onMenuClick }) => {
   }
 
   return ( 
-    <div className="compact-profile-widget rounded-sm!"> 
+    <div className="compact-profile-widget rounded-sm! cursor-pointer" onClick={handleNavigate}> 
       {percentage<100?<h3 className="profile-widget-title">Update profile status</h3>:<h3 className="profile-widget-title">Profile</h3>}
 
-      <div className='main-widget-body' onClick={handleNavigate}>
+      <div className='main-widget-body' >
         <div className="widget-header">
           <button className="profile-section" style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left' }}>
             <div className="profile-avatar">
