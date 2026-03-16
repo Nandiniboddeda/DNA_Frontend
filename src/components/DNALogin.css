@@ -52,7 +52,7 @@
 /* ── Card ── */
 .dna-card {
   display: flex;
-  width: 100%;
+  /* width: 100%; */
   width: 60vw;
   height:fit-content ;
   max-height: 97%;
@@ -654,9 +654,7 @@
     display: flex;
   }
   .dna-card {
-    /* max-width: 420px; */
-    width: 80vw !important;
-    height: 100%;
+    width: 100% !important;
     overflow-y: scroll;
   }
   .dna-form-area {
