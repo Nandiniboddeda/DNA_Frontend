@@ -122,7 +122,7 @@ export default function DNALogin({ onClose }) {
 
         {/* ══ RIGHT FORM PANEL ══ */}
         <div className="dna-right">
-          <div className="dna-top-bar" />
+          {/* <div className="dna-top-bar" /> */}
 
           <button className="border-none! absolute! right-4 top-3" type="button" aria-label="Close" onClick={handleClose}>
             <IoMdCloseCircle className="text-[red]! h-7! w-7!" />
@@ -242,13 +242,9 @@ export default function DNALogin({ onClose }) {
             {subView === "main" && (
               <>
                 <div className="dna-heading">
-                  <h2>Welcome <em>back,</em></h2>
-                  <h2>Doctor.</h2>
+                  <h2>Welcome <em>back,</em>Doctor.</h2>
                   <p>Sign in to your DNA dashboard</p>
                 </div>
-
-                <Divider />
-
                 <div className="dna-fields">
                   {loginErrors.general && (
                     <div className="dna-general-error">{loginErrors.general}</div>

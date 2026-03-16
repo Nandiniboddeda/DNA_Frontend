@@ -40,7 +40,6 @@ import ViewProfilePopUp from './components/doctorDashboard/Settings/Profile/View
 import ProfileView from './components/doctorDashboard/Settings/Profile/NewProfile';
 import PaymentManagement from './components/admindashboard/Payment/PaymentManagement';
 import ShareProfileView from './components/doctorDashboard/Settings/Profile/ShareProfileView';
-import DNALoginPage from './components/DNALoginPage';
 import DNALogin    from "./components/DNALogin";
 import DNARegister from "./components/DNARegister";
 import '@knadh/oat/oat.min.css';
@@ -85,7 +84,6 @@ function AppContent() {
             <Route path='/testimonials' element={<Testimonials />} />
             <Route path='/blogs' element={<Blogs />} />
             <Route path='/viewProfile/:userId' element={<ShareProfileView />} />
-            <Route path='/dnalogin' element={<DNALoginPage />} />
 
             <Route element={<DoctorLayout />}>
                 <Route path="/dashboard" element={<Dashboard />} />

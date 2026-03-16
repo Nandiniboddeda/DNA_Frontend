@@ -84,18 +84,18 @@ export default function DNARegister({ onClose }) {
   }
 
   return (
-    <div className={`dna-overlay ${visible ? "visible" : ""}`} onKeyDown={onKeyDown}>
-      <div className={`dna-card ${visible ? "visible" : ""}`}>
+    <div className={`dna-overlay ${visible ? "visible" : ""} `} onKeyDown={onKeyDown}>
+      <div className={`dna-card ${visible ? "visible" : ""} overflow-scroll!` }>
 
         {/* ══ LEFT BRANDING PANEL ══ */}
         <DNALeftPanel />
 
         {/* ══ RIGHT FORM PANEL ══ */}
         <div className="dna-right">
-          <div className="dna-top-bar" />
+          {/* <div className="dna-top-bar" /> */}
 
           <button className="border-none! absolute! right-4 top-3" type="button" aria-label="Close" onClick={handleClose}>
-            <IoMdCloseCircle className="text-[red]! h-7! w-7!" />
+            <IoMdCloseCircle className="text-red-700 h-7! w-7!" />
           </button>
 
           {/* Mobile tab strip — navigates to /login */}
@@ -113,8 +113,6 @@ export default function DNARegister({ onClose }) {
               <h2 className="register-title">Join the <em>Alliance.</em></h2>
               <p>Register your account today</p>
             </div>
-
-            <Divider />
 
             <div className="dna-fields dna-fields--register">
               <div className="dna-grid-2">

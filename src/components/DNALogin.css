@@ -41,6 +41,8 @@
   background: rgba(8, 0, 0, 0.74);
   backdrop-filter: blur(7px);
   opacity: 0;
+  height: 100dvh;
+  width: 100vw;
   transition: opacity 0.4s ease;
 }
 .dna-overlay.visible {
@@ -51,8 +53,9 @@
 .dna-card {
   display: flex;
   width: 100%;
-  max-width: 880px;
-  min-height: 560px;
+  width: 60vw;
+  height:fit-content ;
+  max-height: 97%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -261,7 +264,6 @@
    ════════════════════════════ */
 .dna-right {
   flex: 1;
-  min-height: 88vh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -644,15 +646,18 @@
     display: none;
   }
   .dna-right{
-    min-height: auto;
-    height: fit-content !important;
+    /* min-height: auto; */
+    width: 80vw;
+    height: 100% !important;
   }
   .dna-mobile-tabs {
     display: flex;
   }
   .dna-card {
-    max-width: 420px;
-    min-height: unset;
+    /* max-width: 420px; */
+    width: 80vw !important;
+    height: 100%;
+    overflow-y: scroll;
   }
   .dna-form-area {
     padding: 22px 22px 18px;
