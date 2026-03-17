@@ -67,7 +67,7 @@ export function useAdminLogin() {
         },
         onError: (err) => {
             console.log("Error in Admin Login", err)
-            toast.error(err?.response?.data?.message)
+            // toast.error(err?.response?.data?.message)
         }
     })
 }

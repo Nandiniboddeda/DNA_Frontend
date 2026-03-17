@@ -19,12 +19,9 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
     phoneNo: initialData?.phoneNo || "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedRoles, setSelectedRoles] = useState(initialData?.role ? [initialData.role] : []);
   const [roleToAdd, setRoleToAdd] = useState(initialData?.role._id || "");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const [rolesFocused, setRolesFocused] = useState(false);
-  const [dashboardAccess, setDashboardAccess] = useState(initialData?.dashboardAccess || "member");
 
   const{data:rolesData}=useFetchAllRoles()
   console.log("initial Data in register Form",initialData)
@@ -73,7 +70,6 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
         phoneNo: form.phoneNo,
         roleId: roleToAdd,
         role: roleToAdd,
-        dashboardAccess
       };
 
           console.log("in handle Submitttt",data)
@@ -265,33 +261,7 @@ export default function RegistrationForm({ onClose, onLoginRedirect, onSuccess, 
             setRoleToAdd={setRoleToAdd}
             roleToAdd={roleToAdd}
             />
-             {!isEditMode&&<div className="rf-dashboard-toggle-row">
-                  <div className="rf-dashboard-toggle-info">
-                    <span className="rf-dashboard-toggle-label">Dashboard Access</span>
-                    <span className="rf-dashboard-toggle-sub">
-                      Redirects to{" "}
-                      <strong>
-                        {dashboardAccess === "admin" ? "Admin Dashboard" : "Members Dashboard"}
-                      </strong>
-                    </span>
-                  </div>
-
-                  <div
-                    className="rf-toggle-track"
-                    role="switch"
-                    aria-checked={dashboardAccess === "admin"}
-                    aria-label="Dashboard access toggle"
-                    onClick={() => setDashboardAccess(d => d === "admin" ? "member" : "admin")}
-                  >
-                    <div className={`rf-toggle-pill ${dashboardAccess === "member" ? "rf-right" : ""}`} />
-                    <span className={`rf-toggle-option ${dashboardAccess === "admin" ? "rf-active" : "rf-inactive"}`}>
-                      Admin
-                    </span>
-                    <span className={`rf-toggle-option ${dashboardAccess === "member" ? "rf-active" : "rf-inactive"}`}>
-                      Members
-                    </span>
-                  </div>
-                </div>}
+             
 
             {/* ── Payment Status ── */}
             {/* <div className="rf-form-row">
