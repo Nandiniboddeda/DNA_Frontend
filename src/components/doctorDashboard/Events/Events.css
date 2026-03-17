@@ -194,21 +194,21 @@
 
 .events-empty-icon {
   width: 64px;
-  height: 64px;
+  height: 54px;
   color: #d1d5db;
-  margin: 0 auto 16px;
+  margin: 0 auto 0px;
 }
 
 .events-empty-title {
   font-size: 20px;
   font-weight: 600;
   color: #111827;
-  margin-bottom: 8px;
+  margin-bottom: 0px;
 }
 
 .events-empty-text {
-  font-size: 14px;
-  color: #6b7280;
+  font-size: 15px;
+  color: #b2b6bd;
 }
 
 /* Remove old card styles */

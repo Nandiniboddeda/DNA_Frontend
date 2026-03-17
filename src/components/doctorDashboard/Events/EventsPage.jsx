@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Clock, Users, MapPin, Filter, Search, ArrowLeft, X } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, Filter, Search, ArrowLeft, X, History, CalendarDays } from 'lucide-react';
 import './EventsPage.css';
 import EventCard from '../../eventCard/EventCard';
 import EventDetail from '../../eventCard/EventDetail';
@@ -179,13 +179,19 @@ export const EventsPage = ({ hideHeader = false, searchQuery = '', selectedFilte
         ) : filteredEvents.length === 0 ? (
           <div className="events-empty">
             <div className="events-empty-icon">
-              <Search size={64} />
+              {eventType === 'pastEvents' ? <History size={40} /> 
+              : eventType === 'currentEvents' ? <Calendar size={40} />
+              : eventType === 'upcomingEvents' ? <CalendarDays size={40} /> 
+              : <Search size={45} />} 
             </div>
-            <h3 className="events-empty-title">No Data Found</h3>
             <p className="events-empty-text">
               {searchQuery || (selectedFilter === 'date' && selectedDate) 
-                ? 'No events match your search criteria' 
-                : 'There are no events in this category'}
+                ? 'No events match your search criteria'
+                : eventType === 'currentEvents' ? 'Looks like there are no events scheduled right now.'
+                : eventType === 'upcomingEvents' ? 'There are no upcoming events scheduled yet. Stay tuned!'
+                : eventType === 'pastEvents' ? 'No past events yet.'
+                : 'No events available.'
+              }
             </p>
           </div>
         ) : (

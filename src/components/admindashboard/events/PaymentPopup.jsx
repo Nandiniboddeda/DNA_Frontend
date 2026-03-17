@@ -181,7 +181,7 @@ function PaymentPanel({ onSubmit, ispaymentLoading }) {
         </div>
         <div className="qr-frame flex flex-col gap-2">
           <img src={paymentQr} alt="Payment QR Code" className="qr-image" />
-          <a href="upi://pay?pa=healt77994816@barodampay&pn=HEALTH%20HUB%20MEDIA%20PRIVATE%20LIMITED&am=20000&cu=INR&tn=DNA.Mba"><button>Paynow</button></a>
+          <a href="upi://pay?pa=healt77994816@barodampay&pn=HEALTH%20HUB%20MEDIA%20PRIVATE%20LIMITED&am=20000&cu=INR&tn=DNA.Mba" className="block md:hidden"><button className="hidden-disktop">Paynow</button></a>
         </div>
       </div>
 

@@ -53,7 +53,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
         { name: 'Connections', badge: null ,path:"/network?initialValue=connections"},
         { name: 'Find Doctors', badge: null ,path:"/network?initialValue=find-doctors"},
         { name: 'Pending Requests', badge: null,path:"/network?initialValue=pendingRequests" },
-        { name: 'Request Received', badge: null ,path:"/network?initialValue=requestRecieved"},
+        { name: 'Request Received', badge: null ,path:"/network?initialValue=requestReceived"},
       ]   ,
       accessName:"network:read",
       path:"/network?initialValue=find-doctors"
