@@ -127,7 +127,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
             return (
               <li key={item.name} onMouseEnter={(e) => handleMenuItemHover(e, item.name)} onMouseLeave={handleMouseLeave}>
                 {hasAccess(item?.accessName)&&
-                <Link to={item?.path}>
+                <Link to={item?.path} replace>
                   <button
                     onClick={() => onItemClick(item.name)}
                     className={`navigation-main-item ${
