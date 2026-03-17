@@ -2,10 +2,11 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import '../components/LandingPage.css';
+import { useAppNavigate } from '../helpers/navigateHelper';
 
 const ProfilePage = () => {
     const { authUser, logout } = useAuth();
-    const navigate = useNavigate();
+    const navigate = useAppNavigate();
 
     const handleLogout = () => {
         logout();

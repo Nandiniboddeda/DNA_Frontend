@@ -8,6 +8,7 @@ import NetworkProfileView from './membersviewprofile';
 import RegistrationForm from '../Users/RegisterForm';
 import MemberEdit from './memberedit';
 import { useNavigate } from 'react-router-dom';
+import { useAppNavigate } from '../../../helpers/navigateHelper';
 
 const MembersManagement = ({ onBack, onModalStateChange }) => {
     const [members, setMembers] = useState([]);
@@ -32,7 +33,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
 
     const users = data?.data || [];
     const totalUsers = data?.totalusers || 0;
-    const navigate=useNavigate()
+    const navigate=useAppNavigate()
 
     console.log("users in members management", users);
 

@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "./axiosIntercepter.css"
 import { toast } from "react-toastify";
 import AuthWarning from "../reusableComponents/AuthWarningPopUp";
+import { useAppNavigate } from "../helpers/navigateHelper";
 
 function AxiosInterceptor({ children }) {
   const [authErr, setAuthErr] = useState(false)
@@ -14,12 +15,12 @@ function AxiosInterceptor({ children }) {
   console.log("locationnnn", location)
   console.log("AxiosInterceptor Mounted");
 
-  const navigate = useNavigate()
+  const navigate = useAppNavigate()
 
   console.log({ authErr }, ((location.pathname === "/login") || (location.pathname === "/admin/login") || (location.pathname === "/register")))
   const isLoginOrRegPage = ((location.pathname === "/login") || (location.pathname === "/admin/login")|| (location.pathname === "/register"))
 
-  useEffect(() => {
+  // useEffect(() => {
   const interceptor = axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -76,10 +77,10 @@ function AxiosInterceptor({ children }) {
       return Promise.reject(error);
     }
   );
-    return () => {
-      axiosInstance.interceptors.response.eject(interceptor);
-    };
-  }, []);
+    // return () => {
+    //   axiosInstance.interceptors.response.eject(interceptor);
+    // };
+  // }, []);
 
   function handleClick() {
     if (userErr) {

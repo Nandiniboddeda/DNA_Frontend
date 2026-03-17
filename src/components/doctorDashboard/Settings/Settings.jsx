@@ -4,12 +4,13 @@ import './Settings.css';
 import { Link, useNavigate } from 'react-router-dom';
 import ComingPopUp from '../../../reusableComponents/ComingPopUp';
 import {useAuth} from "../../../context/AuthContext"
+import { useAppNavigate } from '../../../helpers/navigateHelper';
 
 const Settings = ({ onBack,onMenuClick }) => {
   const [showPopup, setShowPopup] = useState(false);
 
   const{logout}=useAuth()
-  const navigate=useNavigate()
+  const navigate=useAppNavigate()
 
   const handleCardClick = () => {
     setShowPopup(true);

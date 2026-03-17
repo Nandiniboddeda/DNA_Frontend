@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { FaEnvelope, FaLock, FaEye, FaEyeSlash, FaHospital, FaHandshake, FaTimes } from 'react-icons/fa';
 import ForgotPassword from './ForgotPassword';
+import { useAppNavigate } from '../helpers/navigateHelper';
 
 const Login = ({ onClose, onRegister, onLoginSuccess }) => {
     const {login} = useAuth();
@@ -17,7 +18,7 @@ const Login = ({ onClose, onRegister, onLoginSuccess }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showForgotPassword, setShowForgotPassword] = useState(false);
-    const navigate = useNavigate();
+    const navigate = useAppNavigate();
 
     const handleLoginInputChange = (e) => {
         const { name, value } = e.target;

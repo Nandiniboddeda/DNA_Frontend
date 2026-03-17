@@ -3,12 +3,13 @@ import { User, LogOut, Eye, Settings } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import './ProfileIcon.css';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAppNavigate } from '../../../helpers/navigateHelper';
 
 const ProfileIcon = ({ onMenuClick }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
-  const navigate=useNavigate()
+  const navigate=useAppNavigate()
 
   useEffect(() => {
     const handleClickOutside = (event) => {

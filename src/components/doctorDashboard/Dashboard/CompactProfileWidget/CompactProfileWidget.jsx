@@ -3,10 +3,11 @@ import { AuthContext } from "../../../../context/AuthContext";
 import { User, TrendingUp } from 'lucide-react';
 import './CompactProfileWidget.css';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAppNavigate } from '../../../../helpers/navigateHelper';
 
 const CompactProfileWidget = ({ onMenuClick }) => {
   const { user } = useContext(AuthContext);
-  const navigate=useNavigate();
+  const navigate=useAppNavigate();
 
   const calculateProfileCompletion = () => {
     if (!user) return { percentage: 0, filledFields: 0, totalFields: 12 };

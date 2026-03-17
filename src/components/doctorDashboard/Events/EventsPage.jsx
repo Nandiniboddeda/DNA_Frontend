@@ -6,13 +6,14 @@ import EventDetail from '../../eventCard/EventDetail';
 import { useAuth } from '../../../context/AuthContext';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { eventsFieldNameMapping } from '../../../helpers/models';
+import { useAppNavigate } from '../../../helpers/navigateHelper';
 
 export const EventsPage = ({ hideHeader = false, searchQuery = '', selectedFilter = 'all', selectedDate = '' }) => {
 
    const { upcomingEvents,currentEvents,pastEvents } = useAuth()
 
   const[searchParams]=useSearchParams();
-  const navigate=useNavigate()
+  const navigate=useAppNavigate()
 
   const[eventType,setEventType]=useState(searchParams.get("eventsType"))
   const [filteredEvents,setFilteredEvents]=useState([])

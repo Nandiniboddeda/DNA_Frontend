@@ -1,9 +1,10 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './EventCard.css';
+import { useAppNavigate } from '../../helpers/navigateHelper';
 
 function EventCard({ event, onEventClick, carouselMode = false }) {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   
   // Debug: Check if event data is available
   console.log('EventCard render:', event);

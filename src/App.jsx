@@ -76,9 +76,9 @@ function AppContent() {
         <Routes>
             {/* <Route path='/' element={<Navigate to="/landing" replace/>}/> */}
             <Route path='/landing' element={<LandingPage/>}/>
-             <Route path='/login' element={<DNALogin />} />
-             <Route path='/register' element={<DNARegister />} />
-             <Route path='/about' element={<AboutPage />} />
+            <Route path='/login' element={<DNALogin />}/>
+            <Route path='/register' element={<DNARegister />} />
+            <Route path='/about' element={<AboutPage />} />
             <Route path='/memberShip' element={<Members />} />
             <Route path='/features' element={<Features />} />
             <Route path='/testimonials' element={<Testimonials />} />

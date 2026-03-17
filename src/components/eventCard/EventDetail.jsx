@@ -17,11 +17,12 @@ import './EventDetail.css';
 import { googleMapsLink, handleEventTrailerUrl } from '../../helpers/eventHelpers';
 import { useDeleteEventRegistration, useRegisterEvent } from '../../api/hooks';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useAppNavigate } from '../../helpers/navigateHelper';
 
 const EventDetail = () => {
 
   const location=useLocation()  
-  const navigate=useNavigate()
+  const navigate=useAppNavigate()
   const event=location.state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);

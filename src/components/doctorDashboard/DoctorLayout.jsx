@@ -72,7 +72,7 @@ export function DoctorLayout(){
 
   useEffect(()=>{
     setAccess(homePageData?.data?.accesses)
-     setPastEvents([])
+    setPastEvents([])
     setCurrentEvents([])
     setUpcomingEvents([])
     const {pastEvents,currentEvents,upcomingEvents}=classifyEvents(homePageData?.data?.allEvents)
@@ -84,16 +84,14 @@ export function DoctorLayout(){
   },[homePageData])
 
 
-       useEffect(() => {
-     
-  
-      socket.connect()
-  
-      return () => {
-      
-        socket.disconnect()
-      };
-    }, []);
+  useEffect(() => {
+    socket.connect()
+    return () => {
+      socket.disconnect()
+    };
+  }, []);
+
+
       
 
     return(

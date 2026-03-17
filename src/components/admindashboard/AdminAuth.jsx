@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import './AdminAuth.css';
 import useAdminUsers from '../../hooks/AdminHook';
 import { useAdminLogin } from '../../api/hooks';
+import { useAppNavigate } from '../../helpers/navigateHelper';
 
 const AdminAuth = () => {
-    const navigate = useNavigate(); 
+    const navigate = useAppNavigate(); 
 
     const {mutate:adminLogin,isPending:isLoginLoading,data:adminLoginData,isSuccess,status}=useAdminLogin()
     
