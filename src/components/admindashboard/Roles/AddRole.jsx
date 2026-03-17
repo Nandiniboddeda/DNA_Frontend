@@ -16,7 +16,9 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
 
     const [selectedModule, setSelectedModule] = useState('dashboard'); // Default to dashboard
     const{mutate:addRole,isPending:roleLoading}=useCreateRole()
-    const{mutate:updateRole,isPending:roloeUpdateLoading}=useUpdateRole()
+    const{mutate:updateRole,isPending:roleUpdateLoading}=useUpdateRole()
+    const [dashboardAccess, setDashboardAccess] = useState(editingRole?.dashboardAccess || "member");
+
 
     // All admin dashboard modules with their permissions based on actual dashboard structure
     const modulePermissions = {
@@ -140,7 +142,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         onAddRole({
             name: formData.name,
             description: formData.description,
-            permissions: permissionsArray
+            permissions: permissionsArray,
+            dashboardAccess
         });
     };
 
@@ -196,7 +199,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
         roleId:formData.id,
         body:{
             role:formData.name,
-            access:accesses
+            access:accesses,
+            dashboardAccess
             }
         })
         return;
@@ -204,7 +208,8 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
 
        addRole({
         role:formData.name,
-        access:accesses
+        access:accesses,
+        dashboardAccess
         })
     }
 
@@ -284,7 +289,35 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
                         <h3>Permissions</h3>
                         <div className="permissions-layout">
                             {/* Right Panel - Comprehensive Permissions Table */}
+                            
                             <div className="permissions-panel-full">
+                                {<div className="access-tab rf-dashboard-toggle-row">
+                                    <div className="rf-dashboard-toggle-info">
+                                        <span className="rf-dashboard-toggle-label">Dashboard Access</span>
+                                        <span className="rf-dashboard-toggle-sub">
+                                            Redirects to{" "}
+                                            <strong>
+                                                {dashboardAccess === "admin" ? "Admin Dashboard" : "Members Dashboard"}
+                                            </strong>
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        className="rf-toggle-track"
+                                        role="switch"
+                                        aria-checked={dashboardAccess === "admin"}
+                                        aria-label="Dashboard access toggle"
+                                        onClick={() => setDashboardAccess(d => d === "admin" ? "member" : "admin")}
+                                    >
+                                        <div className={`rf-toggle-pill ${dashboardAccess === "member" ? "rf-right" : ""}`} />
+                                        <span className={`rf-toggle-option ${dashboardAccess === "admin" ? "rf-active" : "rf-inactive"}`}>
+                                            Admin
+                                        </span>
+                                        <span className={`rf-toggle-option ${dashboardAccess === "member" ? "rf-active" : "rf-inactive"}`}>
+                                            Members
+                                        </span>
+                                    </div>
+                                </div>}
                                 <div className="comprehensive-permissions">
                                     <div className="permissions-table-header">
                                         <h4>Module Permissions</h4>
@@ -396,7 +429,7 @@ const AddRole = ({ onBack, onAddRole, editingRole }) => {
                             onClick={handleCreateRole}
                         >
                             {editingRole ? 
-                          (roloeUpdateLoading?"Updating...":'Update' ):
+                          (roleUpdateLoading?"Updating...":'Update' ):
                              (roleLoading?"Creating...":'Create')}
                         </button>
                     </div>
