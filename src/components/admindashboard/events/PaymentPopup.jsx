@@ -30,6 +30,7 @@ function StepIndicator({ currentStep }) {
   );
 }
 import { useNavigate } from "react-router-dom";
+import { useAppNavigate } from "../../../helpers/navigateHelper";
 
 /* ─── Email Input Panel ─── */
 function EmailPanel({ onNext, email, setEmail ,setShowPayment}) {
@@ -37,7 +38,7 @@ function EmailPanel({ onNext, email, setEmail ,setShowPayment}) {
   const { data: userDetails, isLoading, error, refetch } = useGetUserDetails(email);
 
   const canProceed = email.trim().length > 0 && email.includes("@");
-  const navigate=useNavigate();
+  const navigate=useAppNavigate();
 
   React.useEffect(() => {
     if (userDetails?.success && userDetails?.data) {

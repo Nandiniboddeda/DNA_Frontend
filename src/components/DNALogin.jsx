@@ -9,11 +9,12 @@ import { IoMdCloseCircle } from "react-icons/io";
 import { DNALeftPanel, InputField, PasswordField, CtaButton, Divider } from "./DNAShared";
 import "./DNALogin.css";
 import { useAuthCheck } from "../api/hooks";
+import { useAppNavigate } from "../helpers/navigateHelper";
 
 // subView: "main" | "forgot-email" | "forgot-otp" | "forgot-reset"
 export default function DNALogin({ onClose }) {
   const { login, forgotPassword, verifyOTP, resetPassword } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const [visible,   setVisible]   = useState(false);
   const [isLoading, setIsLoading] = useState(false);

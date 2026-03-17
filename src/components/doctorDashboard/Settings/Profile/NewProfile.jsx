@@ -24,6 +24,7 @@ import { Modal, Backdrop } from '@mui/material';
 import { FaCopyright } from "react-icons/fa6";
 
 import ProfilePhotoCropper from './ProfilePhotoCropper'; import { AchievementTimeline } from "./TrophyTimeline";
+import { useAppNavigate } from "../../../../helpers/navigateHelper";
 
 
 
@@ -46,7 +47,7 @@ function ProfileView({ className = "", bottomSections }) {
 
 
   const { state } = useLocation();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   console.log("stateeee in profile pageee",state)
   const storedUser = JSON.parse(localStorage.getItem("user"));

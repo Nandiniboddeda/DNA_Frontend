@@ -50,6 +50,7 @@ import ServiceCards from './ServiceCards';
 import AboutSection from './AboutSection';
 import ConsultingLanding from '../consulting-section';
 import { LandingHeader } from './subLandingPages/LandingHeader';
+import { useAppNavigate } from '../helpers/navigateHelper';
 
 
 
@@ -61,7 +62,7 @@ const LandingPage = () => {
 
   const { user, login, register } = useAuth();
 
-  const navigate = useNavigate()
+  const navigate = useAppNavigate()
 
 
 

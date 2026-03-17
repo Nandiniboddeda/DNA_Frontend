@@ -23,6 +23,7 @@ import { socket } from '../../../socket';
 import './Dashboard.css';
 import DashboardSkeleton from './DashboardSkeleton';
 import { useNavigate } from 'react-router-dom';
+import { useAppNavigate } from '../../../helpers/navigateHelper';
 
 
 const Dashboard = () => {
@@ -35,7 +36,7 @@ const Dashboard = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [welMsgType, setWelMsgType] = useState(null)
 
-  const navigate=useNavigate()
+  const navigate=useAppNavigate()
 
 
   console.log("homePageData", homePageData)

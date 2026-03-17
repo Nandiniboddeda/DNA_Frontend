@@ -9,14 +9,23 @@ import { IoMdCloseCircle } from "react-icons/io";
 import { DNALeftPanel, InputField, PasswordField, CtaButton, Divider } from "./DNAShared";
 import PaymentPopup from "./admindashboard/events/PaymentPopup";
 import "./DNALogin.css";
+import { useAuthCheck } from "../api/hooks";
+import { useAppNavigate } from "../helpers/navigateHelper";
 
 export default function DNARegister({ onClose }) {
   const { register, setfromrequest } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const [visible,      setVisible]      = useState(false);
   const [isLoading,    setIsLoading]    = useState(false);
   const [showPayment,  setShowPayment]  = useState(false);
+
+
+  const{data}=useAuthCheck()
+  if(data?.message==="Authorization Successfull"){
+      navigate("/dashboard")
+  }
+  // console.log("dataaa in login",data)
 
   /* ── Register form ── */
   const [regData, setRegData] = useState({

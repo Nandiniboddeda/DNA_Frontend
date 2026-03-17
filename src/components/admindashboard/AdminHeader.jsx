@@ -3,6 +3,7 @@ import "./AdminHeader.css"
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSignOut } from "../../api/hooks";
 import { adminModulesMapping } from "../../helpers/models";
+import { useAppNavigate } from "../../helpers/navigateHelper";
 
 export function AdminHeader({activeSection}){
 
@@ -10,7 +11,7 @@ export function AdminHeader({activeSection}){
 const [profileClicked, setProfileClicked] = useState(false);
     const [showLogout, setShowLogout] = useState(false);
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-    const navigate=useNavigate()
+    const navigate=useAppNavigate()
     const location=useLocation()
     const{mutate:signOut}=useSignOut();
 

@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Register from '../components/Register';
 import '../components/Login.css';
+import { useAppNavigate } from '../helpers/navigateHelper';
 
 const LoginPage = () => {
     const { login } = useAuth();
-    const navigate = useNavigate();
+    const navigate = useAppNavigate();
     const [showRegisterForm, setShowRegisterForm] = useState(false);
     const [showForgotPassword, setShowForgotPassword] = useState(false);
     const [loginData, setLoginData] = useState({
