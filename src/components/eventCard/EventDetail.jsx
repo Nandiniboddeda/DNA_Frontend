@@ -170,7 +170,7 @@ const EventDetail = () => {
                   Your browser does not support the video tag.
                 </video> */}
                 <iframe 
-                width="560"
+                width="700"
                 height="315" 
                 src={handleEventTrailerUrl(event.eventMedia?.trailer)}
                 title="YouTube video player" 
