@@ -87,7 +87,7 @@ export default function EventCarousel({ events, autoScrollInterval = 7000 }) {
   if((!events||events.length===0)){
       return (
         <div className='empty-div'>
-          <span>There Are No Events</span>
+          <span>No events scheduled right now.</span>
         </div>
       )
   }

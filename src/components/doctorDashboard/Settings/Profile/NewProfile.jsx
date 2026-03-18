@@ -25,6 +25,7 @@ import { FaCopyright } from "react-icons/fa6";
 
 import ProfilePhotoCropper from './ProfilePhotoCropper'; import { AchievementTimeline } from "./TrophyTimeline";
 import { useAppNavigate } from "../../../../helpers/navigateHelper";
+import { LuAward, LuBriefcase, LuGraduationCap, LuImage, LuVideo } from "react-icons/lu";
 
 
 
@@ -451,9 +452,9 @@ function ProfileView({ className = "", bottomSections }) {
                 ))}
               </div>) : <div className="no-data-found w-full flex justify-center items-center">
               <div className="no-data-icon w-full flex! justify-center! items-center text-center">
-                <MdHourglassEmpty size={64} className="" />
+                <LuBriefcase size={40} className="" />
               </div>
-              <h2>No Experince</h2>
+              <h2>No experience found. Please add your experience.</h2>
             </div>
           }
           {/* <p>{profileData}</p> */}
@@ -489,9 +490,9 @@ function ProfileView({ className = "", bottomSections }) {
                 ))}
               </div>) : <div className="no-data-found">
               <div className="no-data-icon">
-                <MdHourglassEmpty size={64} />
+                <LuGraduationCap size={44} />
               </div>
-              <h2>No Data Found</h2>
+              <h2>Education section is empty. Add your academic information.</h2>
             </div>
           }
           {/* <p>{profileData}</p> */}
@@ -506,9 +507,9 @@ function ProfileView({ className = "", bottomSections }) {
             <AchievementTimeline achievementsData={profileData?.achievements} />
             : <div className="no-data-found">
               <div className="no-data-icon">
-                <MdHourglassEmpty size={64} />
+                <LuAward size={44} />
               </div>
-              <h2>No Data Found</h2>
+              <h2>No achievements found. Add your achievements to enhance your profile.</h2>
             </div>
         }
         {/* <p>{profileData}</p> */}
@@ -524,9 +525,9 @@ function ProfileView({ className = "", bottomSections }) {
               <DesktopVideoCarousel videos={profileData?.videos || []} getYouTubeId={getYouTubeId} onReady={onReady} onVideoClick={(index) => openPopup(videoPopupItems, index)} />
               : <div className="no-data-found">
                 <div className="no-data-icon">
-                  <MdHourglassEmpty size={64} />
+                  <LuVideo size={44} />
                 </div>
-                <h2>No Videos Found</h2>
+                <h2>Video section is empty. Add or upload videos to continue.</h2>
               </div>
 
           )}
@@ -648,9 +649,9 @@ function ProfileView({ className = "", bottomSections }) {
                 ) : (
                   <div className="no-data-found">
                     <div className="no-data-icon">
-                      <MdHourglassEmpty size={64} />
+                      <LuVideo size={44} />
                     </div>
-                    <h2>No Data Found</h2>
+                    <h2>Video section is empty. Add or upload videos to continue.</h2>
                   </div>
                 )}
             </div>
@@ -676,11 +677,11 @@ function ProfileView({ className = "", bottomSections }) {
                   onClick={() => openPopup(galleryPopupItems, idx)}
                 />
               ))) :
-                <div className="no-data-found">
+                <div className="no-data-found-image">
                   <div className="no-data-icon">
-                    <MdHourglassEmpty size={64} />
+                    <LuImage size={44} />
                   </div>
-                  <h2>No Images Found</h2>
+                  <h2>Image section is empty. Add images to complete your profile.</h2>
                 </div>
             }
           </div>
@@ -700,11 +701,11 @@ function ProfileView({ className = "", bottomSections }) {
                   />
                 </div>
               ))) :
-                <div className="no-data-found">
+                <div className="no-data-found-image">
                   <div className="no-data-icon">
-                    <MdHourglassEmpty size={64} />
+                    <LuImage size={44} />
                   </div>
-                  <h2>No Images Found</h2>
+                  <h2>Image section is empty. Add images to complete your profile.</h2>
                 </div>
             }
           </div>

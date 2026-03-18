@@ -105,6 +105,7 @@ const EventDetail = () => {
     return null;
   }
 
+  const isPastEvent = new Date(event.startDate) < new Date();
  
   return (
     <div className="event-detail-container relative!">
@@ -138,15 +139,15 @@ const EventDetail = () => {
           <div className="event-title-section">
             <h1 className="event-title">{event.eventName}</h1>
             <div className="event-meta">
-              <div className="meta-item">
+              <div className="meta-item flex items-center gap-2">
                 <Calendar size={18} />
                 <span>{formatDate(event.startDate)}</span>
               </div>
-              <div className="meta-item">
+              <div className="meta-item flex items-center gap-2">
                 <Clock size={18} />
                 <span>{formatTime(event.startDate)}</span>
               </div>
-              <div className="meta-item">
+              <div className="meta-item flex gap-2 ">
                 <MapPin size={18} />
                 <span>{event.eventLocation}</span>
               </div>
@@ -170,7 +171,7 @@ const EventDetail = () => {
                   Your browser does not support the video tag.
                 </video> */}
                 <iframe 
-                width="700"
+                width="560"
                 height="315" 
                 src={handleEventTrailerUrl(event.eventMedia?.trailer)}
                 title="YouTube video player" 
@@ -227,16 +228,16 @@ const EventDetail = () => {
 
           {/* Organizer Information */}
           <div className="organizer-section">
-            <h2>Event Organizer</h2>
+            <h2 className='event-orgnaizer'>Event Organizer</h2>
             <div className="organizer-card">
               <div className="organizer-avatar">
                 <User size={32} />
               </div>
               <div className="organizer-info">
                 <h3>{event.organisedBy?.fullName || 'Unknown Organizer'}</h3>
-                <p>{event.organisedBy?.specialization || 'Event Organizer'}</p>
-                <p>{event.organisedBy?.email || 'contact@event.com'}</p>
+                <p className=''>{event.organisedBy?.specialization || 'Event Organizer'}</p>
               </div>
+                <p className='organizer-email'>{event.organisedBy?.email || 'contact@event.com'}</p>              
             </div>
           </div>
         </div>
@@ -257,7 +258,12 @@ const EventDetail = () => {
             {event.isRegistered?<button className="register-btn">
               <Ticket size={20} />
               Already Registered
-            </button>:
+            </button>
+            : isPastEvent ? 
+            <button className="register-btn opacity-50 cursor-not-allowed" disabled>
+              <Ticket size={20} />
+              Event Ended
+            </button> :
             <button onClick={handleRegister} className="register-btn">
               <Ticket size={20} />
               {isRegisterLoading?"Loading...":"Register Now"}
@@ -294,7 +300,7 @@ const EventDetail = () => {
           {/* Event Stats */}
           <div className="stats-card">
             <h3>Event Statistics</h3>
-            <div className="stats-grid">
+            <div className="stats-grid-event">
               <div className="stat-item">
                 <span className="stat-number">{event.noOfAttendees}</span>
                 <span className="stat-label">Attendees</span>

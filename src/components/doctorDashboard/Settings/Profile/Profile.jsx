@@ -882,6 +882,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
                   rows={4}
 
+                  className='!text-black'
                 />
 
               </div>
