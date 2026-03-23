@@ -70,6 +70,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
                     const [firstId, secondId] = connection._id.split("_._");
 
                     const isFirstUser = firstId === myUserId;
+                    const otherUserId = isFirstUser ? secondId : firstId;
 
                     const fullName = isFirstUser
                         ? connection.receiverFullName
@@ -102,7 +103,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
 
                                 </div>
                                 <div className="network-card-actions">
-                                    <Link to={`/profile`} state={{userId:isFirstUser?secondId:firstId,fromNetwork:true,connectionStatus:connection?.status}}>
+                                    <Link to={`/profile`} state={{userId:otherUserId,fromNetwork:true,connectionStatus:connection?.status}}>
                                         <button 
                                             className="network-btn view-profile"
                                             // onClick={() => handleViewProfile(connection)}

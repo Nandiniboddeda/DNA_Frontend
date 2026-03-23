@@ -23,7 +23,7 @@ export function MobileNavBar({navItems,navTop="",navBottom=0}) {
         right: 0,
         height:"8%",
         width: "100%",
-        zIndex: 1000,
+        zIndex: 999,
         display: { xs: 'block', md: 'none' }, // Only show on mobile devices
         overflowX: 'auto', // Enable horizontal scrolling
         '&::-webkit-scrollbar': {

@@ -338,8 +338,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Name</th>
-                            <th>Designation</th>
+                            <th>Name & Designation</th>
                             <th>Phone</th>
                             <th>Status</th>
                             <th>Joined</th>
@@ -374,8 +373,12 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
                                     {/* Default ID: 1,2,3 */}
                                     <td data-label="ID">{index + 1}</td>
 
-                                    <td data-label="Name">{member.fullName || "—"}</td>
-                                    <td data-label="Designation">{member.designation || "—"}</td>
+                                    <td data-label="Name">
+                                        <div className='name-designation-container'>
+                                            <span className='fulluserName'>{member.fullName || "—"}</span>
+                                            <span className='designation'>{member.designation || "—"}</span>
+                                        </div>
+                                    </td>
                                     <td data-label="Phone">{member.phoneNo || "—"}</td>
 
                                     <td data-label="Status">

@@ -8,7 +8,7 @@ const sampleData = [
   { id: 3, name: "Outstanding Research Recognition", organization: "AI Research Foundation", image: "" },
 ];
 
-function GoldCard({ item, index }) {
+function RoseGoldCard({ item, index }) {
   const [mouse, setMouse] = useState({ x: 0.5, y: 0.5 });
   const [hovered, setHovered] = useState(false);
 
@@ -20,24 +20,18 @@ function GoldCard({ item, index }) {
     });
   };
 
-  const rotX = hovered ? (mouse.y - 0.5) * -18 : 0;
-  const rotY = hovered ? (mouse.x - 0.5) * 18 : 0;
-  const shineX = mouse.x * 100;
-  const shineY = mouse.y * 100;
+  const rotX = hovered ? (mouse.y - 0.5) * -14 : 0;
+  const rotY = hovered ? (mouse.x - 0.5) * 14 : 0;
 
   return (
     <div
-      style={{
-        perspective: "900px",
-        width: "100%",
-        maxWidth: 380,
-      }}
+      style={{ perspective: "900px", width: "100%", maxWidth: 340 }}
       onMouseMove={handleMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => { setHovered(false); setMouse({ x: 0.5, y: 0.5 }); }}
     >
       <div style={{
-        transform: `rotateX(${rotX}deg) rotateY(${rotY}deg) ${hovered ? "scale(1.04)" : "scale(1)"}`,
+        transform: `rotateX(${rotX}deg) rotateY(${rotY}deg) ${hovered ? "scale(1.03)" : "scale(1)"}`,
         transition: hovered ? "transform 0.1s ease" : "transform 0.6s cubic-bezier(.2,.8,.3,1)",
         transformStyle: "preserve-3d",
         borderRadius: 20,
@@ -46,12 +40,12 @@ function GoldCard({ item, index }) {
         animation: `cardIn 0.6s ease ${index * 0.12}s both`,
       }}>
 
-        {/* Outer gold border glow */}
+        {/* Outer border */}
         <div style={{
           position: "absolute", inset: -1.5,
           borderRadius: 22,
-          background: "linear-gradient(135deg, #f9e07a, #c8922a, #f5d060, #8b5e10, #f0c040, #fff0a0, #b8750e)",
-          opacity: hovered ? 1 : 0.75,
+          background: "linear-gradient(135deg, #f5c4a8, #e8896a, #c85a3a, #f5c4a8)",
+          opacity: hovered ? 1 : 0.6,
           transition: "opacity 0.3s",
           zIndex: 0,
         }}/>
@@ -62,182 +56,116 @@ function GoldCard({ item, index }) {
           zIndex: 1,
           borderRadius: 20,
           overflow: "hidden",
-          background: "linear-gradient(160deg, #1a1408 0%, #2d2006 30%, #1c1505 60%, #0e0d07 100%)",
-          padding: "28px 28px 24px",
-          minHeight: 200,
+          background: "#fdf4ee",
+          padding: "28px 26px 22px",
+          minHeight: 190,
         }}>
 
-          {/* Gold shimmer overlay */}
+          {/* Left accent stripe */}
+          <div style={{
+            position: "absolute", left: 0, top: 0, bottom: 0, width: 5,
+            background: "linear-gradient(180deg, #e8896a, #c85a3a)",
+            borderRadius: "20px 0 0 20px",
+          }}/>
+
+          {/* Shimmer overlay on hover */}
           <div style={{
             position: "absolute", inset: 0,
-            background: `radial-gradient(ellipse 70% 60% at ${shineX}% ${shineY}%, rgba(255,220,80,0.18) 0%, rgba(200,150,30,0.06) 40%, transparent 70%)`,
+            background: `radial-gradient(ellipse 70% 60% at ${mouse.x * 100}% ${mouse.y * 100}%, rgba(232,137,106,0.12) 0%, transparent 65%)`,
             transition: hovered ? "none" : "background 0.6s",
             pointerEvents: "none",
             zIndex: 2,
           }}/>
 
-          {/* Diagonal shine streak */}
-          <div style={{
-            position: "absolute", inset: 0,
-            background: `linear-gradient(${105 + rotY * 2}deg, transparent 30%, rgba(255,230,100,${hovered ? 0.09 : 0.04}) 50%, transparent 70%)`,
-            transition: "background 0.15s",
-            pointerEvents: "none",
-            zIndex: 2,
-          }}/>
-
-          {/* Top decorative line */}
-          <div style={{
-            position: "absolute", top: 0, left: "10%", right: "10%", height: 1,
-            background: "linear-gradient(90deg, transparent, #f5d060cc, #fff8a0, #f5d060cc, transparent)",
-            zIndex: 3,
-          }}/>
-
-          {/* Bottom decorative line */}
-          <div style={{
-            position: "absolute", bottom: 0, left: "10%", right: "10%", height: 1,
-            background: "linear-gradient(90deg, transparent, #c8922a99, #f0c040cc, #c8922a99, transparent)",
-            zIndex: 3,
-          }}/>
-
-          {/* Corner ornaments */}
+          {/* Corner brackets */}
           {[
-            { top: 10, left: 10, rotate: 0 },
-            { top: 10, right: 10, rotate: 90 },
-            { bottom: 10, right: 10, rotate: 180 },
-            { bottom: 10, left: 10, rotate: 270 },
-          ].map((pos, i) => (
-            <svg key={i} width="16" height="16" viewBox="0 0 16 16"
-              style={{ position: "absolute", ...pos, transform: `rotate(${pos.rotate}deg)`, zIndex: 3, opacity: 0.7 }}>
-              <path d="M1 1 L8 1 L1 8 Z" fill="none" stroke="#f5d060" strokeWidth="1"/>
-              <circle cx="1" cy="1" r="1.5" fill="#f5d060"/>
-            </svg>
+            { top: 10, left: 10, borderTop: "1.5px solid #e8896a", borderLeft: "1.5px solid #e8896a" },
+            { top: 10, right: 10, borderTop: "1.5px solid #e8896a", borderRight: "1.5px solid #e8896a" },
+            { bottom: 10, left: 10, borderBottom: "1.5px solid #e8896a", borderLeft: "1.5px solid #e8896a" },
+            { bottom: 10, right: 10, borderBottom: "1.5px solid #e8896a", borderRight: "1.5px solid #e8896a" },
+          ].map((s, i) => (
+            <div key={i} style={{ position: "absolute", width: 12, height: 12, ...s, zIndex: 3 }}/>
           ))}
 
           {/* Content */}
           <div style={{ position: "relative", zIndex: 4 }}>
 
-            {/* Header row: image + serial */}
+            {/* Header row */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18 }}>
 
-              {/* Achievement image or trophy placeholder */}
+              {/* Trophy icon */}
               <div style={{
-                width: 58, height: 58,
-                borderRadius: 14,
-                background: "linear-gradient(135deg, #3a2800, #5a3e00)",
-                border: "1px solid #f5d06055",
+                width: 52, height: 52,
+                borderRadius: "50%",
+                background: "linear-gradient(135deg, #f5c4a8, #e8896a)",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                overflow: "hidden",
-                boxShadow: "0 4px 16px #00000066, inset 0 1px 0 #f5d06033",
                 flexShrink: 0,
               }}>
                 {item.image ? (
                   <img src={item.image} alt={item.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
                 ) : (
-                  <GoTrophy size={30} color="#f5d060"/>
+                  <GoTrophy size={24} color="rgba(80,30,15,0.85)" />
                 )}
               </div>
 
-              {/* ID badge */}
+              {/* NO. badge */}
               <div style={{
-                background: "linear-gradient(135deg, #3a2800, #5a3e00)",
-                border: "1px solid #f5d06044",
-                borderRadius: 8,
-                padding: "4px 10px",
                 display: "flex", flexDirection: "column", alignItems: "center",
               }}>
                 <span style={{
-                  fontFamily: "'Cinzel', serif",
-                  fontSize: 8,
-                  letterSpacing: 2,
-                  color: "#c8922a",
-                  textTransform: "uppercase",
-                  lineHeight: 1,
+                  fontFamily: "'Josefin Sans', sans-serif",
+                  fontSize: 9, letterSpacing: "0.2em",
+                  color: "#c87a60", textTransform: "uppercase", lineHeight: 1.4,
                 }}>No.</span>
                 <span style={{
-                  fontFamily: "'Cinzel', serif",
-                  fontSize: 16,
-                  fontWeight: 700,
-                  color: "#f5d060",
-                  lineHeight: 1.2,
-                  textShadow: "0 0 12px #f5d06066",
+                  fontFamily: "'Playfair Display', serif",
+                  fontSize: 28, fontWeight: 700,
+                  color: "#c87a60",
+                  lineHeight: 1,
                 }}>{String(index + 1).padStart(2, "0")}</span>
               </div>
             </div>
 
-            {/* Divider */}
+            {/* Label */}
             <div style={{
-              height: 1,
-              background: "linear-gradient(90deg, transparent, #f5d06066, #fff8a055, #f5d06066, transparent)",
-              marginBottom: 16,
-            }}/>
-
-            {/* Achievement name */}
-            <div style={{
-              fontSize: 9,
-              letterSpacing: 3,
-              color: "#c8922a",
-              textTransform: "uppercase",
-              fontFamily: "'Cinzel', serif",
-              marginBottom: 6,
-              opacity: 0.8,
+              fontFamily: "'Josefin Sans', sans-serif",
+              fontSize: 9, fontWeight: 600,
+              letterSpacing: "0.22em", textTransform: "uppercase",
+              color: "#c87a60", marginBottom: 5,
             }}>Achievement</div>
+
+            {/* Title */}
             <h3 style={{
-              margin: "0 0 14px",
-              // fontFamily: "monospace",
-              fontSize: 15,
-              fontWeight: 700,
-              lineHeight: 1.35,
-              background: "linear-gradient(135deg, #f9e07a 0%, #fff0a0 40%, #c8922a 70%, #f5d060 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              textShadow: "none",
-              letterSpacing: 0.4,
+              margin: "0 0 16px",
+              fontFamily: "'Playfair Display', serif",
+              fontSize: 17, fontWeight: 700,
+              color: "#3a1a10", lineHeight: 1.3,
             }}>{item.name}</h3>
 
-            {/* Divider dots */}
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
-              <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg, transparent, #f5d06033)" }}/>
-              {[0,1,2].map(d => (
-                <div key={d} style={{ width: 3, height: 3, borderRadius: "50%", background: "#f5d060", opacity: 0.5 }}/>
-              ))}
-              <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg, #f5d06033, transparent)" }}/>
-            </div>
+            {/* Divider */}
+            <div style={{
+              height: 1, background: "rgba(200,120,90,0.2)", marginBottom: 14,
+            }}/>
 
             {/* Organization */}
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
-                <circle cx="8" cy="8" r="6.5" stroke="#c8922a" strokeWidth="1.2"/>
-                <path d="M5 8h6M8 5v6" stroke="#c8922a" strokeWidth="1.2" strokeLinecap="round"/>
-              </svg>
+            <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
+              <div style={{
+                width: 16, height: 16, borderRadius: "50%",
+                border: "1.5px solid #c87a60",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                color: "#c87a60", fontSize: 12, fontWeight: 300, lineHeight: 1,
+                flexShrink: 0,
+              }}>+</div>
               <span style={{
-                fontSize: 11,
-                color: "#f5d060",
-                // fontFamily: "'Cinzel', serif",
-                letterSpacing: 0.5,
-                fontWeight: 400,
-                opacity: 0.85,
+                fontSize: 12, color: "#a05040",
+                fontFamily: "'DM Sans', sans-serif",
+                letterSpacing: "0.04em",
               }}>{item.organization}</span>
             </div>
+
           </div>
         </div>
-
-        {/* Bottom reflection */}
-        <div style={{
-          height: 24,
-          borderRadius: "0 0 20px 20px",
-          background: "linear-gradient(180deg, rgba(200,146,42,0.15), transparent)",
-          transform: "scaleY(-1)",
-          opacity: 0.4,
-          pointerEvents: "none",
-          position: "absolute",
-          bottom: -20,
-          left: 4,
-          right: 4,
-          filter: "blur(4px)",
-          zIndex: 0,
-        }}/>
       </div>
     </div>
   );
@@ -245,12 +173,11 @@ function GoldCard({ item, index }) {
 
 export function AchievementTimeline({ achievementsData }) {
   const achievements = achievementsData;
-  
 
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Josefin+Sans:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
         @keyframes cardIn {
           from { opacity: 0; transform: translateY(24px) scale(0.97); }
           to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -261,16 +188,14 @@ export function AchievementTimeline({ achievementsData }) {
         display: "flex",
         flexWrap: "wrap",
         gap: 24,
-        // padding: 32,
-        // background: "#0a0a0a",
         borderRadius: 20,
         justifyContent: "center",
         minHeight: 100,
-        width:"100%",
-        paddingBottom:10
+        width: "100%",
+        paddingBottom: 10,
       }}>
         {achievements.map((item, i) => (
-          <GoldCard key={item.id} item={item} index={i} />
+          <RoseGoldCard key={item.id} item={item} index={i} />
         ))}
       </div>
     </>
