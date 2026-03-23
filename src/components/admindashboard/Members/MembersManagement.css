@@ -383,7 +383,50 @@
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2);
 }
+.fulluserName {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
 
+.fulluserName:hover {
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+}
+
+.name-designation-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 200px;
+}
+
+.name-designation-container .fulluserName {
+    flex: 1;
+    min-width: 0;
+}
+
+.name-designation-container .designation {
+    flex: 1;
+    min-width: 0;
+}
+
+.designation {
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.designation:hover {
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+}
 @media (max-width: 768px) {
     /* Hide table headers on mobile */
     .dna-members-data-table thead {
