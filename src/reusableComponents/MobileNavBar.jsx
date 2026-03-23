@@ -76,6 +76,7 @@ export function MobileNavBar({navItems,navTop="",navBottom=0}) {
                 icon={<Icon size={20} />}
                 component={Link}
                 to={item.to}
+                replace
               />
             );
   })

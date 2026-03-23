@@ -105,9 +105,8 @@ export function DoctorLayout(){
                     <div className="doc-dashboard-sidebar-header">
                       <div 
                       className="doc-dashboard-logo-container cursor-pointer"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        window.location.href("https://dev.dna.mba/");
+                      onClick={() => {
+                        window.location.href="https://dev.dna.mba/";
                       }}
                       >
                         <DNALogo size={42} />

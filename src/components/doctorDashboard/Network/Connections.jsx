@@ -102,7 +102,7 @@ const Connections = ({ getConnections, searchTerm, onBack, onMessage, onProfileV
 
                                 </div>
                                 <div className="network-card-actions">
-                                    <Link to={`/profile`} state={{userId:secondId,fromNetwork:true,connectionStatus:connection?.status}}>
+                                    <Link to={`/profile`} state={{userId:isFirstUser?secondId:firstId,fromNetwork:true,connectionStatus:connection?.status}}>
                                         <button 
                                             className="network-btn view-profile"
                                             // onClick={() => handleViewProfile(connection)}

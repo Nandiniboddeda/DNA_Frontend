@@ -1,0 +1,454 @@
+import { useState } from "react";
+
+/* ─────────────────────────────────────────────
+   DEFAULT DATA  (mirrors your profileData shape)
+───────────────────────────────────────────── */
+const DEFAULT = {
+  _id: "1",
+  profileImage:
+    "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face",
+  fullName: "Dr. Glenn Ficarra",
+  designation: "Cardiologist",
+  email: "glenn@example.com",
+  phone: "+1 (555) 123-4567",
+  bio: "A highly experienced cardiologist with over 15 years of practice. Specialising in interventional cardiology and heart-failure management.",
+  hospitalName: "City General Hospital",
+  introVideo: "https://www.youtube.com/watch?v=9XFXPFjNZEc",
+  totalExperience: 15,
+  workExperience: [
+    { id: 1, hospital: "City General Hospital", duration: { from: "2015", to: "Present" }, role: "Senior Cardiologist" },
+    { id: 2, hospital: "Metro Heart Institute", duration: { from: "2010", to: "2015" }, role: "Cardiologist" },
+  ],
+  education: [
+    { id: 1, degree: "MD Cardiology", university: "Harvard Medical School", year: "2008" },
+    { id: 2, degree: "MBBS", university: "Johns Hopkins University", year: "2004" },
+  ],
+  achievements: [
+    { id: 1, name: "Best Cardiologist Award", organization: "AHA", image: "" },
+    { id: 2, name: "Research Excellence", organization: "NIH", image: "" },
+  ],
+  videos: [
+    { id: 1, title: "Heart Health Tips", url: "https://www.youtube.com/watch?v=9XFXPFjNZEc" },
+    { id: 2, title: "Patient Care", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+  ],
+  files: [],
+  gallery: [
+    { id: 1, url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=300&h=300&fit=crop", caption: "Conference 2023" },
+    { id: 2, url: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=300&h=300&fit=crop", caption: "Surgery" },
+    { id: 3, url: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=300&h=300&fit=crop", caption: "Lab" },
+    { id: 4, url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=300&h=300&fit=crop", caption: "Team" },
+  ],
+  stats: { patientsTreated: 4800, surgeriesPerformed: 320, researchPapers: 14, awardsWon: 6, yearsActive: 15, satisfactionRate: 98 },
+  socialLinks: { linkedin: "#", twitter: "#", website: "#" },
+  availability: {
+    monday: "9:00 AM - 5:00 PM", tuesday: "9:00 AM - 5:00 PM",
+    wednesday: "9:00 AM - 3:00 PM", thursday: "9:00 AM - 5:00 PM",
+    friday: "9:00 AM - 2:00 PM", saturday: "Closed", sunday: "Closed",
+  },
+  specialties: ["Interventional Cardiology", "Heart Failure", "Echocardiography"],
+  languages: ["English", "Spanish"],
+  certifications: ["FACC", "FESC"],
+  publications: [],
+  testimonials: [],
+  role: "doctor",
+};
+
+/* ─── YouTube ID helper ─── */
+const ytId = (url) => {
+  if (!url) return null;
+  const m = url.match(/(?:v=|youtu\.be\/)([^&\s]+)/);
+  return m ? m[1] : null;
+};
+
+/* ─────────────────────────────────────────────
+   MAIN COMPONENT
+───────────────────────────────────────────── */
+export default function DoctorProfileCard({ profileData }) {
+  const p = { ...DEFAULT, ...(profileData || {}) };
+  const [activeTab, setActiveTab] = useState("Overview");
+  const [playIntro, setPlayIntro] = useState(true);
+  const [playingVideo, setPlayingVideo] = useState(null);
+
+  const vid = ytId(p.introVideo);
+  const videoCount = p.videos?.length ?? 0;
+  const photoCount = p.gallery?.length ?? 0;
+
+  const TABS = ["Overview", "Experience", "Education", "Media", "Availability"];
+
+  /* ── section heading ── */
+  const SHead = ({ children }) => (
+    <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 14, paddingBottom: 6, borderBottom: "1px solid #2c2c2c" }}>
+      {children}
+    </div>
+  );
+
+  /* ── timeline ── */
+  const TimelineItem = ({ top, sub, meta, last }) => (
+    <div style={{ display: "flex", gap: 14, marginBottom: last ? 0 : 20 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 5 }}>
+        <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#f5c518", flexShrink: 0 }} />
+        {!last && <div style={{ flex: 1, width: 1, background: "#333", marginTop: 4 }} />}
+      </div>
+      <div style={{ paddingBottom: last ? 0 : 4 }}>
+        <div style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{top}</div>
+        <div style={{ color: "#6ba3d6", fontSize: 13, marginTop: 2 }}>{sub}</div>
+        <div style={{ color: "#888", fontSize: 12, marginTop: 2 }}>{meta}</div>
+      </div>
+    </div>
+  );
+
+  /* ── tab content ── */
+  const renderTab = () => {
+    switch (activeTab) {
+      case "Experience":
+        return (
+          <div>
+            <SHead>Work Experience</SHead>
+            {p.workExperience?.length
+              ? p.workExperience.map((e, i) => (
+                  <TimelineItem key={e.id} top={e.role} sub={e.hospital} meta={`${e.duration?.from} — ${e.duration?.to}`} last={i === p.workExperience.length - 1} />
+                ))
+              : <p style={{ color: "#666", fontSize: 13 }}>No experience listed.</p>}
+          </div>
+        );
+      case "Education":
+        return (
+          <div>
+            <SHead>Education</SHead>
+            {p.education?.length
+              ? p.education.map((e, i) => (
+                  <TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />
+                ))
+              : <p style={{ color: "#666", fontSize: 13 }}>No education listed.</p>}
+          </div>
+        );
+      case "Media":
+        return (
+          <div>
+            {p.videos?.length > 0 && (
+              <>
+                <SHead>Videos ({p.videos.length})</SHead>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 10, marginBottom: 24 }}>
+                  {p.videos.map((v) => {
+                    const id = ytId(v.url);
+                    return (
+                      <div key={v.id} style={{ borderRadius: 4, overflow: "hidden", background: "#000", border: "1px solid #2c2c2c" }}>
+                        {playingVideo === v.id && id
+                          ? <iframe width="100%" style={{ aspectRatio: "16/9", border: "none", display: "block" }} src={`https://www.youtube.com/embed/${id}?autoplay=1`} allowFullScreen title={v.title} />
+                          : <div style={{ aspectRatio: "16/9", position: "relative", cursor: "pointer", background: "#111" }} onClick={() => setPlayingVideo(v.id)}>
+                              {id && <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
+                              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.35)" }}>
+                                <div style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(245,197,24,0.92)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z" /></svg>
+                                </div>
+                              </div>
+                            </div>}
+                        <div style={{ padding: "7px 10px", fontSize: 12, color: "#aaa", background: "#111" }}>{v.title}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            {p.gallery?.length > 0 && (
+              <>
+                <SHead>Photos ({p.gallery.length})</SHead>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(120px,1fr))", gap: 6 }}>
+                  {p.gallery.map((g) => (
+                    <div key={g.id} style={{ borderRadius: 3, overflow: "hidden", border: "1px solid #2c2c2c" }}>
+                      <img src={g.url} alt={g.caption} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
+                      {g.caption && <div style={{ padding: "4px 6px", fontSize: 11, color: "#777", background: "#111" }}>{g.caption}</div>}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        );
+      case "Availability":
+        return (
+          <div>
+            <SHead>Weekly Schedule</SHead>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(170px,1fr))", gap: 8 }}>
+              {Object.entries(p.availability).map(([day, time]) => (
+                <div key={day} style={{ background: "#1c1c1c", borderRadius: 4, padding: "10px 14px", border: `1px solid ${time === "Closed" ? "#222" : "rgba(245,197,24,0.22)"}` }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: "capitalize", color: time === "Closed" ? "#444" : "#f5c518", letterSpacing: 0.5 }}>{day}</div>
+                  <div style={{ fontSize: 12, color: time === "Closed" ? "#444" : "#ccc", marginTop: 3 }}>{time}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      default: // Overview
+        return (
+          <div>
+            <SHead>Biography</SHead>
+            <p style={{ color: "#bbb", fontSize: 14, lineHeight: 1.85, margin: "0 0 24px" }}>{p.bio}</p>
+            {p.achievements?.length > 0 && (
+              <>
+                <SHead>Awards & Achievements</SHead>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(180px,1fr))", gap: 8, marginBottom: 24 }}>
+                  {p.achievements.map((a) => (
+                    <div key={a.id} style={{ background: "#1c1c1c", borderRadius: 4, padding: "12px 14px", border: "1px solid #2c2c2c" }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                      <div style={{ fontWeight: 700, fontSize: 13, color: "#e5e5e5", marginTop: 6 }}>{a.name}</div>
+                      <div style={{ fontSize: 12, color: "#888", marginTop: 2 }}>{a.organization}</div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+            {p.specialties?.length > 0 && (
+              <>
+                <SHead>Specialties</SHead>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 20 }}>
+                  {p.specialties.map((s, i) => (
+                    <span key={i} style={{ padding: "4px 12px", borderRadius: 3, background: "rgba(245,197,24,0.1)", border: "1px solid rgba(245,197,24,0.3)", color: "#f5c518", fontSize: 12, fontWeight: 600 }}>{s}</span>
+                  ))}
+                </div>
+              </>
+            )}
+            {p.certifications?.length > 0 && (
+              <>
+                <SHead>Certifications</SHead>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {p.certifications.map((c, i) => (
+                    <span key={i} style={{ padding: "4px 12px", borderRadius: 3, background: "#1c1c1c", border: "1px solid #333", color: "#ccc", fontSize: 12 }}>{c}</span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        );
+    }
+  };
+
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:wght@300;400;600&display=swap');
+        .dpc*{box-sizing:border-box;}
+        .dpc a{text-decoration:none;}
+        .dpc-scroll::-webkit-scrollbar{display:none;}
+        .dpc-scroll{-ms-overflow-style:none;scrollbar-width:none;}
+        .dpc-tab:hover{color:#ddd !important;}
+        .dpc-known a,.dpc-known span.lnk{color:#6ba3d6;cursor:pointer;}
+        .dpc-known span.lnk:hover{text-decoration:underline;}
+        .dpc-rpanel:hover{border-color:#444 !important;}
+        @media(max-width:680px){
+          .dpc-top{flex-direction:column !important;}
+          .dpc-photo{width:100% !important;height:200px !important;border-radius:3px !important;}
+          .dpc-rp-wrap{flex-direction:row !important;width:100% !important;}
+          .dpc-rp{flex:1 !important;min-height:80px !important;}
+          .dpc-body-grid{grid-template-columns:1fr !important;}
+          .dpc-sidebar{display:none;}
+          .dpc-name{font-size:2rem !important;}
+        }
+      `}</style>
+
+      <div className="dpc" style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",paddingLeft:"10%",paddingRight:"10%", borderRadius: 6, overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
+
+        {/* ══ TOP SECTION ══ */}
+        <div style={{ background: "#1a1a1a", padding: "20px 20px 0" }}>
+
+          {/* Name row */}
+          <div style={{ marginBottom: 14 }}>
+            <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
+              {p.fullName}
+            </h1>
+            <div style={{ fontSize: 13, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
+              {[p.designation, p.hospitalName].filter(Boolean).join("  ·  ")}
+            </div>
+          </div>
+
+          {/* ── 3-col: photo | video | right panels ── */}
+          <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
+
+            {/* PHOTO */}
+            <img
+              className="dpc-photo"
+              src={p.profileImage}
+              alt={p.fullName}
+              onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
+              style={{ width: 185, minWidth: 130, height: 276, objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block" }}
+            />
+
+            {/* VIDEO — dominant center, exactly like IMDb */}
+            <div style={{ flex: 1, background: "#000", borderRadius: 3, overflow: "hidden", position: "relative", minHeight: 210, cursor: "pointer" }}
+              onClick={() => !playIntro && setPlayIntro(true)}>
+              {playIntro && vid
+                ? <iframe width="100%" height="100%" style={{ border: "none", display: "block", position: "absolute", inset: 0 }}
+                    src={`https://www.youtube.com/embed/${vid}?autoplay=1`} allowFullScreen title="Intro" />
+                : <>
+                    {vid && (
+                      <img src={`https://img.youtube.com/vi/${vid}/maxresdefault.jpg`} alt="thumb"
+                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.55 }} />
+                    )}
+                    {/* 3-dot menu top-right like IMDb */}
+                    <div style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 2 }}>
+                      {[0, 1, 2].map((i) => <div key={i} style={{ width: 4, height: 4, borderRadius: "50%", background: "#ccc" }} />)}
+                    </div>
+                    {/* Mute icon bottom-left */}
+                    <div style={{ position: "absolute", bottom: 14, left: 14, width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.13)", border: "1px solid rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="white">
+                        <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+                      </svg>
+                    </div>
+                    {/* Like / heart bottom-right */}
+                    <div style={{ position: "absolute", bottom: 14, right: 14, display: "flex", gap: 14, alignItems: "center" }}>
+                      <span style={{ fontSize: 13, color: "#ccc", display: "flex", alignItems: "center", gap: 5 }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ccc"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+                        19
+                      </span>
+                      <span style={{ fontSize: 13, color: "#f5c518", display: "flex", alignItems: "center", gap: 5 }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                        12
+                      </span>
+                    </div>
+                  </>
+              }
+            </div>
+
+            {/* RIGHT PANELS: Videos + Photos stacked vertically */}
+            <div className="dpc-rp-wrap" style={{ display: "flex", flexDirection: "column", gap: 8, width: 155, flexShrink: 0 }}>
+              {/* Videos */}
+              <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
+                style={{ flex: 1, background: "#111", borderRadius: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130 }}>
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{videoCount} VIDEOS</div>
+              </div>
+
+              {/* Photos */}
+              <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
+                style={{ flex: 1, background: "#111", borderRadius: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130, overflow: "hidden", position: "relative" }}>
+                {p.gallery?.[0]
+                  ? <>
+                      <img src={p.gallery[0].url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
+                      <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
+                        </svg>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
+                      </div>
+                    </>
+                  : <>
+                      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
+                      </svg>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
+                    </>
+                }
+              </div>
+            </div>
+          </div>
+
+          {/* ── "Known for" row — exact IMDb style ── */}
+          <div className="dpc-known" style={{ marginTop: 12, paddingBottom: 10, paddingTop: 4, display: "flex", alignItems: "center", gap: 5, borderBottom: "1px solid #2a2a2a", flexWrap: "wrap", fontSize: 13.5, lineHeight: 1.6 }}>
+            <span style={{ color: "#e5e5e5" }}>{p.fullName}</span>
+            <span style={{ color: "#aaa" }}>is known for</span>
+            {p.specialties?.map((s, i) => (
+              <span key={i}>
+                <span className="lnk" style={{ color: "#6ba3d6", cursor: "pointer" }}>{s}</span>
+                {i < p.specialties.length - 1 && <span style={{ color: "#aaa" }}>,</span>}
+              </span>
+            ))}
+            {p.hospitalName && <span style={{ color: "#aaa" }}>at <span className="lnk" style={{ color: "#6ba3d6" }}>{p.hospitalName}</span></span>}
+            <span style={{ color: "#aaa" }}>.</span>
+            <span style={{ marginLeft: "auto", color: "#6ba3d6", fontSize: 20, lineHeight: 1, cursor: "pointer", paddingLeft: 6 }}>›</span>
+          </div>
+
+          {/* ── Tab navigation ── */}
+          <div className="dpc-scroll" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a" }}>
+            {TABS.map((t) => (
+              <button key={t} className="dpc-tab" onClick={() => setActiveTab(t)}
+                style={{ padding: "11px 16px", fontSize: 13, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s" }}>
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* ══ BODY ══ */}
+        <div className="dpc-body-grid" style={{ display: "grid", gridTemplateColumns: "1fr 235px", gap: 24, padding: "22px 20px 28px" }}>
+
+          {/* Main content */}
+          <div style={{ minWidth: 0 }}>{renderTab()}</div>
+
+          {/* Sidebar */}
+          <div className="dpc-sidebar" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+
+            {/* Contact */}
+            <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
+              <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Contact</div>
+              {[
+                { icon: "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z", text: p.email },
+                { icon: "M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z", text: p.phone },
+                p.hospitalName ? { icon: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H8v-4h4v4zm4-4h-2v-2h-2v2H8V9h8v4z", text: p.hospitalName } : null,
+              ].filter(Boolean).map(({ icon, text }, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#777" style={{ flexShrink: 0, marginTop: 1 }}><path d={icon} /></svg>
+                  <span style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Stats */}
+            <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
+              <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Stats</div>
+              {[
+                ["Patients", p.stats?.patientsTreated?.toLocaleString()],
+                ["Surgeries", p.stats?.surgeriesPerformed],
+                ["Papers", p.stats?.researchPapers],
+                ["Awards", p.stats?.awardsWon],
+                ["Years Active", p.totalExperience],
+                ["Satisfaction", `${p.stats?.satisfactionRate}%`],
+              ].map(([label, val]) => (
+                <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px 0", borderBottom: "1px solid #1e1e1e" }}>
+                  <span style={{ fontSize: 12, color: "#999" }}>{label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: "#f5c518" }}>{val}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Quick gallery */}
+            {p.gallery?.length > 0 && (
+              <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Photos</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 3 }}>
+                  {p.gallery.slice(0, 6).map((g) => (
+                    <img key={g.id} src={g.url} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 2, display: "block" }} />
+                  ))}
+                </div>
+                {p.gallery.length > 6 && (
+                  <div onClick={() => setActiveTab("Media")} style={{ textAlign: "center", marginTop: 8, fontSize: 11.5, color: "#6ba3d6", cursor: "pointer" }}>
+                    +{p.gallery.length - 6} more →
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Languages */}
+            {p.languages?.length > 0 && (
+              <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Languages</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                  {p.languages.map((l, i) => (
+                    <span key={i} style={{ padding: "3px 10px", borderRadius: 3, background: "#1c1c1c", border: "1px solid #333", color: "#ccc", fontSize: 12 }}>{l}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div style={{ background: "#111", borderTop: "1px solid #242424", padding: "9px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontSize: 10, color: "#555", letterSpacing: 1.5, textTransform: "uppercase" }}>Doctor Profile</span>
+          {p.role && <span style={{ fontSize: 10, color: "#555", textTransform: "uppercase", letterSpacing: 1.5 }}>Role: {p.role.roleName}</span>}
+        </div>
+      </div>
+    </>
+  );
+}

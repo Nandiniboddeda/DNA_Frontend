@@ -80,9 +80,8 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
               :<img 
                 src={DNALogo} 
                 className="dna-logo-header" 
-                onClick={(e)=>{
-                  e.preventDefault()
-                  window.location.href("https://dev.dna.mba/");
+                onClick={()=>{
+                  window.location.href="https://dev.dna.mba/";
                   }}>
                 </img>}
               <p className="dashboard-subtitle">
