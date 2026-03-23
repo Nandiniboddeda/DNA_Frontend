@@ -11,6 +11,7 @@ import { useGetUserprofile, useLikeViewProfile } from "../../../../api/hooks";
 import { LoaderIcon } from "../../../icons/Loader";
 import { FaTrophy } from "react-icons/fa";
 import { MdEmail, MdHourglassEmpty, MdPhone } from "react-icons/md";
+import { FaUser } from "react-icons/fa";
 
 import { RiBookShelfLine } from "react-icons/ri";
 import useWindowSize from "../../../../helpers/windowSize";
@@ -197,7 +198,8 @@ function ProfileView({ className = "", bottomSections }) {
     languages: ['English'],
     certifications: [],
     publications: [],
-    testimonials: []
+    testimonials: [],
+    role:authUser?.role
   };
 
   // Auto-scroll carousel effect
@@ -321,7 +323,71 @@ function ProfileView({ className = "", bottomSections }) {
     setPopupIndex(index);
     setShowMediaPopup(true);
   };
-  console.log({ state })
+  console.log({ profileData,authUser })
+
+
+  function profileIntroSection(){
+    return(
+      <div className="flex w-full h-[80%]">
+          <div className="profile-intro border-gray-400 border-r bg-black">
+            {isYoutubeLoading && <div className="flex justify-center items-center h-full"><LoaderIcon /></div>}
+            {!isYoutubeLoading && 
+            <YouTube 
+              videoId={getYouTubeId(profileData?.introVideo)} 
+              opts={{...youtubeOpts,playerVars:{...youtubeOpts.playerVars,playlist:getYouTubeId(profileData?.introVideo)}}} 
+              onReady={onReady} 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;modestbranding=1"
+              className="youtube-container h-full" />}
+          </div>
+          {
+          windowSize.width > 786 &&
+          <div className="profile-more sub-container">
+            <div
+              className="more cursor-pointer"
+              onClick={() => scrollToSection("gallery", scrollContainerRef)}
+            >
+              <BiImages />
+              <p>{profileData.gallery.length} Photos</p>
+            </div>
+            <div
+              className="more cursor-pointer border-0!"
+              onClick={() => scrollToSection("media-upload", scrollContainerRef)}
+            >
+              <BiSolidVideos />
+              <p>{profileData.videos.length} Videos</p>
+            </div>
+          </div>
+      }</div>
+    )
+  }
+
+  function contactDetails(){
+    return(
+      <div 
+      className="contact-details h-[20%] w-full md:flex-row md:text-center flex-col items-center! justify-center! gap-3 text-md md:text-lg border-gray-400 border-t" >
+          {/* <h3 className="text-[17px]! mb-2!">Contact Details</h3> */}
+          <div className=" gap-3 text-sm md:flex md:justify-around items-center h-full">
+            <a href={`mailto:${profileData?.email}?body="Hi ${profileData?.fullName} I Got your contact from DNA\n"`}><div className="flex gap-2 items-center">
+              <MdEmail className="md:h-7 md:w-7 text-red-700" />
+              <p className="w-[90%] text-ellipsis! overflow-hidden!">{profileData?.email}</p>
+            </div>
+            </a>
+            <div className="flex gap-2 items-center">
+              <MdPhone className="md:h-7 md:w-7 text-red-700" />
+              <p className="w-[90%] text-ellipsis! overflow-hidden! font-medium!">{profileData?.phone}</p>
+            </div>
+            <div className="flex gap-2 items-center">
+              <FaUser className="md:h-4 md:w-4 text-red-700" />
+              <p className="w-[90%] text-ellipsis! overflow-hidden! font-medium">{profileData?.role?.roleName?.slice(0,1)?.toLocaleUpperCase()+profileData?.role?.roleName?.slice(1)?.toLocaleLowerCase()}</p>
+            </div>
+          </div>
+
+        </div>
+
+    )
+  }
+
+  
 
   return (
     <div className={`profile-main-container ${className} ${state?.className}`} ref={scrollContainerRef}>
@@ -356,59 +422,24 @@ function ProfileView({ className = "", bottomSections }) {
         />
       }
       <div className="profile-background"></div>
-      <section id="personal-info" className="profile-hero sub-container">
-        <div className="profile-img">
+      <section id="personal-info" className="profile-hero sub-container border-gray-400 border">
+        <div className="profile-img border-gray-400 border-0 border-r">
           <img src={profileData.profileImage}></img>
-        </div>
-        <div className="profile-intro h-full">
-          {isYoutubeLoading && <div className="flex justify-center items-center h-full"><LoaderIcon /></div>}
-          {!isYoutubeLoading && 
-          <YouTube 
-            videoId={getYouTubeId(profileData?.introVideo)} 
-            opts={{...youtubeOpts,playerVars:{...youtubeOpts.playerVars,playlist:getYouTubeId(profileData?.introVideo)}}} 
-            onReady={onReady} 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;modestbranding=1"
-            className="youtube-container h-full" />}
-        </div>
-        {windowSize.width > 786 && <div className="profile-more sub-container">
-          <div
-            className="more cursor-pointer"
-            onClick={() => scrollToSection("gallery", scrollContainerRef)}
-          >
-            <BiImages />
-            <p>{profileData.gallery.length} Photos</p>
+          <div className="profile-details w-full text-nowrap text-center">
+            <p className="new-profile-name w-full overflow-hidden text-ellipsis!">Dr {profileData?.fullName}</p>
+            <p className=" text-taupe-500 w-full overflow-hidden text-ellipsis!">{profileData?.designation}</p>
           </div>
-          <div
-            className="more cursor-pointer"
-            onClick={() => scrollToSection("media-upload", scrollContainerRef)}
-          >
-            <BiSolidVideos />
-            <p>{profileData.videos.length} Videos</p>
-          </div>
-        </div>}
+        </div>
+        <div className="w-[70%] h-full relative"> 
+          {profileIntroSection()}
+          {contactDetails()}
+        </div>
+        
       </section>
       <section className=" w-full flex -mt-[20px]! justify-between! -mb-7!">
 
-        <div className="profile-details w-[30%] text-nowrap text-center">
-          <p className="new-profile-name w-[100%] overflow-hidden text-ellipsis!">Dr {profileData?.fullName}</p>
-          <p className=" text-taupe-500 w-[100%] overflow-hidden text-ellipsis!">{profileData?.designation}</p>
-        </div>
-        <div className="contact-details w-[65%] md:w-[70%] md:flex-row md:text-center pl-4! py-2! flex-col gap-3 border rounded-b-md border-t-0 text-md md:text-lg" >
-          {/* <h3 className="text-[17px]! mb-2!">Contact Details</h3> */}
-          <div className=" gap-3 text-sm md:flex md:justify-around">
-            <a href={`mailto:${profileData?.email}?body="Hi ${profileData?.fullName} I Got your contact from DNA\n"`}><div className="flex gap-2 items-center">
-              <MdEmail className="md:h-7 md:w-7" />
-              <p className="w-[90%] text-ellipsis! overflow-hidden!">{profileData?.email}</p>
-            </div>
-            </a>
-            <div className="flex gap-2 items-center">
-              <MdPhone className="md:h-7 md:w-7" />
-              <p className="w-[90%] text-ellipsis! overflow-hidden!">{profileData?.phone}</p>
-            </div>
-          </div>
-
-        </div>
-
+       
+        
       </section>
       <section className="profile-about sub-container" >
         <div className="profile-bio w-full justify-center text-justify">
@@ -440,7 +471,7 @@ function ProfileView({ className = "", bottomSections }) {
                       </div>
                     </div>
                     <div className="flex-col h-fit w-fit! grow">
-                      <p className=" border-b-2 border-gray-300 w-full">
+                      <p className=" border-b border-gray-300 w-full">
                         {data.duration.from} - {data.duration.to}
                       </p>
                       <div className="block! mt-2!">
@@ -478,7 +509,7 @@ function ProfileView({ className = "", bottomSections }) {
                       </div>
                     </div>
                     <div className="flex-col h-fit w-fit! grow">
-                      <p className=" border-b-2 border-gray-300 w-full">
+                      <p className=" border-b border-gray-300 w-full">
                         {data.year}
                       </p>
                       <div className="block! mt-2!">
@@ -711,7 +742,7 @@ function ProfileView({ className = "", bottomSections }) {
           </div>
         )}
 
-        <p className="copyright-text flex items-center gap-3 w-full md:pl-[35%]! text-gray-500 mt-9!"><FaCopyright /> 2026 DNA.MBA All Rights Reserved</p>
+        <p className="copyright-text flex items-center gap-3 w-full md:pl-[35%]! text-[#a8a8aa] mt-9!"><FaCopyright /> 2026 DNA.MBA All Rights Reserved</p>
 
       </section>
       {/* ===== LOCK SCREEN OVERLAY for non-connected users ===== */}

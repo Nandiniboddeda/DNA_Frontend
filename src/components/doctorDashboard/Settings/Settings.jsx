@@ -5,10 +5,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import ComingPopUp from '../../../reusableComponents/ComingPopUp';
 import {useAuth} from "../../../context/AuthContext"
 import { useAppNavigate } from '../../../helpers/navigateHelper';
+import LogoutPopUp from '../../../reusableComponents/LogoutPopUp';
 
 const Settings = ({ onBack,onMenuClick }) => {
   const [showPopup, setShowPopup] = useState(false);
-
+  const[isLogout,setIsLogout]=useState(false)
   const{logout}=useAuth()
   const navigate=useAppNavigate()
 
@@ -71,8 +72,9 @@ const Settings = ({ onBack,onMenuClick }) => {
       </div>
       <button 
       className='w-full md:w-[50%] md:ml-[25%]! rounded-sm! py-4! mt-5! bg-red-700! text-white!'
-      onClick={()=>logout()}
+      onClick={()=>setIsLogout(true)}
       >Logout</button>
+        <LogoutPopUp label={"Are you sure you want To signout?"} buttonText={"Sure"} handleClick={()=> logout()} isOpen={isLogout} setIsOpen={setIsLogout}/>
     </div>
   );
 };

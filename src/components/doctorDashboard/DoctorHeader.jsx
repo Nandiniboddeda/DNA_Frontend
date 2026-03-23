@@ -20,8 +20,8 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
       const{data:userHomeData,isPending}=useFetchMemberHomePageData()
       const location=useLocation();
       const handleMenuClick = (item) => {
-    setActiveMenuItem(item);
-    setIsMobileMenuOpen(false);
+      setActiveMenuItem(item);
+      setIsMobileMenuOpen(false);
   };
     
     useEffect(()=>{
@@ -77,7 +77,14 @@ export function DoctorHeader({toggleMobileMenu,isMobileMenuOpen}){
           <div className="doc-dashboard-header-content">
             <div className="doc-dashboard-header-left">
              {useWindowSize().width>768? <h1 className="dashboard-title text-black">{getPageName()}</h1>              
-              :<Link to="/dashboard"><img src={DNALogo} className="dna-logo-header"></img></Link>}
+              :<img 
+                src={DNALogo} 
+                className="dna-logo-header" 
+                onClick={(e)=>{
+                  e.preventDefault()
+                  window.location.href("https://dev.dna.mba/");
+                  }}>
+                </img>}
               <p className="dashboard-subtitle">
                 {welcomeMessages[welMsgType]}
               </p>

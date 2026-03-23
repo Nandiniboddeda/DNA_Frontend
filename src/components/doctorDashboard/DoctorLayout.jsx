@@ -103,7 +103,13 @@ export function DoctorLayout(){
                   {windowSize?.width>786?
                   <div className={`doc-dashboard-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
                     <div className="doc-dashboard-sidebar-header">
-                      <div className="doc-dashboard-logo-container">
+                      <div 
+                      className="doc-dashboard-logo-container cursor-pointer"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        window.location.href("https://dev.dna.mba/");
+                      }}
+                      >
                         <DNALogo size={42} />
                         <span className="doc-dashboard-logo-text">Doctors Network Alliance</span>
                       </div>

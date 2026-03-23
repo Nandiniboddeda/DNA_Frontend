@@ -378,64 +378,6 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // // Update profile function for FormData (for Profile component)
-  // const updateProfile = async (formData) => {
-  //   try {
-  //     console.log('Sending profile update request...');
-
-  //     const token = localStorage.getItem("token");
-  //     const config = {
-  //       headers: {
-  //         'Authorization': `Bearer ${token}`
-  //       }
-  //     };
-
-  //     console.log('Request config:', config);
-  //     console.log('FormData contents:');
-  //     for (let [key, value] of formData.entries()) {
-  //       console.log(`${key}:`, value instanceof File ? `File: ${value.name} (${value.size} bytes)` : value);
-  //     }
-
-  //     const { data } = await axiosInstance.put(
-  //       `/api/user/update-profile`,
-  //       formData,
-  //       config
-  //     );
-
-
-  //     console.log('Response data:', data);
-
-  //     if (data?.success && data?.user) {
-  //       const updatedUser = {
-  //         ...data.user,
-  //         token: token,
-  //         phone: data.user.phoneNo || '',
-  //         professionalSummary: data.user.bio || '',
-  //         profileImage: data.user.profilepic || null,
-  //         hospitalName: data.user.hospitalName || '',
-  //         professionalTitle: data.user.profile?.professionalHeadline || '',
-  //         keySkills: data.user.profile?.skills || [],
-  //         workingHospital: data.user.profile?.experience?.hospital || '',
-  //         yearsOfExperience: data.user.profile?.experience?.duration || '',
-  //         interests: data.user.profile?.professionalInterests || [],
-  //         achievements: data.user.profile?.achievements || []
-  //       };
-
-  //       setAuthUser(updatedUser);        //  updates profile page
-  //       setUser(updatedUser);            //  updates dashboard
-  //       localStorage.setItem('user', JSON.stringify(updatedUser));
-
-  //       toast.success("Profile Updated successfully");
-  //     }
-  //     else {
-  //       toast.error(data.message || "Profile update failed");
-  //     }
-  //   } catch (error) {
-  //     console.error('Profile update error:', error);
-  //     const errorMessage = error.response?.data?.message || error.message || "Error updating profile";
-  //     toast.error(errorMessage);
-  //   }
-  // };
   const updateProfile = async (formData) => {
     try {
       const data = await updateProfileMutation.mutateAsync(formData);

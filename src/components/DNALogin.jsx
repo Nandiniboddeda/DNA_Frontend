@@ -61,8 +61,9 @@ export default function DNALogin({ onClose }) {
     try {
       await login(loginData, "login");
       navigate("/dashboard");
-    } catch {
-      setLoginErrors({ general: "Invalid email or password. Please check your credentials." });
+    } catch(error) {
+      console.log("error in dnalogin",error)
+      setLoginErrors({ general: error.message||"Invalid email or password. Please check your credentials." });
     } finally {
       setIsLoading(false);
     }

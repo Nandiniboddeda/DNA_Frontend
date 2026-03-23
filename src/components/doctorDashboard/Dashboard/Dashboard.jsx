@@ -22,7 +22,6 @@ import { EventsPage } from '../Events/EventsPage';
 import { socket } from '../../../socket';
 import './Dashboard.css';
 import DashboardSkeleton from './DashboardSkeleton';
-import { useNavigate } from 'react-router-dom';
 import { useAppNavigate } from '../../../helpers/navigateHelper';
 
 

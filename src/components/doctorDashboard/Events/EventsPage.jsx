@@ -4,11 +4,11 @@ import './EventsPage.css';
 import EventCard from '../../eventCard/EventCard';
 import EventDetail from '../../eventCard/EventDetail';
 import { useAuth } from '../../../context/AuthContext';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { eventsFieldNameMapping } from '../../../helpers/models';
 import { useAppNavigate } from '../../../helpers/navigateHelper';
 
-export const EventsPage = ({ hideHeader = false, searchQuery = '', selectedFilter = 'all', selectedDate = '' }) => {
+export const EventsPage = ({ searchQuery = '', selectedFilter = 'all', selectedDate = '' }) => {
 
    const { upcomingEvents,currentEvents,pastEvents } = useAuth()
 

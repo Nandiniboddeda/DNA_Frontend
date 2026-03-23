@@ -30,10 +30,10 @@ function AxiosInterceptor({ children }) {
         return Promise.reject(error);
       }
 
-      toast.error(
-        error?.response?.data?.message ||
-        "Something Went Wrong! Please try Reloading"
-      );
+      // toast.error(
+      //   error?.response?.data?.message ||
+      //   "Something Went Wrong! Please try Reloading"
+      // );
       errMsg = error?.response?.data?.message
 
       if (
