@@ -14,11 +14,12 @@ function ShareProfileView(){
         ]
 
     return(
-        <div className="h-screen w-screen flex flex-col gap-5 overflow-hidden ">
-            <header className="h-[100px] w-screen border-gray-200! border-b-1 flex items-center justify-center bg-white!">
-                <DNALogo  size={200} />
+        <div className="h-screen w-screen flex flex-col overflow-hidden ">
+            <header className="h-[80px] w-screen border-gray-200! border-b-1 flex items-center justify-between px-4! bg-white!">
+                <DNALogo  size={120} />
+                <p className="font-medium text-2xl">User Profile</p>
             </header> 
-            <ProfileView className={`w-full! h-full! md:pl-[70px]! pb-[100px]! ml-0!`} bottomSections={bottomSection}/>
+            <ProfileView className={`w-full! h-full! md:pl-[70px]! pb-[100px]! ml-0! mt-0!`} bottomSections={bottomSection}/>
         </div>
     )
 }
