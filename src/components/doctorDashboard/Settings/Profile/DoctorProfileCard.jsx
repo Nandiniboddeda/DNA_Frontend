@@ -246,10 +246,10 @@ export default function DoctorProfileCard({ profileData }) {
         }
       `}</style>
 
-      <div className="dpc" style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",paddingLeft:"10%",paddingRight:"10%", borderRadius: 6, overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
+      <div className="dpc" style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",paddingLeft:"5%",paddingRight:"5%", borderRadius: 6, overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
 
         {/* ══ TOP SECTION ══ */}
-        <div style={{ background: "#1a1a1a", padding: "20px 20px 0" }}>
+        <div style={{ background: "#1a1a1a", padding: "20px 20px 0",height:"100vh"  }}>
 
           {/* Name row */}
           <div style={{ marginBottom: 14 }}>
@@ -262,7 +262,7 @@ export default function DoctorProfileCard({ profileData }) {
           </div>
 
           {/* ── 3-col: photo | video | right panels ── */}
-          <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
+          <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch",height:"55vh" }}>
 
             {/* PHOTO */}
             <img
@@ -270,11 +270,11 @@ export default function DoctorProfileCard({ profileData }) {
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
-              style={{ width: 185, minWidth: 130, height: 276, objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block" }}
+              style={{ width: 185, minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block",borderRadius:"10px" }}
             />
 
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div style={{ flex: 1, background: "#000", borderRadius: 3, overflow: "hidden", position: "relative", minHeight: 210, cursor: "pointer" }}
+            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", minHeight: 210, cursor: "pointer" }}
               onClick={() => !playIntro && setPlayIntro(true)}>
               {playIntro && vid
                 ? <iframe width="100%" height="100%" style={{ border: "none", display: "block", position: "absolute", inset: 0 }}
@@ -313,7 +313,7 @@ export default function DoctorProfileCard({ profileData }) {
             <div className="dpc-rp-wrap" style={{ display: "flex", flexDirection: "column", gap: 8, width: 155, flexShrink: 0 }}>
               {/* Videos */}
               <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
-                style={{ flex: 1, background: "#111", borderRadius: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130 }}>
+                style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130 }}>
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                 </svg>
@@ -322,7 +322,7 @@ export default function DoctorProfileCard({ profileData }) {
 
               {/* Photos */}
               <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
-                style={{ flex: 1, background: "#111", borderRadius: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130, overflow: "hidden", position: "relative" }}>
+                style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130, overflow: "hidden", position: "relative" }}>
                 {p.gallery?.[0]
                   ? <>
                       <img src={p.gallery[0].url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
