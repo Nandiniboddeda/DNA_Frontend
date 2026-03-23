@@ -27,6 +27,7 @@ import { FaCopyright } from "react-icons/fa6";
 import ProfilePhotoCropper from './ProfilePhotoCropper'; import { AchievementTimeline } from "./TrophyTimeline";
 import { useAppNavigate } from "../../../../helpers/navigateHelper";
 import { LuAward, LuBriefcase, LuGraduationCap, LuImage, LuVideo } from "react-icons/lu";
+import DoctorProfileCard from "./DoctorProfileCard";
 
 
 
@@ -56,7 +57,7 @@ function ProfileView({ className = "", bottomSections }) {
   const fromNetwork = state?.fromNetwork || false
   const { userId: sharedUser } = useParams()
   const userId = sharedUser ?? state?.userId ?? storedUser?._id;
-
+  console.log("heyyyyyyy",state?.userId,storedUser?._id)
   const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
   const isConnected = connectionStatus === 'accepted';
   const { mutate: likeViewProfile, isLoading: isLikePending } = useLikeViewProfile(userId);
@@ -113,7 +114,7 @@ function ProfileView({ className = "", bottomSections }) {
   //     { id: 'like', label: 'Like', icon: BiLike ,path:"" },
   //     { id: 'share', label: 'Share', icon: Share2,path:""  },
   //       ];
-
+  
   const profileData = {
     _id: authUser?._id,
     profileImage: authUser?.profilepic || 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face',
@@ -328,8 +329,15 @@ function ProfileView({ className = "", bottomSections }) {
 
   function profileIntroSection(){
     return(
-      <div className="flex w-full h-[80%]">
-          <div className="profile-intro border-gray-400 border-r bg-black">
+      <div className="flex w-full md:h-[80%]">
+          
+          <div>
+            {windowSize.width<786 && 
+          <div className="profile-sub-headings">
+            <h3>Intro Video</h3>
+          </div>}
+          <div className="profile-intro  bg-black w-full! aspect-video">
+            
             {isYoutubeLoading && <div className="flex justify-center items-center h-full"><LoaderIcon /></div>}
             {!isYoutubeLoading && 
             <YouTube 
@@ -337,7 +345,8 @@ function ProfileView({ className = "", bottomSections }) {
               opts={{...youtubeOpts,playerVars:{...youtubeOpts.playerVars,playlist:getYouTubeId(profileData?.introVideo)}}} 
               onReady={onReady} 
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;modestbranding=1"
-              className="youtube-container h-full" />}
+              className="youtube-container" />}
+          </div>
           </div>
           {
           windowSize.width > 786 &&
@@ -364,7 +373,7 @@ function ProfileView({ className = "", bottomSections }) {
   function contactDetails(){
     return(
       <div 
-      className="contact-details h-[20%] w-full md:flex-row md:text-center flex-col items-center! justify-center! gap-3 text-md md:text-lg border-gray-400 border-t" >
+      className="contact-details h-[20%] w-full md:flex-row md:text-center flex-col items-center! justify-center! gap-3 text-md md:text-lg " >
           {/* <h3 className="text-[17px]! mb-2!">Contact Details</h3> */}
           <div className=" gap-3 text-sm md:flex md:justify-around items-center h-full">
             <a href={`mailto:${profileData?.email}?body="Hi ${profileData?.fullName} I Got your contact from DNA\n"`}><div className="flex gap-2 items-center">
@@ -387,6 +396,10 @@ function ProfileView({ className = "", bottomSections }) {
     )
   }
 
+
+  return(
+    <DoctorProfileCard profileData={profileData}/>
+  )
   
 
   return (
@@ -422,17 +435,21 @@ function ProfileView({ className = "", bottomSections }) {
         />
       }
       <div className="profile-background"></div>
-      <section id="personal-info" className="profile-hero sub-container border-gray-400 border">
-        <div className="profile-img border-gray-400 border-0 border-r">
-          <img src={profileData.profileImage}></img>
+      <section id="personal-info" className="profile-hero">
+        <div className="profile-img">
+          
           <div className="profile-details w-full text-nowrap text-center">
             <p className="new-profile-name w-full overflow-hidden text-ellipsis!">Dr {profileData?.fullName}</p>
             <p className=" text-taupe-500 w-full overflow-hidden text-ellipsis!">{profileData?.designation}</p>
+            {/* {contactDetails()} */}
           </div>
+          <img src={profileData.profileImage}></img>
+          
+
         </div>
-        <div className="w-[70%] h-full relative"> 
-          {profileIntroSection()}
+        <div className="w-full md:w-[70%] h-full relative">
           {contactDetails()}
+          {profileIntroSection()}
         </div>
         
       </section>

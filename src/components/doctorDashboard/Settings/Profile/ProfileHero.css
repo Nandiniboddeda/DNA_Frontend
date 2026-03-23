@@ -1,0 +1,499 @@
+/* ============================================================
+   ProfileHero.css
+   IMDb-style hero section for Doctor Profile
+   ============================================================ */
+
+/* ── CSS Custom Properties ── */
+.ph-hero {
+  --ph-bg: #1a1a1a;
+  --ph-surface: #252525;
+  --ph-surface-2: #2e2e2e;
+  --ph-border: rgba(255, 255, 255, 0.08);
+  --ph-red: #e50914;
+  --ph-red-hover: #c40812;
+  --ph-text: #f5f5f1;
+  --ph-text-dim: #a8a8aa;
+  --ph-text-muted: #6b6b6b;
+  --ph-radius: 6px;
+  --ph-radius-lg: 10px;
+  --ph-font: "Georgia", "Times New Roman", serif;
+  --ph-font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ── Hero Shell ── */
+.ph-hero {
+  display: grid;
+  grid-template-columns: 280px 1fr 180px;
+  grid-template-rows: auto;
+  gap: 0;
+  background: var(--ph-bg);
+  min-height: 500px;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--ph-font-sans);
+  color: var(--ph-text);
+  position: relative;
+}
+
+/* Subtle grain texture overlay on entire hero */
+.ph-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LEFT COLUMN ── */
+.ph-left {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  background: var(--ph-bg);
+  border-right: 1px solid var(--ph-border);
+}
+
+/* Photo wrapper */
+.ph-photo-wrap {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ph-photo {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Subtle gradient at photo bottom */
+.ph-photo-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--ph-bg));
+  pointer-events: none;
+}
+
+/* Name / designation */
+.ph-identity {
+  padding: 12px 16px 6px;
+}
+
+.ph-name {
+  font-family: var(--ph-font);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ph-text);
+  margin: 0 0 3px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.ph-designation {
+  font-size: 0.78rem;
+  color: var(--ph-red);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 2px;
+}
+
+.ph-hospital {
+  font-size: 0.75rem;
+  color: var(--ph-text-dim);
+  margin: 0;
+}
+
+/* Contact strip */
+.ph-contact-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--ph-border);
+  border-bottom: 1px solid var(--ph-border);
+  margin: 8px 0;
+}
+
+.ph-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ph-contact-icon {
+  color: var(--ph-red);
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.ph-contact-text {
+  font-size: 0.72rem;
+  color: var(--ph-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+/* Action buttons */
+.ph-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  margin-top: auto;
+}
+
+.ph-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--ph-radius);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.12s;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-family: var(--ph-font-sans);
+  white-space: nowrap;
+}
+
+.ph-btn-primary {
+  background: var(--ph-red);
+  color: #fff;
+}
+
+.ph-btn-primary:hover {
+  background: var(--ph-red-hover);
+  transform: translateY(-1px);
+}
+
+.ph-btn-liked {
+  background: #222;
+  color: var(--ph-red);
+  border: 1px solid var(--ph-red);
+}
+
+.ph-btn-ghost {
+  background: var(--ph-surface-2);
+  color: var(--ph-text-dim);
+  border: 1px solid var(--ph-border);
+}
+
+.ph-btn-ghost:hover {
+  background: #333;
+  color: var(--ph-text);
+}
+
+/* ── CENTER COLUMN: video ── */
+.ph-video-col {
+  position: relative;
+  z-index: 1;
+  background: #000;
+  display: flex;
+  align-items: stretch;
+}
+
+.ph-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  align-self: center;
+  background: #000;
+}
+
+/* YouTube embed */
+.ph-yt {
+  width: 100%;
+  height: 100%;
+}
+
+.ph-yt > div,
+.ph-yt iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.ph-yt-hidden {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.ph-yt-visible {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  position: absolute;
+  inset: 0;
+}
+
+/* Skeleton loader */
+.ph-video-skeleton {
+  position: absolute;
+  inset: 0;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ph-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: ph-shimmer 1.6s infinite;
+}
+
+@keyframes ph-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.ph-skeleton-play {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.ph-skeleton-play-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent rgba(255,255,255,0.5);
+  margin-left: 4px;
+}
+
+/* Three-dot more button */
+.ph-video-more {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ph-text);
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.ph-video-more:hover {
+  background: rgba(40, 40, 40, 0.9);
+}
+
+/* Like / heart row */
+.ph-video-reactions {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  display: flex;
+  gap: 14px;
+  z-index: 10;
+}
+
+.ph-reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ph-text);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 4px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.ph-reaction-heart {
+  color: #e05a6a;
+}
+
+/* ── RIGHT COLUMN: media tiles ── */
+.ph-right {
+  display: flex;
+  flex-direction: column;
+  background: var(--ph-surface);
+  border-left: 1px solid var(--ph-border);
+  z-index: 1;
+}
+
+.ph-media-tile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ph-border);
+  color: var(--ph-text-dim);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  padding: 20px 12px;
+}
+
+.ph-media-tile:last-child {
+  border-bottom: none;
+}
+
+.ph-media-tile:hover {
+  background: var(--ph-surface-2);
+  color: var(--ph-text);
+}
+
+.ph-media-tile-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ph-text-dim);
+  transition: color 0.2s;
+}
+
+.ph-media-tile:hover .ph-media-tile-icon {
+  color: var(--ph-red);
+}
+
+.ph-media-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+/* ================================================================
+   MOBILE  (≤ 768px)
+   ================================================================ */
+@media (max-width: 768px) {
+  .ph-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    min-height: unset;
+  }
+
+  /* Stack order: photo row → video → right tiles row */
+
+  /* LEFT column becomes a horizontal strip */
+  .ph-left {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: auto auto auto;
+    border-right: none;
+    border-bottom: 1px solid var(--ph-border);
+  }
+
+  .ph-photo-wrap {
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+  }
+
+  .ph-photo {
+    aspect-ratio: 3 / 4;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ph-photo-gradient { display: none; }
+
+  .ph-identity {
+    grid-row: 1;
+    grid-column: 2;
+    padding: 10px 12px 4px;
+  }
+
+  .ph-name { font-size: 1rem; }
+  .ph-designation { font-size: 0.7rem; }
+
+  .ph-contact-strip {
+    grid-row: 2;
+    grid-column: 2;
+    border-top: none;
+    padding: 4px 12px;
+    margin: 0;
+    gap: 5px;
+  }
+
+  .ph-contact-text { font-size: 0.68rem; max-width: 150px; }
+
+  .ph-actions {
+    grid-row: 3;
+    grid-column: 2;
+    padding: 8px 12px 10px;
+    margin-top: 0;
+  }
+
+  .ph-btn { font-size: 0.7rem; padding: 6px 10px; }
+
+  /* VIDEO column: full width */
+  .ph-video-col {
+    order: 2;
+  }
+
+  .ph-video-wrap { aspect-ratio: 16 / 9; }
+
+  /* RIGHT tiles: become a horizontal row */
+  .ph-right {
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--ph-border);
+    order: 3;
+  }
+
+  .ph-media-tile {
+    flex-direction: row;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: none;
+    border-right: 1px solid var(--ph-border);
+  }
+
+  .ph-media-tile:last-child { border-right: none; }
+
+  .ph-media-tile-icon { font-size: 1.3rem; }
+  .ph-media-count { font-size: 0.7rem; }
+}
+
+/* ================================================================
+   TABLET  (769px – 1024px)
+   ================================================================ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ph-hero {
+    grid-template-columns: 220px 1fr 140px;
+  }
+}

@@ -41,7 +41,7 @@
 .profile-hero{
     width: 100%;
     /* background: url(D:\hi9\DNA-Frontend-\src\assets\profile_bg.png); */
-    /* background:linear-gradient(35deg,red,white); */
+    /* background:linear-gradient(35deg,rgb(0, 0, 0),rgb(255, 49, 49)); */
     display: flex;
     /* background-position: center; */
     background-size:cover;
@@ -57,12 +57,14 @@
     overflow:hidden;
     padding-top: 10px;
     /* margin: auto; */
+    /* background-color: #ff0000 !important; */
 
 
 }
 
 .profile-img img{
     height: 80%;
+    /* background-color: #ff0000; */
     width: 100%;
     margin-top: 0 !important;
     object-fit: contain;
@@ -127,8 +129,8 @@
     font-size:xx-large;
     height: 50%;
     width: 100%;
-    border-bottom: 1px solid gray;
-    /* border-right: none; */
+    border-radius: 10px;
+    /* box-shadow: #000 1px 1px 10px; */
 }
 
 .more p{
@@ -600,9 +602,24 @@
 
     .profile-hero{
         width: 99%;
+        flex-direction: column;
+        
     }
     .profile-img{
-        width: 35%;
+
+        width: 100%;
+        display: flex;
+        /* background-color: aqua; */
+        padding: 0;
+    }
+    .profile-img img{
+      object-fit:cover;
+      /* aspect-ratio: 1/1; */
+      width: 50%;
+      height: auto;
+      /* background-color: #ff0000; */
+      border-radius: 0 !important;
+      
     }
     .profile-intro{
         width: 65%;
