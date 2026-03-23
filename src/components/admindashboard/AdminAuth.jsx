@@ -3,14 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { Mail, Eye, EyeOff, ShieldCheck, Lock, X, ArrowRight, Loader } from 'lucide-react';
 import './AdminAuth.css';
 import useAdminUsers from '../../hooks/AdminHook';
-import { useAdminLogin } from '../../api/hooks';
+import { useAdminLogin, useAuthCheck } from '../../api/hooks';
 import { useAppNavigate } from '../../helpers/navigateHelper';
 
 const AdminAuth = () => {
     const navigate = useAppNavigate(); 
 
     const {mutate:adminLogin,isPending:isLoginLoading,data:adminLoginData,isSuccess,status}=useAdminLogin()
-    
+    const{data}=useAuthCheck()
+        if(data?.message==="Authorization Successfull"){
+            navigate("/dashboard")
+        }
     const [formData, setFormData] = useState({
         email: '',
         password: ''

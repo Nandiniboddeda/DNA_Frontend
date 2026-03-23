@@ -1,4 +1,4 @@
-
+import "./AuthWarningPopUp.css"
 
 function AuthWarning({errWarning,errMsg,handleClick}){
 

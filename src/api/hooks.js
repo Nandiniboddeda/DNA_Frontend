@@ -575,14 +575,14 @@ export function useLogin(setUser, setToken, setAuthUser) {
                 // ot.toast('Welcome back', 'Login Successfull', { variant: 'success' ,placement: 'top-right'})       
 
             } else {
-                toast.error(data.message || "Login failed");
+                // toast.error(data.message || "Login failed");
             }
         },
 
         onError: (error) => {
-            toast.error(
-                error?.message || "Login failed. Please check your credentials."
-            );
+            // toast.error(
+            //     error?.message || "Login failed. Please check your credentials."
+            // );
         }
     })
 }

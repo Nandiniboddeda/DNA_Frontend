@@ -4,9 +4,12 @@ import { useAuth } from '../../../context/AuthContext';
 import './ProfileIcon.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppNavigate } from '../../../helpers/navigateHelper';
+import AuthWarning from '../../../reusableComponents/AuthWarningPopUp';
+import LogoutPopUp from '../../../reusableComponents/logoutPopUp';
 
 const ProfileIcon = ({ onMenuClick }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const[isLogout,setIsLogout]=useState(false)
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
   const navigate=useAppNavigate()
@@ -25,6 +28,7 @@ const ProfileIcon = ({ onMenuClick }) => {
   const handleLogout = async() => {
     await logout();
     setIsOpen(false);
+    setIsLogout(false)
   };
 
   const handleEditProfile = () => {
@@ -93,7 +97,7 @@ const ProfileIcon = ({ onMenuClick }) => {
           <div className="profile-dropdown-divider"></div>
           
           <button
-            onClick={handleLogout}
+            onClick={()=>setIsLogout(true)}
             className="profile-dropdown-item logout"
           >
             <LogOut className="profile-dropdown-item-icon" />
@@ -101,6 +105,9 @@ const ProfileIcon = ({ onMenuClick }) => {
           </button>
         </div>
       )}
+      
+        <LogoutPopUp label={"Are you sure you want To signout?"} buttonText={"Sure"} handleClick={handleLogout} isOpen={isLogout} setIsOpen={setIsLogout}/>
+      
     </div>
   );
 };

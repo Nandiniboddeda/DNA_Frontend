@@ -653,7 +653,7 @@ const Profile = ({ onMenuClick, onBack }) => {
             return (
               <button
                 key={section.id}
-                className={`profile-page-nav-item ${activeSection === section.id ? 'active' : ''}`}
+                className={`doc-edit-page-nav-item ${activeSection === section.id ? 'active' : ''}`}
                 onClick={() => scrollToSection(section.id)}
               >
                 <Icon size={18} />
@@ -702,19 +702,19 @@ const Profile = ({ onMenuClick, onBack }) => {
 
 
 
-          <div className="card profile-header-section">
+          <div className="card doc-edit-header-section">
 
-            <div className="doc-edit-edit-image-container">
+            <div className="doc-edit-image-container">
 
-              <div className="doc-edit-edit-image-wrapper">
+              <div className="doc-edit-image-wrapper">
 
                 {profileData.profileImage ? (
 
-                  <img src={profileData.profileImage} alt="Profile" className="doc-edit-edit-image" />
+                  <img src={profileData.profileImage} alt="Profile" className="doc-edit-image" />
 
                 ) : (
 
-                  <div className="doc-edit-edit-image-placeholder">
+                  <div className="doc-edit-image-placeholder">
 
                     <User size={48} />
 
@@ -724,7 +724,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
                 <button
 
-                  className="doc-edit-edit-image-upload-btn"
+                  className="doc-edit-image-upload-btn"
 
                   onClick={() => setProfilePhoto(true)}
 
@@ -766,7 +766,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
           <div id="personal-info" className="card">
 
-            <h3 className="section-title">
+            <h3 className="doc-edit-section-title">
 
               <User size={20} />
 
@@ -856,7 +856,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
           <div id="professional-info" className="card">
 
-            <h3 className="section-title">
+            <h3 className="doc-edit-section-title">
 
               <Briefcase size={20} />
 
@@ -871,18 +871,11 @@ const Profile = ({ onMenuClick, onBack }) => {
                 <label>Bio / About</label>
 
                 <textarea
-
                   name="bio"
-
                   value={profileData.bio}
-
                   onChange={handleInputChange}
-
                   placeholder="Tell us about your professional background and expertise..."
-
                   rows={4}
-
-                  className='!text-black'
                 />
 
               </div>
@@ -991,7 +984,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
           <div id="work-experience" className="card">
 
-            <h3 className="section-title">
+            <h3 className="doc-edit-section-title">
 
               <Briefcase size={20} />
 
@@ -1105,7 +1098,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
           <div id="education" className="card">
 
-            <h3 className="section-title">
+            <h3 className="doc-edit-section-title">
 
               <GraduationCap size={20} />
 
@@ -1219,7 +1212,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
           <div id="achievements" className="card">
 
-            <h3 className="section-title">
+            <h3 className="doc-edit-section-title">
 
               <Award size={20} />
 
@@ -1314,7 +1307,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
           <div id="media-upload" className="card">
 
-            <h3 className="section-title">
+            <h3 className="doc-edit-section-title">
 
               <Video size={20} />
 

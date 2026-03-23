@@ -172,7 +172,7 @@ const NavigationMenu = ({ activeItem = 'Dashboard', onItemClick }) => {
                   >
                     {item.subItems.map((subItem) => (
                       <li key={subItem.name}>
-                        <Link to={subItem?.path}>
+                        <Link to={subItem?.path} replace>
                           <button
                             onClick={() => handleItemClick(subItem.name, true, item.name)}
                             className={`navigation-submenu-item 

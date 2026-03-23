@@ -16,14 +16,14 @@ import {
 import './EventDetail.css';
 import { googleMapsLink, handleEventTrailerUrl } from '../../helpers/eventHelpers';
 import { useDeleteEventRegistration, useRegisterEvent } from '../../api/hooks';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useAppNavigate } from '../../helpers/navigateHelper';
 
 const EventDetail = () => {
 
   const location=useLocation()  
   const navigate=useAppNavigate()
-  const event=location.state
+  const {event,from}=location.state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   console.log("event in eventDetailsss",event)
@@ -106,11 +106,12 @@ const EventDetail = () => {
   }
 
   const isPastEvent = new Date(event.startDate) < new Date();
+  console.log({from})
  
   return (
     <div className="event-detail-container relative!">
       {/* Header with Banner */}
-      <button className='absolute z-50 top-2 left-5' onClick={()=>navigate(-1)}>Back</button>
+      <button className='absolute z-50 top-2 left-5' onClick={()=>navigate(from)}>Back</button>
       <div className="event-detail-header">
         <div className="event-banner">
           <img 

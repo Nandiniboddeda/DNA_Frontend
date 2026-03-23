@@ -1,10 +1,12 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import './EventCard.css';
 import { useAppNavigate } from '../../helpers/navigateHelper';
+import { useLocation } from 'react-router-dom';
 
 function EventCard({ event, onEventClick, carouselMode = false }) {
   const navigate = useAppNavigate();
+      const location=useLocation()
+
   
   // Debug: Check if event data is available
   console.log('EventCard render:', event);
@@ -45,7 +47,7 @@ function EventCard({ event, onEventClick, carouselMode = false }) {
   const handleCardClick = () => {
     console.log('EventCard clicked:', event);
     navigate("/eventsDetail",{
-      state:{...event}
+      state:{event:event,from:location.pathname}
     })
     if (onEventClick) {
       console.log('Calling onEventClick with event:', event);

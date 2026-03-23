@@ -6,7 +6,6 @@ import { hasAccess } from '../../../helpers/checkAccess';
 import { LoaderIcon } from '../../icons/Loader';
 import NetworkProfileView from './membersviewprofile';
 import RegistrationForm from '../Users/RegisterForm';
-import MemberEdit from './memberedit';
 import { useNavigate } from 'react-router-dom';
 import { useAppNavigate } from '../../../helpers/navigateHelper';
 
@@ -236,19 +235,7 @@ const MembersManagement = ({ onBack, onModalStateChange }) => {
 
     return (
         <div className="dna-members-content">
-            {showProfile ? (
-                <NetworkProfileView
-                    user={selectedMember}
-                    onClose={handleCloseProfile}
-                />
-            ) : showEdit ? (
-                <MemberEdit
-                    member={selectedMember}
-                    onClose={handleCloseEdit}
-                    onBack={handleCloseEdit}
-                    fromAdmin={true}
-                />
-            ) : (
+            { (
                 <>
                     <div className="dna-members-page-header">
                         <div className="dna-members-header-left">
