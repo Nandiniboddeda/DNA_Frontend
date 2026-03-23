@@ -683,7 +683,7 @@
     flex-direction: column;
     text-align: center;
   }
-  
+
   .venue-info {
     flex-direction: column;
   }
@@ -760,7 +760,7 @@
     margin-bottom: 10px;
     padding-bottom: 8px;
   }
-  
+
   .event-meta {
     flex-direction: column;
     gap: 6px;
@@ -806,6 +806,9 @@
     text-align: center;
     padding: 15px;
     gap: 12px;
+  }
+  .organizer-email{
+    margin-right: 17%;
   }
   
   .organizer-avatar {
