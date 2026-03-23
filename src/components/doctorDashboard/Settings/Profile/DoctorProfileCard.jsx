@@ -249,7 +249,7 @@ export default function DoctorProfileCard({ profileData }) {
       <div className="dpc" style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",paddingLeft:"5%",paddingRight:"5%", borderRadius: 6, overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
 
         {/* ══ TOP SECTION ══ */}
-        <div style={{ background: "#1a1a1a", padding: "20px 20px 0",height:"100vh"  }}>
+        <div style={{ background: "#1a1a1a", padding: "20px 20px 0"  }}>
 
           {/* Name row */}
           <div style={{ marginBottom: 14 }}>
@@ -270,11 +270,11 @@ export default function DoctorProfileCard({ profileData }) {
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
-              style={{ width: 185, minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block",borderRadius:"10px" }}
+              style={{ width: "25%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block",borderRadius:"10px" }}
             />
 
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", minHeight: 210, cursor: "pointer" }}
+            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative",width:"60%", cursor: "pointer" }}
               onClick={() => !playIntro && setPlayIntro(true)}>
               {playIntro && vid
                 ? <iframe width="100%" height="100%" style={{ border: "none", display: "block", position: "absolute", inset: 0 }}
@@ -310,7 +310,7 @@ export default function DoctorProfileCard({ profileData }) {
             </div>
 
             {/* RIGHT PANELS: Videos + Photos stacked vertically */}
-            <div className="dpc-rp-wrap" style={{ display: "flex", flexDirection: "column", gap: 8, width: 155, flexShrink: 0 }}>
+            <div className="dpc-rp-wrap" style={{ display: "flex", flexDirection: "column", gap: 8, width: "20%", flexShrink: 0 }}>
               {/* Videos */}
               <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
                 style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130 }}>
@@ -345,7 +345,7 @@ export default function DoctorProfileCard({ profileData }) {
           </div>
 
           {/* ── "Known for" row — exact IMDb style ── */}
-          <div className="dpc-known" style={{ marginTop: 12, paddingBottom: 10, paddingTop: 4, display: "flex", alignItems: "center", gap: 5, borderBottom: "1px solid #2a2a2a", flexWrap: "wrap", fontSize: 13.5, lineHeight: 1.6 }}>
+          {/* <div className="dpc-known" style={{ marginTop: 12, paddingBottom: 10, paddingTop: 4, display: "flex", alignItems: "center", gap: 5, borderBottom: "1px solid #2a2a2a", flexWrap: "wrap", fontSize: 13.5, lineHeight: 1.6 }}>
             <span style={{ color: "#e5e5e5" }}>{p.fullName}</span>
             <span style={{ color: "#aaa" }}>is known for</span>
             {p.specialties?.map((s, i) => (
@@ -357,10 +357,10 @@ export default function DoctorProfileCard({ profileData }) {
             {p.hospitalName && <span style={{ color: "#aaa" }}>at <span className="lnk" style={{ color: "#6ba3d6" }}>{p.hospitalName}</span></span>}
             <span style={{ color: "#aaa" }}>.</span>
             <span style={{ marginLeft: "auto", color: "#6ba3d6", fontSize: 20, lineHeight: 1, cursor: "pointer", paddingLeft: 6 }}>›</span>
-          </div>
+          </div> */}
 
           {/* ── Tab navigation ── */}
-          <div className="dpc-scroll" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a" }}>
+          <div className="dpc-scroll" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a",marginTop:20 }}>
             {TABS.map((t) => (
               <button key={t} className="dpc-tab" onClick={() => setActiveTab(t)}
                 style={{ padding: "11px 16px", fontSize: 13, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s" }}>
@@ -395,7 +395,7 @@ export default function DoctorProfileCard({ profileData }) {
             </div>
 
             {/* Stats */}
-            <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
+            {/* <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
               <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Stats</div>
               {[
                 ["Patients", p.stats?.patientsTreated?.toLocaleString()],
@@ -410,7 +410,7 @@ export default function DoctorProfileCard({ profileData }) {
                   <span style={{ fontSize: 13, fontWeight: 700, color: "#f5c518" }}>{val}</span>
                 </div>
               ))}
-            </div>
+            </div> */}
 
             {/* Quick gallery */}
             {p.gallery?.length > 0 && (
