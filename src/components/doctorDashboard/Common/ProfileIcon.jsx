@@ -5,7 +5,7 @@ import './ProfileIcon.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppNavigate } from '../../../helpers/navigateHelper';
 import AuthWarning from '../../../reusableComponents/AuthWarningPopUp';
-import LogoutPopUp from '../../../reusableComponents/logoutPopUp';
+import LogoutPopUp from '../../../reusableComponents/LogoutPopUp';
 
 const ProfileIcon = ({ onMenuClick }) => {
   const [isOpen, setIsOpen] = useState(false);

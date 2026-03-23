@@ -3,8 +3,6 @@ import { RiErrorWarningLine } from "react-icons/ri";
 
 
 function LogoutPopUp({isOpen=true,setIsOpen=()=>{},label,message,handleClick,buttonText}){
-    
-
 
     function handleClose(){
         setIsOpen(false)
