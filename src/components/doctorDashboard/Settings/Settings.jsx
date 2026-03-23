@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import ComingPopUp from '../../../reusableComponents/ComingPopUp';
 import {useAuth} from "../../../context/AuthContext"
 import { useAppNavigate } from '../../../helpers/navigateHelper';
-import LogoutPopUp from '../../../reusableComponents/logoutPopUp';
+import LogoutPopUp from '../../../reusableComponents/LogoutPopUp';
 
 const Settings = ({ onBack,onMenuClick }) => {
   const [showPopup, setShowPopup] = useState(false);
