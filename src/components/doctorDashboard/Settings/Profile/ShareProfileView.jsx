@@ -19,7 +19,7 @@ function ShareProfileView(){
                 <div className="-mt-[80px]! pt-[50px]! h-[180px] w-[180px] rounded-full bg-white flex items-end justify-center">
                     <DNALogo  size={120} className="mt-[240px]!"/>
                 </div>
-            </div> 
+            </div>
             <ProfileView className={`w-full! h-full! px-[8%]! pb-[100px]! ml-0! mt-0!`} bottomSections={bottomSection}/>
         </div>
     )

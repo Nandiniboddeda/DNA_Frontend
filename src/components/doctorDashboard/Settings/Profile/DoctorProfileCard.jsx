@@ -261,7 +261,7 @@ export default function DoctorProfileCard({ profileData,className }) {
           {/* Name row */}
           <div style={{ marginBottom: 14 }}>
             <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
-              Dr. {p.fullName}
+              {p.fullName}
             </h1>
             <div style={{ fontSize: 13, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
               {p.designation}
