@@ -367,6 +367,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
                       src={`https://drive.google.com/file/d/${driveId}/preview`}
                       allowFullScreen
                       title="Intro"
+                      className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]!"
                     />
                 : <>
                     {(vid || driveId) && (
