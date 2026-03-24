@@ -111,7 +111,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
       </div>
       <div style={{ paddingBottom: last ? 0 : 4 }}>
         <div style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{top}</div>
-        <div style={{ color: "crimson", fontSize: 13, marginTop: 2 }}>{sub}</div>
+        <div style={{ color: "gray", fontSize: 13, marginTop: 2 }}>{sub}</div>
         <div style={{ color: "#888", fontSize: 12, marginTop: 2 }}>{meta}</div>
       </div>
     </div>
