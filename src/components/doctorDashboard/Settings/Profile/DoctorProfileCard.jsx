@@ -274,7 +274,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
         .dpc-known span.lnk:hover{text-decoration:underline;}
         .dpc-rpanel:hover{border-color:#444 !important;}
         @media(max-width:680px){
-          .dpc-top{flex-direction:column !important;}
+          // .dpc-top{flex-direction:column !important;}
           .dpc-photo{width:100% !important;height:200px !important;border-radius:3px !important;}
           .dpc-rp-wrap{flex-direction:row !important;width:100% !important;}
           .dpc-rp{flex:1 !important;min-height:80px !important;}
@@ -284,9 +284,9 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
         }
       `}</style>
 
-      <div className={`relative dpc ${className} ${fromShareView&& "pt-[86px]!"}`} style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%", overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
+      <div className={`relative dpc ${className} ${fromShareView&&"md:pt-[86px]!"}`} style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%", overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
         {fromShareView&&<div className="md:absolute top-0 w-screen border-gray-200! md:-ml-[8%]! flex h-[100px] justify-center items-center z-50">
-            <div className="bg-gradient-to-r from-[#1a1a1a] via-white via-50% to-[#1a1a1a] [background:linear-gradient(to_right,#1a1a1a_0%,white_40%,white_60%,#1a1a1a_100%)] pt-1.5! flex items-center justify-center w-[60%]!">
+            <div className=" pt-1.5! flex items-center justify-center w-[100%]! md:w-[60%]! bg-gradient-to-r from-[#1a1a1a] via-white via-50% to-[#1a1a1a] [background:linear-gradient(to_right,#1a1a1a_0%,white_40%,white_60%,#1a1a1a_100%)]">
                 <DNALogo  size={100} className=" w-[30%]!"/>
             </div>
         </div>}
@@ -294,11 +294,11 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
         <div style={{ background: "#1a1a1a", padding: "20px 20px 0" }}>
 
           {/* ── 3-col: photo | video | right panels ── */}
-          <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
+          <div className="dpc-top flex! h-fit! md:h-[55vh]!" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
 
             {/* PHOTO */}
             <img
-              className="dpc-photo"
+              className="dpc-photo w-[20%]! rounded-[10px]! md:rounded-0 md:h-full! md:w-[22%]!"
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
@@ -306,20 +306,21 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
             />
 
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", width: "60%", cursor: "pointer" }}
+            <div className="w-[80%]! flex items-center" style={{ background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", cursor: "pointer" }}
               onClick={() => !playIntro && setPlayIntro(true)}>
               {playIntro && (vid || driveId)
                 ? isYouTube 
                   ? <iframe
                       width="100%"
-                      height="100%"
+                      // height="100%"
                       src={`https://www.youtube.com/embed/${vid}?autoplay=1`}
                       allowFullScreen
                       title="Intro"
+                      className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]! "
                     />
                   : <iframe
                       width="100%"
-                      height="100%"
+                      // height="100%"
                       src={`https://drive.google.com/file/d/${driveId}/preview`}
                       allowFullScreen
                       title="Intro"
@@ -361,10 +362,10 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
             </div>
 
             {/* RIGHT PANELS: Videos + Photos stacked vertically */}
-            <div className="dpc-rp-wrap" style={{ display: "flex", flexDirection: "column", gap: 8, width: "20%", flexShrink: 0 }}>
+            <div className="dpc-rp-wrap hidden! md:block! h-full!" style={{ display: "flex", flexDirection: "column", gap: 8, width: "20%", flexShrink: 0 }}>
               {/* Videos */}
               <div 
-                className="dpc-rpanel dpc-rp" 
+                className="dpc-rpanel dpc-rp h-[50%]!" 
                 onClick={() => {
                     setActiveTab("Videos")
                 }
@@ -378,7 +379,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
 
               {/* Photos */}
               <div 
-                className="dpc-rpanel dpc-rp"
+                className="dpc-rpanel dpc-rp h-[50%]!"
                 onClick={() => {
                   setActiveTab("Photos")
                   }
@@ -406,8 +407,8 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
           </div>
 
           {/* Name row */}
-          <div className="flex justify-between" style={{ marginBottom: 14 }}>
-            <div className="max-w-[60%]">
+          <div className="mt-2! flex flex-col gap-3 md:gap-0! md:mt-0! md:flex-row! justify-between" style={{ marginBottom: 14 }}>
+            <div className="w-[100%] md:w-[40%]!">
                 <div className="flex items-center">
               <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
                 {p.fullName} 
@@ -417,13 +418,13 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
               </button>
             </div>
             
-            <div className="-mt-2! w-[90%]!" style={{ fontSize: 14, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
+            <div className="-mt-1! md:-mt-2! w-[90%]!" style={{ fontSize: 14, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
               {p.designation}
             </div>
             </div>
             
             {/* Contact */}
-            <div className="flex gap-4 items-center">
+            <div className="md:flex gap-4 items-center">
               {[
                 { icon: <Mail size={20} className="text-white" />, text: p.email },
                 { icon: <PhoneCall size={20} className="text-white" />, text: p.phone },
