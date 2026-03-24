@@ -1,6 +1,7 @@
 import { Mail, PhoneCall, Speaker, User2, Verified, Volume1, Volume1Icon, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import DNALogo from "../../Common/DNALogo";
+import useWindowSize from "../../../../helpers/windowSize";
 
 /* ─────────────────────────────────────────────
    DEFAULT DATA  (mirrors your profileData shape)
@@ -64,6 +65,8 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
   const [activeTab, setActiveTab] = useState("Overview");
   const [playIntro, setPlayIntro] = useState(true);
   const [playingVideo, setPlayingVideo] = useState(null);
+
+  const windowSize=useWindowSize()
 
   const sectionRef=useRef(null)
 
@@ -212,7 +215,6 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
       default: // Overview
         return (
           <div>
-            <SHead>Biography</SHead>
             <p className="text-white! font-light text-justify" style={{ color: "#bbb", fontSize: 17, lineHeight: 1.85, margin: "0 0 24px" }}>{p.bio}</p>
             {p.achievements?.length > 0 && (
               <>
@@ -252,6 +254,40 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
         );
     }
   };
+
+  const UserDetails=()=>{
+    return(
+          <div className="mt-2! flex flex-col gap-3 md:gap-0! md:mt-0! md:flex-row! justify-between" style={{ marginBottom: 14 }}>
+            <div className="w-[100%]! md:w-[40%]!">
+                <div className="flex items-center">
+              <h1 className="dpc-name text-[1.5rem]! md:text-[1.85]!" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
+                {p.fullName} 
+              </h1>
+              <button className="bg-transparent! border-none! cursor-pointer! ">
+                <Verified className="text-white" size={30}/>
+              </button>
+            </div>
+            
+            <div className="-mt-1! md:-mt-2! w-[100%]! md:w-[60%]!" style={{ fontSize: 14, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
+              {p.designation}
+            </div>
+            </div>
+            
+            {/* Contact */}
+            <div className="md:flex gap-4 items-center">
+              {[
+                { icon: <Mail size={20} className="text-white" />, text: p.email },
+                { icon: <PhoneCall size={20} className="text-white" />, text: p.phone },
+                !fromShareView&&{ icon: <User2 size={20} className="text-white" />, text: p?.role?.roleName?.slice(0,1)?.toLocaleUpperCase()+p?.role?.roleName.slice(1) }
+              ].filter(Boolean).map(({ icon, text }, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
+                  {icon}
+                  <span className="text-[1rem] text-white font-bold" style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
+                </div>
+              ))}
+            </div>
+          </div>)
+  }
 
 
 
@@ -294,26 +330,33 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
         <div style={{ background: "#1a1a1a", padding: "20px 20px 0" }}>
 
           {/* ── 3-col: photo | video | right panels ── */}
-          <div className="dpc-top flex! h-fit! md:h-[55vh]!" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
+          <div className="dpc-top flex! flex-col! md:flex-row! h-fit! md:h-[55vh]!" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
 
             {/* PHOTO */}
             <img
-              className="dpc-photo w-[20%]! rounded-[10px]! md:rounded-0 md:h-full! md:w-[22%]!"
+              className="dpc-photo flex mx-auto! w-[100%]! object-contain! md:object-cover!  rounded-[10px]! md:rounded-0 md:h-full! md:w-[22%]!"
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
               style={{ width: "22%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", flexShrink: 0, display: "block", borderRadius: "10px" }}
             />
 
+            {
+              windowSize.width<786 && UserDetails()
+            }
+
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div className="w-[80%]! flex items-center" style={{ background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", cursor: "pointer" }}
-              onClick={() => !playIntro && setPlayIntro(true)}>
+            <div 
+            className="w-[100%]! flex items-center" 
+            style={{ background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", cursor: "pointer" }}
+            onClick={() => !playIntro && setPlayIntro(true)}>
+
               {playIntro && (vid || driveId)
                 ? isYouTube 
                   ? <iframe
                       width="100%"
                       // height="100%"
-                      src={`https://www.youtube.com/embed/${vid}?autoplay=1`}
+                      src={`https://www.youtube.com/embed/${vid}?autoplay=1&controls=1&modestbranding=1&rel=0&showinfo=0&showsearch=0`}
                       allowFullScreen
                       title="Intro"
                       className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]! "
@@ -406,37 +449,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
             </div>
           </div>
 
-          {/* Name row */}
-          <div className="mt-2! flex flex-col gap-3 md:gap-0! md:mt-0! md:flex-row! justify-between" style={{ marginBottom: 14 }}>
-            <div className="w-[100%] md:w-[40%]!">
-                <div className="flex items-center">
-              <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
-                {p.fullName} 
-              </h1>
-              <button className="bg-transparent! border-none! cursor-pointer! ">
-                <Verified className="text-white" size={30}/>
-              </button>
-            </div>
-            
-            <div className="-mt-1! md:-mt-2! w-[90%]!" style={{ fontSize: 14, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
-              {p.designation}
-            </div>
-            </div>
-            
-            {/* Contact */}
-            <div className="md:flex gap-4 items-center">
-              {[
-                { icon: <Mail size={20} className="text-white" />, text: p.email },
-                { icon: <PhoneCall size={20} className="text-white" />, text: p.phone },
-                { icon: <User2 size={20} className="text-white" />, text: p?.role?.roleName?.slice(0,1)?.toLocaleUpperCase()+p?.role?.roleName.slice(1) }
-              ].filter(Boolean).map(({ icon, text }, i) => (
-                <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
-                  {icon}
-                  <span className="text-[1rem] text-white font-bold" style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          {windowSize.width>786&&UserDetails()}
 
           {/* ── "Known for" row — exact IMDb style ── */}
           {/* <div className="dpc-known" style={{ marginTop: 12, paddingBottom: 10, paddingTop: 4, display: "flex", alignItems: "center", gap: 5, borderBottom: "1px solid #2a2a2a", flexWrap: "wrap", fontSize: 13.5, lineHeight: 1.6 }}>
