@@ -55,17 +55,11 @@ const DEFAULT = {
   role: "doctor",
 };
 
-/* ─── YouTube ID helper ─── */
-const ytId = (url) => {
-  if (!url) return null;
-  const m = url.match(/(?:v=|youtu\.be\/)([^&\s]+)/);
-  return m ? m[1] : null;
-};
 
 /* ─────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────── */
-export default function DoctorProfileCard({ profileData,className ,fromShareView=false,bottomSections}) {
+export default function DoctorProfileCard({ profileData, className ,fromShareView=false,bottomSections}) {
   const p = { ...DEFAULT, ...(profileData || {}) };
   const [activeTab, setActiveTab] = useState("Overview");
   const [playIntro, setPlayIntro] = useState(true);
@@ -73,11 +67,30 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
 
   const sectionRef=useRef(null)
 
-  const vid = ytId(p.introVideo);
+
+  
+  // Helper functions for video URLs
+  const getYouTubeId = (url) => {
+    if (!url) return null;
+    const m = url.match(/(?:v=|youtu\.be\/)([^&\s]+)/);
+    return m ? m[1] : null;
+  };
+
+  const getDriveId = (url) => {
+    if (!url) return null;
+    const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : null;
+  };
+
+  const isYouTube = p.introVideo?.includes("youtube.com") || p.introVideo?.includes("youtu.be");
+  const isDrive = p.introVideo?.includes("drive.google.com");
+  const driveId = getDriveId(p.introVideo);
+  
+  const vid = getYouTubeId(p.introVideo);
   const videoCount = p.videos?.length ?? 0;
   const photoCount = p.gallery?.length ?? 0;
 
-  const TABS = ["Overview", "Experience", "Education", "Videos","Photos"];
+  const TABS = ["Overview", "Experience", "Education", "Videos", "Photos"];
 
   /* ── section heading ── */
   const SHead = ({ children }) => (
@@ -110,8 +123,8 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
             <SHead>Work Experience</SHead>
             {p.workExperience?.length
               ? p.workExperience.map((e, i) => (
-                  <TimelineItem key={e.id} top={e.role} sub={e.hospital} meta={`${e.duration?.from} — ${e.duration?.to}`} last={i === p.workExperience.length - 1} />
-                ))
+                <TimelineItem key={e.id} top={e.role} sub={e.hospital} meta={`${e.duration?.from} — ${e.duration?.to}`} last={i === p.workExperience.length - 1} />
+              ))
               : <p style={{ color: "#666", fontSize: 13 }}>No experience listed.</p>}
           </div>
         );
@@ -121,8 +134,8 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
             <SHead>Education</SHead>
             {p.education?.length
               ? p.education.map((e, i) => (
-                  <TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />
-                ))
+                <TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />
+              ))
               : <p style={{ color: "#666", fontSize: 13 }}>No education listed.</p>}
           </div>
         );
@@ -134,26 +147,33 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
                 <SHead>Videos ({p.videos.length})</SHead>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 10, marginBottom: 24 }}>
                   {p.videos.map((v) => {
-                    const id = ytId(v.url);
+                    const isYouTubeVideo = v.url?.includes("youtube.com") || v.url?.includes("youtu.be");
+                    const isDriveVideo = v.url?.includes("drive.google.com");
+                    const youtubeId = isYouTubeVideo ? getYouTubeId(v.url) : null;
+                    const driveId = isDriveVideo ? getDriveId(v.url) : null;
+                    
                     return (
                       <div key={v.id} style={{ borderRadius: 4, overflow: "hidden", background: "#000", border: "1px solid #2c2c2c" }}>
-                        {playingVideo === v.id && id
-                          ? <iframe width="100%" style={{ aspectRatio: "16/9", border: "none", display: "block" }} src={`https://www.youtube.com/embed/${id}?autoplay=1`} allowFullScreen title={v.title} />
+                        {playingVideo === v.id && (youtubeId || driveId)
+                          ? isYouTubeVideo
+                            ? <iframe width="100%" style={{ aspectRatio: "16/9", border: "none", display: "block" }} src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1`} allowFullScreen title={v.title} />
+                            : <iframe width="100%" style={{ aspectRatio: "16/9", border: "none", display: "block" }} src={`https://drive.google.com/file/d/${driveId}/preview`} allowFullScreen title={v.title} />
                           : <div style={{ aspectRatio: "16/9", position: "relative", cursor: "pointer", background: "#111" }} onClick={() => setPlayingVideo(v.id)}>
-                              {id && <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
-                              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.35)" }}>
-                                <div style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(245,197,24,0.92)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z" /></svg>
-                                </div>
+                            {youtubeId && <img src={`https://img.youtube.com/vi/${youtubeId}/mqdefault.jpg`} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
+                            {isDriveVideo && <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#111", color: "#fff", fontSize: 14 }}>Google Drive Video</div>}
+                            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.35)" }}>
+                              <div style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(245,197,24,0.92)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z" /></svg>
                               </div>
-                            </div>}
-                        <div style={{ padding: "7px 10px", fontSize: 12, color: "#aaa", background: "#111" }}>{v.title}</div>
+                            </div>
+                          </div>}
+                        <div style={{ padding: "7px 10px", fontSize: 12, color: "#aaa", background: "#111", fontFamily: "Arial, sans-serif" }}>{v.title}</div>
                       </div>
                     );
                   })}
                 </div>
               </>
-            ): <p style={{ color: "#666", fontSize: 13 }}>No Videos Added.Please Add Videos to Your Profile.</p>}
+            ) : <p style={{ color: "#666", fontSize: 13 }}>No Videos Added.Please Add Videos to Your Profile.</p>}
           </div>
         );
         case "Photos":
@@ -171,9 +191,9 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
                   ))}
                 </div>
               </>
-            ): <p style={{ color: "#666", fontSize: 13 }}>No Images Added.Please Add Images to Your Profile.</p>}
-            </div>
-          )
+            ) : <p style={{ color: "#666", fontSize: 13 }}>No Images Added.Please Add Images to Your Profile.</p>}
+          </div>
+        )
 
       // case "Availability":
       //   return (
@@ -264,33 +284,17 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
         }
       `}</style>
 
-      <div className={`relative dpc ${className}`}  style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
+      <div className={`relative dpc ${className} ${fromShareView&& "pt-[86px]!"}`} style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%", overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
         {fromShareView&&<div className="md:absolute top-0 w-screen border-gray-200! md:-ml-[8%]! flex h-[100px] justify-center items-center z-50">
-            <div className=" flex items-end justify-center w-[40%]!">
-                <DNALogo  size={160} className="bg-gradient-to-r from-[#1a1a1a] via-[#7a7a7a] to-[#1a1a1a] h-[100px]! w-full!"/>
+            <div className="bg-gradient-to-r from-[#1a1a1a] via-white via-50% to-[#1a1a1a] [background:linear-gradient(to_right,#1a1a1a_0%,white_40%,white_60%,#1a1a1a_100%)] pt-1.5! flex items-center justify-center w-[60%]!">
+                <DNALogo  size={100} className=" w-[30%]!"/>
             </div>
         </div>}
         {/* ══ TOP SECTION ══ */}
-        <div style={{ background: "#1a1a1a", padding: "20px 20px 0"  }}>
-
-          {/* Name row */}
-          <div style={{ marginBottom: 14 }}>
-            <div className="flex items-center">
-              <h1 className="dpc-name z-9999999999990" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
-                {p.fullName} 
-              </h1>
-              <button className="bg-transparent! border-none! cursor-pointer! ">
-                <Verified className="text-white" size={30}/>
-              </button>
-            </div>
-            
-            <div style={{ fontSize: 13, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
-              {p.designation}
-            </div>
-          </div>
+        <div style={{ background: "#1a1a1a", padding: "20px 20px 0" }}>
 
           {/* ── 3-col: photo | video | right panels ── */}
-          <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch",height:"55vh" }}>
+          <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
 
             {/* PHOTO */}
             <img
@@ -298,42 +302,61 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
-              style={{ width: "22%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", flexShrink: 0, display: "block",borderRadius:"10px" }}
+              style={{ width: "22%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", flexShrink: 0, display: "block", borderRadius: "10px" }}
             />
 
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative",width:"60%", cursor: "pointer" }}
+            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", width: "60%", cursor: "pointer" }}
               onClick={() => !playIntro && setPlayIntro(true)}>
-              {playIntro && vid
-                ? <iframe width="100%" height="100%" style={{ border: "none", display: "block", position: "absolute", inset: 0 }}
-                    src={`https://www.youtube.com/embed/${vid}??autoplay=1&mute=1`} allowFullScreen title="Intro" allow="autoplay; encrypted-media"/>
+              {playIntro && (vid || driveId)
+                ? isYouTube 
+                  ? <iframe
+                      width="100%"
+                      height="100%"
+                      src={`https://www.youtube.com/embed/${vid}?autoplay=1`}
+                      allowFullScreen
+                      title="Intro"
+                    />
+                  : <iframe
+                      width="100%"
+                      height="100%"
+                      src={`https://drive.google.com/file/d/${driveId}/preview`}
+                      allowFullScreen
+                      title="Intro"
+                    />
                 : <>
-                    {vid && (
-                      <img src={`https://img.youtube.com/vi/${vid}/maxresdefault.jpg`} alt="thumb"
-                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.55 }} />
+                    {(vid || driveId) && (
+                      <img 
+                        src={isYouTube 
+                          ? `https://img.youtube.com/vi/${vid}/maxresdefault.jpg`
+                          : "https://via.placeholder.com/800x450/000000/ffffff?text=Google+Drive+Video"
+                        } 
+                        alt="thumb"
+                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.55 }} 
+                      />
                     )}
-                    {/* 3-dot menu top-right like IMDb */}
-                    <div style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 2 }}>
-                      {[0, 1, 2].map((i) => <div key={i} style={{ width: 4, height: 4, borderRadius: "50%", background: "#ccc" }} />)}
-                    </div>
-                    {/* Mute icon bottom-left */}
-                    <div style={{ position: "absolute", bottom: 14, left: 14, width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.13)", border: "1px solid rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="white">
-                        <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
-                      </svg>
-                    </div>
-                    {/* Like / heart bottom-right */}
-                    <div style={{ position: "absolute", bottom: 14, right: 14, display: "flex", gap: 14, alignItems: "center" }}>
-                      <span style={{ fontSize: 13, color: "#ccc", display: "flex", alignItems: "center", gap: 5 }}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ccc"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
-                        19
-                      </span>
-                      <span style={{ fontSize: 13, color: "#f5c518", display: "flex", alignItems: "center", gap: 5 }}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-                        12
-                      </span>
-                    </div>
-                  </>
+                  {/* 3-dot menu top-right like IMDb */}
+                  <div style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 2 }}>
+                    {[0, 1, 2].map((i) => <div key={i} style={{ width: 4, height: 4, borderRadius: "50%", background: "#ccc" }} />)}
+                  </div>
+                  {/* Mute icon bottom-left */}
+                  <div style={{ position: "absolute", bottom: 14, left: 14, width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.13)", border: "1px solid rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="white">
+                      <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+                    </svg>
+                  </div>
+                  {/* Like / heart bottom-right */}
+                  <div style={{ position: "absolute", bottom: 14, right: 14, display: "flex", gap: 14, alignItems: "center" }}>
+                    <span style={{ fontSize: 13, color: "#ccc", display: "flex", alignItems: "center", gap: 5 }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#ccc"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" /></svg>
+                      19
+                    </span>
+                    <span style={{ fontSize: 13, color: "#f5c518", display: "flex", alignItems: "center", gap: 5 }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                      12
+                    </span>
+                  </div>
+                </>
               }
             </div>
 
@@ -363,22 +386,54 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
                 style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130, overflow: "hidden", position: "relative" }}>
                 {p.gallery?.[0]
                   ? <>
-                      <img src={p.gallery[0].url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
-                      <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                          <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
-                        </svg>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
-                      </div>
-                    </>
-                  : <>
-                      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <img src={p.gallery[0].url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
+                    <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
                       </svg>
                       <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
-                    </>
+                    </div>
+                  </>
+                  : <>
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
+                  </>
                 }
               </div>
+            </div>
+          </div>
+
+          {/* Name row */}
+          <div className="flex justify-between" style={{ marginBottom: 14 }}>
+            <div className="max-w-[60%]">
+                <div className="flex items-center">
+              <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
+                {p.fullName} 
+              </h1>
+              <button className="bg-transparent! border-none! cursor-pointer! ">
+                <Verified className="text-white" size={30}/>
+              </button>
+            </div>
+            
+            <div className="-mt-2! w-[90%]!" style={{ fontSize: 14, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
+              {p.designation}
+            </div>
+            </div>
+            
+            {/* Contact */}
+            <div className="flex gap-4 items-center">
+              {[
+                { icon: <Mail size={20} className="text-white" />, text: p.email },
+                { icon: <PhoneCall size={20} className="text-white" />, text: p.phone },
+                { icon: <User2 size={20} className="text-white" />, text: p?.role?.roleName?.slice(0,1)?.toLocaleUpperCase()+p?.role?.roleName.slice(1) }
+              ].filter(Boolean).map(({ icon, text }, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
+                  {icon}
+                  <span className="text-[1rem] text-white font-bold" style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -398,7 +453,7 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
           </div> */}
 
           {/* ── Tab navigation ── */}
-          <div ref={sectionRef} className="dpc-scroll gap-1 overflow-scroll!" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a",marginTop:20 }}>
+          <div ref={sectionRef} className="dpc-scroll gap-1 overflow-scroll!" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a", marginTop: 20 }}>
             <div className="flex">
               {TABS.map((t) => (
               <button key={t} className="dpc-tab" onClick={() => setActiveTab(t)}
@@ -412,7 +467,7 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
         </div>
 
         {/* ══ BODY ══ */}
-        <div className="dpc-body-grid" style={{ display: "grid", gridTemplateColumns: "1fr 235px", gap: 24, padding: "22px 20px 28px" }}>
+        <div className="dpc-body-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: 24, padding: "22px 20px 28px" }}>
 
           {/* Main content */}
           <div style={{ minWidth: 0 }}>{renderTab()}</div>
@@ -420,20 +475,7 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
           {/* Sidebar */}
           <div className="dpc-sidebar" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
 
-            {/* Contact */}
-            <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
-              <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Contact</div>
-              {[
-                { icon: <Mail size={20} className="text-gray-600"/>, text: p.email },
-                { icon: <PhoneCall size={20} className="text-gray-600"/>, text: p.phone },
-                {icon:<User2 size={20} className="text-gray-600"/>,text:p?.role?.roleName?.slice(0,1)?.toLocaleUpperCase()+p?.role?.roleName.slice(1)}
-              ].filter(Boolean).map(({ icon, text }, i) => (
-                <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
-                  {icon}
-                  <span style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
-                </div>
-              ))}
-            </div>
+            
 
             {/* Stats */}
             {/* <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
@@ -471,7 +513,7 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
             )}
 
             {/* Languages */}
-            {p.languages?.length > 0 && (
+            {/* {p.languages?.length > 0 && (
               <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
                 <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Languages</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -480,7 +522,7 @@ export default function DoctorProfileCard({ profileData,className ,fromShareView
                   ))}
                 </div>
               </div>
-            )}
+            )} */}
           </div>
         </div>
 
