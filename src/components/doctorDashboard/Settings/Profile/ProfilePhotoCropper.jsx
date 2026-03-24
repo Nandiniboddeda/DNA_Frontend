@@ -348,7 +348,7 @@ export default function ProfilePhotoCropper({ onCropComplete }) {
                 crop={crop}
                 onChange={(_, percentCrop) => setCrop(percentCrop)}
                 onComplete={(c) => setCompletedCrop(c)}
-                aspect={1}
+                aspect={9/16}
                 keepSelection
               >
                 <img
