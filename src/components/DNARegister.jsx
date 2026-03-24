@@ -126,7 +126,7 @@ export default function DNARegister({ onClose }) {
             <div className="dna-fields dna-fields--register">
               <div className="dna-grid-2">
                 <InputField
-                  label="Full Name"    icon={User}        placeholder="Full Name"  note="Dont include Dr in name"
+                  label="Full Name"    icon={User}        placeholder="Full Name"
                   name="fullName"      value={regData.fullName}     onChange={handleRegChange} error={regErrors.fullName}
                 />
                 <InputField

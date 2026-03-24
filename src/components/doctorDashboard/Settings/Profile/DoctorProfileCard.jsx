@@ -1,5 +1,6 @@
-import { Mail, PhoneCall, User2 } from "lucide-react";
-import { useState } from "react";
+import { Mail, PhoneCall, Speaker, User2, Verified, Volume1, Volume1Icon, Volume2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import DNALogo from "../../Common/DNALogo";
 
 /* ─────────────────────────────────────────────
    DEFAULT DATA  (mirrors your profileData shape)
@@ -58,12 +59,16 @@ const DEFAULT = {
 /* ─────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────── */
-export default function DoctorProfileCard({ profileData, className }) {
+export default function DoctorProfileCard({ profileData, className ,fromShareView=false,bottomSections}) {
   const p = { ...DEFAULT, ...(profileData || {}) };
   const [activeTab, setActiveTab] = useState("Overview");
   const [playIntro, setPlayIntro] = useState(true);
   const [playingVideo, setPlayingVideo] = useState(null);
 
+  const sectionRef=useRef(null)
+
+
+  
   // Helper functions for video URLs
   const getYouTubeId = (url) => {
     if (!url) return null;
@@ -79,8 +84,9 @@ export default function DoctorProfileCard({ profileData, className }) {
 
   const isYouTube = p.introVideo?.includes("youtube.com") || p.introVideo?.includes("youtu.be");
   const isDrive = p.introVideo?.includes("drive.google.com");
-  const vid = getYouTubeId(p.introVideo);
   const driveId = getDriveId(p.introVideo);
+  
+  const vid = getYouTubeId(p.introVideo);
   const videoCount = p.videos?.length ?? 0;
   const photoCount = p.gallery?.length ?? 0;
 
@@ -102,7 +108,7 @@ export default function DoctorProfileCard({ profileData, className }) {
       </div>
       <div style={{ paddingBottom: last ? 0 : 4 }}>
         <div style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{top}</div>
-        <div style={{ color: "#6ba3d6", fontSize: 13, marginTop: 2 }}>{sub}</div>
+        <div style={{ color: "crimson", fontSize: 13, marginTop: 2 }}>{sub}</div>
         <div style={{ color: "#888", fontSize: 12, marginTop: 2 }}>{meta}</div>
       </div>
     </div>
@@ -135,7 +141,7 @@ export default function DoctorProfileCard({ profileData, className }) {
         );
       case "Videos":
         return (
-          <div>
+          <div id="Videos">
             {p.videos?.length > 0 ? (
               <>
                 <SHead>Videos ({p.videos.length})</SHead>
@@ -170,9 +176,9 @@ export default function DoctorProfileCard({ profileData, className }) {
             ) : <p style={{ color: "#666", fontSize: 13 }}>No Videos Added.Please Add Videos to Your Profile.</p>}
           </div>
         );
-      case "Photos":
-        return (
-          <div>
+        case "Photos":
+          return(
+            <div id="Photos">
             {p.gallery?.length > 0 ? (
               <>
                 <SHead>Photos ({p.gallery.length})</SHead>
@@ -207,7 +213,7 @@ export default function DoctorProfileCard({ profileData, className }) {
         return (
           <div>
             <SHead>Biography</SHead>
-            <p style={{ color: "#bbb", fontSize: 17, lineHeight: 1.85, margin: "0 0 24px" }}>{p.bio}</p>
+            <p className="text-white! font-light text-justify" style={{ color: "#bbb", fontSize: 17, lineHeight: 1.85, margin: "0 0 24px" }}>{p.bio}</p>
             {p.achievements?.length > 0 && (
               <>
                 <SHead>Awards & Achievements</SHead>
@@ -247,6 +253,14 @@ export default function DoctorProfileCard({ profileData, className }) {
     }
   };
 
+
+
+  useEffect(() => {
+    if (activeTab!=="Overview" && sectionRef.current) {
+      sectionRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [activeTab]);
+
   return (
     <>
       <style>{`
@@ -270,20 +284,14 @@ export default function DoctorProfileCard({ profileData, className }) {
         }
       `}</style>
 
-      <div className={`dpc ${className}`} style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%", overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
-
+      <div className={`relative dpc ${className} ${fromShareView&& "pt-[86px]!"}`} style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%", overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
+        {fromShareView&&<div className="md:absolute top-0 w-screen border-gray-200! md:-ml-[8%]! flex h-[100px] justify-center items-center z-50">
+            <div className="bg-gradient-to-r from-[#1a1a1a] via-white via-50% to-[#1a1a1a] [background:linear-gradient(to_right,#1a1a1a_0%,white_40%,white_60%,#1a1a1a_100%)] pt-1.5! flex items-center justify-center w-[60%]!">
+                <DNALogo  size={100} className=" w-[30%]!"/>
+            </div>
+        </div>}
         {/* ══ TOP SECTION ══ */}
         <div style={{ background: "#1a1a1a", padding: "20px 20px 0" }}>
-
-          {/* Name row */}
-          <div style={{ marginBottom: 14 }}>
-            <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
-              {p.fullName}
-            </h1>
-            <div style={{ fontSize: 13, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
-              {p.designation}
-            </div>
-          </div>
 
           {/* ── 3-col: photo | video | right panels ── */}
           <div className="dpc-top" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
@@ -294,11 +302,11 @@ export default function DoctorProfileCard({ profileData, className }) {
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
-              style={{ width: "22%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block", borderRadius: "10px" }}
+              style={{ width: "22%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", flexShrink: 0, display: "block", borderRadius: "10px" }}
             />
 
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div className="w-full!" style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", width: "60%", cursor: "pointer" }}
+            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative", width: "60%", cursor: "pointer" }}
               onClick={() => !playIntro && setPlayIntro(true)}>
               {playIntro && (vid || driveId)
                 ? isYouTube 
@@ -355,7 +363,12 @@ export default function DoctorProfileCard({ profileData, className }) {
             {/* RIGHT PANELS: Videos + Photos stacked vertically */}
             <div className="dpc-rp-wrap" style={{ display: "flex", flexDirection: "column", gap: 8, width: "20%", flexShrink: 0 }}>
               {/* Videos */}
-              <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
+              <div 
+                className="dpc-rpanel dpc-rp" 
+                onClick={() => {
+                    setActiveTab("Videos")
+                }
+              }
                 style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130 }}>
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
@@ -364,7 +377,12 @@ export default function DoctorProfileCard({ profileData, className }) {
               </div>
 
               {/* Photos */}
-              <div className="dpc-rpanel dpc-rp" onClick={() => setActiveTab("Media")}
+              <div 
+                className="dpc-rpanel dpc-rp"
+                onClick={() => {
+                  setActiveTab("Photos")
+                  }
+                }
                 style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130, overflow: "hidden", position: "relative" }}>
                 {p.gallery?.[0]
                   ? <>
@@ -387,6 +405,38 @@ export default function DoctorProfileCard({ profileData, className }) {
             </div>
           </div>
 
+          {/* Name row */}
+          <div className="flex justify-between" style={{ marginBottom: 14 }}>
+            <div className="max-w-[60%]">
+                <div className="flex items-center">
+              <h1 className="dpc-name" style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.85rem", fontWeight: 400, color: "#fff", letterSpacing: 1.5, lineHeight: 1.05, margin: 0 }}>
+                {p.fullName} 
+              </h1>
+              <button className="bg-transparent! border-none! cursor-pointer! ">
+                <Verified className="text-white" size={30}/>
+              </button>
+            </div>
+            
+            <div className="-mt-2! w-[90%]!" style={{ fontSize: 14, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
+              {p.designation}
+            </div>
+            </div>
+            
+            {/* Contact */}
+            <div className="flex gap-4 items-center">
+              {[
+                { icon: <Mail size={20} className="text-white" />, text: p.email },
+                { icon: <PhoneCall size={20} className="text-white" />, text: p.phone },
+                { icon: <User2 size={20} className="text-white" />, text: p?.role?.roleName?.slice(0,1)?.toLocaleUpperCase()+p?.role?.roleName.slice(1) }
+              ].filter(Boolean).map(({ icon, text }, i) => (
+                <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
+                  {icon}
+                  <span className="text-[1rem] text-white font-bold" style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* ── "Known for" row — exact IMDb style ── */}
           {/* <div className="dpc-known" style={{ marginTop: 12, paddingBottom: 10, paddingTop: 4, display: "flex", alignItems: "center", gap: 5, borderBottom: "1px solid #2a2a2a", flexWrap: "wrap", fontSize: 13.5, lineHeight: 1.6 }}>
             <span style={{ color: "#e5e5e5" }}>{p.fullName}</span>
@@ -403,18 +453,21 @@ export default function DoctorProfileCard({ profileData, className }) {
           </div> */}
 
           {/* ── Tab navigation ── */}
-          <div className="dpc-scroll" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a", marginTop: 20 }}>
-            {TABS.map((t) => (
+          <div ref={sectionRef} className="dpc-scroll gap-1 overflow-scroll!" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a", marginTop: 20 }}>
+            <div className="flex">
+              {TABS.map((t) => (
               <button key={t} className="dpc-tab" onClick={() => setActiveTab(t)}
                 style={{ padding: "11px 16px", fontSize: 16, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s" }}>
                 {t}
               </button>
             ))}
+            </div>
+            
           </div>
         </div>
 
         {/* ══ BODY ══ */}
-        <div className="dpc-body-grid" style={{ display: "grid", gridTemplateColumns: "1fr 235px", gap: 24, padding: "22px 20px 28px" }}>
+        <div className="dpc-body-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: 24, padding: "22px 20px 28px" }}>
 
           {/* Main content */}
           <div style={{ minWidth: 0 }}>{renderTab()}</div>
@@ -422,20 +475,7 @@ export default function DoctorProfileCard({ profileData, className }) {
           {/* Sidebar */}
           <div className="dpc-sidebar" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
 
-            {/* Contact */}
-            <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
-              <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Contact</div>
-              {[
-                { icon: <Mail size={20} className="text-gray-600" />, text: p.email },
-                { icon: <PhoneCall size={20} className="text-gray-600" />, text: p.phone },
-                { icon: <User2 size={20} className="text-gray-600" />, text: p.role.roleName }
-              ].filter(Boolean).map(({ icon, text }, i) => (
-                <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
-                  {icon}
-                  <span style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
-                </div>
-              ))}
-            </div>
+            
 
             {/* Stats */}
             {/* <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
@@ -473,7 +513,7 @@ export default function DoctorProfileCard({ profileData, className }) {
             )}
 
             {/* Languages */}
-            {p.languages?.length > 0 && (
+            {/* {p.languages?.length > 0 && (
               <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
                 <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Languages</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -482,13 +522,29 @@ export default function DoctorProfileCard({ profileData, className }) {
                   ))}
                 </div>
               </div>
-            )}
+            )} */}
           </div>
         </div>
 
         {/* Footer */}
         <div style={{ background: "#111", borderTop: "1px solid #242424", padding: "9px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontSize: 10, color: "#555", letterSpacing: 1.5, textTransform: "uppercase" }}>Doctor Profile</span>
+          <div className="flex gap-2">
+            {
+              bottomSections?.map(sec=>{
+                const Icon=sec.icon
+                return(
+                <div 
+                key={sec?.id}
+                onClick={()=>sec.onClick()}
+                className="flex items-center gap-2 text-[#555] text-sm cursor-pointer"
+                >
+                  <Icon size={13}/>
+                  <p>{sec?.label}</p>
+                </div>
+              )})
+            }
+          </div>
         </div>
       </div>
     </>
