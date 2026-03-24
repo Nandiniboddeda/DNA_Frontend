@@ -28,11 +28,12 @@ import ProfilePhotoCropper from './ProfilePhotoCropper'; import { AchievementTim
 import { useAppNavigate } from "../../../../helpers/navigateHelper";
 import { LuAward, LuBriefcase, LuGraduationCap, LuImage, LuVideo } from "react-icons/lu";
 import DoctorProfileCard from "./DoctorProfileCard";
+import DNALogo from "../../Common/DNALogo";
 
 
 
 
-function ProfileView({ className = "", bottomSections }) {
+function ProfileView({ className = "", bottomSections,fromShareView=false }) {
 
   const [isYoutubeLoading, setIsYoutubeLoading] = useState(true)
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
@@ -398,7 +399,10 @@ function ProfileView({ className = "", bottomSections }) {
 
 
   return(
-    <DoctorProfileCard profileData={profileData} className={className}/>
+    <>
+     
+    <DoctorProfileCard profileData={profileData} className={className} fromShareView={fromShareView} bottomSections={Array.isArray(bottomSections) ? bottomSections : fromNetwork ? bottomSectionForOthers : bottomSectionForSelf}/>
+     </>
   )
   
 
