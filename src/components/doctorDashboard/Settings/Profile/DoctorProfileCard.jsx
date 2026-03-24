@@ -110,9 +110,9 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
         {!last && <div style={{ flex: 1, width: 1, background: "#333", marginTop: 4 }} />}
       </div>
       <div style={{ paddingBottom: last ? 0 : 4 }}>
-        <div style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{top}</div>
-        <div style={{ color: "gray", fontSize: 13, marginTop: 2 }}>{sub}</div>
-        <div style={{ color: "#888", fontSize: 12, marginTop: 2 }}>{meta}</div>
+        <div style={{ color: "#fff", fontWeight: 700, fontSize: 18 }}>{top}</div>
+        <div style={{ color: "gray", fontSize: 15, marginTop: 2 }}>{sub}</div>
+        <div style={{ color: "#888", fontSize: 15, marginTop: 2 }}>{meta}</div>
       </div>
     </div>
   );
@@ -123,7 +123,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
       case "Experience":
         return (
           <div>
-            <SHead>Work Experience</SHead>
+            {/* <SHead>Work Experience</SHead> */}
             {p.workExperience?.length
               ? p.workExperience.map((e, i) => (
                 <TimelineItem key={e.id} top={e.role} sub={e.hospital} meta={`${e.duration?.from} — ${e.duration?.to}`} last={i === p.workExperience.length - 1} />
@@ -134,7 +134,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
       case "Education":
         return (
           <div>
-            <SHead>Education</SHead>
+            {/* <SHead>Education</SHead> */}
             {p.education?.length
               ? p.education.map((e, i) => (
                 <TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />
@@ -147,7 +147,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
           <div id="Videos">
             {p.videos?.length > 0 ? (
               <>
-                <SHead>Videos ({p.videos.length})</SHead>
+                {/* <SHead>Videos ({p.videos.length})</SHead> */}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 10, marginBottom: 24 }}>
                   {p.videos.map((v) => {
                     const isYouTubeVideo = v.url?.includes("youtube.com") || v.url?.includes("youtu.be");
@@ -184,7 +184,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
             <div id="Photos">
             {p.gallery?.length > 0 ? (
               <>
-                <SHead>Photos ({p.gallery.length})</SHead>
+                {/* <SHead>Photos ({p.gallery.length})</SHead> */}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(120px,1fr))", gap: 6 }}>
                   {p.gallery.map((g) => (
                     <div key={g.id} style={{ borderRadius: 3, overflow: "hidden", border: "1px solid #2c2c2c" }}>
