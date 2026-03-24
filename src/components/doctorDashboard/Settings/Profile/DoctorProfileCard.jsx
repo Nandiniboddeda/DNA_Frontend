@@ -1,3 +1,4 @@
+import { Mail, PhoneCall, User2 } from "lucide-react";
 import { useState } from "react";
 
 /* ─────────────────────────────────────────────
@@ -63,7 +64,7 @@ const ytId = (url) => {
 /* ─────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────── */
-export default function DoctorProfileCard({ profileData }) {
+export default function DoctorProfileCard({ profileData,className }) {
   const p = { ...DEFAULT, ...(profileData || {}) };
   const [activeTab, setActiveTab] = useState("Overview");
   const [playIntro, setPlayIntro] = useState(true);
@@ -73,11 +74,11 @@ export default function DoctorProfileCard({ profileData }) {
   const videoCount = p.videos?.length ?? 0;
   const photoCount = p.gallery?.length ?? 0;
 
-  const TABS = ["Overview", "Experience", "Education", "Media", "Availability"];
+  const TABS = ["Overview", "Experience", "Education", "Videos","Photos"];
 
   /* ── section heading ── */
   const SHead = ({ children }) => (
-    <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 14, paddingBottom: 6, borderBottom: "1px solid #2c2c2c" }}>
+    <div style={{ fontSize: 14, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 14, paddingBottom: 6, borderBottom: "1px solid #2c2c2c" }}>
       {children}
     </div>
   );
@@ -122,10 +123,10 @@ export default function DoctorProfileCard({ profileData }) {
               : <p style={{ color: "#666", fontSize: 13 }}>No education listed.</p>}
           </div>
         );
-      case "Media":
+      case "Videos":
         return (
           <div>
-            {p.videos?.length > 0 && (
+            {p.videos?.length > 0 ? (
               <>
                 <SHead>Videos ({p.videos.length})</SHead>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 10, marginBottom: 24 }}>
@@ -149,8 +150,13 @@ export default function DoctorProfileCard({ profileData }) {
                   })}
                 </div>
               </>
-            )}
-            {p.gallery?.length > 0 && (
+            ): <p style={{ color: "#666", fontSize: 13 }}>No Videos Added.Please Add Videos to Your Profile.</p>}
+          </div>
+        );
+        case "Photos":
+          return(
+            <div>
+            {p.gallery?.length > 0 ? (
               <>
                 <SHead>Photos ({p.gallery.length})</SHead>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(120px,1fr))", gap: 6 }}>
@@ -162,28 +168,29 @@ export default function DoctorProfileCard({ profileData }) {
                   ))}
                 </div>
               </>
-            )}
-          </div>
-        );
-      case "Availability":
-        return (
-          <div>
-            <SHead>Weekly Schedule</SHead>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(170px,1fr))", gap: 8 }}>
-              {Object.entries(p.availability).map(([day, time]) => (
-                <div key={day} style={{ background: "#1c1c1c", borderRadius: 4, padding: "10px 14px", border: `1px solid ${time === "Closed" ? "#222" : "rgba(245,197,24,0.22)"}` }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: "capitalize", color: time === "Closed" ? "#444" : "#f5c518", letterSpacing: 0.5 }}>{day}</div>
-                  <div style={{ fontSize: 12, color: time === "Closed" ? "#444" : "#ccc", marginTop: 3 }}>{time}</div>
-                </div>
-              ))}
+            ): <p style={{ color: "#666", fontSize: 13 }}>No Images Added.Please Add Images to Your Profile.</p>}
             </div>
-          </div>
-        );
+          )
+
+      // case "Availability":
+      //   return (
+      //     <div>
+      //       <SHead>Weekly Schedule</SHead>
+      //       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(170px,1fr))", gap: 8 }}>
+      //         {Object.entries(p.availability).map(([day, time]) => (
+      //           <div key={day} style={{ background: "#1c1c1c", borderRadius: 4, padding: "10px 14px", border: `1px solid ${time === "Closed" ? "#222" : "rgba(245,197,24,0.22)"}` }}>
+      //             <div style={{ fontSize: 11, fontWeight: 700, textTransform: "capitalize", color: time === "Closed" ? "#444" : "#f5c518", letterSpacing: 0.5 }}>{day}</div>
+      //             <div style={{ fontSize: 12, color: time === "Closed" ? "#444" : "#ccc", marginTop: 3 }}>{time}</div>
+      //           </div>
+      //         ))}
+      //       </div>
+      //     </div>
+      //   );
       default: // Overview
         return (
           <div>
             <SHead>Biography</SHead>
-            <p style={{ color: "#bbb", fontSize: 14, lineHeight: 1.85, margin: "0 0 24px" }}>{p.bio}</p>
+            <p style={{ color: "#bbb", fontSize: 17, lineHeight: 1.85, margin: "0 0 24px" }}>{p.bio}</p>
             {p.achievements?.length > 0 && (
               <>
                 <SHead>Awards & Achievements</SHead>
@@ -191,8 +198,8 @@ export default function DoctorProfileCard({ profileData }) {
                   {p.achievements.map((a) => (
                     <div key={a.id} style={{ background: "#1c1c1c", borderRadius: 4, padding: "12px 14px", border: "1px solid #2c2c2c" }}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
-                      <div style={{ fontWeight: 700, fontSize: 13, color: "#e5e5e5", marginTop: 6 }}>{a.name}</div>
-                      <div style={{ fontSize: 12, color: "#888", marginTop: 2 }}>{a.organization}</div>
+                      <div style={{ fontWeight: 700, fontSize: 15, color: "#e5e5e5", marginTop: 6 }}>{a.name}</div>
+                      <div style={{ fontSize: 14, color: "#888", marginTop: 2 }}>{a.organization}</div>
                     </div>
                   ))}
                 </div>
@@ -246,7 +253,7 @@ export default function DoctorProfileCard({ profileData }) {
         }
       `}</style>
 
-      <div className="dpc" style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",paddingLeft:"5%",paddingRight:"5%", borderRadius: 6, overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
+      <div className={`dpc ${className}`}  style={{ background: "#1a1a1a", color: "#e5e5e5", fontFamily: "'Source Serif 4', Georgia, serif", width: "100%",overflow: "scroll", boxShadow: "0 16px 56px rgba(0,0,0,0.85)" }}>
 
         {/* ══ TOP SECTION ══ */}
         <div style={{ background: "#1a1a1a", padding: "20px 20px 0"  }}>
@@ -257,7 +264,7 @@ export default function DoctorProfileCard({ profileData }) {
               {p.fullName}
             </h1>
             <div style={{ fontSize: 13, color: "#aaa", marginTop: 6, letterSpacing: 0.4 }}>
-              {[p.designation, p.hospitalName].filter(Boolean).join("  ·  ")}
+              {p.designation}
             </div>
           </div>
 
@@ -270,11 +277,11 @@ export default function DoctorProfileCard({ profileData }) {
               src={p.profileImage}
               alt={p.fullName}
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
-              style={{ width: "25%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block",borderRadius:"10px" }}
+              style={{ width: "22%", minWidth: 130, height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: 3, flexShrink: 0, display: "block",borderRadius:"10px" }}
             />
 
             {/* VIDEO — dominant center, exactly like IMDb */}
-            <div style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative",width:"60%", cursor: "pointer" }}
+            <div className="w-full!" style={{ flex: 1, background: "#000", borderRadius: 10, overflow: "hidden", position: "relative",width:"60%", cursor: "pointer" }}
               onClick={() => !playIntro && setPlayIntro(true)}>
               {playIntro && vid
                 ? <iframe width="100%" height="100%" style={{ border: "none", display: "block", position: "absolute", inset: 0 }}
@@ -363,7 +370,7 @@ export default function DoctorProfileCard({ profileData }) {
           <div className="dpc-scroll" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a",marginTop:20 }}>
             {TABS.map((t) => (
               <button key={t} className="dpc-tab" onClick={() => setActiveTab(t)}
-                style={{ padding: "11px 16px", fontSize: 13, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s" }}>
+                style={{ padding: "11px 16px", fontSize: 16, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s" }}>
                 {t}
               </button>
             ))}
@@ -381,14 +388,14 @@ export default function DoctorProfileCard({ profileData }) {
 
             {/* Contact */}
             <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
-              <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Contact</div>
+              <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 12 }}>Contact</div>
               {[
-                { icon: "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z", text: p.email },
-                { icon: "M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z", text: p.phone },
-                p.hospitalName ? { icon: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H8v-4h4v4zm4-4h-2v-2h-2v2H8V9h8v4z", text: p.hospitalName } : null,
+                { icon: <Mail size={20} className="text-gray-600"/>, text: p.email },
+                { icon: <PhoneCall size={20} className="text-gray-600"/>, text: p.phone },
+                {icon:<User2 size={20} className="text-gray-600"/>,text:p.role.roleName}
               ].filter(Boolean).map(({ icon, text }, i) => (
                 <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 9, fontSize: 12.5, color: "#ccc" }}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#777" style={{ flexShrink: 0, marginTop: 1 }}><path d={icon} /></svg>
+                  {icon}
                   <span style={{ wordBreak: "break-all", lineHeight: 1.4 }}>{text}</span>
                 </div>
               ))}
@@ -415,7 +422,7 @@ export default function DoctorProfileCard({ profileData }) {
             {/* Quick gallery */}
             {p.gallery?.length > 0 && (
               <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Photos</div>
+                <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Photos</div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 3 }}>
                   {p.gallery.slice(0, 6).map((g) => (
                     <img key={g.id} src={g.url} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 2, display: "block" }} />
@@ -432,7 +439,7 @@ export default function DoctorProfileCard({ profileData }) {
             {/* Languages */}
             {p.languages?.length > 0 && (
               <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Languages</div>
+                <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Languages</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                   {p.languages.map((l, i) => (
                     <span key={i} style={{ padding: "3px 10px", borderRadius: 3, background: "#1c1c1c", border: "1px solid #333", color: "#ccc", fontSize: 12 }}>{l}</span>
@@ -446,7 +453,6 @@ export default function DoctorProfileCard({ profileData }) {
         {/* Footer */}
         <div style={{ background: "#111", borderTop: "1px solid #242424", padding: "9px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontSize: 10, color: "#555", letterSpacing: 1.5, textTransform: "uppercase" }}>Doctor Profile</span>
-          {p.role && <span style={{ fontSize: 10, color: "#555", textTransform: "uppercase", letterSpacing: 1.5 }}>Role: {p.role.roleName}</span>}
         </div>
       </div>
     </>

@@ -398,7 +398,7 @@ function ProfileView({ className = "", bottomSections }) {
 
 
   return(
-    <DoctorProfileCard profileData={profileData}/>
+    <DoctorProfileCard profileData={profileData} className={className}/>
   )
   
 
