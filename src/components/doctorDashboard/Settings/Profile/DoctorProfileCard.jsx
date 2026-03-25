@@ -71,7 +71,11 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
   const sectionRef=useRef(null)
 
 
-  
+    const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+  const [isPhotoHovered, setIsPhotoHovered] = useState(false);
+  const [isVideoHovered, setIsVideoHovered] = useState(false);
+  const photoIntervalRef = useRef(null);
+
   // Helper functions for video URLs
   const getYouTubeId = (url) => {
     if (!url) return null;
@@ -93,6 +97,21 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
   const videoCount = p.videos?.length ?? 0;
   const photoCount = p.gallery?.length ?? 0;
 
+  // Photo slideshow effect
+  useEffect(() => {
+    if (p.gallery?.length > 1) {
+      photoIntervalRef.current = setInterval(() => {
+        setCurrentPhotoIndex((prevIndex) => (prevIndex + 1) % p.gallery.length);
+      }, 2000);
+
+      return () => {
+        if (photoIntervalRef.current) {
+          clearInterval(photoIntervalRef.current);
+        }
+      };
+    }
+  }, [p.gallery?.length]);
+
   const TABS = ["Overview", "Experience", "Education", "Videos", "Photos"];
 
   /* ── section heading ── */
@@ -101,6 +120,14 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
       {children}
     </div>
   );
+
+  const iframeRef = useRef(null);
+
+useEffect(() => {
+  if (iframeRef.current) {
+    iframeRef.current.src += "&autoplay=1&mute=1";
+  }
+}, []);
 
   /* ── timeline ── */
   const TimelineItem = ({ top, sub, meta, last }) => (
@@ -352,23 +379,27 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
             onClick={() => !playIntro && setPlayIntro(true)}>
 
               {playIntro && (vid || driveId)
-                ? isYouTube 
-                  ? <iframe
-                      width="100%"
-                      // height="100%"
-                      src={`https://www.youtube.com/embed/${vid}?autoplay=1&controls=1&modestbranding=1&rel=0&showinfo=0&showsearch=0`}
-                      allowFullScreen
-                      title="Intro"
-                      className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]! "
-                    />
-                  : <iframe
-                      width="100%"
-                      // height="100%"
-                      src={`https://drive.google.com/file/d/${driveId}/preview`}
-                      allowFullScreen
-                      title="Intro"
-                      className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]!"
-                    />
+              ? isYouTube 
+                ? <iframe
+                  ref={iframeRef}
+                  width="100%"
+                  // height="100%"
+                  src={`https://www.youtube.com/embed/${vid}?mute=1`}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                                        className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]! "
+
+/>
+                : <iframe
+                    width="100%"
+                    // height="100%"
+                    src={`https://drive.google.com/file/d/${driveId}/preview?autoplay=1`}
+                    allow="autoplay"
+                    allowFullScreen
+                    title="Intro"
+                                          className="aspect-video! h-auto! md:aspect-auto! md:h-[100%]! "
+
+                  />
                 : <>
                     {(vid || driveId) && (
                       <img 
@@ -406,47 +437,66 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
             </div>
 
             {/* RIGHT PANELS: Videos + Photos stacked vertically */}
-            <div className="dpc-rp-wrap hidden! md:block! h-full!" style={{ display: "flex", flexDirection: "column", gap: 8, width: "20%", flexShrink: 0 }}>
-              {/* Videos */}
-              <div 
-                className="dpc-rpanel dpc-rp h-[50%]!" 
-                onClick={() => {
-                    setActiveTab("Videos")
-                }
-              }
-                style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130 }}>
-                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                </svg>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{videoCount} VIDEOS</div>
-              </div>
+            <div className="dpc-rp-wrap hidden! md:block! h-full! gap-[2%]!" style={{ display: "flex", flexDirection: "column", gap: "2%", width: "20%", flexShrink: 0 }}>
+             
 
               {/* Photos */}
               <div 
-                className="dpc-rpanel dpc-rp h-[50%]!"
+                className="dpc-rpanel dpc-rp h-[49%]!"
                 onClick={() => {
                   setActiveTab("Photos")
                   }
                 }
-                style={{ flex: 1, background: "#111", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s", minHeight: 130, overflow: "hidden", position: "relative" }}>
-                {p.gallery?.[0]
+                style={{ flex: 1, borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s, background 0.2s", minHeight: 130, overflow: "hidden", position: "relative", background: isPhotoHovered ? "transparent" : "#111" }}
+                onMouseEnter={() => setIsPhotoHovered(true)}
+                onMouseLeave={() => setIsPhotoHovered(false)}>
+                {p.gallery?.[currentPhotoIndex]
                   ? <>
-                    <img src={p.gallery[0].url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
+                    <img src={p.gallery[currentPhotoIndex].url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: isPhotoHovered ? 0.35 : 1 }} />
                     <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: isPhotoHovered ? 1 : 0, transition: "opacity 0.2s" }}>
                         <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
                       </svg>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1, opacity: isPhotoHovered ? 1 : 0, transition: "opacity 0.2s" }}>{photoCount} PHOTOS</div>
                     </div>
                   </>
                   : <>
-                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: isPhotoHovered ? 1 : 0, transition: "opacity 0.2s" }}>
                       <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
                     </svg>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1 }}>{photoCount} PHOTOS</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1, opacity: isPhotoHovered ? 1 : 0, transition: "opacity 0.2s" }}>{photoCount} PHOTOS</div>
                   </>
                 }
               </div>
+              {/* Videos */}
+              <div className="dpc-rpanel dpc-rp h-[49%]" onClick={() => {
+                    setActiveTab("Videos")
+                }}
+                style={{ flex: 1, borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s, background 0.2s", minHeight: 130, overflow: "hidden", position: "relative", background: isPhotoHovered ? "transparent" : "#111" }}
+                onMouseEnter={() => setIsVideoHovered(true)}
+                onMouseLeave={() => setIsVideoHovered(false)}>
+                {p.videos?.length > 0 && (
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none", borderRadius: 6 }}
+                    src={p.videos[0]?.url?.includes("youtube.com") || p.videos[0]?.url?.includes("youtu.be") 
+                      ? `https://www.youtube.com/embed/${getYouTubeId(p.videos[0].url)}?autoplay=1&mute=1`
+                      : p.videos[0]?.url?.includes("drive.google.com")
+                      ? `https://drive.google.com/file/d/${getDriveId(p.videos[0].url)}/preview`
+                      : ""}
+                    allow="autoplay; encrypted-media; fullscreen"
+                    allowFullScreen
+                    title={p.videos[0]?.title}
+                  />
+                )}
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ position: "relative", zIndex: 2, opacity: isVideoHovered ? 1 : 0, transition: "opacity 0.2s" }}>
+                  <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#e5e5e5", letterSpacing: 1, position: "relative", zIndex: 2, opacity: isVideoHovered ? 1 : 0, transition: "opacity 0.2s" }}>{videoCount} VIDEOS</div>
+              </div>
+
+              
             </div>
           </div>
 
@@ -471,8 +521,8 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
           <div ref={sectionRef} className="dpc-scroll gap-1 overflow-scroll!" style={{ display: "flex", overflowX: "auto", borderBottom: "1px solid #2a2a2a", marginTop: 20 }}>
             <div className="flex">
               {TABS.map((t) => (
-              <button key={t} className="dpc-tab" onClick={() => setActiveTab(t)}
-                style={{ padding: "11px 16px", fontSize: 16, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s" }}>
+              <button key={t} className="dpc-tab" onMouseEnter={() => setActiveTab(t)}
+                style={{ padding: "11px 16px", fontSize: 16, fontWeight: activeTab === t ? 700 : 400, color: activeTab === t ? "#fff" : "#999", background: "none", border: "none", borderBottom: activeTab === t ? "3px solid #f5c518" : "3px solid transparent", cursor: "pointer", letterSpacing: 0.3, whiteSpace: "nowrap", transition: "color 0.15s", outline: "none", }}>
                 {t}
               </button>
             ))}
@@ -510,7 +560,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
               ))}
             </div> */}
 
-            {/* Quick gallery */}
+            {/* Quick gallery
             {p.gallery?.length > 0 && (
               <div style={{ background: "#111", borderRadius: 4, padding: 15, border: "1px solid #242424" }}>
                 <div style={{ fontSize: 15, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "#777", marginBottom: 10 }}>Photos</div>
@@ -525,7 +575,7 @@ export default function DoctorProfileCard({ profileData, className ,fromShareVie
                   </div>
                 )}
               </div>
-            )}
+            )} */}
 
             {/* Languages */}
             {/* {p.languages?.length > 0 && (
