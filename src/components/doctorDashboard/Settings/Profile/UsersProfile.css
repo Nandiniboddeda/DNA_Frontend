@@ -8,11 +8,12 @@
 .usersprofile-nav-container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     height: 56px;
     padding: 0 16px;
     gap: 16px;
     margin: 0 auto;
+    position: relative;
 }
 
 /* Logo Styles */
@@ -21,6 +22,10 @@
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 .usersprofile-logo-placeholder {
@@ -36,9 +41,11 @@
 /* Search Styles */
 .usersprofile-search-wrapper {
     flex: 1;
-    max-width: 300px;
+    max-width: 400px;
     margin: 0 auto;
     position: relative;
+    display: flex;
+    justify-content: center;
 }
 
 .usersprofile-search-icon {
@@ -83,8 +90,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-left: auto;
     flex-shrink: 0;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 /* Bell Styles */
@@ -378,7 +388,8 @@ body, html {
     }
     
     .usersprofile-search-wrapper {
-        max-width: 448px;
+        max-width: 500px;
+        justify-content: center;
     }
     
     .usersprofile-nav-right {
@@ -406,6 +417,13 @@ body, html {
 }
 
 @media (max-width: 767px) {
+    .usersprofile-logo {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
     .usersprofile-nav-container {
         height: 48px;
         padding: 0 12px;
@@ -413,7 +431,8 @@ body, html {
     }
     
     .usersprofile-search-wrapper {
-        max-width: 200px;
+        max-width: 280px;
+        justify-content: center;
     }
     
     .usersprofile-search-input {
@@ -536,12 +555,27 @@ body, html {
 }
 
 @media (max-width: 480px) {
+    .usersprofile-logo {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
+    .usersprofile-nav-right {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
     .usersprofile-nav-container {
         gap: 8px;
     }
     
     .usersprofile-search-wrapper {
-        max-width: 150px;
+        max-width: 220px;
+        justify-content: center;
     }
     
     .usersprofile-search-input::placeholder {
