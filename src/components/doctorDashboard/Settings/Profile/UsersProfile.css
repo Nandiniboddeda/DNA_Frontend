@@ -211,7 +211,7 @@ body, html {
 }
 
 .usersprofile-hero-container {
-    max-width: 1280px;
+    max-width: 80%;
     margin: 0 auto;
     padding: 20px 24px 0 12px;
 }
@@ -221,13 +221,13 @@ body, html {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: -30px;
 }
 
 .usersprofile-doctor-name {
     color: #ffffff !important;
-    font-size: 48px;
-    font-weight: 800;
+    font-size: 40px;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;
     margin: 0;
@@ -276,6 +276,7 @@ body, html {
     gap: 8px;
     color: #d1d5db;
     font-size: 14px;
+    margin-bottom: 13px;
 }
 
 .usersprofile-location-icon {
@@ -290,7 +291,7 @@ body, html {
     display: flex;
     align-items: flex-end;
     gap: 24px;
-    margin-left: 8px;
+    margin-right: 24px;
     padding-bottom: 12px;
 }
 
@@ -308,6 +309,10 @@ body, html {
 
 .usersprofile-nav-link:hover {
     color: #ffffff;
+    border-bottom: 1px solid #ffffff;
+    border-radius: 4px;
+    background: none;
+    /* padding:8px; */
 }
 
 .usersprofile-nav-link.active {
@@ -325,9 +330,18 @@ body, html {
     background-color: #dc2626;
 }
 
+/* Right Content Wrapper */
+.usersprofile-right-content {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    padding-bottom: 12px;
+    gap: 24px;
+}
+
 /* Share Section */
 .usersprofile-share-section {
-    margin-left: auto;
+    margin-left: 0;
     padding-bottom: 12px;
 }
 
@@ -544,6 +558,7 @@ body, html {
     
     .usersprofile-hero-container {
         padding: 12px 12px 0 6px;
+        max-width: 95%;
     }
     
     .usersprofile-doctor-name {
@@ -611,7 +626,7 @@ body, html {
 
 /* DPC Top Section Styles */
 .dpc-top-section {
-    margin-top: 20px;
+    margin-top: 0px;
     background: inherit;
 }
 
@@ -1124,7 +1139,7 @@ body, html {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width:750px;
+    max-width:750px;
 }
 
 /* Activity Card */
@@ -1982,5 +1997,433 @@ body, html {
         right: 10px;
         width: 32px;
         height: 32px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   Career Achievements Section
+═══════════════════════════════════════ */
+
+.ca-wrapper {
+    padding: 32px 0 40px;
+    margin-top: 8px;
+}
+
+.ca-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 28px 0;
+    letter-spacing: -0.01em;
+}
+
+/* Timeline container */
+.ca-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Each row: spine + card */
+.ca-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* Left spine column */
+.ca-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 18px;
+    padding-top: 22px;
+}
+
+.ca-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid #c0392b;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.ca-line {
+    width: 2px;
+    flex: 1;
+    min-height: 24px;
+    background: #2a2a2a;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+/* Card */
+.ca-card {
+    flex: 1;
+    background-color: #111111;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ca-card:hover {
+    border-color: #2a2a2a;
+    background-color: #141414;
+}
+
+/* Card header row */
+.ca-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.ca-card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ca-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.ca-award-icon {
+    color: #888888;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Year badge */
+.ca-year-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c0392b;
+    background: rgba(192, 57, 43, 0.12);
+    border: 1px solid rgba(192, 57, 43, 0.25);
+    border-radius: 6px;
+    padding: 3px 10px;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+/* Org name */
+.ca-card-org {
+    font-size: 14px;
+    font-weight: 500;
+    color: #888888;
+    margin-bottom: 6px;
+}
+
+/* Description */
+.ca-card-desc {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.55;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .ca-wrapper {
+        padding: 24px 0 32px;
+    }
+
+    .ca-title {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .ca-card {
+        padding: 16px 18px;
+        margin-bottom: 12px;
+    }
+
+    .ca-card-title {
+        font-size: 15px;
+    }
+
+    .ca-spine {
+        padding-top: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ca-wrapper {
+        padding: 20px 0 28px;
+    }
+
+    .ca-title {
+        font-size: 16px;
+        margin-bottom: 16px;
+    }
+
+    .ca-card {
+        padding: 14px 14px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .ca-card-title {
+        font-size: 14px;
+    }
+
+    .ca-card-org {
+        font-size: 13px;
+    }
+
+    .ca-card-desc {
+        font-size: 12px;
+    }
+
+    .ca-year-badge {
+        font-size: 12px;
+        padding: 2px 8px;
+    }
+
+    .ca-dot {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   ADD these rules to the BOTTOM of your UsersProfile.css
+   (or anywhere after the existing .dpc-tab rules)
+════════════════════════════════════════════════════════════ */
+
+/* ── Two-column tab layout ─────────────────────────────── */
+.dpc-two-col-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 0;
+    margin-top: 0;
+}
+
+/* Left column — tab content + download CV */
+.dpc-tab-left {
+    flex: 1;
+    margin-top:20px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Right column — skills panel */
+.dpc-tab-right {
+    width: 320px;
+    flex-shrink: 0;
+    padding-top: 20px;
+}
+
+/* ── About card (Overview tab) ──────────────────────────── */
+.dpc-about-card {
+    background: #111111;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s ease;
+}
+
+.dpc-about-card:hover {
+    border-color: #2a2a2a;
+}
+
+.dpc-about-text {
+    color: #c8c8c8;
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ── Download CV button ─────────────────────────────────── */
+.dpc-download-cv-wrap {
+    padding: 20px 0 8px;
+}
+
+.dpc-download-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e5e5e5;
+    background: #181818;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.dpc-download-cv-btn:hover {
+    background: #222222;
+    border-color: #555555;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.dpc-download-cv-btn:active {
+    transform: translateY(0);
+}
+
+/* ── Expertise & Skills panel ──────────────────────────── */
+.dpc-skills-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dpc-skills-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.dpc-skills-box {
+    background: #111111;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 22px 20px 20px;
+    transition: border-color 0.2s ease;
+}
+
+.dpc-skills-box:hover {
+    border-color: #2a2a2a;
+}
+
+/* Skill tags */
+.dpc-skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.dpc-skill-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #d0d0d0;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    cursor: default;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.dpc-skill-tag:hover {
+    border-color: #444;
+    color: #ffffff;
+}
+
+/* Languages sub-section */
+.dpc-languages-section {
+    border-top: 1px solid #1f1f1f;
+    padding-top: 18px;
+}
+
+.dpc-languages-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.01em;
+}
+
+.dpc-languages-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dpc-lang-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #aaaaaa;
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .dpc-tab-right {
+        width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dpc-two-col-layout {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .dpc-tab-right {
+        width: 100%;
+        padding-top: 0;
+        /* On mobile the skills panel sits below the tab content */
+        order: 2;
+    }
+
+    .dpc-tab-left {
+        order: 1;
+    }
+
+    .dpc-skills-panel {
+        margin-bottom: 20px;
+    }
+
+    .dpc-skills-title {
+        font-size: 18px;
+    }
+
+    .dpc-skill-tag {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dpc-two-col-layout {
+        gap: 0;
+    }
+
+    .dpc-about-card {
+        padding: 16px;
+    }
+
+    .dpc-about-text {
+        font-size: 13px;
+    }
+
+    .dpc-download-cv-btn {
+        font-size: 13px;
+        padding: 10px 18px;
+    }
+
+    .dpc-skills-box {
+        padding: 16px 14px;
     }
 }
