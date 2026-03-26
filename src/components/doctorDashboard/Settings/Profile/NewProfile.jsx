@@ -29,6 +29,7 @@ import { useAppNavigate } from "../../../../helpers/navigateHelper";
 import { LuAward, LuBriefcase, LuGraduationCap, LuImage, LuVideo } from "react-icons/lu";
 import DoctorProfileCard from "./DoctorProfileCard";
 import DNALogo from "../../Common/DNALogo";
+import UsersProfile from "./UsersProfile";
 
 
 
@@ -401,7 +402,7 @@ function ProfileView({ className = "", bottomSections,fromShareView=false }) {
   return(
     <>
      
-    <DoctorProfileCard profileData={profileData} className={className} fromShareView={fromShareView} bottomSections={Array.isArray(bottomSections) ? bottomSections : fromNetwork ? bottomSectionForOthers : bottomSectionForSelf}/>
+    <UsersProfile profileData={profileData} fromShareView={fromShareView}  />
      </>
   )
   
