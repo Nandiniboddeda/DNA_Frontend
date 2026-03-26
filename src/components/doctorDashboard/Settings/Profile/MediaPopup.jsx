@@ -43,7 +43,7 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
     width: "100%",
     height: "100%",
     playerVars: { 
-      autoplay: 0, 
+      autoplay: 1, // Auto-start video for immediate playback
       controls: 1, // Enable controls for play/pause/stop
       rel: 0, 
       modestbranding: 1,
@@ -55,6 +55,10 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
       disablekb: 0, // Enable keyboard controls for better mobile control
       enablejsapi: 1, // Enable JavaScript API for better control
       origin: window.location.origin, // Set origin for security
+      start: 0, // Start from beginning
+      mute: 1, // Start muted for faster autoplay
+      loop: 1, // Loop the video
+      playlist: getYouTubeId(item.url), // Required for looping
     },
   };
 
@@ -99,9 +103,14 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
               <YouTube
                 key={`${current}-${getYouTubeId(item.url)}`}
                 videoId={getYouTubeId(item.url)}
-            opts={{...youtubeOpts,playerVars:{...youtubeOpts.playerVars,playlist:getYouTubeId(item.url),loop:1}}} 
+                opts={youtubeOpts}
                 className="media-popup-youtube"
                 onReady={(event) => {
+                  // Video is ready, ensure fast playback
+                  const player = event.target;
+                  player.setVolume(0); // Keep muted for faster loading
+                  player.playVideo(); // Start playback immediately
+                  
                   const iframe = event.target.getIframe();
                   if (iframe) {
                     // Prevent YouTube from opening external links
