@@ -181,6 +181,42 @@ export default function UsersProfile({ profileData, fromShareView }) {
         },
     ];
 
+    // ── Career Achievements Data ─────────────────────────────────────────────────────
+    const careerAchievements = [
+        {
+            id: 1,
+            title: "National Healthcare Excellence Award",
+            icon: "award",
+            organization: "Indian Medical Association",
+            description: "Recognized for pioneering amputation-free care techniques in South India.",
+            year: "2023",
+        },
+        {
+            id: 2,
+            title: "Chief Medical Officer",
+            icon: null,
+            organization: "AWH Clinics",
+            description: "Appointed as Chairman and leading provider of advanced wound healing solutions.",
+            year: "2021",
+        },
+        {
+            id: 3,
+            title: "International Fellowship",
+            icon: null,
+            organization: "Global Wound Care Society",
+            description: "Completed advanced fellowship in limb salvage procedures.",
+            year: "2018",
+        },
+        {
+            id: 4,
+            title: "MS General Surgery",
+            icon: null,
+            organization: "Osmania Medical College",
+            description: "Graduated with honors, specializing in trauma and emergency surgery.",
+            year: "2010",
+        },
+    ];
+
     const collaborationRequests = [
         {
             id: 1,
@@ -209,6 +245,22 @@ export default function UsersProfile({ profileData, fromShareView }) {
             date: "Oct 18, 2023",
             status: "Pending",
         },
+    ];
+
+    const expertiseSkills = p.skills || [
+        "Advanced Wound Care",
+        "Diabetic Foot Management",
+        "Burns Treatment",
+        "Trauma Surgery",
+        "HBOT Therapy",
+        "Laser Therapy",
+        "Stem Cell Therapy",
+    ];
+
+    const languages = p.languages || [
+        "English (Native)",
+        "Hindi (Fluent)",
+        "Telugu (Native)",
     ];
 
     const activityFeed = [
@@ -491,37 +543,38 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             {p.designation || p.specialties?.join(', ') || 'International Limb Salvage Advanced Wound Surgeon'}
                         </p>
 
-                        <span className="usersprofile-divider">•</span>
-
-                        <div className="usersprofile-location">
-                            <svg className="usersprofile-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <span>{p.location || 'Hyderabad, India'}</span>
-                        </div>
-
-                        {/* Nav */}
-                        <div className="usersprofile-nav-links">
-                            {['Overview', 'Experience', 'Education', 'Video', 'Photo'].map((link) => (
-                                <button
-                                    key={link}
-                                    className="usersprofile-nav-link"
-                                    onClick={() => handleNavClick(link)}
-                                >
-                                    {link}
-                                </button>
-                            ))}
-                        </div>
-
-                        {/* Share */}
-                        <div className="usersprofile-share-section">
-                            <button className="usersprofile-share-btn" onClick={handleShare}>
-                                <svg className="usersprofile-share-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m9.032 4.026a9.001 9.001 0 01-7.432 0m9.032-4.026A9.001 9.001 0 0012 3c-4.474 0-8.268 3.12-9.032 7.326m0 0A9.001 9.001 0 0012 21c4.474 0 8.268-3.12 9.032-7.326" />
+                        {/* Right side content */}
+                        <div className="usersprofile-right-content">
+                            <div className="usersprofile-location">
+                                <svg className="usersprofile-location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
-                                Share
-                            </button>
+                                <span>{p.location || 'Hyderabad, India'}</span>
+                            </div>
+
+                            {/* Nav */}
+                            <div className="usersprofile-nav-links">
+                                {['Overview', 'Experience', 'Education', 'Video', 'Photo'].map((link) => (
+                                    <button
+                                        key={link}
+                                        className="usersprofile-nav-link"
+                                        onClick={() => handleNavClick(link)}
+                                    >
+                                        {link}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {/* Share */}
+                            <div className="usersprofile-share-section">
+                                <button className="usersprofile-share-btn" onClick={handleShare}>
+                                    <svg className="usersprofile-share-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m9.032 4.026a9.001 9.001 0 01-7.432 0m9.032-4.026A9.001 9.001 0 0012 3c-4.474 0-8.268 3.12-9.032 7.326m0 0A9.001 9.001 0 0012 21c4.474 0 8.268-3.12 9.032-7.326" />
+                                    </svg>
+                                    Share
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -695,80 +748,191 @@ export default function UsersProfile({ profileData, fromShareView }) {
 
                         </div>
 
-                      {/* ── Tab Content ── */}
-                      <div className="dpc-tab-content" style={{ padding: "20px 0", minHeight: "300px" }}>
-                        {activeTab === "Overview" && (
-                            <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
-                                <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Overview</h3>
-                                {p?.bio}
-                            </div>
-                        )}
+                      {/* ── Tab Content (two-column layout) ── */}
+                        <div className="dpc-two-col-layout">
 
-                        {activeTab === "Experience" && (
-                            <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
-                                <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Experience</h3>
-                                {p.workExperience?.length
-                                    ? p.workExperience.map((e, i) => (
-                                        <TimelineItem key={e.id} top={e.role} sub={e.hospital} meta={`${e.duration?.from} — ${e.duration?.to}`} last={i === p.workExperience.length - 1} />
-                                    ))
-                                    : <p style={{ color: "#666", fontSize: 13 }}>No experience listed.</p>}
-                            </div>
-                        )}
-
-                        {activeTab === "Education" && (
-                            <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
-                                <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Education</h3>
-                                {p.education?.length
-                                    ? p.education.map((e, i) => (
-                                        <TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />
-                                    ))
-                                    : <p style={{ color: "#666", fontSize: 13 }}>No education listed.</p>}
-                            </div>
-                        )}
-
-                       
-
-                            {activeTab === "Photos" && (
-                                <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
-                                    <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Photo Gallery</h3>
-                                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "16px" }}>
-                                        {p.gallery?.map((photo, index) => (
-                                            <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
-                                                <img
-                                                    src={photo.url}
-                                                    alt={`Gallery photo ${index + 1}`}
-                                                    style={{ width: "100%", height: "200px", objectFit: "cover", display: "block" }}
-                                                />
+                            {/* LEFT: changing tab content + Download CV */}
+                            <div className="dpc-tab-left">
+                                <div className="dpc-tab-content" style={{ padding: "20px", minHeight: "300px", maxHeight: "500px", overflowY: "auto", background: "#111111",borderradius:"12px 0px 0px 0px" ,borderBottom: "1px solid #2a2a2a" }}>
+                                    {activeTab === "Overview" && (
+                                        <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
+                                            <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>About</h3>
+                                            <div className="dpc-about-card">
+                                                <p className="dpc-about-text">
+                                                    {p.bio || `Dr. ${p.fullName} is a visionary in field of advanced wound care, dedicated to pioneering techniques that prevent amputations and restore quality of life for patients with severe traumas and diabetic complications. With a foundation built on rigorous training at Osmania Medical College and international fellowships, he has consistently pushed the boundaries of standard surgical practices.`}
+                                                </p>
+                                                {p.bio2 && (
+                                                    <p className="dpc-about-text" style={{ marginTop: 14 }}>
+                                                        {p.bio2}
+                                                    </p>
+                                                )}
+                                                {!p.bio && (
+                                                    <p className="dpc-about-text" style={{ marginTop: 14 }}>
+                                                        His current focus lies in the application of human mesenchymal stem cells and Hyperbaric Oxygen Therapy (HBOT), leading clinical trials that have shown unprecedented healing rates in chronic ulcers. Beyond the operating room, Dr. Murthy is a passionate educator, regularly speaking at global symposiums and training the next generation of limb salvage specialists through the DNA network.
+                                                    </p>
+                                                )}
                                             </div>
-                                        ))}
+                                        </div>
+                                    )}
+
+                                    {activeTab === "Experience" && (
+                                        <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
+                                            <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Experience</h3>
+                                            {p.workExperience?.length
+                                                ? p.workExperience.map((e, i) => (
+                                                    <TimelineItem key={e.id} top={e.role} sub={e.hospital} meta={`${e.duration?.from} — ${e.duration?.to}`} last={i === p.workExperience.length - 1} />
+                                                ))
+                                                : <p style={{ color: "#666", fontSize: 13 }}>No experience listed.</p>}
+                                        </div>
+                                    )}
+
+                                    {activeTab === "Education" && (
+                                        <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
+                                            <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Education</h3>
+                                            {p.education?.length
+                                                ? p.education.map((e, i) => (
+                                                    <TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />
+                                                ))
+                                                : <p style={{ color: "#666", fontSize: 13 }}>No education listed.</p>}
+                                        </div>
+                                    )}
+
+                                    {activeTab === "Photos" && (
+                                        <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
+                                            <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Photo Gallery</h3>
+                                            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "16px" }}>
+                                                {p.gallery?.map((photo, index) => (
+                                                    <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                                        <img
+                                                            src={photo.url}
+                                                            alt={`Gallery photo ${index + 1}`}
+                                                            style={{ width: "100%", height: "200px", objectFit: "cover", display: "block" }}
+                                                        />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {activeTab === "Videos" && (
+                                        <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
+                                            <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Video Gallery</h3>
+                                            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
+                                                {p.videos?.map((video, index) => (
+                                                    <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                                        <iframe
+                                                            width="100%"
+                                                            height="200"
+                                                            src={video.url?.includes("youtube.com") || video.url?.includes("youtu.be")
+                                                                ? `https://www.youtube.com/embed/${getYouTubeId(video.url)}` 
+                                                                : video.url?.includes("drive.google.com")
+                                                                    ? `https://drive.google.com/file/d/${getDriveId(video.url)}/preview` 
+                                                                    : ""}
+                                                            allow="autoplay; encrypted-media; fullscreen"
+                                                            allowFullScreen
+                                                            title={video.title}
+                                                            style={{ border: "none" }}
+                                                        />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Download CV Button — always visible below tab content */}
+                                <div className="dpc-download-cv-wrap" style={{ background: "#111111", borderRadius: "0px 0px 12px 12px", padding: "20px", borderBottom: "1px solid #2a2a2a" }}>
+                                    <button
+                                        className="dpc-download-cv-btn"
+                                        onClick={() => {
+                                            if (p.cvUrl) {
+                                                window.open(p.cvUrl, '_blank');
+                                            } else {
+                                                alert('CV not available yet.');
+                                            }
+                                        }}
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                            <polyline points="14 2 14 8 20 8" />
+                                            <line x1="12" y1="18" x2="12" y2="12" />
+                                            <polyline points="9 15 12 18 15 15" />
+                                        </svg>
+                                        Download Full CV
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* RIGHT: Expertise & Skills — always visible */}
+                            <div className="dpc-tab-right">
+                                <div className="dpc-skills-panel">
+                                    <h3 className="dpc-skills-title">Expertise &amp; Skills</h3>
+                                    <div className="dpc-skills-box">
+                                        <div className="dpc-skills-tags">
+                                            {expertiseSkills.map((skill, i) => (
+                                                <span key={i} className="dpc-skill-tag">{skill}</span>
+                                            ))}
+                                        </div>
+
+                                        <div className="dpc-languages-section">
+                                            <h4 className="dpc-languages-title">Languages</h4>
+                                            <div className="dpc-languages-list">
+                                                {languages.map((lang, i) => (
+                                                    <span key={i} className="dpc-lang-tag">{lang}</span>
+                                                ))}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            )}
+                            </div>
 
-                            {activeTab === "Videos" && (
-                                <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
-                                    <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Video Gallery</h3>
-                                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
-                                        {p.videos?.map((video, index) => (
-                                            <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
-                                                <iframe
-                                                    width="100%"
-                                                    height="200"
-                                                    src={video.url?.includes("youtube.com") || video.url?.includes("youtu.be")
-                                                        ? `https://www.youtube.com/embed/${getYouTubeId(video.url)}`
-                                                        : video.url?.includes("drive.google.com")
-                                                            ? `https://drive.google.com/file/d/${getDriveId(video.url)}/preview`
-                                                            : ""}
-                                                    allow="autoplay; encrypted-media; fullscreen"
-                                                    allowFullScreen
-                                                    title={video.title}
-                                                    style={{ border: "none" }}
-                                                />
+                        </div>
+                        {/* ── END two-column layout ── */}
+
+                        {/* ══ CAREER ACHIEVEMENTS SECTION ══ */}
+                        <div className="ca-wrapper">
+                            <h2 className="ca-title">Career Achievements</h2>
+                            <div className="ca-timeline">
+                                {careerAchievements.map((item, idx) => (
+                                    <div key={item.id} className="ca-row">
+                                        {/* Left: dot + line */}
+                                        <div className="ca-spine">
+                                            <div className="ca-dot" />
+                                            {idx < careerAchievements.length - 1 && (
+                                                <div className="ca-line" />
+                                            )}
+                                        </div>
+
+                                        {/* Right: card */}
+                                        <div className="ca-card">
+                                            <div className="ca-card-header">
+                                                <div className="ca-card-title-row">
+                                                    <span className="ca-card-title">{item.title}</span>
+                                                    {item.icon === "award" && (
+                                                        <svg
+                                                            className="ca-award-icon"
+                                                            width="18"
+                                                            height="18"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth="1.8"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                        >
+                                                            <circle cx="12" cy="8" r="7" />
+                                                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                                                        </svg>
+                                                    )}
+                                                </div>
+                                                <span className="ca-year-badge">{item.year}</span>
                                             </div>
-                                        ))}
+                                            <div className="ca-card-org">{item.organization}</div>
+                                            <div className="ca-card-desc">{item.description}</div>
+                                        </div>
                                     </div>
-                                </div>
-                            )}
+                                ))}
+                            </div>
                         </div>
 
                         {/* ══ CHAPTER NETWORK SECTION ══ */}
