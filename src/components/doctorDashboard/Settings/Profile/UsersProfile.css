@@ -59,14 +59,15 @@
 
 .usersprofile-search-input {
     width: 100%;
-    padding: 8px 16px 8px 40px;
+    height: 40px;              /* slightly bigger = better */
+    padding: 0 16px 0 40px;
     font-size: 14px;
     background-color: #1e1e1e;
     border: 1px solid #2e2e2e;
     border-radius: 20px;
     color: #d1d5db;
     outline: none;
-    transition: border-color 0.2s ease;
+    line-height: 40px;         /* 🔥 PERFECT CENTER */
 }
 
 .usersprofile-search-input::placeholder {
@@ -801,18 +802,48 @@ body, html {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 40px;
+    gap: 24px;
     margin-bottom: 40px;
 }
 
-.up-bio-text {
+.up-bio-content {
     flex: 1;
+}
+
+.up-bio-text {
     color: #d1d1d1;
     font-size: 15px;
-    line-height: 1.75;
-    font-weight: 400;
-    max-width: 820px;
+    line-height: 1.7;
     letter-spacing: 0.01em;
+    margin: 0;
+    transition: all 0.3s ease;
+    text-align: justify;
+}
+
+.up-bio-collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.up-read-more-btn {
+    background: none;
+    border: none;
+    color: #eb3a12;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.up-read-more-btn:hover {
+    color: #ff5522;
+    text-decoration: underline;
 }
 
 .up-bio-actions {
@@ -857,8 +888,8 @@ body, html {
 }
 
 .up-like-btn {
-    width: 46px;
-    height: 46px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     border: 1.5px solid #3a3a3a;
     background: transparent;
@@ -875,6 +906,16 @@ body, html {
     border-color: #d0021b;
     color: #d0021b;
     background: rgba(208, 2, 27, 0.08);
+}
+
+.up-like-btn-liked {
+    border-color: #d0021b !important;
+    color: #d0021b !important;
+    background: rgba(208, 2, 27, 0.15) !important;
+}
+
+.up-like-btn-liked:hover {
+    background: rgba(208, 2, 27, 0.25) !important;
 }
 
 /* Stats Grid */
