@@ -2549,3 +2549,14 @@ body, html {
 .up-like-btn-liked:hover {
     background: rgba(208, 2, 27, 0.25) !important;
 }
+@media (max-width: 376px) {
+    .usersprofile-logo {
+        width: 82px !important;
+        padding: 5px !important;
+        height: 66px !important;
+    }
+    .usersprofile-search-wrapper {
+        max-width: 182px;
+        justify-content: center;
+    }
+}
