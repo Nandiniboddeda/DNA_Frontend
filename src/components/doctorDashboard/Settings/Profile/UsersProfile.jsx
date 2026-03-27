@@ -3,7 +3,7 @@ import './UsersProfile.css';
 import DNALogo from '../../Common/DNALogo';
 import { MediaPopup } from './MediaPopup';
 import ProfileIcon from '../../Common/ProfileIcon';
-import { User } from 'lucide-react';
+import { User, X } from 'lucide-react';
 import { useAuth } from '../../../../context/AuthContext';
 import { IoMdShare } from 'react-icons/io';
 import { BiLike } from 'react-icons/bi';
@@ -26,6 +26,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const iframeRef = useRef(null);
     const sectionRef = useRef(null);
     const [isLiked, setIsLiked] = useState(false);
+    const [isBioExpanded, setIsBioExpanded] = useState(false); 
 
     // ── Row Component ───────────────────────────────────────────────────────────────
     function CollabRow({ row, isLast }) {
@@ -656,9 +657,19 @@ export default function UsersProfile({ profileData, fromShareView }) {
                           
                           {/* Bio + Actions */}
                           <div className="up-bio-section">
-                            <p className="up-bio-text">
-                                {p.bio || `Dr ${p.fullName} is a highly qualified medical professional based in ${p.location?.split(',')[0] || 'Hyderabad'} with extensive experience in ${p.specialties?.join(', ') || 'advanced medical care'}. ${p.hospitalName ? `Currently practicing at ${p.hospitalName}.` : ''} Committed to providing comprehensive care for patients and utilizing advanced medical techniques and innovative approaches for optimal patient outcomes.`}
-                            </p>
+                            <div className="up-bio-content">
+                              <p className={`up-bio-text ${!isBioExpanded ? 'up-bio-collapsed' : ''}`}>
+                                  {p.bio || `Dr ${p.fullName} is a highly qualified medical professional based in ${p.location?.split(',')[0] || 'Hyderabad'} with extensive experience in ${p.specialties?.join(', ') || 'advanced medical care'}. ${p.hospitalName ? `Currently practicing at ${p.hospitalName}.` : ''} Committed to providing comprehensive care for patients and utilizing advanced medical techniques and innovative approaches for optimal patient outcomes.`}
+                              </p>
+                              
+                              {/* Read More Button */}
+                              <button 
+                                className="up-read-more-btn" 
+                                onClick={() => setIsBioExpanded(!isBioExpanded)}
+                              >
+                                {isBioExpanded ? 'Read Less' : 'Read More'}
+                              </button>
+                            </div>
 
                                     <div className="up-bio-actions">
                                         <button className="up-connect-btn">
@@ -1085,10 +1096,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                 <div className="usersprofile-popup-overlay" onClick={closePopup}>
                     <div className="usersprofile-popup-content" onClick={(e) => e.stopPropagation()}>
                         <button className="usersprofile-popup-close" onClick={closePopup}>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <line x1="18" y1="6" x2="6" y2="18"></line>
-                                <line x1="6" y1="6" x2="18" y2="18"></line>
-                            </svg>
+                            <X size={28} />
                         </button>
                         <div className="usersprofile-popup-body">
                             {getPopupContent()}
