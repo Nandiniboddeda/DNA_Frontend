@@ -432,7 +432,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                 <div className="usersprofile-nav-container">
                     {/* Logo */}
                     <div className="usersprofile-logo">
-                        <DNALogo size={80}/>
+                        <DNALogo size={99}/>
                     </div>
 
                     {/* Search */}
