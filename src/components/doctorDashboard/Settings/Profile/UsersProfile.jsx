@@ -12,7 +12,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const { user, logout, authUser } = useAuth();
     const currentUser = user || authUser; // Use either user or authUser
     
-    
+    console.log("career achivment", profileData)
     const [playIntro, setPlayIntro] = useState(true);
     const [activeTab, setActiveTab] = useState("Overview");
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
@@ -114,7 +114,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     ];
 
     // ── Career Achievements Data ─────────────────────────────────────────────────────
-    const careerAchievements = [
+    const careerAchievements = p?.achievements || [
         {
             id: 1,
             title: "National Healthcare Excellence Award",
@@ -865,7 +865,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                         <div className="ca-card">
                                             <div className="ca-card-header">
                                                 <div className="ca-card-title-row">
-                                                    <span className="ca-card-title">{item.title}</span>
+                                                    <span className="ca-card-title">{item.name}</span>
                                                     {item.icon === "award" && (
                                                         <svg
                                                             className="ca-award-icon"
@@ -883,10 +883,10 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                                         </svg>
                                                     )}
                                                 </div>
-                                                <span className="ca-year-badge">{item.year}</span>
+                                                {item.year && <span className="ca-year-badge">{item.year}</span>}
                                             </div>
                                             <div className="ca-card-org">{item.organization}</div>
-                                            <div className="ca-card-desc">{item.description}</div>
+                                            {item.description && <div className="ca-card-desc">{item.description}</div>}
                                         </div>
                                     </div>
                                 ))}
