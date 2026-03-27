@@ -52,80 +52,9 @@ export default function UsersProfile({ profileData, fromShareView }) {
                     {row.specialty}
                 </div>
 
-                {/* TYPE */}
-                <div className="cr-col-type">
-                    <span className="cr-type-badge-new">
-                        {row.type}
-                    </span>
-                </div>
-
-                {/* DATE */}
-                <div className="cr-date-text cr-col-date">
-                    {row.date}
-                </div>
-
                 {/* STATUS */}
                 <div className={`cr-status-text cr-col-status ${row.status === "Accepted" ? "cr-status-accepted" : "cr-status-pending"}`}>
                     {row.status}
-                </div>
-
-                {/* ACTIONS */}
-                <div className="cr-actions-cell cr-col-actions">
-                    <button className="cr-dots-button">
-                        •••
-                    </button>
-                </div>
-            </div>
-        );
-    }
-
-    // ── Row Component ───────────────────────────────────────────────────────────────
-    function CollabRow({ row, isLast }) {
-        const [hovered, setHovered] = React.useState(false);
-
-        return (
-            <div
-                className={`cr-data-row ${hovered ? 'cr-hover' : ''}`}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-            >
-                {/* DOCTOR */}
-                <div className="cr-doctor-cell cr-col-doctor">
-                    <div className="cr-avatar-new">
-                        {row.initials}
-                    </div>
-                    <span className="cr-doctor-name">
-                        {row.doctor}
-                    </span>
-                </div>
-
-                {/* SPECIALTY */}
-                <div className="cr-specialty-text cr-col-specialty">
-                    {row.specialty}
-                </div>
-
-                {/* TYPE */}
-                <div className="cr-col-type">
-                    <span className="cr-type-badge-new">
-                        {row.type}
-                    </span>
-                </div>
-
-                {/* DATE */}
-                <div className="cr-date-text cr-col-date">
-                    {row.date}
-                </div>
-
-                {/* STATUS */}
-                <div className={`cr-status-text cr-col-status ${row.status === "Accepted" ? "cr-status-accepted" : "cr-status-pending"}`}>
-                    {row.status}
-                </div>
-
-                {/* ACTIONS */}
-                <div className="cr-actions-cell cr-col-actions">
-                    <button className="cr-dots-button">
-                        •••
-                    </button>
                 </div>
             </div>
         );
@@ -226,8 +155,6 @@ export default function UsersProfile({ profileData, fromShareView }) {
             doctor: "Dr. Ananya Sharma",
             initials: "A",
             specialty: "Endocrinologist",
-            type: "Patient Referral",
-            date: "Oct 24, 2023",
             status: "Pending",
         },
         {
@@ -235,8 +162,6 @@ export default function UsersProfile({ profileData, fromShareView }) {
             doctor: "Dr. Rajesh Kumar",
             initials: "R",
             specialty: "Orthopedic Surgeon",
-            type: "Joint Consultation",
-            date: "Oct 22, 2023",
             status: "Accepted",
         },
         {
@@ -244,8 +169,6 @@ export default function UsersProfile({ profileData, fromShareView }) {
             doctor: "Dr. Emily Chen",
             initials: "E",
             specialty: "Research Scientist",
-            type: "Clinical Trial",
-            date: "Oct 18, 2023",
             status: "Pending",
         },
     ];
@@ -1030,126 +953,129 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             </div>
                         </div>
 
-                        {/* ══ RECENT COLLABORATION REQUESTS SECTION ══ */}
-                        <div className="cr-section-wrapper">
-                            {/* Section title */}
-                            <h2 className="cr-section-title">
-                                Recent Collaboration Requests
-                            </h2>
+                        {/* ══ RECENT COLLABORATION REQUESTS AND ACTIVITY FEED SECTIONS ══ */}
+                        <div className="cr-af-container" style={{ display: "flex", gap: "20px", marginTop: "40px" }}>
+                            {/* ══ RECENT COLLABORATION REQUESTS SECTION ══ */}
+                            <div className="cr-section-wrapper" style={{ flex: 1 }}>
+                                {/* Section title */}
+                                <h2 className="cr-section-title">
+                                    Recent Collaboration Requests
+                                </h2>
 
-                            {/* Table container */}
-                            <div className="cr-table-container">
-                                {/* Header row */}
-                                <div className="cr-header-row">
-                                    {["DOCTOR", "SPECIALTY", "TYPE", "DATE", "STATUS", "ACTIONS"].map((header, i) => (
-                                        <div
-                                            key={header}
-                                            className={`cr-header-cell cr-col-${header.toLowerCase()}`}
-                                        >
-                                            {header}
+                                {/* Table container */}
+                                <div className="cr-table-container">
+                                    {/* Header row */}
+                                    <div className="cr-header-row">
+                                        {["DOCTOR", "SPECIALTY", "STATUS"].map((header, i) => (
+                                            <div
+                                                key={header}
+                                                className={`cr-header-cell cr-col-${header.toLowerCase()}`}
+                                            >
+                                                {header}
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Data rows */}
+                                    {collaborationRequests.map((row, idx) => (
+                                        <CollabRow
+                                            key={row.id}
+                                            row={row}
+                                            isLast={idx === collaborationRequests.length - 1}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ── Activity Feed Section ── */}
+                            <div className="af-wrapper" style={{ flex: 1 }}>
+                                <h2 className="af-title">Activity Feed</h2>
+                                <div className="af-list">
+                                    {activityFeed.map((item) => (
+                                        <div key={item.id} className="af-card">
+                                            {/* Card Header */}
+                                            <div className="af-card-header">
+                                                <img
+                                                    src={item.avatar}
+                                                    alt={item.author}
+                                                    className="af-avatar"
+                                                    onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
+                                                />
+                                                <div className="af-author-info">
+                                                    <span className="af-author-name">{item.author}</span>
+                                                </div>
+                                                <div className="af-time">
+                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                        <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                                                    </svg>
+                                                    <span>{item.time}</span>
+                                                </div>
+                                            </div>
+
+                                            {/* Card Body */}
+                                            <p className="af-content">{item.content}</p>
+
+                                            {/* Event Card (if any) */}
+                                            {item.event && (
+                                                <div className="af-event-card">
+                                                    <div className="af-event-icon">
+                                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb3a12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                                                        </svg>
+                                                    </div>
+                                                    <div className="af-event-details">
+                                                        <span className="af-event-title">{item.event.title}</span>
+                                                        <span className="af-event-location">{item.event.location}</span>
+                                                    </div>
+                                                </div>
+                                            )}
+
+                                            {/* Card Footer */}
+                                            <div className="af-card-footer">
+                                                <div className="af-actions">
+                                                    <button className="af-action-btn">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z" /><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                                                        </svg>
+                                                        <span>{item.likes}</span>
+                                                    </button>
+                                                    <button className="af-action-btn">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                                        </svg>
+                                                        <span>{item.comments}</span>
+                                                    </button>
+                                                </div>
+                                                <button className="af-share-btn">
+                                                    <IoMdShare />
+                                                </button>
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
-
-                                {/* Data rows */}
-                                {collaborationRequests.map((row, idx) => (
-                                    <CollabRow
-                                        key={row.id}
-                                        row={row}
-                                        isLast={idx === collaborationRequests.length - 1}
-                                    />
-                                ))}
                             </div>
                         </div>
 
-                        {/* ── Activity Feed Section ── */}
-                        <div className="af-wrapper">
-                            <h2 className="af-title">Activity Feed</h2>
-                            <div className="af-list">
-                                {activityFeed.map((item) => (
-                                    <div key={item.id} className="af-card">
-                                        {/* Card Header */}
-                                        <div className="af-card-header">
-                                            <img
-                                                src={item.avatar}
-                                                alt={item.author}
-                                                className="af-avatar"
-                                                onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
-                                            />
-                                            <div className="af-author-info">
-                                                <span className="af-author-name">{item.author}</span>
-                                            </div>
-                                            <div className="af-time">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                    <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                                                </svg>
-                                                <span>{item.time}</span>
-                                            </div>
+                        {/* ══ PEOPLE ALSO VIEWED SECTION ══ */}
+                        <div className="pav-wrapper">
+                            <h2 className="pav-title">People Also Viewed</h2>
+                            <div className="pav-grid">
+                                {[
+                                    { name: "Dr. Priya Patel", specialty: "Dermatologist", img: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face" },
+                                    { name: "Dr. James Wilson", specialty: "Vascular Surgeon", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face" },
+                                    { name: "Dr. Aisha Khan", specialty: "Endocrinologist", img: "https://images.unsplash.com/photo-1559839734-2b21d8a7c100?w=200&h=200&fit=crop&crop=face" },
+                                    { name: "Dr. Robert Chen", specialty: "Orthopedic", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face" },
+                                ].map((doc, i) => (
+                                    <div key={i} className="pav-card">
+                                        <div className="pav-avatar-ring">
+                                            <img src={doc.img} alt={doc.name} className="pav-avatar-img" onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face"; }} />
                                         </div>
-
-                                        {/* Card Body */}
-                                        <p className="af-content">{item.content}</p>
-
-                                        {/* Event Card (if any) */}
-                                        {item.event && (
-                                            <div className="af-event-card">
-                                                <div className="af-event-icon">
-                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eb3a12" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
-                                                    </svg>
-                                                </div>
-                                                <div className="af-event-details">
-                                                    <span className="af-event-title">{item.event.title}</span>
-                                                    <span className="af-event-location">{item.event.location}</span>
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {/* Card Footer */}
-                                        <div className="af-card-footer">
-                                            <div className="af-actions">
-                                                <button className="af-action-btn">
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z" /><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
-                                                    </svg>
-                                                    <span>{item.likes}</span>
-                                                </button>
-                                                <button className="af-action-btn">
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                                                    </svg>
-                                                    <span>{item.comments}</span>
-                                                </button>
-                                            </div>
-                                            <button className="af-share-btn">
-                                                <IoMdShare />
-                                            </button>
-                                        </div>
+                                        <span className="pav-doc-name">{doc.name}</span>
+                                        <span className="pav-doc-specialty">{doc.specialty}</span>
                                     </div>
                                 ))}
                             </div>
-                            {/* ══ PEOPLE ALSO VIEWED SECTION ══ */}
-                            <div className="pav-wrapper">
-                                <h2 className="pav-title">People Also Viewed</h2>
-                                <div className="pav-grid">
-                                    {[
-                                        { name: "Dr. Priya Patel", specialty: "Dermatologist", img: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face" },
-                                        { name: "Dr. James Wilson", specialty: "Vascular Surgeon", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face" },
-                                        { name: "Dr. Aisha Khan", specialty: "Endocrinologist", img: "https://images.unsplash.com/photo-1559839734-2b21d8a7c100?w=200&h=200&fit=crop&crop=face" },
-                                        { name: "Dr. Robert Chen", specialty: "Orthopedic", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face" },
-                                    ].map((doc, i) => (
-                                        <div key={i} className="pav-card">
-                                            <div className="pav-avatar-ring">
-                                                <img src={doc.img} alt={doc.name} className="pav-avatar-img" onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face"; }} />
-                                            </div>
-                                            <span className="pav-doc-name">{doc.name}</span>
-                                            <span className="pav-doc-specialty">{doc.specialty}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
                         </div>
-
                     </div>
                 </div>
             </div>
