@@ -14,18 +14,28 @@
     gap: 16px;
     margin: 0 auto;
     position: relative;
+    padding:42px !important;
 }
 
 /* Logo Styles */
 .usersprofile-logo {
     display: flex;
+    backgrpound: white !important;
     align-items: center;
+    background-color: white;
     gap: 8px;
+    justify-content: center;
     flex-shrink: 0;
     position: absolute;
-    left: 16px;
+    left: 30px;
+    padding: 0px;
+    border: 1px solid red;
+    width: 140px;
+    height: 88px !important;
     top: 50%;
+    /* max-width: 433px; */
     transform: translateY(-50%);
+    border-radius: 11px;
 }
 
 .usersprofile-logo-placeholder {
@@ -286,7 +296,8 @@ body, html {
     gap: 8px;
     color: #d1d5db;
     font-size: 14px;
-    margin-bottom: 13px;
+    margin-bottom: -10px;
+    margin-right: 350px;
 }
 
 .usersprofile-location-icon {
@@ -415,12 +426,14 @@ body, html {
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
     .usersprofile-logo {
         position: absolute;
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
+        width: 101px;
+        height: 76px !important;
     }
     
     .usersprofile-nav-container {
@@ -505,21 +518,28 @@ body, html {
     }
     
     .usersprofile-verified-icon {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
     }
     
     .usersprofile-info-row {
-        gap: 16px 4px;
-        padding-top: 8px;
+        gap: 12px 2px;
+        padding-top: 6px;
+        position: relative;
     }
     
     .usersprofile-specialization {
-        font-size: 13px;
-        max-width: 180px;
+        font-size: 12px;
+        max-width: 150px;
     }
     
     .usersprofile-location {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-right: 0;
+        margin-bottom: 0;
         font-size: 13px;
     }
     
@@ -556,9 +576,11 @@ body, html {
 @media (max-width: 480px) {
     .usersprofile-logo {
         position: absolute;
-        left: 12px;
+        left: 8px;
         top: 50%;
         transform: translateY(-50%);
+        width: 89px;
+        height: 69px !important;
     }
     
     .usersprofile-nav-right {
@@ -622,6 +644,8 @@ body, html {
     
     .usersprofile-location {
         font-size: 12px;
+        margin-top: -35px;
+
     }
     
     .usersprofile-location-icon {
@@ -655,6 +679,10 @@ body, html {
 
     .usersprofile-divider {
         font-size: 16px;
+    }
+    .cr-section-wrapper {
+            width: 103% !important;
+                padding: 20px 10px !important;
     }
 }
 
