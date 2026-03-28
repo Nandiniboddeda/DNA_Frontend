@@ -7,6 +7,7 @@ import { User, X } from 'lucide-react';
 import { useAuth } from '../../../../context/AuthContext';
 import { IoMdShare } from 'react-icons/io';
 import { BiLike } from 'react-icons/bi';
+import { FaRegBell } from "react-icons/fa";
 
 export default function UsersProfile({ profileData, fromShareView }) {
     const { user, logout, authUser } = useAuth();
@@ -14,7 +15,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     
     console.log("career achivment", profileData)
     const [playIntro, setPlayIntro] = useState(true);
-    const [activeTab, setActiveTab] = useState("Overview");
+    const [activeTab, setActiveTab] = useState("About");
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
     const [isPhotoHovered, setIsPhotoHovered] = useState(false);
     const [isVideoHovered, setIsVideoHovered] = useState(false);
@@ -78,7 +79,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
         location: "Hyderabad, India"
     };
 
-    const TABS = ["Overview", "Experience", "Education", "Photos", "Videos"];
+    const TABS = ["About", "Experience", "Education", "Photos", "Videos"];
 
     const stats = [
         { label: "Total Connections", value: "2,450", delta: "+12%" },
@@ -193,7 +194,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const activityFeed = [
         {
             id: 1,
-            author: "Dr. K.V.N.N Santosh Murthy",
+            author: "Dr. Varun",
             avatar: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face",
             time: "2 days ago",
             content: "Excited to share our recent success rate using human mesenchymal stem cells for severe diabetic foot ulcers. The healing timeline has been reduced by 40%.",
@@ -203,8 +204,8 @@ export default function UsersProfile({ profileData, fromShareView }) {
         },
         {
             id: 2,
-            author: "Dr. K.V.N.N Santosh Murthy",
-            avatar: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face",
+            author: "Dr. Root",
+            avatar: "https://images.unsplash.com/photo-1537368910025-700350fe46c7",
             time: "1 week ago",
             content: "Speaking at the upcoming International Limb Salvage Conference 2023 in Dubai. Looking forward to connecting with global experts.",
             likes: 356,
@@ -216,8 +217,8 @@ export default function UsersProfile({ profileData, fromShareView }) {
         },
         {
             id: 3,
-            author: "Dr. K.V.N.N Santosh Murthy",
-            avatar: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face",
+            author: "Dr. Roy",
+            avatar: "https://images.unsplash.com/photo-1582750433449-648ed127bb54",
             time: "2 weeks ago",
             content: "Successfully collaborated with Dr. Sharma on a complex trauma case. Great teamwork across specialties!",
             likes: 89,
@@ -335,10 +336,10 @@ export default function UsersProfile({ profileData, fromShareView }) {
 
     const getPopupContent = () => {
         switch(popupContent) {
-            case 'Overview':
+            case 'About':
                 return (
                     <div>
-                        <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Overview</h3>
+                        <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>About</h3>
                         <p style={{ color: "#d1d5db", lineHeight: 1.6 }}>
                             {p.bio || `Dr ${p.fullName} is a highly qualified medical professional based in ${p.location?.split(',')[0] || 'Hyderabad'} with extensive experience in ${p.specialties?.join(', ') || 'advanced medical care'}. ${p.hospitalName ? `Currently practicing at ${p.hospitalName}.` : ''} Committed to providing comprehensive care for patients and utilizing advanced medical techniques and innovative approaches for optimal patient outcomes.`}
                         </p>
@@ -454,17 +455,15 @@ export default function UsersProfile({ profileData, fromShareView }) {
                     <div className="usersprofile-nav-right">
                         {/* Bell */}
                         <div className="usersprofile-bell-wrapper">
-                            <svg className="usersprofile-bell-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                            </svg>
-                            <span className="usersprofile-notification-dot"></span>
+                            <FaRegBell size={25} />
+                            
                         </div>
 
                         {/* Avatar */}
                         <div className="usersprofile-avatar-wrapper">
-                            {(currentUser?.profileImage || currentUser?.profilepic) ? (
+                            {(p?.profileImage || p?.profilepic) ? (
                                 <img
-                                    src={currentUser?.profileImage || currentUser?.profilepic}
+                                    src={p?.profileImage || p?.profilepic}
                                     alt="Profile"
                                     className="usersprofile-avatar-img"
                                 />
@@ -513,7 +512,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
 
                             {/* Nav */}
                             <div className="usersprofile-nav-links">
-                                {['Overview', 'Experience', 'Education', 'Video', 'Photo'].map((link) => (
+                                {['About', 'Experience', 'Education', 'Video', 'Photo'].map((link) => (
                                     <button
                                         key={link}
                                         className="usersprofile-nav-link"
@@ -723,7 +722,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             {/* LEFT: changing tab content + Download CV */}
                             <div className="dpc-tab-left">
                                 <div className="dpc-tab-content" style={{ padding: "20px", minHeight: "300px", maxHeight: "500px", overflowY: "auto", background: "#111111",borderradius:"12px 0px 0px 0px" ,borderBottom: "1px solid #2a2a2a" }}>
-                                    {activeTab === "Overview" && (
+                                    {activeTab === "About" && (
                                         <div style={{ color: "#d1d5db", lineHeight: 1.6 }}>
                                             <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>About</h3>
                                             <div className="dpc-about-card">
@@ -771,7 +770,21 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                             <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Photo Gallery</h3>
                                             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "16px" }}>
                                                 {p.gallery?.map((photo, index) => (
-                                                    <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                                    <div 
+                                                        key={index} 
+                                                        style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a", cursor: "pointer" }}
+                                                        onClick={() => {
+                                                            const items = (p.gallery || []).map((p, i) => ({
+                                                                id: `photo-${i}`,
+                                                                url: p.url,
+                                                                type: 'image',
+                                                                caption: `Photo ${i + 1}`
+                                                            }));
+                                                            setMediaItems(items);
+                                                            setMediaInitialIndex(index);
+                                                            setShowMediaPopup(true);
+                                                        }}
+                                                    >
                                                         <img
                                                             src={photo.url}
                                                             alt={`Gallery photo ${index + 1}`}
@@ -788,7 +801,21 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                             <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Video Gallery</h3>
                                             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
                                                 {p.videos?.map((video, index) => (
-                                                    <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                                    <div 
+                                                        key={index} 
+                                                        style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a", cursor: "pointer" }}
+                                                        onClick={() => {
+                                                            const items = (p.videos || []).map((v, i) => ({
+                                                                id: `video-${i}`,
+                                                                url: v.url,
+                                                                type: 'video',
+                                                                caption: v.title || `Video ${i + 1}`
+                                                            }));
+                                                            setMediaItems(items);
+                                                            setMediaInitialIndex(index);
+                                                            setShowMediaPopup(true);
+                                                        }}
+                                                    >
                                                         <iframe
                                                             width="100%"
                                                             height="200"
@@ -800,7 +827,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                                             allow="autoplay; encrypted-media; fullscreen"
                                                             allowFullScreen
                                                             title={video.title}
-                                                            style={{ border: "none" }}
+                                                            style={{ border: "none", pointerEvents: "none" }}
                                                         />
                                                     </div>
                                                 ))}
@@ -1073,7 +1100,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             <div className="pav-grid">
                                 {[
                                     { name: "Dr. Priya Patel", specialty: "Dermatologist", img: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face" },
-                                    { name: "Dr. James Wilson", specialty: "Vascular Surgeon", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face" },
+                                    { name: "Dr. James Wilson", specialty: "Vascular Surgeon", img: "https://images.unsplash.com/photo-1537368910025-700350fe46c7" },
                                     { name: "Dr. Aisha Khan", specialty: "Endocrinologist", img: "https://images.unsplash.com/photo-1559839734-2b21d8a7c100?w=200&h=200&fit=crop&crop=face" },
                                     { name: "Dr. Robert Chen", specialty: "Orthopedic", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face" },
                                 ].map((doc, i) => (
