@@ -629,7 +629,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                           <div
                             className="dpc-rpanel dpc-rp h-[49%]!"
                             onClick={() => handleMediaPopup('Photos')}
-                            style={{ flex: 1, borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s, background 0.2s", minHeight: 130, background: isPhotoHovered ? "transparent" : "111" }}
+                            style={{ flex: 1, borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s, background 0.2s", minHeight: 130, background: "#111" }}
                             onMouseEnter={() => setIsPhotoHovered(true)}
                             onMouseLeave={() => setIsPhotoHovered(false)}>
                             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: isPhotoHovered ? 1 : 0.8, transition: "opacity 0.2s" }}>
@@ -673,7 +673,14 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             </div>
 
                                     <div className="up-bio-actions">
-                                        <button className="up-connect-btn">
+                                        <button 
+                                            className="up-connect-btn"
+                                            disabled={currentUser?._id === p?._id}
+                                            style={{ 
+                                                opacity: currentUser?._id === p?._id ? 0.5 : 1,
+                                                cursor: currentUser?._id === p?._id ? 'not-allowed' : 'pointer'
+                                            }}
+                                        >
                                             <span className="up-connect-plus">+</span>
                                             Connect
                                         </button>
