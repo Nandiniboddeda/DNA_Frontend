@@ -28,6 +28,8 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const sectionRef = useRef(null);
     const [isLiked, setIsLiked] = useState(false);
     const [isBioExpanded, setIsBioExpanded] = useState(false); 
+    const [showTabs, setShowTabs] = useState(false);
+    const [showCareerAchievements, setShowCareerAchievements] = useState(false); 
 
     // ── Row Component ───────────────────────────────────────────────────────────────
     function CollabRow({ row, isLast }) {
@@ -231,9 +233,9 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const videoCount = p.videos?.length || 0;
 
     const getYouTubeId = (url) => {
-        const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/);
-        return match ? match[1] : '';
-    };
+    const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?]+)/);
+    return match ? match[1] : '';
+};
 
     const getDriveId = (url) => {
         const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
@@ -536,11 +538,11 @@ export default function UsersProfile({ profileData, fromShareView }) {
                     <div className="dpc-top-section">
 
                         {/* ── 3-col: photo | video | right panels ── */}
-                        <div className="dpc-top-container flex! flex-col! md:flex-row! h-fit! md:h-[55vh]!" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
+                        <div className="dpc-top-container flex! flex-col! md:flex-row! h-fit!  lg:h-[55vh]! xl:h-[55vh]!" style={{ display: "flex", gap: 8, alignItems: "stretch", height: "55vh" }}>
 
                             {/* PHOTO */}
                             <img
-                                className="dpc-photo flex mx-auto! w-full! object-contain! md:object-cover!  rounded-[10px]! md:rounded-0 md:h-full! md:w-[22%]!"
+                                className="dpc-photo flex mx-auto! w-full! object-contain! md:object-cover!  rounded-[10px]! md:rounded-0  md:w-[22%]!"
                                 src={p.profileImage}
                                 alt={p.fullName}
                                 onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }}
@@ -559,7 +561,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                         ? <iframe
                                             ref={iframeRef}
                                             width="100%"
-                                            src={`https://www.youtube.com/embed/${vid}?mute=1&autoplay=1`}
+                                            src={`https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&loop=1&playlist=${vid}&rel=0&modestbranding=1&showinfo=0&controls=0&iv_load_policy=3&disablekb=1&fs=0`}
                                             allow="autoplay; encrypted-media"
                                             allowFullScreen
                                             className="dpc-video-iframe aspect-video! h-auto! md:aspect-auto! md:h-full! "
@@ -573,32 +575,32 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                             title="Intro"
                                             className="dpc-video-iframe aspect-video! h-auto! md:aspect-auto! md:h-full! "
 
-                              />
-                            : <>
-                              {(vid || driveId) && (
-                            <>
-                              {isYouTube
-                                ? <iframe
-                                  ref={iframeRef}
-                                  width="100%"
-                                  height="100%"
-                                  src={`https://www.youtube.com/embed/${vid}?mute=1&autoplay=1`}
-                                  allow="autoplay; encrypted-media"
-                                  allowFullScreen
+                                        />
+                                    : <>
+                                        {(vid || driveId) && (
+                                            <>
+                                                {isYouTube
+                                                    ? <iframe
+                                                        ref={iframeRef}
+                                                        width="100%"
+                                                        height="100%"
+                                                        src={`https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&loop=1&playlist=${vid}&rel=0&modestbranding=1&showinfo=0&controls=0&iv_load_policy=3&disablekb=1&fs=0`}
+                                                        allow="autoplay; encrypted-media"
+                                                        allowFullScreen
                                   className="dpc-video-iframe aspect-video! h-auto! md:aspect-auto! md:h-full! "
                                   style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
-                                />
-                                : <iframe
-                                  width="100%"
-                                  height="100%"
-                                  src={`https://drive.google.com/file/d/${driveId}/preview?autoplay=1`}
-                                  allow="autoplay"
-                                  allowFullScreen
-                                  title="Intro"
+                                                    />
+                                                    : <iframe
+                                                        width="100%"
+                                                        height="100%"
+                                                        src={`https://drive.google.com/file/d/${driveId}/preview?autoplay=1`}
+                                                        allow="autoplay"
+                                                        allowFullScreen
+                                                        title="Intro"
                                   className="dpc-video-iframe aspect-video! h-auto! md:aspect-auto! md:h-full! "
-                                  style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
-                                />
-                              }
+                                                        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
+                                                    />
+                                                }
                               {/* Overlay controls */}
                               <div className="dpc-three-dots-menu" style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 2, zIndex: 10 }}>
                                 {[0, 1, 2].map((i) => <div key={i} style={{ width: 4, height: 4, borderRadius: "50%", background: "#ccc" }} />)}
@@ -613,14 +615,14 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                   12
                                 </span>
                               </div>
-                            </>
-                          )}
-                            </>
-                          }
-                        </div>
+                                            </>
+                                        )}
+                                    </>
+                                }
+                            </div>
 
                             {/* RIGHT PANELS: Videos + Photos stacked vertically */}
-                            <div className="dpc-rp-wrap hidden! md:block! h-full! gap-[2%]!" style={{ display: "flex", flexDirection: "column", gap: "2%", width: "20%", flexShrink: 0 }}>
+                            <div className="dpc-rp-wrap hidden! md:block! gap-[2%]!" style={{ display: "flex", flexDirection: "column", gap: "2%", width: "20%", flexShrink: 0 }}>
 
 
                           {/* Photos */}
@@ -713,10 +715,35 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                     </button>
                                 ))}
                             </div>
-
+                            <div style={{ display: "flex", alignItems: "center", marginLeft: "auto", gap: "8px" }}>
+                                <button 
+                                    onClick={() => {
+                                        setShowTabs(!showTabs);
+                                        setShowCareerAchievements(!showTabs);
+                                    }}
+                                    style={{ 
+                                        padding: "8px 12px", 
+                                        background: "none", 
+                                        border: "1px solid #666", 
+                                        borderRadius: "6px", 
+                                        color: "#fff", 
+                                        cursor: "pointer", 
+                                        fontSize: "18px", 
+                                        fontWeight: "bold",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        minWidth: "36px",
+                                        height: "36px"
+                                    }}
+                                >
+                                    {showTabs ? "−" : "+"}
+                                </button>
+                            </div>
                         </div>
 
                       {/* ── Tab Content (two-column layout) ── */}
+                        {showTabs && (
                         <div className="dpc-two-col-layout">
 
                             {/* LEFT: changing tab content + Download CV */}
@@ -838,25 +865,25 @@ export default function UsersProfile({ profileData, fromShareView }) {
 
                                 {/* Download CV Button — always visible below tab content */}
                                 <div className="dpc-download-cv-wrap" style={{ background: "#111111", borderRadius: "0px 0px 12px 12px", padding: "20px", borderBottom: "1px solid #2a2a2a" }}>
-                                    <button
-                                        className="dpc-download-cv-btn"
-                                        onClick={() => {
-                                            if (p.cvUrl) {
-                                                window.open(p.cvUrl, '_blank');
-                                            } else {
-                                                alert('CV not available yet.');
-                                            }
-                                        }}
-                                    >
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                            <polyline points="14 2 14 8 20 8" />
-                                            <line x1="12" y1="18" x2="12" y2="12" />
-                                            <polyline points="9 15 12 18 15 15" />
-                                        </svg>
-                                        Download Full CV
-                                    </button>
-                                </div>
+                                        <button
+                                            className="dpc-download-cv-btn"
+                                            onClick={() => {
+                                                if (p.cvUrl) {
+                                                    window.open(p.cvUrl, '_blank');
+                                                } else {
+                                                    alert('CV not available yet.');
+                                                }
+                                            }}
+                                        >
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                                <polyline points="14 2 14 8 20 8" />
+                                                <line x1="12" y1="18" x2="12" y2="12" />
+                                                <polyline points="9 15 12 18 15 15" />
+                                            </svg>
+                                            Download Full CV
+                                        </button>
+                                    </div>
                             </div>
 
                             {/* RIGHT: Expertise & Skills — always visible */}
@@ -883,53 +910,56 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             </div>
 
                         </div>
+                        )}
                         {/* ── END two-column layout ── */}
 
                         {/* ══ CAREER ACHIEVEMENTS SECTION ══ */}
-                        <div className="ca-wrapper">
-                            <h2 className="ca-title">Career Achievements</h2>
-                            <div className="ca-timeline">
-                                {careerAchievements.map((item, idx) => (
-                                    <div key={item.id} className="ca-row">
-                                        {/* Left: dot + line */}
-                                        <div className="ca-spine">
-                                            <div className="ca-dot" />
-                                            {idx < careerAchievements.length - 1 && (
-                                                <div className="ca-line" />
-                                            )}
-                                        </div>
-
-                                        {/* Right: card */}
-                                        <div className="ca-card">
-                                            <div className="ca-card-header">
-                                                <div className="ca-card-title-row">
-                                                    <span className="ca-card-title">{item.name}</span>
-                                                    {item.icon === "award" && (
-                                                        <svg
-                                                            className="ca-award-icon"
-                                                            width="18"
-                                                            height="18"
-                                                            viewBox="0 0 24 24"
-                                                            fill="none"
-                                                            stroke="currentColor"
-                                                            strokeWidth="1.8"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        >
-                                                            <circle cx="12" cy="8" r="7" />
-                                                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                                                        </svg>
-                                                    )}
-                                                </div>
-                                                {item.year && <span className="ca-year-badge">{item.year}</span>}
+                        {showCareerAchievements && (
+                            <div className="ca-wrapper">
+                                <h2 className="ca-title">Career Achievements</h2>
+                                <div className="ca-timeline">
+                                    {careerAchievements.map((item, idx) => (
+                                        <div key={item.id} className="ca-row">
+                                            {/* Left: dot + line */}
+                                            <div className="ca-spine">
+                                                <div className="ca-dot" />
+                                                {idx < careerAchievements.length - 1 && (
+                                                    <div className="ca-line" />
+                                                )}
                                             </div>
-                                            <div className="ca-card-org">{item.organization}</div>
-                                            {item.description && <div className="ca-card-desc">{item.description}</div>}
+
+                                            {/* Right: card */}
+                                            <div className="ca-card">
+                                                <div className="ca-card-header">
+                                                    <div className="ca-card-title-row">
+                                                        <span className="ca-card-title">{item.name}</span>
+                                                        {item.icon === "award" && (
+                                                            <svg
+                                                                className="ca-award-icon"
+                                                                width="18"
+                                                                height="18"
+                                                                viewBox="0 0 24 24"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                strokeWidth="1.8"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                            >
+                                                                <circle cx="12" cy="8" r="7" />
+                                                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                                                            </svg>
+                                                        )}
+                                                    </div>
+                                                    {item.year && <span className="ca-year-badge">{item.year}</span>}
+                                                </div>
+                                                <div className="ca-card-org">{item.organization}</div>
+                                                {item.description && <div className="ca-card-desc">{item.description}</div>}
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         {/* ══ CHAPTER NETWORK SECTION ══ */}
                         <div className="cn-wrapper">
