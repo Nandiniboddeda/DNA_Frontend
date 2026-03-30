@@ -45,6 +45,7 @@ import DNARegister from "./components/DNARegister";
 import '@knadh/oat/oat.min.css';
 import '@knadh/oat/oat.min.js';
 import EventDetail from './components/eventCard/EventDetail';
+import DashboardOverviewUsers from './components/doctorDashboard/DashboardOverviewUsers';
 
 function App() {
    
@@ -86,7 +87,7 @@ function AppContent() {
             <Route path='/viewProfile/:userId' element={<ShareProfileView />} />
 
             <Route element={<DoctorLayout />}>
-                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/dashboard" element={<DashboardOverviewUsers />} />
                 <Route path="/events" element={<Events />}/>
                 <Route path="/eventsPage" element={<EventsPage />}/>
                 <Route path="/eventsDetail" element={<EventDetail />}/>
