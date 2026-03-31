@@ -8,10 +8,13 @@ import { useAuth } from '../../../../context/AuthContext';
 import { IoMdShare } from 'react-icons/io';
 import { BiLike } from 'react-icons/bi';
 import { FaRegBell } from "react-icons/fa";
+import { LiaEdit } from "react-icons/lia";
+import { useNavigate } from 'react-router-dom';
 
 export default function UsersProfile({ profileData, fromShareView }) {
     const { user, logout, authUser } = useAuth();
     const currentUser = user || authUser; // Use either user or authUser
+    const navigate = useNavigate();
     
     console.log("career achivment", profileData)
     const [playIntro, setPlayIntro] = useState(true);
@@ -293,6 +296,11 @@ export default function UsersProfile({ profileData, fromShareView }) {
             }).catch(err => console.log('Error copying to clipboard:', err));
         }
     };
+
+    const handleEditProfile = () => {
+        navigate("/edit-profile");
+    };
+
     const handleLikeToggle = () => {
         setIsLiked(!isLiked);
     };
@@ -524,7 +532,20 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                     </button>
                                 ))}
                             </div>
-
+                            
+                            
+                            {/* Edit Profile - Only show when viewing own profile */}
+                            {currentUser && profileData && (
+                                (currentUser._id === profileData._id || 
+                                 currentUser.id === profileData.id || 
+                                 currentUser.email === profileData.email) && (
+                                    <div className="usersprofile-share-section">
+                                        <button className="usersprofile-share-btn" onClick={handleEditProfile}>
+                                            <LiaEdit size={18}/>
+                                        </button>
+                                    </div>
+                                )
+                            )}
                             {/* Share */}
                             <div className="usersprofile-share-section">
                                 <button className="usersprofile-share-btn" onClick={handleShare}>
@@ -629,7 +650,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                           <div
                             className="dpc-rpanel dpc-rp h-[49%]!"
                             onClick={() => handleMediaPopup('Photos')}
-                            style={{ flex: 1, borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s, background 0.2s", minHeight: 130, background: "#111" }}
+                            style={{ flex: 1, borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", border: "1px solid #2a2a2a", padding: 14, transition: "border-color 0.2s, background 0.2s", minHeight: 130, background: isPhotoHovered ? "transparent" : "#111" }}
                             onMouseEnter={() => setIsPhotoHovered(true)}
                             onMouseLeave={() => setIsPhotoHovered(false)}>
                             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: isPhotoHovered ? 1 : 0.8, transition: "opacity 0.2s" }}>
@@ -673,14 +694,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                             </div>
 
                                     <div className="up-bio-actions">
-                                        <button 
-                                            className="up-connect-btn"
-                                            disabled={currentUser?._id === p?._id}
-                                            style={{ 
-                                                opacity: currentUser?._id === p?._id ? 0.5 : 1,
-                                                cursor: currentUser?._id === p?._id ? 'not-allowed' : 'pointer'
-                                            }}
-                                        >
+                                        <button className="up-connect-btn">
                                             <span className="up-connect-plus">+</span>
                                             Connect
                                         </button>

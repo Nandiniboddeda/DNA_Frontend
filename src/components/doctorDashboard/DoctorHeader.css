@@ -9,7 +9,7 @@
   /* max-height: 110px; */
   z-index: 30;
   /* left: 19vw; */
-  width: 81vw !important;
+  width: 84vw !important;
   margin-left: 0 !important;
 }
 
@@ -45,11 +45,14 @@
   margin-bottom: 0px;
 }
 
-@media (max-width:766px){
+@media (max-width:769px){
   .doc-dashboard-header{
     width: 100vw !important;
     height: 12vh;
     left: 0;
+  }
+  .doc-dashboard-header-left{
+    margin-bottom: 7%;
   }
 
   .mobile-menu-toggle {

@@ -61,14 +61,14 @@
   background: #ffffff !important;
   display: flex;
    /* margin-bottom: 20px; */
-   width: 82vw;
-   margin-left: 19vw;
+   width: 84vw;
+   margin-left: 16vw;
    overflow: scroll;
    margin-top: 0 !important;
 }
 
 .doc-dashboard-sidebar {
-  width: 20vw;
+  width: 16vw;
   position: fixed;
   left: 0;
   top: 0;
