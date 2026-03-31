@@ -596,7 +596,7 @@ body, html {
     }
     
     .usersprofile-search-wrapper {
-        max-width: 220px;
+        max-width: 203px;
         justify-content: center;
     }
     
@@ -2586,7 +2586,7 @@ body, html {
         height: 66px !important;
     }
     .usersprofile-search-wrapper {
-        max-width: 182px;
+        max-width: 112px;
         justify-content: center;
     }
 }

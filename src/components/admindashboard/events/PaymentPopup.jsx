@@ -275,10 +275,11 @@ function WaitPanel() {
         Reviewing your payment
       </div>
 
-      <h2 className="wait-title">Hang tight!</h2>
+      <h2 className="wait-title">Payment Under Review</h2>
       <p className="wait-body">
-        Our team is currently verifying your payment details.
-        You'll receive a confirmation once approved — usually within a few minutes.
+        Your payment is being reviewed by our admin team.
+  Once approved, the doctor will be notified via email.
+  This usually takes just a few minutes.
       </p>
 
       <div className="wait-steps-track">
