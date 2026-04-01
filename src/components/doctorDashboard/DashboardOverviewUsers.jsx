@@ -211,64 +211,48 @@ function ApprovalsChart() {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
 
-  useEffect(() => {
-    let Chart;
-    const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js";
-    script.onload = () => {
-      Chart = window.Chart;
-      const ctx = canvasRef.current.getContext("2d");
-      const gradient = ctx.createLinearGradient(0, 0, 0, 150);
-      gradient.addColorStop(0, "rgba(224, 49, 49, 0.25)");
-      gradient.addColorStop(1, "rgba(224, 49, 49, 0.0)");
+  function buildChartData() {
+    const raw = JSON.parse(localStorage.getItem('dna_activity_log') || '[]');
+    const now = new Date();
+    const labels = [], loginCounts = [], logoutCounts = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(d.getDate() - i);
+      const label = d.toLocaleDateString('en-US', { weekday: 'short' });
+      const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const dayEnd = dayStart + 86400000;
+      loginCounts.push(raw.filter(e => e.type === 'login'  && e.ts >= dayStart && e.ts < dayEnd).length);
+      logoutCounts.push(raw.filter(e => e.type === 'logout' && e.ts >= dayStart && e.ts < dayEnd).length);
+      labels.push(label);
+    }
+    return { labels, loginCounts, logoutCounts };
+  }
 
-      chartRef.current = new Chart(ctx, {
-        type: "line",
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    script.onload = () => {
+      const { labels, loginCounts, logoutCounts } = buildChartData();
+      const ctx = canvasRef.current.getContext('2d');
+      chartRef.current = new window.Chart(ctx, {
+        type: 'bar',
         data: {
-          labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-          datasets: [{
-            data: [14, 20, 18, 34, 28, 22, 16],
-            borderColor: "#E03131",
-            borderWidth: 2.5,
-            backgroundColor: gradient,
-            fill: true,
-            tension: 0.45,
-            pointRadius: 0,
-            pointHoverRadius: 4,
-            pointHoverBackgroundColor: "#E03131",
-          }],
+          labels,
+          datasets: [
+            { label: 'Logins',  data: loginCounts,  backgroundColor: '#378ADD', borderRadius: 4, barPercentage: 0.6, categoryPercentage: 0.7 },
+            { label: 'Logouts', data: logoutCounts, backgroundColor: '#E03131', borderRadius: 4, barPercentage: 0.6, categoryPercentage: 0.7 },
+          ],
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: {
-              backgroundColor: "#111",
-              titleColor: "#fff",
-              bodyColor: "#ccc",
-              borderColor: "#333",
-              borderWidth: 1,
-              padding: 10,
-              callbacks: {
-                title: (items) => items[0].label,
-                label: (item) => ` ${item.raw} approvals`,
-              },
-            },
+            tooltip: { backgroundColor: '#111', titleColor: '#fff', bodyColor: '#ccc', padding: 10,
+              callbacks: { label: i => ` ${i.raw} ${i.dataset.label.toLowerCase()}` } },
           },
           scales: {
-            x: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: { font: { family: "DM Sans", size: 11 }, color: "#9B9B9B" },
-            },
-            y: {
-              min: 0,
-              max: 36,
-              ticks: { stepSize: 9, font: { family: "DM Sans", size: 11 }, color: "#9B9B9B" },
-              grid: { color: "#F0F0F0", drawTicks: false },
-              border: { display: false, dash: [4, 4] },
-            },
+            x: { grid: { display: false }, border: { display: false }, ticks: { font: { family: 'DM Sans', size: 11 }, color: '#9B9B9B' } },
+            y: { min: 0, ticks: { stepSize: 4, font: { family: 'DM Sans', size: 11 }, color: '#9B9B9B', precision: 0 }, grid: { color: '#F0F0F0' }, border: { display: false } },
           },
         },
       });
@@ -280,11 +264,7 @@ function ApprovalsChart() {
     };
   }, []);
 
-  return (
-    <div className="chart-area">
-      <canvas ref={canvasRef} />
-    </div>
-  );
+  return <div className="chart-area"><canvas ref={canvasRef} /></div>;
 }
 
 // ── Dashboard Root ─────────────────────────────────────────────────────────
@@ -315,7 +295,7 @@ export default function DashboardOverviewUsers() {
       <div className="header">
         <div className="header-title">
           <h1>Dashboard Overview</h1>
-          <p>Manage approvals, monitor activity, and oversee chapters.</p>
+          <p>Track doctor profile completion, manage upcoming and ongoing events, and grow your professional network.</p>
         </div>
         <div className="header-actions">
           <button className="btn-filter" onClick={handleFilterClick}>
@@ -382,8 +362,8 @@ export default function DashboardOverviewUsers() {
             ))}
           </div>
           <div className="chart-card">
-            <div className="chart-title">Approvals Over Time</div>
-            
+            <div className="chart-title">Login & Logout Activity</div>
+                  <ApprovalsChart />
           </div>
         </div>
       </div>
