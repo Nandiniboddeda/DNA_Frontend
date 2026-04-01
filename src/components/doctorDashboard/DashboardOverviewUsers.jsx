@@ -291,11 +291,11 @@ export default function DashboardOverviewUsers() {
 
   return (
     <div className="dashboard-root">
-      {/* HEADER */}
+      {/* HEADER */} 
       <div className="header">
         <div className="header-title">
           <h1>Dashboard Overview</h1>
-          <p>Track doctor profile completion, manage upcoming and ongoing events, and grow your professional network.</p>
+          <p>Check your profile, browse upcoming and ongoing events, and connect with other doctors.</p>
         </div>
         <div className="header-actions">
           <button className="btn-filter" onClick={handleFilterClick}>
