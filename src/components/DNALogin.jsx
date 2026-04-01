@@ -10,6 +10,7 @@ import { DNALeftPanel, InputField, PasswordField, CtaButton, Divider } from "./D
 import "./DNALogin.css";
 import { useAuthCheck } from "../api/hooks";
 import { useAppNavigate } from "../helpers/navigateHelper";
+import { trackActivity } from "../helpers/activityTracker";
 
 // subView: "main" | "forgot-email" | "forgot-otp" | "forgot-reset"
 export default function DNALogin({ onClose }) {
@@ -60,6 +61,7 @@ export default function DNALogin({ onClose }) {
     setIsLoading(true);
     try {
       await login(loginData, "login");
+      trackActivity('login', loginData.email);
       navigate("/dashboard");
     } catch(error) {
       console.log("error in dnalogin",error)

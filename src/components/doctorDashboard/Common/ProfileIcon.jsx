@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAppNavigate } from '../../../helpers/navigateHelper';
 import AuthWarning from '../../../reusableComponents/AuthWarningPopUp';
 import LogoutPopUp from '../../../reusableComponents/LogoutPopUp';
+import { trackActivity } from '../../../helpers/activityTracker';
 
 const ProfileIcon = ({ onMenuClick }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,6 +27,7 @@ const ProfileIcon = ({ onMenuClick }) => {
   }, []);
 
   const handleLogout = async() => {
+    trackActivity('logout', user?.email);
     await logout();
     setIsOpen(false);
     setIsLogout(false)

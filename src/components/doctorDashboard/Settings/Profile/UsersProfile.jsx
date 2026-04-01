@@ -226,9 +226,42 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                     <div>
                         <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Video Gallery</h3>
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
+                            {/* Show intro video first if it exists */}
+                            {p.introVideo && (
+                                <div key="intro-video" style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                    <iframe 
+                                        width="100%" 
+                                        height="200"
+                                        src={p.introVideo?.includes("youtube.com") || p.introVideo?.includes("youtu.be") ? `https://www.youtube.com/embed/${getYouTubeId(p.introVideo)}?rel=0&showinfo=0&controls=1&modestbranding=1` : p.introVideo?.includes("drive.google.com") ? `https://drive.google.com/file/d/${getDriveId(p.introVideo)}/preview` : p.introVideo}
+                                        allow="encrypted-media; fullscreen" 
+                                        allowFullScreen 
+                                        title="Introduction Video" 
+                                        style={{ 
+                                            border: "none",
+                                            display: "block"
+                                        }} 
+                                    />
+                                    <div style={{
+                                        padding: "12px",
+                                        background: "#111",
+                                        borderTop: "1px solid #333"
+                                    }}>
+                                        <p style={{
+                                            margin: 0,
+                                            color: "#ccc",
+                                            fontSize: "14px",
+                                            fontWeight: 500,
+                                            lineHeight: 1.4
+                                        }}>
+                                            Introduction Video
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+                            {/* Show other videos */}
                             {p.videos && p.videos.length > 0 ? (
                                 p.videos.map((video, index) => (
-                                    <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                    <div key={`video-${index}`} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
                                         <iframe 
                                             width="100%" 
                                             height="200"
@@ -258,7 +291,7 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                         </div>
                                     </div>
                                 ))
-                            ) : (
+                            ) : !p.introVideo && (
                                 <div style={{
                                     display: 'flex',
                                     flexDirection: 'column',
@@ -266,7 +299,8 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                     justifyContent: 'center',
                                     padding: '60px 20px',
                                     color: '#666',
-                                    textAlign: 'center'
+                                    textAlign: 'center',
+                                    gridColumn: '1 / -1'
                                 }}>
                                     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }}>
                                         <polygon points="23 7 16 12 23 17 23 7" />
@@ -348,8 +382,8 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
         }
     };
 
-    const vid = getYouTubeId(p.videos[0]?.url || '');
-    const driveId = getDriveId(p.videos[0]?.url || '');
+    const vid = getYouTubeId(p.introVideo || p.videos[0]?.url || '');
+    const driveId = getDriveId(p.introVideo || p.videos[0]?.url || '');
     const isYouTube = !!vid;
 
     const renderIframe = () => {
