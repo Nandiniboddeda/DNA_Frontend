@@ -3,7 +3,7 @@ import './UsersProfile.css';
 import DNALogo from '../../Common/DNALogo';
 import { MediaPopup } from './MediaPopup';
 import ProfileIcon from '../../Common/ProfileIcon';
-import { User, X } from 'lucide-react';
+import { User, X, ChevronDown, ChevronUp, Video, Image } from 'lucide-react';
 import { useAuth } from '../../../../context/AuthContext';
 import { IoMdShare } from 'react-icons/io';
 import { BiLike } from 'react-icons/bi';
@@ -11,7 +11,7 @@ import { FaRegBell } from "react-icons/fa";
 import { LiaEdit } from "react-icons/lia";
 import { useNavigate } from 'react-router-dom';
 
-export default function UsersProfile({ profileData, fromShareView }) {
+export default function UsersProfile({ profileData, fromShareView, fromNetwork }) {
 
     const { user, logout, authUser } = useAuth();
     const currentUser = user || authUser;
@@ -29,6 +29,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const [showMediaPopup, setShowMediaPopup] = useState(false);
     const [mediaItems, setMediaItems] = useState([]);
     const [mediaInitialIndex, setMediaInitialIndex] = useState(0);
+    const [mediaType, setMediaType] = useState('');
     const iframeRef = useRef(null);
     const sectionRef = useRef(null);
     const [isLiked, setIsLiked] = useState(false);
@@ -36,6 +37,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const [showTabs, setShowTabs] = useState(false);
     const [showCareerAchievements, setShowCareerAchievements] = useState(false);
     const [isMuted, setIsMuted] = useState(true);
+    const [showMediaDropdown, setShowMediaDropdown] = useState(false);
 
     const toggleMute = () => {
         const newMutedState = !isMuted;
@@ -78,10 +80,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
     const p = profileData || {
         fullName: "Dr. K.V.N.N Santosh Murthy",
         profileImage: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face",
-        gallery: [
-            { url: "https://images.unsplash.com/photo-1559839734-1b21d8a7c100?w=400&h=300&fit=crop" },
-            { url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop" }
-        ],
+        gallery: [],
         videos: [
             { url: "https://youtu.be/0cI25nBNy2s?si=Dl8fcgYEvLLAUbMK", title: "Introduction Video" }
         ],
@@ -187,10 +186,11 @@ export default function UsersProfile({ profileData, fromShareView }) {
         }
         setMediaItems(items);
         setMediaInitialIndex(0);
+        setMediaType(type); // Add this to store the media type
         setShowMediaPopup(true);
     };
 
-    const closeMediaPopup = () => { setShowMediaPopup(false); setMediaItems([]); setMediaInitialIndex(0); };
+    const closeMediaPopup = () => { setShowMediaPopup(false); setMediaItems([]); setMediaInitialIndex(0); setMediaType(''); };
 
     const getPopupContent = () => {
         switch (popupContent) {
@@ -226,26 +226,120 @@ export default function UsersProfile({ profileData, fromShareView }) {
                     <div>
                         <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Video Gallery</h3>
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "16px" }}>
-                            {p.videos?.map((video, index) => (
-                                <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
-                                    <iframe width="100%" height="200"
-                                        src={video.url?.includes("youtube.com") || video.url?.includes("youtu.be") ? `https://www.youtube.com/embed/${getYouTubeId(video.url)}` : video.url?.includes("drive.google.com") ? `https://drive.google.com/file/d/${getDriveId(video.url)}/preview` : ""}
-                                        allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={video.title} style={{ border: "none" }} />
+                            {p.videos && p.videos.length > 0 ? (
+                                p.videos.map((video, index) => (
+                                    <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
+                                        <iframe 
+                                            width="100%" 
+                                            height="200"
+                                            src={video.url?.includes("youtube.com") || video.url?.includes("youtu.be") ? `https://www.youtube.com/embed/${getYouTubeId(video.url)}?rel=0&showinfo=0&controls=1&modestbranding=1` : video.url?.includes("drive.google.com") ? `https://drive.google.com/file/d/${getDriveId(video.url)}/preview` : ""}
+                                            allow="encrypted-media; fullscreen" 
+                                            allowFullScreen 
+                                            title={video.title} 
+                                            style={{ 
+                                                border: "none",
+                                                display: "block"
+                                            }} 
+                                        />
+                                        <div style={{
+                                            padding: "12px",
+                                            background: "#111",
+                                            borderTop: "1px solid #333"
+                                        }}>
+                                            <p style={{
+                                                margin: 0,
+                                                color: "#ccc",
+                                                fontSize: "14px",
+                                                fontWeight: 500,
+                                                lineHeight: 1.4
+                                            }}>
+                                                {video.title || `Video ${index + 1}`}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))
+                            ) : (
+                                <div style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '60px 20px',
+                                    color: '#666',
+                                    textAlign: 'center'
+                                }}>
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }}>
+                                        <polygon points="23 7 16 12 23 17 23 7" />
+                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                                    </svg>
+                                    <p style={{ fontSize: '16px', margin: 0 }}>No videos available</p>
                                 </div>
-                            ))}
+                            )}
                         </div>
                     </div>
                 );
             case 'Photo':
                 return (
-                    <div>
-                        <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "16px", color: "#fff" }}>Photo Gallery</h3>
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "16px" }}>
-                            {p.gallery?.map((photo, index) => (
-                                <div key={index} style={{ position: "relative", borderRadius: "8px", overflow: "hidden", background: "#1a1a1a" }}>
-                                    <img src={photo.url} alt={`Gallery photo ${index + 1}`} style={{ width: "100%", height: "200px", objectFit: "cover", display: "block" }} />
+                    <div style={{ padding: "20px", height: "100%", overflow: "auto" }}>
+                        <h3 style={{ fontSize: "20px", fontWeight: 600, marginBottom: "20px", color: "#fff" }}>Photo Gallery</h3>
+                        <div style={{ 
+                            display: "grid", 
+                            gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", 
+                            gap: "12px",
+                            maxHeight: "calc(100% - 60px)",
+                            overflow: "auto"
+                        }}>
+                            {p.gallery && p.gallery.length > 0 ? (
+                                p.gallery.map((photo, index) => (
+                                    <div 
+                                        key={index} 
+                                        style={{ 
+                                            position: "relative", 
+                                            borderRadius: "8px", 
+                                            overflow: "hidden", 
+                                            background: "#1a1a1a",
+                                            cursor: "pointer",
+                                            transition: "transform 0.2s ease"
+                                        }}
+                                        onClick={() => {
+                                            const items = (p.gallery || []).map((ph, i) => ({ id: `photo-${i}`, url: ph.url, type: 'image', caption: `Photo ${i + 1}` }));
+                                            setMediaItems(items); 
+                                            setMediaInitialIndex(index); 
+                                            setShowMediaPopup(true);
+                                            setShowPopup(false);
+                                        }}
+                                    >
+                                        <img 
+                                            src={photo.url} 
+                                            alt={`Gallery photo ${index + 1}`} 
+                                            style={{ 
+                                                width: "100%", 
+                                                height: "180px", 
+                                                objectFit: "cover", 
+                                                display: "block",
+                                                transition: "transform 0.2s ease"
+                                            }} 
+                                        />
+                                    </div>
+                                ))
+                            ) : (
+                                <div style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '60px 20px',
+                                    color: '#666',
+                                    textAlign: 'center'
+                                }}>
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }}>
+                                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                                        <circle cx="8.5" cy="8.5" r="1.5" />
+                                        <polyline points="21 15 16 10 5 21" />
+                                    </svg>
+                                    <p style={{ fontSize: '16px', margin: 0 }}>No photos available</p>
                                 </div>
-                            ))}
+                            )}
                         </div>
                     </div>
                 );
@@ -291,35 +385,38 @@ export default function UsersProfile({ profileData, fromShareView }) {
     return (
         <div className="up-root">
             {/* ── NAVBAR ── */}
-            <nav className="up-nav">
-                <div className="up-nav-inner">
-                    <div className="up-nav-logo">
-                        <DNALogo size={99} />
-                    </div>
-                    <div className="up-nav-search-wrap">
-                        <div className="up-nav-search-icon">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
+            {/* Show navbar in full screen view (fromShareView=true), hide in inner profile and connections view (fromShareView=false/undefined) */}
+            {fromShareView ? (
+                <nav className="up-nav">
+                    <div className="up-nav-inner">
+                        <div className="up-nav-logo">
+                            <DNALogo size={99} />
                         </div>
-                        <input type="text" placeholder="Search doctors..." className="up-nav-search-input" />
-                    </div>
-                    <div className="up-nav-actions">
-                        <div className="up-nav-bell">
-                            <FaRegBell size={20} />
+                        <div className="up-nav-search-wrap">
+                            <div className="up-nav-search-icon">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <input type="text" placeholder="Search doctors..." className="up-nav-search-input" />
                         </div>
-                        <div className="up-nav-avatar">
-                            {(p?.profileImage || p?.profilepic) ? (
-                                <img src={p?.profileImage || p?.profilepic} alt="Profile" className="up-nav-avatar-img" />
-                            ) : (
-                                <div className="up-nav-avatar-placeholder">
-                                    <User size={18} color="#d1d5db" />
-                                </div>
-                            )}
+                        <div className="up-nav-actions">
+                            <div className="up-nav-bell">
+                                <FaRegBell size={20} />
+                            </div>
+                            <div className="up-nav-avatar">
+                                {(p?.profileImage || p?.profilepic) ? (
+                                    <img src={p?.profileImage || p?.profilepic} alt="Profile" className="up-nav-avatar-img" />
+                                ) : (
+                                    <div className="up-nav-avatar-placeholder">
+                                        <User size={18} color="#d1d5db" />
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </div>
-                </div>
-            </nav>
+                </nav>
+            ) : null}
 
             {/* ── HERO ── */}
             <div className="up-hero">
@@ -335,7 +432,8 @@ export default function UsersProfile({ profileData, fromShareView }) {
                         </button>
                         {/* Mobile action buttons */}
                         <div className="up-mobile-actions">
-                            {currentUser && profileData && (
+                            {/* Show Edit button only in inner profile view (fromShareView=false), hide in full screen view and connections view */}
+                            {!fromShareView && !fromNetwork && currentUser && profileData && (
                                 (currentUser._id === profileData._id || currentUser.id === profileData.id || currentUser.email === profileData.email) && (
                                     <button className="up-icon-btn" onClick={handleEditProfile}>
                                         <LiaEdit size={18} />
@@ -350,10 +448,10 @@ export default function UsersProfile({ profileData, fromShareView }) {
 
                     {/* Info Row */}
                     <div className="up-info-row">
-                        <p className="up-designation">
-                            {p.designation || p.specialties?.join(', ') || 'International Limb Salvage Advanced Wound Surgeon'}
-                        </p>
-                        <div className="up-info-right">
+                        <div className="up-info-left">
+                            <p className="up-designation">
+                                {p.designation || p.specialties?.join(', ') || 'International Limb Salvage Advanced Wound Surgeon'}
+                            </p>
                             <div className="up-location">
                                 <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: "#9ca3af", flexShrink: 0 }}>
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -361,13 +459,59 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                 </svg>
                                 <span>{p.location || 'Hyderabad, India'}</span>
                             </div>
+                        </div>
+                        <div className="up-info-right">
                             <div className="up-nav-links">
-                                {['About', 'Experience', 'Education', 'Video', 'Photo'].map((link) => (
+                                {['About', 'Experience', 'Education'].map((link) => (
                                     <button key={link} className="up-nav-link-btn" onClick={() => handleNavClick(link)}>{link}</button>
                                 ))}
+                                <div className="up-media-dropdown" style={{ position: 'relative', display: 'inline-block' }}>
+                                    <button 
+                                        className="up-nav-link-btn" 
+                                        onClick={() => setShowMediaDropdown(!showMediaDropdown)}
+                                        style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+                                    >
+                                        <span>Media</span>
+                                        {showMediaDropdown ? (
+                                            <ChevronUp size={16} style={{ flexShrink: 0 }} />
+                                        ) : (
+                                            <ChevronDown size={16} style={{ flexShrink: 0 }} />
+                                        )}
+                                    </button>
+                                    {showMediaDropdown && (
+                                        <div className="up-media-dropdown-menu" style={{
+                                            position: 'absolute',
+                                            top: '100%',
+                                            left: '0',
+                                            background: '#1a1a1a',
+                                            border: '1px solid #333',
+                                            borderRadius: '8px',
+                                            minWidth: '150px',
+                                            zIndex: 1000,
+                                            boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
+                                        }}>
+                                            <button 
+                                                className="up-media-dropdown-item"
+                                                onClick={() => { handleNavClick('Video'); setShowMediaDropdown(false); }}
+                                                style={{ width: '100%', padding: '8px 12px', border: 'none', background: 'transparent', textAlign: 'left', color: '#ccc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+                                            >
+                                                <Video size={16} />
+                                                Videos
+                                            </button>
+                                            <button 
+                                                className="up-media-dropdown-item"
+                                                onClick={() => { handleNavClick('Photo'); setShowMediaDropdown(false); }}
+                                                style={{ width: '100%', padding: '8px 12px', border: 'none', background: 'transparent', textAlign: 'left', color: '#ccc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+                                            >
+                                                <Image size={16} />
+                                                Photos
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                             {/* Desktop action buttons */}
-                            {currentUser && profileData && (
+                            {!fromShareView && !fromNetwork && currentUser && profileData && (
                                 (currentUser._id === profileData._id || currentUser.id === profileData.id || currentUser.email === profileData.email) && (
                                     <button className="up-icon-btn up-desktop-only" onClick={handleEditProfile}>
                                         <LiaEdit size={18} />
@@ -392,38 +536,47 @@ export default function UsersProfile({ profileData, fromShareView }) {
                         />
 
                         {/* Video */}
-                        <div className="up-video-wrap" onClick={() => !playIntro && setPlayIntro(true)}>
-                            {(vid || driveId) && renderIframe()}
-                            <button
-                                className="up-mute-btn"
-                                onClick={(e) => { e.stopPropagation(); toggleMute(); }}
-                                title={isMuted ? "Unmute" : "Mute"}
-                            >
-                                {isMuted ? (
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+                        <div className="up-video-wrap">
+                            {(vid || driveId) ? (
+                                <>
+                                    {renderIframe()}
+                                    <button
+                                        className="up-mute-btn"
+                                        onClick={(e) => { e.stopPropagation(); toggleMute(); }}
+                                        title={isMuted ? "Unmute" : "Mute"}
+                                    >
+                                        {isMuted ? (
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </>
+                            ) : (
+                                <div className="up-no-video-message">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                                     </svg>
-                                ) : (
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                                    </svg>
-                                )}
-                            </button>
+                                    <p>No intro video available</p>
+                                </div>
+                            )}
                         </div>
 
                         {/* Right Panels: Photos + Videos */}
                         <div className="up-side-panels">
                             <div
                                 className="up-side-panel"
-                                onClick={() => handleMediaPopup('Photos')}
+                                onClick={() => handleNavClick('Photo')}
                                 onMouseEnter={() => setIsPhotoHovered(true)}
                                 onMouseLeave={() => setIsPhotoHovered(false)}
                                 style={{ background: isPhotoHovered ? "#1a1a1a" : "#111" }}
                             >
-                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
-                                </svg>
+                                <Image size={34} color="#ccc" />
                                 <span className="up-side-panel-label">{photoCount} PHOTOS</span>
                             </div>
                             <div
@@ -433,9 +586,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                 onMouseLeave={() => setIsVideoHovered(false)}
                                 style={{ background: isVideoHovered ? "#1a1a1a" : "#111" }}
                             >
-                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                                </svg>
+                                <Video size={34} color="#ccc" />
                                 <span className="up-side-panel-label">{videoCount} VIDEOS</span>
                             </div>
                         </div>
@@ -453,16 +604,21 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                 </button>
                             </div>
                             <div className="up-bio-cta">
-                                <button className="up-connect-btn">
-                                    <span style={{ fontSize: 18, fontWeight: 300, lineHeight: 1 }}>+</span> Connect
-                                </button>
-                                <button
-                                    className={`up-like-btn ${isLiked ? 'up-like-btn--active' : ''}`}
-                                    aria-label="Like"
-                                    onClick={handleLikeToggle}
-                                >
-                                    <BiLike />
-                                </button>
+                                {/* Show Connect and Like buttons only in full screen view (fromShareView=true), hide in inner profile view */}
+                                {fromShareView && (
+                                    <>
+                                        <button className="up-connect-btn">
+                                            <span style={{ fontSize: 18, fontWeight: 300, lineHeight: 1 }}>+</span> Connect
+                                        </button>
+                                        <button
+                                            className={`up-like-btn ${isLiked ? 'up-like-btn--active' : ''}`}
+                                            aria-label="Like"
+                                            onClick={handleLikeToggle}
+                                        >
+                                            <BiLike />
+                                        </button>
+                                    </>
+                                )}
                             </div>
                         </div>
 
@@ -534,7 +690,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                     {activeTab === "Education" && (
                                         <div>
                                             <h3 className="up-panel-title">Education</h3>
-                                            {p.education?.length
+                                            {p.education?.length > 0
                                                 ? p.education.map((e, i) => (<TimelineItem key={e.id} top={e.degree} sub={e.university} meta={e.year} last={i === p.education.length - 1} />))
                                                 : <p style={{ color: "#666", fontSize: 13 }}>No education listed.</p>}
                                         </div>
@@ -542,16 +698,64 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                     {activeTab === "Photos" && (
                                         <div>
                                             <h3 className="up-panel-title">Photo Gallery</h3>
-                                            <div className="up-gallery-grid">
-                                                {p.gallery?.map((photo, index) => (
-                                                    <div key={index} className="up-gallery-item"
-                                                        onClick={() => {
-                                                            const items = (p.gallery || []).map((ph, i) => ({ id: `photo-${i}`, url: ph.url, type: 'image', caption: `Photo ${i + 1}` }));
-                                                            setMediaItems(items); setMediaInitialIndex(index); setShowMediaPopup(true);
-                                                        }}>
-                                                        <img src={photo.url} alt={`Gallery photo ${index + 1}`} style={{ width: "100%", height: "200px", objectFit: "cover", display: "block" }} />
+                                            <div style={{ 
+                                                display: "grid", 
+                                                gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", 
+                                                gap: "12px",
+                                                padding: "0 4px"
+                                            }}>
+                                                {p.gallery && p.gallery.length > 0 ? (
+                                                    p.gallery.map((photo, index) => (
+                                                        <div 
+                                                            key={index} 
+                                                            className="up-gallery-item"
+                                                            style={{ 
+                                                                position: "relative", 
+                                                                borderRadius: "8px", 
+                                                                overflow: "hidden", 
+                                                                background: "#1a1a1a",
+                                                                cursor: "pointer",
+                                                                transition: "transform 0.2s ease"
+                                                            }}
+                                                            onClick={() => {
+                                                                const items = (p.gallery || []).map((ph, i) => ({ id: `photo-${i}`, url: ph.url, type: 'image', caption: `Photo ${i + 1}` }));
+                                                                setMediaItems(items); 
+                                                                setMediaInitialIndex(index); 
+                                                                setShowMediaPopup(true);
+                                                            }}
+                                                        >
+                                                            <img 
+                                                                src={photo.url} 
+                                                                alt={`Gallery photo ${index + 1}`} 
+                                                                style={{ 
+                                                                    width: "100%", 
+                                                                    height: "180px", 
+                                                                    objectFit: "cover", 
+                                                                    display: "block",
+                                                                    transition: "transform 0.2s ease"
+                                                                }} 
+                                                            />
+                                                        </div>
+                                                    ))
+                                                ) : (
+                                                    <div style={{
+                                                        display: 'flex',
+                                                        flexDirection: 'column',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'center',
+                                                        padding: '60px 20px',
+                                                        color: '#666',
+                                                        textAlign: 'center',
+                                                        gridColumn: '1 / -1'
+                                                    }}>
+                                                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }}>
+                                                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                                                            <circle cx="8.5" cy="8.5" r="1.5" />
+                                                            <polyline points="21 15 16 10 5 21" />
+                                                        </svg>
+                                                        <p style={{ fontSize: '16px', margin: 0 }}>No photos available</p>
                                                     </div>
-                                                ))}
+                                                )}
                                             </div>
                                         </div>
                                     )}
@@ -559,17 +763,35 @@ export default function UsersProfile({ profileData, fromShareView }) {
                                         <div>
                                             <h3 className="up-panel-title">Video Gallery</h3>
                                             <div className="up-video-grid">
-                                                {p.videos?.map((video, index) => (
-                                                    <div key={index} className="up-gallery-item"
-                                                        onClick={() => {
-                                                            const items = (p.videos || []).map((v, i) => ({ id: `video-${i}`, url: v.url, type: 'video', caption: v.title || `Video ${i + 1}` }));
-                                                            setMediaItems(items); setMediaInitialIndex(index); setShowMediaPopup(true);
-                                                        }}>
-                                                        <iframe width="100%" height="200"
-                                                            src={video.url?.includes("youtube.com") || video.url?.includes("youtu.be") ? `https://www.youtube.com/embed/${getYouTubeId(video.url)}` : video.url?.includes("drive.google.com") ? `https://drive.google.com/file/d/${getDriveId(video.url)}/preview` : ""}
-                                                            allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={video.title} style={{ border: "none", pointerEvents: "none" }} />
+                                                {p.videos?.length > 0 ? (
+                                                    p.videos?.map((video, index) => (
+                                                        <div key={index} className="up-gallery-item"
+                                                            onClick={() => {
+                                                                const items = (p.videos || []).map((v, i) => ({ id: `video-${i}`, url: v.url, type: 'video', caption: v.title || `Video ${i + 1}` }));
+                                                                setMediaItems(items); setMediaInitialIndex(index); setShowMediaPopup(true);
+                                                            }}>
+                                                            <iframe width="100%" height="200"
+                                                                src={video.url?.includes("youtube.com") || video.url?.includes("youtu.be") ? `https://www.youtube.com/embed/${getYouTubeId(video.url)}` : video.url?.includes("drive.google.com") ? `https://drive.google.com/file/d/${getDriveId(video.url)}/preview` : ""}
+                                                                allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={video.title} style={{ border: "none", pointerEvents: "none" }} />
+                                                        </div>
+                                                    ))
+                                                ) : (
+                                                    <div style={{
+                                                        display: 'flex',
+                                                        flexDirection: 'column',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'center',
+                                                        padding: '60px 20px',
+                                                        color: '#666',
+                                                        textAlign: 'center'
+                                                    }}>
+                                                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }}>
+                                                            <polygon points="23 7 16 12 23 17 23 7" />
+                                                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                                                        </svg>
+                                                        <p style={{ fontSize: '16px', margin: 0 }}>No videos available</p>
                                                     </div>
-                                                ))}
+                                                )}
                                             </div>
                                         </div>
                                     )}
@@ -803,6 +1025,7 @@ export default function UsersProfile({ profileData, fromShareView }) {
                     initialIndex={mediaInitialIndex}
                     onClose={closeMediaPopup}
                     getYouTubeId={getYouTubeId}
+                    mediaType={mediaType}
                 />
             )}
         </div>

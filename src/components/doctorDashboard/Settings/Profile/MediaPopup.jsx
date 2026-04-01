@@ -11,11 +11,12 @@ import YouTube from "react-youtube";
  *  onClose     : callback to close the popup
  *  getYouTubeId: (url) => videoId  — required when type==='video'
  */
-export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId }) {
+export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId, mediaType }) {
   const [current, setCurrent] = useState(initialIndex);
 
   const total = items.length;
   const item = items[current];
+  const isVideoType = mediaType === 'Videos';
 
   const prev = useCallback(() => setCurrent(i => (i - 1 + total) % total), [total]);
   const next = useCallback(() => setCurrent(i => (i + 1) % total), [total]);
@@ -37,7 +38,43 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
     return () => { document.body.style.overflow = ""; };
   }, []);
 
-  if (!item) return null;
+  if (!item || items.length === 0) {
+    return (
+      <div className="up-modal-overlay" onClick={onClose}>
+        <div className="up-modal-box" onClick={e => e.stopPropagation()}>
+          <button className="up-modal-close" onClick={onClose}><X size={24} /></button>
+          <div className="up-modal-body" style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '80px 20px',
+            color: '#666',
+            textAlign: 'center',
+            minHeight: '300px'
+          }}>
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }}>
+              {isVideoType ? (
+                <>
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </>
+              ) : (
+                <>
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </>
+              )}
+            </svg>
+            <p style={{ fontSize: '18px', margin: 0 }}>
+              {isVideoType ? 'No videos available' : 'No photos available'}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const youtubeOpts = {
     width: "100%",
@@ -63,128 +100,105 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
   };
 
   return (
-    <div className="media-popup-overlay" onClick={onClose} onKeyDown={(e) => {
-      // Prevent tab navigation and other keyboard shortcuts that might navigate away
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }}>
-      {/* Modal */}
-      <div className="media-popup-modal" onClick={e => e.stopPropagation()} onKeyDown={(e) => {
-        // Prevent tab navigation within modal
-        if (e.key === 'Tab') {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      }}>
-
-        
-
-        {/* Counter */}
-        <div className="media-popup-counter">
-          {current + 1} / {total}
-        </div>
-
-        {/* LEFT arrow */}
-        {total > 1 && (
-          <button className="media-popup-nav media-popup-nav--left" onClick={prev}>
-            <ChevronLeft size={32} />
-          </button>
-        )}
-
-        {/* Content */}
-        <div className="media-popup-content">
-          {item.type === "video" ? (
-            <div 
-              style={{ width: '100%', height: '100%', position: 'relative' }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <YouTube
-                key={`${current}-${getYouTubeId(item.url)}`}
-                videoId={getYouTubeId(item.url)}
-                opts={youtubeOpts}
-                className="media-popup-youtube"
-                onReady={(event) => {
-                  // Video is ready, ensure fast playback
-                  const player = event.target;
-                  player.setVolume(0); // Keep muted for faster loading
-                  player.playVideo(); // Start playback immediately
-                  
-                  const iframe = event.target.getIframe();
-                  if (iframe) {
-                    // Prevent YouTube from opening external links
-                    iframe.addEventListener('load', () => {
-                      try {
-                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-                        if (iframeDoc) {
-                          // Prevent clicks on external links
-                          const links = iframeDoc.querySelectorAll('a');
-                          links.forEach(link => {
-                            link.addEventListener('click', (e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              return false;
-                            });
-                          });
+    <div className="up-modal-overlay" onClick={onClose}>
+      <div className="up-modal-box" onClick={e => e.stopPropagation()}>
+        <button className="up-modal-close" onClick={onClose}><X size={24} /></button>
+        <div className="up-modal-body">
+          {items[0]?.type === "video" ? (
+            // Show all videos in grid format when type is video
+            <div style={{ 
+              display: 'grid', 
+              gridTemplateColumns: 'repeat(2, 1fr)', 
+              gap: '12px'
+            }}>
+              {items.map((video, index) => (
+                <div key={video.id} style={{
+                  background: '#1a1a1a',
+                  borderRadius: '12px',
+                  overflow: 'hidden',
+                  border: '1px solid #333',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                }}>
+                  {video.url?.includes("youtube.com") || video.url?.includes("youtu.be") ? (
+                    <YouTube
+                      key={`${index}-${getYouTubeId(video.url)}`}
+                      videoId={getYouTubeId(video.url)}
+                      opts={{
+                        width: "100%",
+                        height: "200",
+                        playerVars: { 
+                          autoplay: 0,
+                          controls: 1,
+                          rel: 0,
+                          modestbranding: 1,
+                          fs: 0,
+                          iv_load_policy: 3,
+                          cc_load_policy: 0,
+                          showinfo: 0,
+                          playsinline: 1,
+                          disablekb: 0,
+                          enablejsapi: 1,
+                          origin: window.location.origin,
+                          start: 0,
+                          mute: 1,
+                          loop: 0
                         }
-                      } catch (e) {
-                        // Cross-origin iframe access is restricted, but we've done our best
-                      }
-                    });
-                  }
-                }}
-                onStateChange={(event) => {
-                  // Handle player state changes to prevent unwanted navigation
-                  const player = event.target;
-                  const state = event.data;
-                  
-                  // Prevent navigation when video ends or is stopped
-                  if (state === window.YT.PlayerState.ENDED || state === window.YT.PlayerState.PAUSED) {
-                    // Keep player in current state, don't navigate
-                    event.target.stopVideo();
-                  }
-                }}
-              />
+                      }}
+                      className="media-popup-youtube"
+                      style={{ width: '100%', height: '200px' }}
+                    />
+                  ) : video.url?.includes("drive.google.com") ? (
+                    <iframe
+                      width="100%"
+                      height="200"
+                      src={`https://drive.google.com/file/d/${getDriveId(video.url)}/preview`}
+                      allow="autoplay"
+                      allowFullScreen
+                      title={video.caption}
+                      style={{ border: 'none' }}
+                    />
+                  ) : (
+                    <div style={{
+                      width: '100%',
+                      height: '200px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: '#0a0a0a'
+                    }}>
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7" />
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                      </svg>
+                    </div>
+                  )}
+                  <div style={{
+                    padding: '12px',
+                    background: '#111',
+                    borderTop: '1px solid #333'
+                  }}>
+                    <p style={{
+                      margin: 0,
+                      color: '#ccc',
+                      fontSize: '14px',
+                      fontWeight: 500,
+                      lineHeight: 1.4
+                    }}>
+                      {video.caption}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           ) : (
             <img
-              src={item.url}
-              alt={item.caption || `Media ${current + 1}`}
+              src={items[0]?.url}
+              alt={items[0]?.caption || `Media ${current + 1}`}
               className="media-popup-image"
             />
           )}
         </div>
-
-        {/* RIGHT arrow */}
-        {total > 1 && (
-          <button className="media-popup-nav media-popup-nav--right" onClick={next}>
-            <ChevronRight size={32} />
-          </button>
-        )}
-
-        {/* Dot indicators */}
-        {/* {total > 1 && total <= 20 && (
-          <div className="media-popup-dots">
-            {items.map((_, i) => (
-              <button
-                key={i}
-                className={`media-popup-dot ${i === current ? "active" : ""}`}
-                onClick={() => setCurrent(i)}
-              />
-            ))}
-          </div>
-        )} */}
-
-        {/* Caption */}
-        {/* {item.caption && (
-          <div className="media-popup-caption">{item.caption}</div>
-        )} */}
       </div>
-      {/* Close */}
-        <button className="media-popup-close" onClick={onClose}>
-          <X size={28} />
-        </button>
     </div>
   );
 }
