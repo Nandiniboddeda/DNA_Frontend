@@ -94,9 +94,9 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
 
     const stats = [
         { label: "Total Connections", value: "2,450", delta: "+12%" },
-        { label: "Successful Referrals", value: "842", delta: "+5%" },
-        { label: "Active Chapters", value: "3", delta: null },
-        { label: "Publications", value: "18", delta: "+2" },
+        { label: "Successful Referrals", value: "0" ,delta: null},
+        { label: "Active Chapters", value: "0", delta: null },
+        { label: "Publications", value: "0", delta: null },
     ];
 
     const chapters = [
@@ -904,13 +904,15 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                     <div className="up-cn-wrapper">
                         <div className="up-cn-header">
                             <h2 className="up-section-title">Chapter Network</h2>
-                            <button className="up-cn-view-all">
-                                View All Chapters
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <polyline points="9 18 15 12 9 6" />
-                                </svg>
-                            </button>
                         </div>
+                        {/* Original Chapter Network content - commented out temporarily */}
+                        {/* 
+                        <button className="up-cn-view-all">
+                            View All Chapters
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                        </button>
                         <div className="up-cn-grid">
                             {chapters.map((chapter) => (
                                 <div key={chapter.id} className="up-cn-card">
@@ -942,6 +944,19 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                 </div>
                             ))}
                         </div>
+                        */}
+                        
+                        {/* Coming Soon placeholder */}
+                        <div className="up-coming-soon-container">
+                            <div className="up-coming-soon-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#eb3a12" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </div>
+                            <h3 className="up-coming-soon-title">Coming Soon</h3>
+                            <p className="up-coming-soon-text">We're working on bringing you an enhanced Chapter Network experience. Stay tuned for updates!</p>
+                        </div>
                     </div>
 
                     {/* ── COLLAB REQUESTS + ACTIVITY FEED ── */}
@@ -964,7 +979,7 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                         {/* Activity Feed */}
                         <div className="up-af-wrapper">
                             <h2 className="up-section-title" style={{ marginBottom: 20 }}>Activity Feed</h2>
-                            <div className="up-af-list">
+                            {/* <div className="up-af-list">
                                 {activityFeed.map((item) => (
                                     <div key={item.id} className="up-af-card">
                                         <div className="up-af-header">
@@ -1013,9 +1028,23 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                         </div>
                                     </div>
                                 ))}
+                            </div> */}
+                              {/* Coming Soon placeholder */}
+                        <div className="up-coming-soon-container">
+                            <div className="up-coming-soon-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#eb3a12" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
                             </div>
+                            <h3 className="up-coming-soon-title">Coming Soon</h3>
+                            <p className="up-coming-soon-text">We're working on bringing you an enhanced Chapter Network experience. Stay tuned for updates!</p>
                         </div>
+                        </div>
+                       
                     </div>
+                      
+                    
 
                     {/* ── PEOPLE ALSO VIEWED ── */}
                     <div className="up-pav-wrapper">

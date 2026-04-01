@@ -1234,6 +1234,44 @@ html {
 }
 
 /* ============================================================
+   COMING SOON PLACEHOLDER
+   ============================================================ */
+.up-coming-soon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    text-align: center;
+    background: #111;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    margin-top: 20px;
+    min-height: 200px;
+}
+
+.up-coming-soon-icon {
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.up-coming-soon-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.01em;
+}
+
+.up-coming-soon-text {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 400px;
+}
+
+/* ============================================================
    BOTTOM GRID: Collab Requests + Activity Feed
    ============================================================ */
 .up-bottom-grid {
