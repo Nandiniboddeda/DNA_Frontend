@@ -242,10 +242,18 @@ html {
 /* ── Info Row ──────────────────────────────────────────────── */
 .up-info-row {
     display: flex;
-    align-items: flex-end;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 8px 0 12px;
+    gap: 20px;
+}
+
+.up-info-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    padding: 8px 0 16px;
 }
 
 .up-designation {
@@ -282,7 +290,7 @@ html {
 .up-nav-link-btn {
     font-size: 13px;
     font-weight: 500;
-    color: #d1d5db;
+    color: #ffffff;
     background: none;
     border: none;
     cursor: pointer;
@@ -292,8 +300,12 @@ html {
 }
 
 .up-nav-link-btn:hover {
-    color: #fff;
-    border-bottom: 1px solid #fff;
+    color: #f1eeee !important;
+    border-bottom: 4px solid #a81616 !important;
+    border-radius: 10px;
+    background-color: none !important;
+    background: none;
+    padding:3px;
 }
 
 /* ============================================================
@@ -342,7 +354,31 @@ html {
     border: none;
 }
 
-/* Mute button */
+/* No video message */
+.up-no-video-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 200px;
+    background: #1a1a1a;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    color: #666;
+    text-align: center;
+}
+
+.up-no-video-message svg {
+    margin-bottom: 12px;
+    opacity: 0.6;
+}
+
+.up-no-video-message p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
 .up-mute-btn {
     position: absolute;
     bottom: 12px;
@@ -404,6 +440,63 @@ html {
 }
 
 .up-side-panel:hover .up-side-panel-label {
+    opacity: 1;
+}
+
+/* Photos panel specific styles */
+.up-photos-panel {
+    position: relative;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.up-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.up-photo-thumb {
+    overflow: hidden;
+    position: relative;
+}
+
+.up-photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.up-photo-thumb:hover img {
+    transform: scale(1.1);
+}
+
+.up-photos-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.up-photos-panel:hover .up-photos-overlay {
     opacity: 1;
 }
 
@@ -611,6 +704,7 @@ html {
 
 .up-tab-btn:hover {
     color: #fff;
+    background: none;
 }
 
 .up-tab-btn--active {
@@ -1828,7 +1922,7 @@ html {
 
     /* Hero */
     .up-hero-inner {
-        width: 96%;
+        width: 93%;
         padding: 14px 0 28px;
     }
 
@@ -1861,7 +1955,13 @@ html {
 
     /* Media */
     .up-profile-photo {
-        height: 190px;
+        height: auto !important;
+        width: 340px;
+        align-items: center;
+        object-fit: contain;
+        margin: 0 auto;
+        display: block;
+        margin-top:-20px;
     }
 
     .up-video-wrap {
@@ -2043,6 +2143,11 @@ html {
 
     .up-profile-photo {
         height: 170px;
+        margin: 0 auto;
+        display: block;
+        object-fit: contain;
+        width: 300px;
+        margin-top: -15px;
     }
 
     .up-video-wrap {
@@ -2077,5 +2182,41 @@ html {
 
     .up-nav-link-btn {
         font-size: 11px;
+    }
+
+    .up-media-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .up-media-dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 8px;
+        min-width: 150px;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .up-media-dropdown-item {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        background: transparent;
+        text-align: left;
+        color: #ccc;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .up-media-dropdown-item:hover {
+        background: #333;
+        color: #fff;
     }
 }

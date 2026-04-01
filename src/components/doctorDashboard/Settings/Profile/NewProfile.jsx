@@ -58,6 +58,8 @@ function ProfileView({ className = "", bottomSections,fromShareView=false }) {
   const storedUser = JSON.parse(localStorage.getItem("user"));
   const fromNetwork = state?.fromNetwork || false
   const { userId: sharedUser } = useParams()
+  // Set fromShareView to true only for direct share links, not for Network connections
+  const shouldShowShareView = fromShareView || sharedUser;
   const userId = sharedUser ?? state?.userId ?? storedUser?._id;
   console.log("heyyyyyyy",state?.userId,storedUser?._id)
   const connectionStatus = state?.connectionStatus || null; // "accepted", "pending", or null
@@ -402,7 +404,7 @@ function ProfileView({ className = "", bottomSections,fromShareView=false }) {
   return(
     <>
      
-    <UsersProfile profileData={profileData} fromShareView={fromShareView}  />
+    <UsersProfile profileData={profileData} fromShareView={shouldShowShareView} fromNetwork={fromNetwork} />
      </>
   )
   
