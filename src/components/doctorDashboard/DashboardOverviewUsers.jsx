@@ -1,4 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import { Users, Calendar, FileText } from "lucide-react";
+import { useAuth } from '../../context/AuthContext';
+import { useAppNavigate } from "../../helpers/navigateHelper";
+import { LoaderIcon } from "../icons/Loader";
+import CompactProfileWidget from './Dashboard/CompactProfileWidget/CompactProfileWidget';
+import EventCarousel from '../eventCard/EventScrolling';
+import ComingPopUp from '../../reusableComponents/ComingPopUp';
 import "./DashboardOverviewUsers.css";
 
 // ── SVG Icons ──────────────────────────────────────────────────────────────
@@ -282,6 +289,26 @@ function ApprovalsChart() {
 
 // ── Dashboard Root ─────────────────────────────────────────────────────────
 export default function DashboardOverviewUsers() {
+  const { upcomingEvents, setUpcomingEvents, currentEvents,
+    setCurrentEvents, pastEvents, setPastEvents,setAccess,homePageData,setHomePageData ,isHomePageLoading} = useAuth();
+  const navigate = useAppNavigate();
+  const [showPopup, setShowPopup] = useState(false);
+
+  const handleFilterClick = () => {
+    setShowPopup(true);
+  };
+
+  const handleClosePopup = () => {
+    setShowPopup(false);
+  };
+
+  const statsData = [
+    {id:1,label:"Total Doctors",icon:<Users size={24}/>,data:homePageData?.data?.usersCount,bgColor:"red",path:"/network?initialValue=find-doctors"},
+    {id:2,label:"Total Events",icon:<Calendar size={24} />,data: homePageData?.data?.allEvents?.length,bgColor:"black",path:"/events?eventsType=currentEvents"},
+    {id:3,label:"Pending Requests",icon:<FileText size={24} />,data:homePageData?.data?.pendingRequestsCount,bgColor:"white",path:"/network?initialValue=pendingRequests"},
+    {id:4, label:"Total Chapters",icon: <FileText size={24} />, data:"0"}
+  ];
+
   return (
     <div className="dashboard-root">
       {/* HEADER */}
@@ -291,14 +318,14 @@ export default function DashboardOverviewUsers() {
           <p>Manage approvals, monitor activity, and oversee chapters.</p>
         </div>
         <div className="header-actions">
-          <button className="btn-filter">
+          <button className="btn-filter" onClick={handleFilterClick}>
             <IconFilter />
             Filter Queue
           </button>
-          <button className="btn-report">
+          {/* <button className="btn-report">
             <IconReport />
             Generate Report
-          </button>
+          </button> */}
         </div>
       </div>
 
@@ -308,87 +335,61 @@ export default function DashboardOverviewUsers() {
         <div className="left-panel">
           <div className="section-header">
             <div className="section-title">
-              <h2>Doctor Approvals</h2>
-              <span className="badge-pending">24 Pending</span>
+              <h2>Events</h2>
+              
             </div>
-            <span className="view-all">View All</span>
+            <span className="view-all" onClick={()=>navigate("/events?eventsType=currentEvents")}>View All</span>
           </div>
 
-          <DoctorCard
-            name="Dr. Eleanor Vance"
-            initials="EV"
-            avatarBg="#f0d8c8"
-            avatarColor="#c47a45"
-            specialty="Neurology"
-            location="Boston, MA"
-            time="Oct 24, 10:30 AM"
-            status="In Review"
-            expanded={true}
-          />
-          <DoctorCard
-            name="Dr. Marcus Chen"
-            initials="MC"
-            avatarBg="#d4e4f7"
-            avatarColor="#3a6fa8"
-            specialty="Cardiology"
-            location="San Francisco, CA"
-            time="Oct 24, 09:15 AM"
-            status="Pending"
-            expanded={false}
-          />
-          <DoctorCard
-            name="Dr. Sarah Jenkins"
-            initials="SJ"
-            avatarBg="#e2d4f7"
-            avatarColor="#7a5ea8"
-            specialty="Pediatrics"
-            location="Austin, TX"
-            time="Oct 23, 04:45 PM"
-            status="Pending"
-            expanded={false}
-          />
+          <div className="doc-dashboard-grid-vertical">
+            <div className='event-body'>
+              <div className="doc-dashboard-card-header">
+                <h3 className="doc-dashboard-card-title">Upcoming Events</h3>
+              </div>
+              <div className="doc-dashboard-card">
+                <EventCarousel events={upcomingEvents} />
+              </div>
+            </div>
+            <div className='event-body'>
+              <div className="doc-dashboard-card-header">
+                <h3 className="doc-dashboard-card-title">Ongoing Events</h3>
+              </div>
+              <div className="doc-dashboard-card">
+                <EventCarousel events={currentEvents} />
+              </div>
+            </div>
+            
+          </div>
         </div>
 
         {/* RIGHT */}
         <div className="right-panel">
+          <CompactProfileWidget />
           <div className="stat-grid">
-            <StatCard
-              iconClass="orange"
-              icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F57C00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>}
-              value="42"
-              label="Pending Approvals"
-              delta="+4 from yesterday"
-            />
-            <StatCard
-              iconClass="blue"
-              icon={<IconTrend />}
-              value="24h"
-              label="Avg Approval Time"
-              delta="-2h from last week"
-            />
-            <StatCard
-              iconClass="gray"
-              icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>}
-              value="1,204"
-              label="Accounts Verified"
-              delta="+12% this month"
-            />
-            <StatCard
-              iconClass="red"
-              icon={<IconAlert />}
-              value="3"
-              label="Flagged Items"
-              delta="Requires attention"
-              flagged={true}
-            />
+            {statsData.map(stats => (
+              <div className="stat-card cursor-pointer" key={stats.id} onClick={() => navigate(stats.path)}>
+                <div className={`stat-icon ${stats.bgColor}`}>
+                  {stats.icon}
+                </div>
+                <div className="stat-content">
+                  <div className="stat-value">
+                    {(isHomePageLoading ? <LoaderIcon /> : stats.data) ?? 0}
+                  </div>
+                  <div className="stat-label">{stats.label}</div>
+                  <div className="stat-delta">Click to view</div>
+                </div>
+              </div>
+            ))}
           </div>
-
           <div className="chart-card">
             <div className="chart-title">Approvals Over Time</div>
-            <ApprovalsChart />
+            
           </div>
         </div>
       </div>
+      
+      {/* Coming Soon Popup */}
+      {showPopup && <ComingPopUp handleClosePopup={handleClosePopup} />}
     </div>
   );
 }
