@@ -897,18 +897,45 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                 <div className="up-skills-panel">
                                     <h3 className="up-skills-title">Expertise &amp; Skills</h3>
                                     <div className="up-skills-box">
-                                        <div className="up-skills-tags">
-                                            {expertiseSkills.map((skill, i) => (
-                                                <span key={i} className="up-skill-tag">{skill}</span>
-                                            ))}
-                                        </div>
-                                        <div className="up-lang-section">
-                                            <h4 className="up-lang-title">Languages</h4>
-                                            <div className="up-lang-list">
-                                                {languages.map((lang, i) => (
-                                                    <span key={i} className="up-lang-tag">{lang}</span>
+                                        {/* Commented out skills content */}
+                                        {/*
+                                        {p.skills && p.skills.length > 0 ? (
+                                            <div className="up-skills-tags">
+                                                {expertiseSkills.map((skill, i) => (
+                                                    <span key={i} className="up-skill-tag">{skill}</span>
                                                 ))}
                                             </div>
+                                        ) : (
+                                        */}
+                                        <div style={{
+                                            padding: '20px',
+                                            textAlign: 'center',
+                                            color: '#9ca3af',
+                                            fontSize: '14px',
+                                            fontStyle: 'italic'
+                                        }}>
+                                            The skills will be shown after you add your professional expertise and specialties.
+                                        </div>
+                                        {/* ) */}
+                                    </div>
+                                    <div className="up-lang-section">
+                                        <h4 className="up-lang-title">Languages</h4>
+                                        {/* Commented out languages content */}
+                                        {/*
+                                        <div className="up-lang-list">
+                                            {languages.map((lang, i) => (
+                                                <span key={i} className="up-lang-tag">{lang}</span>
+                                            ))}
+                                        </div>
+                                        */}
+                                        <div style={{
+                                            padding: '20px',
+                                            textAlign: 'center',
+                                            color: '#9ca3af',
+                                            fontSize: '14px',
+                                            fontStyle: 'italic'
+                                        }}>
+                                            The languages will be shown after you add your communication skills.
                                         </div>
                                     </div>
                                 </div>
