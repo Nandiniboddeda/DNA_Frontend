@@ -639,7 +639,7 @@ html {
 
 .up-stat-label {
     color: #888;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 500;
     margin-bottom: 8px;
     letter-spacing: 0.01em;
@@ -735,6 +735,46 @@ html {
 
 .up-toggle-btn:hover {
     background: #1a1a1a;
+}
+
+/* ============================================================
+   VIEW DETAILS BUTTON
+   ============================================================ */
+.up-view-details-container {
+    display: flex;
+    margin-top: 24px;
+    padding: 0 20px;
+}
+
+.up-view-details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #d0021b 0%, #b50017 100%);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(208, 2, 27, 0.3);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    min-width: 160px;
+}
+
+.up-view-details-btn:hover {
+    background: linear-gradient(135deg, #b50017 0%, #950014 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(208, 2, 27, 0.4);
+}
+
+.up-view-details-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(208, 2, 27, 0.3);
 }
 
 /* ============================================================

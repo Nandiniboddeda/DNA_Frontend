@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './UsersProfile.css';
 import DNALogo from '../../Common/DNALogo';
 import { MediaPopup } from './MediaPopup';
@@ -10,10 +10,11 @@ import { BiLike } from 'react-icons/bi';
 import { FaRegBell } from "react-icons/fa";
 import { LiaEdit } from "react-icons/lia";
 import { useNavigate } from 'react-router-dom';
+import { useGetAllPendingRequests } from '../../../../api/hooks';
 
 export default function UsersProfile({ profileData, fromShareView, fromNetwork }) {
 
-    const { user, logout, authUser } = useAuth();
+    const { user, logout, authUser, homePageData } = useAuth();
     const currentUser = user || authUser;
     const navigate = useNavigate();
 
@@ -38,6 +39,7 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
     const [showCareerAchievements, setShowCareerAchievements] = useState(false);
     const [isMuted, setIsMuted] = useState(true);
     const [showMediaDropdown, setShowMediaDropdown] = useState(false);
+    const [showTabBar, setShowTabBar] = useState(false);
 
     const toggleMute = () => {
         const newMutedState = !isMuted;
@@ -93,8 +95,8 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
     const TABS = ["About", "Experience", "Education", "Photos", "Videos"];
 
     const stats = [
-        { label: "Total Connections", value: "2,450", delta: "+12%" },
-        { label: "Successful Referrals", value: "0" ,delta: null},
+        { label: "Total Connections", value: homePageData?.data?.usersCount || "0", delta: "+12%" },
+        { label: "Successful Referrals", value: "0", delta: null },
         { label: "Active Chapters", value: "0", delta: null },
         { label: "Publications", value: "0", delta: null },
     ];
@@ -112,11 +114,45 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
         { id: 4, title: "MS General Surgery", icon: null, organization: "Osmania Medical College", description: "Graduated with honors, specializing in trauma and emergency surgery.", year: "2010" },
     ];
 
-    const collaborationRequests = [
-        { id: 1, doctor: "Dr. Ananya Sharma", initials: "A", specialty: "Endocrinologist", status: "Pending" },
-        { id: 2, doctor: "Dr. Rajesh Kumar", initials: "R", specialty: "Orthopedic Surgeon", status: "Accepted" },
-        { id: 3, doctor: "Dr. Emily Chen", initials: "E", specialty: "Research Scientist", status: "Pending" },
-    ];
+    const { data: pendingData, isLoading: isPendingLoading } = useGetAllPendingRequests();
+    const [receivedRequests, setReceivedRequests] = useState([]);
+
+    useEffect(() => {
+        const userId = JSON.parse(localStorage.getItem("user"))?._id;
+        const received = [];
+        
+        console.log("Pending Data:", pendingData);
+        console.log("User ID:", userId);
+        
+        pendingData?.data?.forEach(data => {
+            const idsArr = data._id.split("_._")
+            console.log("Split IDs:", idsArr);
+            if (String(idsArr[1]) === String(userId)) {
+                received.push(data);
+            }
+        })
+        
+        console.log("Received Requests:", received);
+        setReceivedRequests(received);
+    }, [pendingData])
+
+    console.log("Collaboration Requests:", receivedRequests.map((request, index) => ({
+        id: request._id,
+        doctor: request?.senderFullName || 'Unknown Doctor',
+        initials: request?.senderFullName ? request.senderFullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : 'UD',
+        specialty: request?.senderDesignation || 'Not specified',
+        status: "Pending"
+    })));
+
+    console.log("Is Loading:", isPendingLoading);
+
+    const collaborationRequests = receivedRequests.map((request, index) => ({
+        id: request._id,
+        doctor: request?.senderFullName || 'Unknown Doctor',
+        initials: request?.senderFullName ? request.senderFullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : 'UD',
+        specialty: request?.senderDesignation || 'Not specified',
+        status: "Pending"
+    }));
 
     const expertiseSkills = p.skills || [
         "Advanced Wound Care", "Diabetic Foot Management", "Burns Treatment",
@@ -663,33 +699,45 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                     <div className="up-stat-label">{stat.label}</div>
                                     <div className="up-stat-value-row">
                                         <span className="up-stat-number">{stat.value}</span>
-                                        {stat.delta && <span className="up-stat-delta">{stat.delta}</span>}
+                                        
                                     </div>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    {/* ── TAB BAR ── */}
-                    <div ref={sectionRef} className="up-tab-bar">
-                        <div className="up-tab-list">
-                            {TABS.map((t) => (
-                                <button
-                                    key={t}
-                                    className={`up-tab-btn ${activeTab === t ? 'up-tab-btn--active' : ''}`}
-                                    onClick={() => setActiveTab(t)}
-                                >
-                                    {t}
-                                </button>
-                            ))}
-                        </div>
-                        <button
-                            className="up-toggle-btn"
-                            onClick={() => { setShowTabs(!showTabs); setShowCareerAchievements(!showTabs); }}
+                    {/* ── VIEW DETAILS BUTTON ── */}
+                    <div className="up-view-details-container">
+                        <button 
+                            className="up-view-details-btn"
+                            onClick={() => setShowTabBar(!showTabBar)}
                         >
-                            {showTabs ? "−" : "+"}
+                            {showTabBar ? "Hide Details" : "View Details"}
                         </button>
                     </div>
+
+                    {/* ── TAB BAR ── */}
+                    {showTabBar && (
+                        <div ref={sectionRef} className="up-tab-bar">
+                            <div className="up-tab-list">
+                                {TABS.map((t) => (
+                                    <button
+                                        key={t}
+                                        className={`up-tab-btn ${activeTab === t ? 'up-tab-btn--active' : ''}`}
+                                        onClick={() => setActiveTab(t)}
+                                    >
+                                        {t}
+                                    </button>
+                                ))}
+                            </div>
+                            <button
+                                className="up-toggle-btn"
+                                onClick={() => { setShowTabs(!showTabs); setShowCareerAchievements(!showTabs); }}
+                            >
+                                {showTabs ? "−" : "+"}
+                            </button>
+                        </div>
+                    )}
 
                     {/* ── TAB CONTENT ── */}
                     {showTabs && (
@@ -970,9 +1018,19 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                         <div key={h} className={`up-cr-hcell up-cr-col-${h.toLowerCase()}`}>{h}</div>
                                     ))}
                                 </div>
-                                {collaborationRequests.map((row, idx) => (
-                                    <CollabRow key={row.id} row={row} isLast={idx === collaborationRequests.length - 1} />
-                                ))}
+                                {isPendingLoading ? (
+                                    <div style={{ padding: "20px", textAlign: "center", color: "#666" }}>
+                                        Loading collaboration requests...
+                                    </div>
+                                ) : collaborationRequests.length === 0 ? (
+                                    <div style={{ padding: "20px", textAlign: "center", color: "#666" }}>
+                                        No collaboration requests found
+                                    </div>
+                                ) : (
+                                    collaborationRequests.map((row, idx) => (
+                                        <CollabRow key={row.id} row={row} isLast={idx === collaborationRequests.length - 1} />
+                                    ))
+                                )}
                             </div>
                         </div>
 
@@ -982,17 +1040,17 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                             {/* <div className="up-af-list">
                                 {activityFeed.map((item) => (
                                     <div key={item.id} className="up-af-card">
-                                        <div className="up-af-header">
+                                <div className="up-af-header">
                                             <img src={item.avatar} alt={item.author} className="up-af-avatar"
                                                 onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=600&fit=crop&crop=face"; }} />
-                                            <div className="up-af-author-info">
-                                                <span className="up-af-author">{item.author}</span>
-                                            </div>
-                                            <div className="up-af-time">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                    <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                                                </svg>
-                                                <span>{item.time}</span>
+                                        <div className="up-af-author-info">
+                                            <span className="up-af-author">{item.author}</span>
+                                        </div>
+                                        <div className="up-af-time">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                                            </svg>
+                                            <span>{item.time}</span>
                                             </div>
                                         </div>
                                         <p className="up-af-content">{item.content}</p>
@@ -1040,16 +1098,16 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                             <h3 className="up-coming-soon-title">Coming Soon</h3>
                             <p className="up-coming-soon-text">We're working on bringing you an enhanced Chapter Network experience. Stay tuned for updates!</p>
                         </div>
-                        </div>
+                    </div>
                        
                     </div>
                       
                     
-
+                    
                     {/* ── PEOPLE ALSO VIEWED ── */}
                     <div className="up-pav-wrapper">
                         <h2 className="up-section-title" style={{ marginBottom: 24 }}>People Also Viewed</h2>
-                        <div className="up-pav-grid">
+                        {/* <div className="up-pav-grid">
                             {[
                                 { name: "Dr. Priya Patel", specialty: "Dermatologist", img: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face" },
                                 { name: "Dr. James Wilson", specialty: "Vascular Surgeon", img: "https://images.unsplash.com/photo-1537368910025-700350fe46c7" },
@@ -1065,6 +1123,16 @@ export default function UsersProfile({ profileData, fromShareView, fromNetwork }
                                     <span className="up-pav-specialty">{doc.specialty}</span>
                                 </div>
                             ))}
+                        </div> */}
+                        <div className="up-coming-soon-container">
+                            <div className="up-coming-soon-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#eb3a12" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </div>
+                            <h3 className="up-coming-soon-title">Coming Soon</h3>
+                            <p className="up-coming-soon-text">We're working on bringing you an enhanced Chapter Network experience. Stay tuned for updates!</p>
                         </div>
                     </div>
 
