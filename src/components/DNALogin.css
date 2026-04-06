@@ -253,7 +253,7 @@
   border-bottom: none;
 }
 .dna-tabs--light .dna-tab.active {
-  color: white;
+  color: #860000;
   background: var(--red-mid);
   font-weight: 700;
   box-shadow: 0 2px 10px rgba(185,28,28,0.3);
@@ -334,7 +334,7 @@
   letter-spacing: -0.5px;
 }
 .dna-heading h2 em {
-  color: var(--red-mid);
+    color: #af1616;
   font-style: italic;
   font-weight: 400;
 }
@@ -510,7 +510,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--red-mid);
+  color: red;
   font-weight: 700;
   font-family: var(--font-sans);
   font-size: 12.5px;

@@ -230,7 +230,7 @@ const Network = ({ onBack, initialTab = 'connections' }) => {
       )}
       {showProfile ? (
         <NetworkProfileView
-          user1={selectedUser}
+          user={selectedUser}
           onClose={handleCloseProfile}
         />
       ) : (

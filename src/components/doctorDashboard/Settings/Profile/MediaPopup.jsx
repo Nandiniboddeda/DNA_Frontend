@@ -192,8 +192,8 @@ export function MediaPopup({ items = [], initialIndex = 0, onClose, getYouTubeId
             </div>
           ) : (
             <img
-              src={items[0]?.url}
-              alt={items[0]?.caption || `Media ${current + 1}`}
+              src={item?.url}
+              alt={item?.caption || `Media ${current + 1}`}
               className="media-popup-image"
             />
           )}

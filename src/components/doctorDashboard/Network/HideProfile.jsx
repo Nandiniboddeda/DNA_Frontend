@@ -1,7 +1,8 @@
-import React from 'react'
+import React from 'react';
+import { Lock } from 'lucide-react';
 import './NetworkProfileView.css';
 
-const HideProfile = () => {
+const HideProfile = ({ connectionStatus, onClose }) => {
   return (
     <div className="network-lock-overlay">
               {/* Animated floating particles */}

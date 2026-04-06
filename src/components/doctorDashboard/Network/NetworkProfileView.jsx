@@ -124,6 +124,7 @@ const NetworkProfileView = ({ user1, onClose }) => {
   };
 
   const handleSendRequest = async () => {
+    showCenteredAlert('Request sent successfully!');
     if (connectionStatus === 'pending' || connectionStatus === 'accepted') {
       return; // Don't send if already pending or accepted
     }
@@ -132,7 +133,6 @@ const NetworkProfileView = ({ user1, onClose }) => {
       // Use the shared sendRequest hook from FindDoctors component
       await sendRequest(user1?._id);
       setRequestStatus('pending');
-      showCenteredAlert('Request sent successfully!');
 
       // Pass the updated status back to parent component after successful request
       if (typeof onClose === 'function') {
@@ -147,7 +147,6 @@ const NetworkProfileView = ({ user1, onClose }) => {
     } catch (error) {
       console.error('Failed to send connection request:', error);
       showCenteredAlert('Failed to send request. Please try again.');
-      // Don't reset status on error - let user try again
     }
   };
 

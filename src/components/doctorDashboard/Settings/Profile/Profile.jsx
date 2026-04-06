@@ -15,9 +15,12 @@ import { Modal } from '@mui/material';
 const profileSections = [
   { id: 'personal-info', label: 'Personal Information', icon: User },
   { id: 'professional-info', label: 'Professional Information', icon: Briefcase },
+  { id: 'languages', label: 'Languages', icon: BookOpen },
+  { id: 'expertise-skills', label: 'Expertise & Skills', icon: Star },
   { id: 'work-experience', label: 'Work Experience', icon: Briefcase },
   { id: 'education', label: 'Education Details', icon: GraduationCap },
-  { id: 'achievements', label: 'Achievements & Awards', icon: Award },
+  { id: 'achievements', label: 'Achievements', icon: Award },
+  { id: 'awards', label: 'Awards', icon: Star },
   { id: 'media-upload', label: 'Media Upload', icon: Video }
 ];
 
@@ -62,17 +65,21 @@ const Profile = ({ onMenuClick, onBack }) => {
 
     introVideo: '',
 
+    languages: [],
+
+    skills: [],
+
     workExperience: [],
 
     education: [],
 
     achievements: [],
 
+    awards: [],
 
     videos: [],
 
     mediaImages: [],
-
 
   });
 
@@ -130,6 +137,8 @@ const Profile = ({ onMenuClick, onBack }) => {
         hospitalName: detailsToUpdate.hospitalName || '',
         totalExperience: detailsToUpdate.profile?.yearsOfExperience || '',
         introVideo: detailsToUpdate.profile?.introVideo || '',
+        languages: detailsToUpdate.profile?.languages || [],
+        skills: detailsToUpdate.profile?.skills || [],
         workExperience: detailsToUpdate.profile?.experience ? detailsToUpdate.profile.experience.map(exp => ({
           id: exp._id || Date.now(),
           hospital: exp.hospital || '',
@@ -149,8 +158,13 @@ const Profile = ({ onMenuClick, onBack }) => {
           name: ach.achievementsName || '',
           organization: ach.issuingOrganization || ''
         })) : [],
+        awards: detailsToUpdate.profile?.awards?.length ? detailsToUpdate.profile.awards.map(awd => ({
+          id: awd._id || Date.now(),
+          name: awd.awardsName || '',
+          organization: awd.issuingOrganization || '',
+          year: awd.year || ''
+        })) : [],
         // interests: detailsToUpdate.profile?.Interests || [],
-
         videos,
         mediaImages: images
       }));
@@ -359,6 +373,58 @@ const Profile = ({ onMenuClick, onBack }) => {
 
 
 
+  const addAward = () => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      awards: [
+
+        ...prev.awards,
+
+        { id: Date.now(), name: '', organization: '', year: '' }
+
+      ]
+
+    }));
+
+  };
+
+
+
+  const updateAward = (id, field, value) => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      awards: prev.awards.map(awd =>
+
+        awd.id === id ? { ...awd, [field]: value } : awd
+
+      )
+
+    }));
+
+  };
+
+
+
+  const removeAward = (id) => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      awards: prev.awards.filter(awd => awd.id !== id)
+
+    }));
+
+  };
+
+
+
   const handleAwardImagesUpload = (e) => {
     const files = Array.from(e.target.files);
 
@@ -480,6 +546,120 @@ const Profile = ({ onMenuClick, onBack }) => {
 
 
 
+  // Language and Skills handler functions
+
+  const addLanguage = () => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      languages: [...prev.languages, { id: Date.now(), name: '', proficiency: '' }]
+
+    }));
+
+  };
+
+
+
+  const updateLanguage = (id, field, value) => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      languages: prev.languages.map(lang =>
+
+        lang.id === id ? { ...lang, [field]: value } : lang
+
+      )
+
+    }));
+
+  };
+
+
+
+  const removeLanguage = (id) => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      languages: prev.languages.filter(lang => lang.id !== id)
+
+    }));
+
+  };
+
+
+
+  const addSkill = () => {
+
+    if (newSkill.trim()) {
+
+      setProfileData(prev => ({
+
+        ...prev,
+
+        skills: [...prev.skills, { id: Date.now(), name: newSkill.trim() }]
+
+      }));
+
+      setNewSkill('');
+
+    }
+
+  };
+
+
+
+  const updateSkill = (id, name) => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      skills: prev.skills.map(skill =>
+
+        skill.id === id ? { ...skill, name } : skill
+
+      )
+
+    }));
+
+  };
+
+
+
+  const removeSkill = (id) => {
+
+    setProfileData(prev => ({
+
+      ...prev,
+
+      skills: prev.skills.filter(skill => skill.id !== id)
+
+    }));
+
+  };
+
+
+
+  const handleSkillKeyPress = (e) => {
+
+    if (e.key === 'Enter') {
+
+      e.preventDefault();
+
+      addSkill();
+
+    }
+
+  };
+
+
+
   const validateForm = () => {
 
     const newErrors = {};
@@ -587,6 +767,9 @@ const Profile = ({ onMenuClick, onBack }) => {
       formData.append("experience", JSON.stringify(profileData.workExperience));
       formData.append("education", JSON.stringify(profileData.education));
       formData.append("achievements", JSON.stringify(profileData.achievements));
+      formData.append("awards", JSON.stringify(profileData.awards));
+      formData.append("languages", JSON.stringify(profileData.languages));
+      formData.append("skills", JSON.stringify(profileData.skills));
 
       profileData.videos.forEach(video => {
         if (video.url) {
@@ -982,6 +1165,100 @@ const Profile = ({ onMenuClick, onBack }) => {
 
 
 
+          <div id="languages" className="card">
+            <h3 className="doc-edit-section-title">
+              <BookOpen size={20} />
+              Languages
+            </h3>
+            <div className="languages-list">
+              {profileData.languages.map((lang) => (
+                <div key={lang.id} className="language-item">
+                  <div className="language-header">
+                    <button
+                      className="remove-btn"
+                      onClick={() => removeLanguage(lang.id)}
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                  <div className="form-grid">
+                    <div className="form-group">
+                      <label>Language</label>
+                      <input
+                        type="text"
+                        value={lang.name}
+                        onChange={(e) => updateLanguage(lang.id, 'name', e.target.value)}
+                        placeholder="English"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Proficiency</label>
+                      <select
+                        value={lang.proficiency}
+                        onChange={(e) => updateLanguage(lang.id, 'proficiency', e.target.value)}
+                      >
+                        <option value="">Select Proficiency</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Conversational">Conversational</option>
+                        <option value="Professional">Professional</option>
+                        <option value="Native">Native</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button className="add-btn" onClick={addLanguage}>
+              <Plus size={16} />
+              Add Language
+            </button>
+          </div>
+
+
+          <div id="expertise-skills" className="card">
+            <h3 className="doc-edit-section-title">
+              <Star size={20} />
+              Expertise & Skills
+            </h3>
+            <div className="skills-section">
+              <div className="skills-input-container">
+                <div className="form-group">
+                  <label>Add Skill</label>
+                  <div className="skill-input-wrapper">
+                    <input
+                      type="text"
+                      value={newSkill}
+                      onChange={(e) => setNewSkill(e.target.value)}
+                      placeholder="e.g., Cardiac Surgery, Diabetes Management"
+                      onKeyPress={handleSkillKeyPress}
+                    />
+                    <button
+                      className="add-skill-btn"
+                      onClick={addSkill}
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="skills-list">
+                {profileData.skills.map((skill) => (
+                  <div key={skill.id} className="skill-item">
+                    <span className="skill-name">{skill.name}</span>
+                    <button
+                      className="remove-skill-btn"
+                      onClick={() => removeSkill(skill.id)}
+                      title="Remove skill"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+
           <div id="work-experience" className="card">
 
             <h3 className="doc-edit-section-title">
@@ -1216,7 +1493,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
               <Award size={20} />
 
-              Achievements & Awards
+              Achievements
 
             </h3>
 
@@ -1248,7 +1525,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
                     <div className="form-group">
 
-                      <label>Award / Achievement Name</label>
+                      <label>Achievement Name</label>
 
                       <input
 
@@ -1258,7 +1535,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
                         onChange={(e) => updateAchievement(ach.id, 'name', e.target.value)}
 
-                        placeholder="Best Doctor Award"
+                        placeholder="Research Publication, Medical Innovation, etc."
 
                       />
 
@@ -1276,7 +1553,7 @@ const Profile = ({ onMenuClick, onBack }) => {
 
                         onChange={(e) => updateAchievement(ach.id, 'organization', e.target.value)}
 
-                        placeholder="Medical Association"
+                        placeholder="Medical Institution, Research Center, etc."
 
                       />
 
@@ -1298,8 +1575,119 @@ const Profile = ({ onMenuClick, onBack }) => {
 
             </button>
 
+          </div>
 
 
+
+          <div id="awards" className="card">
+
+            <h3 className="doc-edit-section-title">
+
+              <Star size={20} />
+
+              Awards
+
+            </h3>
+
+            <div className="awards-list">
+
+              {profileData.awards.map((awd) => (
+
+                <div key={awd.id} className="award-item">
+
+                  <div className="award-header">
+
+
+
+                    <button
+
+                      className="remove-btn"
+
+                      onClick={() => removeAward(awd.id)}
+
+                    >
+
+                      <Trash2 size={16} />
+
+                    </button>
+
+                  </div>
+
+                  <div className="form-grid">
+
+                    <div className="form-group">
+
+                      <label>Award Name</label>
+
+                      <input
+
+                        type="text"
+
+                        value={awd.name}
+
+                        onChange={(e) => updateAward(awd.id, 'name', e.target.value)}
+
+                        placeholder="Best Doctor Award, Excellence Award, etc."
+
+                      />
+
+                    </div>
+
+                    <div className="form-group">
+
+                      <label>Organization</label>
+
+                      <input
+
+                        type="text"
+
+                        value={awd.organization}
+
+                        onChange={(e) => updateAward(awd.id, 'organization', e.target.value)}
+
+                        placeholder="Medical Association, Hospital, etc."
+
+                      />
+
+                    </div>
+
+                    <div className="form-group">
+
+                      <label>Year</label>
+
+                      <input
+
+                        type="number"
+
+                        value={awd.year}
+
+                        onChange={(e) => updateAward(awd.id, 'year', e.target.value)}
+
+                        placeholder="2023"
+
+                        min="1950"
+
+                        max={new Date().getFullYear()}
+
+                      />
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+            <button className="add-btn" onClick={addAward}>
+
+              <Plus size={16} />
+
+              Add Award
+
+            </button>
 
           </div>
 

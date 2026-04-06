@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2 } from "lucide-react";
+import { Users, UserPlus, MessageCircle, ArrowLeft, Loader2, Lock } from "lucide-react";
 import { useSendRequest, useGetViewProfile } from "../../../api/hooks";
 import { LoaderIcon } from "../../icons/Loader";
+import HideProfile from './HideProfile';
 import { Link } from "react-router-dom";
 
 const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage, isLoading }) => {
@@ -102,13 +103,42 @@ const FindDoctors = ({ findDoctors, searchTerm, onProfileView, onBack, onMessage
               </div>
 
             <div className="network-card-actions">
-              <Link to={`/profile`} state={{userId:connection._id,fromNetwork:true,connectionStatus:connection?.connectionStatus}}><button 
+              <button 
                 className="network-btn view-profile"
-                // onClick={() => handleViewProfile(connection)}
+                onClick={() => {
+                  // Check if connected, if not, show locked profile
+                  if (connection.connectionStatus === "accepted") {
+                    onProfileView({
+                      ...connection,
+                      isLoading: isProfileLoading,
+                      profileData: profileData?.data
+                    });
+                  } else {
+                    // Show locked profile overlay
+                    setSelectedUserId(connection._id);
+                  }
+                }}
               >
-                View Profile
-              </button></Link>
+                {connection.connectionStatus === "accepted" ? (
+                  <>
+                    View Profile
+                  </>
+                ) : (
+                  <>
+                    <Lock size={16} />
+                    View Profile
+                  </>
+                )}
+              </button>
             </div>
+            
+            {/* Show locked profile overlay when a user is selected */}
+            {selectedUserId && (
+              <HideProfile 
+                connectionStatus={findDoctors.find(doc => doc._id === selectedUserId)?.connectionStatus || "not-connected"}
+                onClose={() => setSelectedUserId("")}
+              />
+            )}
           </div>
 
             {/* EXACT SAME EMPTY BODY LIKE YOUR CODE */}
